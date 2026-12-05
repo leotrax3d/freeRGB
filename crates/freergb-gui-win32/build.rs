@@ -5,7 +5,7 @@ mod resource {
 /// Embed every locale JSON present in the desktop app's locale folder, so
 /// languages arriving from other branches are picked up without edits here.
 fn embed_locales() {
-    let dir = std::path::Path::new("../../apps/desktop/src/lib/i18n/locales");
+    let dir = std::path::Path::new("../freergb-gui/locales");
     println!("cargo:rerun-if-changed={}", dir.display());
     let mut entries: Vec<(String, std::path::PathBuf)> = std::fs::read_dir(dir)
         .map(|rd| {

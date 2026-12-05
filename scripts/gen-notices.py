@@ -30,7 +30,6 @@ SBOM = ROOT / "docs/legal/SBOM.cdx.json"
 PLATFORMS = ["x86_64-pc-windows-msvc", "x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu"]
 WORKSPACES = [
     ("root workspace", ROOT / "Cargo.toml", "crates/"),
-    ("desktop workspace", ROOT / "apps/desktop/src-tauri/Cargo.toml", ""),
 ]
 LICENSE_NAMES = ("LICENSE", "LICENCE", "COPYING", "COPYRIGHT", "NOTICE", "UNLICENSE", "AUTHORS", "OFL", "UFL")
 LICENSE_DIRS = {"license", "licenses", "licence", "licences", "fonts", "third_party", "third-party"}
@@ -120,7 +119,11 @@ def crate_texts(info):
 
 
 def npm_packages():
-    lock = json.loads((ROOT / "apps/desktop/package-lock.json").read_text(encoding="utf-8"))
+    # The npm-based desktop frontend was removed; nothing npm ships in the app.
+    lock_path = ROOT / "apps/desktop/package-lock.json"
+    if not lock_path.is_file():
+        return []
+    lock = json.loads(lock_path.read_text(encoding="utf-8"))
     out = []
     for path, entry in lock["packages"].items():
         if not path or entry.get("dev") or entry.get("link"):

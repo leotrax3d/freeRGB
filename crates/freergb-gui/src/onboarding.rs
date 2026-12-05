@@ -1,6 +1,6 @@
 //! First-run wizard, same steps as the web app's `OnboardingWizard`:
 //! welcome → safety → devices → fans → done. The safety wording is copied
-//! verbatim from `apps/desktop/src/features/onboarding/safety.ts` and must
+//! verbatim from the retired web app (`safety.ts`) and must
 //! match the daemon's `SAFETY_TEXT_VERSION`.
 
 use super::{i18n::t, theme, Command, Snapshot};

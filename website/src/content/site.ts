@@ -25,7 +25,6 @@ export const hero = {
     "freeRGB runs lighting effects across devices from different vendors and sets fan curves from your temperature sensors. It is open source, runs on your PC and needs no account.",
   primaryWindows: "Download for Windows",
   primaryLinux: "Install on Linux",
-  secondary: "Try the web demo",
   note: "Beta software. Most devices have not been tested on real hardware yet.",
   screenshotAlt:
     "The freeRGB lighting view: a list of effects with colour previews on the left and speed and direction controls on the right.",

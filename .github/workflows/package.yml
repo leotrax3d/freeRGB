@@ -41,21 +41,11 @@ jobs:
           cache-on-failure: true
           workspaces: |
             . -> target
-            apps/desktop/src-tauri -> target
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24.19.0
       - name: Tests
         run: cargo test --workspace --locked
-      - name: Desktop tests and locked Windows graph
-        shell: pwsh
-        run: |
-          npm ci --prefix apps/desktop
-          if ($LASTEXITCODE -ne 0) { throw 'Frontend install failed.' }
-          npm test --prefix apps/desktop
-          if ($LASTEXITCODE -ne 0) { throw 'Frontend tests failed.' }
-          cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml --locked
-          if ($LASTEXITCODE -ne 0) { throw 'Desktop Rust tests failed.' }
       - name: Installer shutdown failure models (no real processes)
         shell: pwsh
         run: ./scripts/test-installer-process-scope.ps1

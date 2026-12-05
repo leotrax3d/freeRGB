@@ -9,7 +9,7 @@ source = root / "vendor/glib/src/variant_iter.rs"
 expected = "a0f5ee8acb8faa089bcdfbc9a57372609fce7654026ccef7d9a224d05a654ccc"
 if hashlib.sha256(source.read_bytes()).hexdigest() != expected:
     raise SystemExit("glib iterator differs from the verified upstream security backport")
-for manifest in (root / "Cargo.toml", root / "apps/desktop/src-tauri/Cargo.toml"):
+for manifest in (root / "Cargo.toml",):
     config = tomllib.loads(manifest.read_text())
     patched = manifest.parent / config["patch"]["crates-io"]["glib"]["path"]
     if patched.resolve() != (root / "vendor/glib").resolve():

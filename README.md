@@ -3,7 +3,7 @@
 </p>
  
 <p align="center">
-  Beta software for RGB control on Windows and Linux. Built with Rust, Tauri and React.
+  Beta software for RGB control on Windows and Linux. Built with Rust and egui.
 </p>
 
 <p align="center">
@@ -16,7 +16,6 @@
 
 <p align="center">
   <a href="https://github.com/leotrax3d/freeRGB/releases">Downloads</a> ·
-  <a href="https://leotrax3d.github.io/freeRGB/demo/">Live demo</a> ·
   <a href="#gallery">Gallery</a> ·
   <a href="docs/INSTALL.md">Installation</a> ·
   <a href="https://github.com/leotrax3d/freeRGB/issues">Issues</a>
@@ -67,8 +66,8 @@ have full Linux parity.
 | --- | --- |
 | [![Headers](docs/screenshots/headers.png)](docs/screenshots/headers.png) | [![Lighting in German](docs/screenshots/lighting-de.png)](docs/screenshots/lighting-de.png) |
 
-Screenshots come from the browser demo with simulated data
-(`scripts/capture-screenshots.mjs`); the UI currently ships a dark theme only.
+Screenshots come from the native GUI against a virtual device
+(`scripts/capture-native-screenshots.sh`); the UI currently ships a dark theme only.
 
 </details>
 
@@ -84,8 +83,8 @@ uninstallation, and [updates](docs/UPDATES.md) for checksum verification and upg
 
 ### Build from source
 
-Requires [Rust](https://rustup.rs/), Node.js and npm. The tested toolchain is pinned
-to Rust 1.99.1; release tooling uses Node 24.19.0. Install the
+Requires [Rust](https://rustup.rs/). The tested toolchain is pinned
+to Rust 1.99.1. Install the
 [platform dependencies](docs/INSTALL.md) first. Windows requires MSVC and Visual Studio C++ Build Tools.
 
 ```bash
@@ -94,35 +93,25 @@ cd FreeRGB
 cargo build --workspace --release --locked
 ```
 
-On Windows, build the modern GUI and launch:
+On Windows, launch after the build:
 
 ```powershell
-./scripts/build-desktop.ps1
 ./target/release/freergb-launcher.exe
 ```
 
-For Linux Tauri builds, udev rules and the systemd user service, see
-[INSTALL.md](docs/INSTALL.md). Use launcher flag `--classic` for the fallback GUI
-or `--daemon-only` for background operation.
+For Linux builds, udev rules and the systemd user service, see
+[INSTALL.md](docs/INSTALL.md). Use launcher flag `--daemon-only` for background
+operation.
 
 ### Try without hardware
 
-For a browser preview, run in `apps/desktop`:
-
-```bash
-npm ci
-npm run dev -- --host 127.0.0.1
-```
-
-Open http://127.0.0.1:1420. The browser preview uses simulated devices.
-To test the native app with the real engine and a virtual device, start:
+To test the app with the real engine and a virtual device, start:
 
 ```bash
 cargo run --release --locked -p freergb-daemon --bin freergbd -- --no-hardware --no-state --virtual-device
 ```
 
-Then run `npm run tauri dev` in `apps/desktop`, or
-`cargo run --release --locked -p freergb-gui` for Classic.
+Then run `cargo run --release --locked -p freergb-gui`.
 
 ## Device support
 
@@ -189,7 +178,6 @@ cargo clippy --workspace --all-targets --locked -- -D warnings
 cargo test --workspace --locked
 ```
 
-For frontend changes, also run `npm test` and `npm run build` in `apps/desktop`.
 
 <details>
 <summary>Roadmap</summary>
