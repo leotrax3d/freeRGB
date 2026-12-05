@@ -22,12 +22,15 @@ mod custom_sensors;
 mod diagnostics;
 mod hotkeys;
 mod hwmon_cooling;
+mod i18n;
 mod keyboard_reactive;
 mod macro_device_keys;
 mod macro_editor;
 mod macro_recording;
 mod mainboard_cooling;
 mod mainboard_rgb;
+mod marketplace;
+mod onboarding;
 mod pages;
 mod preview;
 mod sensor_history;
@@ -221,6 +224,8 @@ fn worker(rx: Receiver<Command>, state: Arc<Mutex<Snapshot>>, ctx: egui::Context
             "mainboard_rgb": get("mainboard_rgb.get").unwrap_or(Value::Null),
             "hwmon": get("cooling.hwmon.get").unwrap_or(Value::Null),
             "monitoring_sensors": get("monitoring.sensors.list").unwrap_or(Value::Null),
+            "marketplace": get("marketplace.status").unwrap_or(Value::Null),
+            "onboarding": get("onboarding.get").unwrap_or(Value::Null),
         });
         if !reachable && fetched.is_ok() {
             fetched = Err(freergb_client::ClientError::Io(std::io::Error::new(
@@ -278,6 +283,8 @@ fn label(name: &str) -> &'static str {
 
 struct App {
     keyboard_panel: keyboard_reactive::KeyboardPanel,
+    marketplace: marketplace::Marketplace,
+    onboarding: onboarding::Onboarding,
     profile_revision: u64,
     app_profiles: app_profiles::AppProfiles,
     panels: pages::Panels,
@@ -316,6 +323,8 @@ impl App {
             toasts: Default::default(),
             preview: Default::default(),
             keyboard_panel: Default::default(),
+            marketplace: Default::default(),
+            onboarding: Default::default(),
             state,
             tx,
             sync_after_generation: Some(0),
@@ -874,6 +883,14 @@ impl eframe::App for App {
                 }
             });
 
+        {
+            let snapshot = self.state.lock().unwrap_or_else(|e| e.into_inner());
+            if self.onboarding.wanted(&snapshot) {
+                self.onboarding.ui(ctx, &self.tx, &snapshot);
+                return;
+            }
+        }
+
         // Sidebar laid out like the former web app: brand, grouped views,
         // settings/updates in the footer, daemon status pinned to the bottom.
         egui::SidePanel::left("nav")
@@ -902,23 +919,31 @@ impl eframe::App for App {
                     });
                     ui.add_space(20.0);
                     let groups: [(&str, &[(u8, &str)]); 3] = [
-                        ("Light", &[(0, "Lighting"), (7, "Layout"), (8, "Profiles")]),
                         (
-                            "Hardware",
+                            "nav.group.light",
                             &[
-                                (6, "Devices"),
-                                (5, "Headers"),
-                                (1, "Cooling"),
-                                (4, "Monitoring"),
+                                (9, "nav.marketplace"),
+                                (0, "nav.lighting"),
+                                (7, "nav.layout"),
+                                (8, "nav.profiles"),
                             ],
                         ),
-                        ("Automation", &[(2, "Macros")]),
+                        (
+                            "nav.group.hardware",
+                            &[
+                                (6, "nav.devices"),
+                                (5, "mainboardRgb.headers"),
+                                (1, "nav.cooling"),
+                                (4, "nav.monitoring"),
+                            ],
+                        ),
+                        ("nav.group.automation", &[(2, "nav.macros")]),
                     ];
                     for (group, items) in groups {
                         ui.horizontal(|ui| {
                             ui.add_space(12.0);
                             ui.label(
-                                egui::RichText::new(group)
+                                egui::RichText::new(i18n::t(group))
                                     .size(12.0)
                                     .color(theme::TEXT_SUBTLE),
                             );
@@ -955,7 +980,7 @@ impl eframe::App for App {
                         }
                     });
                     ui.add_space(4.0);
-                    nav_item(ui, &mut self.panels.page, 3, "Settings & updates", None);
+                    nav_item(ui, &mut self.panels.page, 3, "nav.settings", None);
                     ui.separator();
                 });
             });
@@ -964,11 +989,7 @@ impl eframe::App for App {
             egui::CentralPanel::default()
                 .frame(content_frame())
                 .show(ctx, |ui| {
-                    page_header(
-                        ui,
-                        "Devices",
-                        "Connected hardware, per-device brightness and plugins.",
-                    );
+                    page_header(ui, "nav.devices");
                     if devices.is_empty() {
                         ui.label(if connected {
                             "No devices."
@@ -1030,6 +1051,12 @@ impl eframe::App for App {
         egui::CentralPanel::default()
             .frame(content_frame())
             .show(ctx, |ui| {
+            if self.panels.page == 9 {
+                page_header(ui, "nav.marketplace");
+                let snapshot = self.state.lock().unwrap_or_else(|e| e.into_inner());
+                ui.add_enabled_ui(connected, |ui| self.marketplace.ui(ui, &self.tx, &snapshot));
+                return;
+            }
             if !matches!(self.panels.page, 0 | 7 | 8) {
                 let snapshot = self.state.lock().unwrap_or_else(|e| e.into_inner());
                 self.panels.draw(ui, &self.tx, &snapshot, &mut self.toasts);
@@ -1038,7 +1065,7 @@ impl eframe::App for App {
             ui.add_enabled_ui(connected, |ui| {
                 let page = self.panels.page;
                 if page == 0 {
-                page_header(ui, "Lighting", "Pick an effect, tune it and set the global brightness.");
+                page_header(ui, "nav.lighting");
                 ui.heading("Effect");
                 ui.small(
                     "Live preview, rendered locally with the effect engine (audio and screen effects stay static).",
@@ -1125,7 +1152,7 @@ impl eframe::App for App {
 
                 }
                 if page == 7 {
-                page_header(ui, "Layout", "Where each device sits on the effect canvas.");
+                page_header(ui, "nav.layout");
                 ui.label("Drag to move, drag the corner to resize, right-click to reset to the full canvas.");
                 let (layout_changed, layout_reset) =
                     layout_editor(ui, &devices, &mut self.device_regions);
@@ -1143,7 +1170,7 @@ impl eframe::App for App {
 
                 }
                 if page == 8 {
-                page_header(ui, "Profiles", "Save, load and automate complete setups.");
+                page_header(ui, "nav.profiles");
                 let cooling: Vec<String> = self.state.lock().unwrap_or_else(|e| e.into_inner()).control["cooling_profiles"]["profiles"]
                     .as_array()
                     .into_iter()
@@ -1232,7 +1259,8 @@ fn content_frame() -> egui::Frame {
 }
 
 /// Page title (`text-page font-semibold`) with a muted description.
-fn page_header(ui: &mut egui::Ui, title: &str, description: &str) {
+fn page_header(ui: &mut egui::Ui, key: &str) {
+    let (title, description) = (i18n::t(key), i18n::t(&format!("{key}.hint")));
     ui.label(
         egui::RichText::new(title)
             .font(theme::semibold(28.0))
@@ -1270,7 +1298,7 @@ fn nav_item(ui: &mut egui::Ui, current: &mut u8, page: u8, name: &str, badge: Op
     ui.painter().text(
         rect.left_center() + egui::vec2(12.0, 0.0),
         egui::Align2::LEFT_CENTER,
-        name,
+        i18n::t(name),
         egui::FontId::proportional(14.0),
         color,
     );
