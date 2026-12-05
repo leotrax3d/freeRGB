@@ -77,7 +77,7 @@ with tempfile.TemporaryDirectory(prefix='freergb-effects-') as tmp:
         assert call('diagnostics.get')['ticks']>before
         assert call('marketplace.status')['runtime_error'] is None
         assert call('devices.list')[0]['frames']>0
-        assert 'error' in call('marketplace.uninstall',{'id':'aurora'},True)
+        assert 'error' in call('marketplace.uninstall',{'id':'not-installed'},True)
         stop()
         # No GUI and no refresh are involved in restoring the selected program.
         start();assert call('effects.get')==selected
