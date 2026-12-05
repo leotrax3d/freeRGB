@@ -951,6 +951,7 @@ version = "0.1.0-beta.5"
 dependencies = [
  "freergb-client",
  "freergb-effects",
+ "freergb-session",
  "freergb-update",
  "serde",
  "serde_json",
@@ -968,6 +969,15 @@ version = "0.1.0-beta.5"
 dependencies = [
  "freergb-core",
  "serde",
+]
+
+[[package]]
+name = "freergb-session"
+version = "0.1.0-beta.5"
+dependencies = [
+ "freergb-client",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
