@@ -354,6 +354,10 @@ pub fn handle_line(engine: &SharedEngine, line: &str) -> Reply {
             let id = params["id"].as_str().unwrap_or_default();
             engine.marketplace.as_ref().ok_or((-32003,"Marketplace is unavailable".into()))
                 .and_then(|manager| {
+                    let active = json!(engine.effect());
+                    if method == "marketplace.uninstall" && active["type"] == "marketplace" && active["id"] == id {
+                        return Err((-32000, "Effect is currently active; select another effect first".into()));
+                    }
                     let result = if method == "marketplace.uninstall" { manager.uninstall(id) }
                         else { manager.set_enabled(id, method == "marketplace.enable") };
                     result.map(|()|json!(true)).map_err(|e|(-32000,e))
