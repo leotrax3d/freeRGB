@@ -7,7 +7,7 @@ case "$format" in deb|rpm|appimage|stage) ;; *) echo 'Usage: package.sh deb|rpm|
 version=$(sed -n 's/^version = "\([^"]*\)"/\1/p' "$root/Cargo.toml" | head -n1)
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-+][a-zA-Z0-9.]+)?$ ]] || { echo 'Invalid version' >&2; exit 2; }
 semver=${version%%+*}
-debversion=${semver/-/~}
+debversion=${semver/-/\~}
 arch=${FREERGB_ARCH:-$(uname -m)}
 case "$arch" in x86_64) debarch=amd64;; aarch64) debarch=arm64;; *) echo 'Supported architectures: x86_64, aarch64' >&2; exit 2;; esac
 bin=${FREERGB_BIN_DIR:-$root/target/release}
