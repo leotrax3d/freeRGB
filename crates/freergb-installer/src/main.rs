@@ -51,10 +51,8 @@ fn main() -> eframe::Result<()> {
     let uninstall = args.iter().any(|a| a == "--uninstall");
 
     #[cfg(windows)]
-    if !platform::is_elevated() {
-        if platform::relaunch_elevated() {
-            return Ok(());
-        }
+    if !platform::is_elevated() && platform::relaunch_elevated() {
+        return Ok(());
     }
 
     if args.iter().any(|a| a == "--silent") {

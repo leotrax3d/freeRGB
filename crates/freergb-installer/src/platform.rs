@@ -147,7 +147,7 @@ pub fn install(opts: &Options, report: &dyn Fn(f32, String)) -> io::Result<()> {
     report(0.90, "Verknüpfungen und Systemintegration …".into());
     let extra = integrate(opts)?;
     for path in extra {
-        manifest.push_str("@");
+        manifest.push('@');
         manifest.push_str(&path.to_string_lossy());
         manifest.push('\n');
     }
