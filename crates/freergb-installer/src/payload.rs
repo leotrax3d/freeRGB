@@ -91,7 +91,12 @@ pub fn read_index(exe: &Path) -> io::Result<Option<Vec<Entry>>> {
     let mut pos = u64::from_le_bytes(trailer[..8].try_into().unwrap_or([0; 8]));
     let end = size - 16;
     let mut entries = Vec::new();
-    let bad = || io::Error::new(io::ErrorKind::InvalidData, "beschädigtes Installationspaket");
+    let bad = || {
+        io::Error::new(
+            io::ErrorKind::InvalidData,
+            "beschädigtes Installationspaket",
+        )
+    };
     while pos < end {
         file.seek(SeekFrom::Start(pos))?;
         let mut u32b = [0u8; 4];
@@ -108,7 +113,10 @@ pub fn read_index(exe: &Path) -> io::Result<Option<Vec<Entry>>> {
         file.read_exact(&mut u64b)?;
         let len = u64::from_le_bytes(u64b);
         let path = String::from_utf8(name).map_err(|_| bad())?;
-        if path.split('/').any(|part| part == ".." || part.is_empty()) || path.starts_with('/') || path.contains(':') {
+        if path.split('/').any(|part| part == ".." || part.is_empty())
+            || path.starts_with('/')
+            || path.contains(':')
+        {
             return Err(bad());
         }
         let offset = pos + 4 + name_len as u64 + 4 + 8;
@@ -116,7 +124,12 @@ pub fn read_index(exe: &Path) -> io::Result<Option<Vec<Entry>>> {
         if pos > end {
             return Err(bad());
         }
-        entries.push(Entry { path, mode, offset, len });
+        entries.push(Entry {
+            path,
+            mode,
+            offset,
+            len,
+        });
     }
     Ok(Some(entries))
 }

@@ -43,26 +43,44 @@ pub fn default_dir() -> PathBuf {
 
 #[cfg(not(windows))]
 fn home() -> PathBuf {
-    std::env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/tmp"))
+    std::env::var_os("HOME")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from("/tmp"))
 }
 
 #[cfg(not(windows))]
 pub fn is_root() -> bool {
-    Command::new("id").arg("-u").output().map(|o| o.stdout.starts_with(b"0")).unwrap_or(false)
+    Command::new("id")
+        .arg("-u")
+        .output()
+        .map(|o| o.stdout.starts_with(b"0"))
+        .unwrap_or(false)
 }
 
 /// Windows: true when we may write below Program Files.
 #[cfg(windows)]
 pub fn is_elevated() -> bool {
-    Command::new("net").arg("session").output().map(|o| o.status.success()).unwrap_or(false)
+    Command::new("net")
+        .arg("session")
+        .output()
+        .map(|o| o.status.success())
+        .unwrap_or(false)
 }
 
 /// Restarts this executable elevated (UAC) with the same arguments.
 #[cfg(windows)]
 pub fn relaunch_elevated() -> bool {
-    let Ok(exe) = std::env::current_exe() else { return false };
-    let args: Vec<String> = std::env::args().skip(1).map(|a| format!("'{}'", a.replace('\'', "''"))).collect();
-    let mut script = format!("Start-Process -FilePath '{}' -Verb RunAs", exe.display().to_string().replace('\'', "''"));
+    let Ok(exe) = std::env::current_exe() else {
+        return false;
+    };
+    let args: Vec<String> = std::env::args()
+        .skip(1)
+        .map(|a| format!("'{}'", a.replace('\'', "''")))
+        .collect();
+    let mut script = format!(
+        "Start-Process -FilePath '{}' -Verb RunAs",
+        exe.display().to_string().replace('\'', "''")
+    );
     if !args.is_empty() {
         script.push_str(&format!(" -ArgumentList {}", args.join(",")));
     }
@@ -82,13 +100,19 @@ fn hidden(cmd: &mut Command) -> &mut Command {
 }
 
 fn run_quiet(cmd: &mut Command) {
-    let _ = hidden(cmd).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null()).status();
+    let _ = hidden(cmd)
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .status();
 }
 
 pub fn install(opts: &Options, report: &dyn Fn(f32, String)) -> io::Result<()> {
     let exe = std::env::current_exe()?;
     let entries = payload::read_index(&exe)?.ok_or_else(|| {
-        io::Error::new(io::ErrorKind::NotFound, "Dieses Setup enthält keine Programmdateien (Payload fehlt).")
+        io::Error::new(
+            io::ErrorKind::NotFound,
+            "Dieses Setup enthält keine Programmdateien (Payload fehlt).",
+        )
     })?;
     fs::create_dir_all(&opts.dir)?;
 
@@ -99,8 +123,13 @@ pub fn install(opts: &Options, report: &dyn Fn(f32, String)) -> io::Result<()> {
     let mut done = 0u64;
     let mut manifest = String::new();
     for entry in &entries {
-        report(0.05 + 0.80 * done as f32 / total as f32, format!("Kopiere {}", entry.path));
-        let dest = opts.dir.join(entry.path.replace('/', std::path::MAIN_SEPARATOR_STR));
+        report(
+            0.05 + 0.80 * done as f32 / total as f32,
+            format!("Kopiere {}", entry.path),
+        );
+        let dest = opts
+            .dir
+            .join(entry.path.replace('/', std::path::MAIN_SEPARATOR_STR));
         payload::extract(&exe, entry, &dest)?;
         manifest.push_str(&entry.path);
         manifest.push('\n');
@@ -148,9 +177,19 @@ fn stop_running(dir: &Path) {
     {
         let cli = dir.join("freergb.exe");
         if cli.exists() {
-            run_quiet(Command::new(&cli).arg("stop-installed-daemon").arg("--directory").arg(dir));
+            run_quiet(
+                Command::new(&cli)
+                    .arg("stop-installed-daemon")
+                    .arg("--directory")
+                    .arg(dir),
+            );
         }
-        for name in ["freergb-tray.exe", "freergb-desktop.exe", "freergb-gui.exe", "freergb-launcher.exe"] {
+        for name in [
+            "freergb-tray.exe",
+            "freergb-desktop.exe",
+            "freergb-gui.exe",
+            "freergb-launcher.exe",
+        ] {
             run_quiet(Command::new("taskkill").args(["/F", "/IM", name]));
         }
     }
@@ -176,7 +215,12 @@ fn integrate(opts: &Options) -> io::Result<Vec<PathBuf>> {
             let group = pd.join("Microsoft\\Windows\\Start Menu\\Programs\\freeRGB");
             fs::create_dir_all(&group)?;
             shortcut(&group.join("freeRGB.lnk"), &launcher, "", dir);
-            shortcut(&group.join("freeRGB deinstallieren.lnk"), &dir.join(UNINSTALLER), "--uninstall", dir);
+            shortcut(
+                &group.join("freeRGB deinstallieren.lnk"),
+                &dir.join(UNINSTALLER),
+                "--uninstall",
+                dir,
+            );
             extra.push(group);
         }
     }
@@ -199,13 +243,27 @@ fn integrate(opts: &Options) -> io::Result<Vec<PathBuf>> {
         ("InstallLocation", location.as_str()),
         ("UninstallString", uninstall.as_str()),
     ] {
-        run_quiet(Command::new("reg").args(["add", key, "/v", name, "/t", "REG_SZ", "/d", value, "/f"]));
+        run_quiet(
+            Command::new("reg").args(["add", key, "/v", name, "/t", "REG_SZ", "/d", value, "/f"]),
+        );
     }
-    run_quiet(Command::new("reg").args(["add", key, "/v", "NoModify", "/t", "REG_DWORD", "/d", "1", "/f"]));
+    run_quiet(Command::new("reg").args([
+        "add",
+        key,
+        "/v",
+        "NoModify",
+        "/t",
+        "REG_DWORD",
+        "/d",
+        "1",
+        "/f",
+    ]));
     let run_key = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run";
     if opts.autostart {
         let tray = format!("\"{}\"", dir.join("freergb-tray.exe").display());
-        run_quiet(Command::new("reg").args(["add", run_key, "/v", "freeRGB", "/t", "REG_SZ", "/d", &tray, "/f"]));
+        run_quiet(Command::new("reg").args([
+            "add", run_key, "/v", "freeRGB", "/t", "REG_SZ", "/d", &tray, "/f",
+        ]));
     } else {
         run_quiet(Command::new("reg").args(["delete", run_key, "/v", "freeRGB", "/f"]));
     }
@@ -270,7 +328,13 @@ fn integrate(opts: &Options) -> io::Result<Vec<PathBuf>> {
             let gui = dir.join("bin/freergb-gui");
             let text: String = text
                 .lines()
-                .map(|l| if l.starts_with("Exec=") { format!("Exec={}", gui.display()) } else { l.to_string() })
+                .map(|l| {
+                    if l.starts_with("Exec=") {
+                        format!("Exec={}", gui.display())
+                    } else {
+                        l.to_string()
+                    }
+                })
                 .collect::<Vec<_>>()
                 .join("\n");
             let desktop = apps_dir.join("freergb.desktop");
@@ -292,7 +356,13 @@ fn integrate(opts: &Options) -> io::Result<Vec<PathBuf>> {
         let daemon = dir.join("bin/freergbd");
         let unit: String = unit
             .lines()
-            .map(|l| if l.starts_with("ExecStart=") { format!("ExecStart={}", daemon.display()) } else { l.to_string() })
+            .map(|l| {
+                if l.starts_with("ExecStart=") {
+                    format!("ExecStart={}", daemon.display())
+                } else {
+                    l.to_string()
+                }
+            })
             .collect::<Vec<_>>()
             .join("\n");
         let path = unit_dir.join("freergbd.service");
@@ -301,7 +371,12 @@ fn integrate(opts: &Options) -> io::Result<Vec<PathBuf>> {
         if !root {
             run_quiet(Command::new("systemctl").args(["--user", "daemon-reload"]));
             let verb = if opts.autostart { "enable" } else { "disable" };
-            run_quiet(Command::new("systemctl").args(["--user", verb, "--now", "freergbd.service"]));
+            run_quiet(Command::new("systemctl").args([
+                "--user",
+                verb,
+                "--now",
+                "freergbd.service",
+            ]));
         }
     }
     let rules = share.join("60-freergb.rules");
@@ -354,7 +429,11 @@ pub fn uninstall(dir: &Path, report: &dyn Fn(f32, String)) -> io::Result<()> {
         report(0.1 + 0.8 * i as f32 / count, format!("Entferne {line}"));
         if let Some(abs) = line.strip_prefix('@') {
             let p = Path::new(abs);
-            let _ = if p.is_dir() { fs::remove_dir_all(p) } else { fs::remove_file(p) };
+            let _ = if p.is_dir() {
+                fs::remove_dir_all(p)
+            } else {
+                fs::remove_file(p)
+            };
         } else if *line != UNINSTALLER {
             let _ = fs::remove_file(dir.join(line.replace('/', std::path::MAIN_SEPARATOR_STR)));
         }
@@ -375,7 +454,10 @@ pub fn uninstall(dir: &Path, report: &dyn Fn(f32, String)) -> io::Result<()> {
             "/f",
         ]));
         // A running exe cannot delete itself: let cmd remove the folder after we exit.
-        let script = format!("ping -n 3 127.0.0.1 >nul & rmdir /s /q \"{}\"", dir.display());
+        let script = format!(
+            "ping -n 3 127.0.0.1 >nul & rmdir /s /q \"{}\"",
+            dir.display()
+        );
         let _ = hidden(Command::new("cmd").args(["/C", &script])).spawn();
     }
     #[cfg(not(windows))]

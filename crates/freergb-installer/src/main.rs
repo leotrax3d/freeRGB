@@ -25,7 +25,12 @@ const LICENSE: &str = concat!(
 
 fn main() -> eframe::Result<()> {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    let arg_after = |flag: &str| args.iter().position(|a| a == flag).and_then(|i| args.get(i + 1)).cloned();
+    let arg_after = |flag: &str| {
+        args.iter()
+            .position(|a| a == flag)
+            .and_then(|i| args.get(i + 1))
+            .cloned()
+    };
 
     if args.first().map(String::as_str) == Some("--pack") {
         let (Some(dir), Some(out)) = (args.get(1), args.get(2)) else {
@@ -60,7 +65,9 @@ fn main() -> eframe::Result<()> {
                 .and_then(|d| platform::uninstall(&d, &report))
         } else {
             let opts = Options {
-                dir: arg_after("--dir").map(PathBuf::from).unwrap_or_else(platform::default_dir),
+                dir: arg_after("--dir")
+                    .map(PathBuf::from)
+                    .unwrap_or_else(platform::default_dir),
                 start_menu: true,
                 desktop: false,
                 autostart: true,
@@ -75,9 +82,15 @@ fn main() -> eframe::Result<()> {
         return Ok(());
     }
 
-    let icon = eframe::icon_data::from_png_bytes(include_bytes!("../../../assets/icons/freergb-64.png")).ok();
+    let icon =
+        eframe::icon_data::from_png_bytes(include_bytes!("../../../assets/icons/freergb-64.png"))
+            .ok();
     let mut viewport = egui::ViewportBuilder::default()
-        .with_title(if uninstall { "freeRGB deinstallieren" } else { "freeRGB Setup" })
+        .with_title(if uninstall {
+            "freeRGB deinstallieren"
+        } else {
+            "freeRGB Setup"
+        })
         .with_inner_size([640.0, 440.0])
         .with_resizable(false);
     if let Some(icon) = icon {
@@ -85,7 +98,10 @@ fn main() -> eframe::Result<()> {
     }
     eframe::run_native(
         "freeRGB Setup",
-        eframe::NativeOptions { viewport, ..Default::default() },
+        eframe::NativeOptions {
+            viewport,
+            ..Default::default()
+        },
         Box::new(move |cc| {
             theme::install(&cc.egui_ctx);
             Ok(Box::new(Setup::new(uninstall)))
@@ -138,7 +154,13 @@ impl Setup {
             page: Page::Welcome,
             accepted: false,
             dir_text: dir.display().to_string(),
-            opts: Options { dir, start_menu: true, desktop: true, autostart: true, launch: true },
+            opts: Options {
+                dir,
+                start_menu: true,
+                desktop: true,
+                autostart: true,
+                launch: true,
+            },
             progress: 0.0,
             status: String::new(),
             log: Vec::new(),
@@ -191,7 +213,11 @@ impl Setup {
 
     fn steps(&self) -> &'static [(&'static str, Page)] {
         if self.uninstall {
-            &[("Start", Page::Welcome), ("Entfernen", Page::Working), ("Fertig", Page::Finished)]
+            &[
+                ("Start", Page::Welcome),
+                ("Entfernen", Page::Working),
+                ("Fertig", Page::Finished),
+            ]
         } else {
             &[
                 ("Willkommen", Page::Welcome),
@@ -212,17 +238,38 @@ impl eframe::App for Setup {
         egui::SidePanel::left("steps")
             .exact_width(170.0)
             .resizable(false)
-            .frame(egui::Frame::none().fill(ctx.style().visuals.extreme_bg_color).inner_margin(16.0_f32))
+            .frame(
+                egui::Frame::none()
+                    .fill(ctx.style().visuals.extreme_bg_color)
+                    .inner_margin(16.0_f32),
+            )
             .show(ctx, |ui| {
                 ui.horizontal(|ui| {
-                    let (rect, _) = ui.allocate_exact_size(egui::vec2(24.0, 24.0), egui::Sense::hover());
-                    ui.painter().circle_stroke(rect.center(), 9.0_f32, egui::Stroke::new(3.0_f32, theme::ACCENT));
+                    let (rect, _) =
+                        ui.allocate_exact_size(egui::vec2(24.0, 24.0), egui::Sense::hover());
+                    ui.painter().circle_stroke(
+                        rect.center(),
+                        9.0_f32,
+                        egui::Stroke::new(3.0_f32, theme::ACCENT),
+                    );
                     ui.label(egui::RichText::new("freeRGB").size(20.0).strong());
                 });
-                ui.label(egui::RichText::new(format!("Version {}", platform::VERSION)).small().weak());
+                ui.label(
+                    egui::RichText::new(format!("Version {}", platform::VERSION))
+                        .small()
+                        .weak(),
+                );
                 ui.add_space(22.0);
-                let current = if self.page == Page::Failed { Page::Working } else { self.page };
-                let idx = self.steps().iter().position(|(_, p)| *p == current).unwrap_or(0);
+                let current = if self.page == Page::Failed {
+                    Page::Working
+                } else {
+                    self.page
+                };
+                let idx = self
+                    .steps()
+                    .iter()
+                    .position(|(_, p)| *p == current)
+                    .unwrap_or(0);
                 for (i, (name, _)) in self.steps().iter().enumerate() {
                     let (dot, color) = if i < idx {
                         ("✓", theme::GOOD)
@@ -234,7 +281,11 @@ impl eframe::App for Setup {
                     ui.horizontal(|ui| {
                         ui.colored_label(color, dot);
                         let text = egui::RichText::new(*name);
-                        ui.label(if i == idx { text.strong().color(egui::Color32::WHITE) } else { text.weak() });
+                        ui.label(if i == idx {
+                            text.strong().color(egui::Color32::WHITE)
+                        } else {
+                            text.weak()
+                        });
                     });
                     ui.add_space(6.0);
                 }
@@ -242,30 +293,54 @@ impl eframe::App for Setup {
 
         // Bottom button bar.
         egui::TopBottomPanel::bottom("buttons")
-            .frame(egui::Frame::none().fill(ctx.style().visuals.panel_fill).inner_margin(14.0_f32))
+            .frame(
+                egui::Frame::none()
+                    .fill(ctx.style().visuals.panel_fill)
+                    .inner_margin(14.0_f32),
+            )
             .show(ctx, |ui| {
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| self.buttons(ui, ctx));
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    self.buttons(ui, ctx)
+                });
             });
 
         egui::CentralPanel::default()
-            .frame(egui::Frame::none().fill(ctx.style().visuals.panel_fill).inner_margin(24.0_f32))
+            .frame(
+                egui::Frame::none()
+                    .fill(ctx.style().visuals.panel_fill)
+                    .inner_margin(24.0_f32),
+            )
             .show(ctx, |ui| self.body(ui));
     }
 }
 
 fn primary(ui: &mut egui::Ui, text: &str, enabled: bool) -> bool {
-    let button = egui::Button::new(egui::RichText::new(text).strong().color(egui::Color32::WHITE))
-        .fill(if enabled { theme::ACCENT } else { theme::ACCENT.gamma_multiply(0.35) })
-        .min_size(egui::vec2(110.0, 32.0));
+    let button = egui::Button::new(
+        egui::RichText::new(text)
+            .strong()
+            .color(egui::Color32::WHITE),
+    )
+    .fill(if enabled {
+        theme::ACCENT
+    } else {
+        theme::ACCENT.gamma_multiply(0.35)
+    })
+    .min_size(egui::vec2(110.0, 32.0));
     ui.add_enabled(enabled, button).clicked()
 }
 
 fn secondary(ui: &mut egui::Ui, text: &str) -> bool {
-    ui.add(egui::Button::new(text).min_size(egui::vec2(90.0, 32.0))).clicked()
+    ui.add(egui::Button::new(text).min_size(egui::vec2(90.0, 32.0)))
+        .clicked()
 }
 
 fn heading(ui: &mut egui::Ui, title: &str, sub: &str) {
-    ui.label(egui::RichText::new(title).size(22.0).strong().color(egui::Color32::WHITE));
+    ui.label(
+        egui::RichText::new(title)
+            .size(22.0)
+            .strong()
+            .color(egui::Color32::WHITE),
+    );
     ui.add_space(4.0);
     ui.label(egui::RichText::new(sub).weak());
     ui.add_space(16.0);
@@ -276,7 +351,11 @@ impl Setup {
         let close = |ctx: &egui::Context| ctx.send_viewport_cmd(egui::ViewportCommand::Close);
         match self.page {
             Page::Welcome => {
-                let label = if self.uninstall { "Deinstallieren" } else { "Weiter" };
+                let label = if self.uninstall {
+                    "Deinstallieren"
+                } else {
+                    "Weiter"
+                };
                 let ok = self.uninstall || self.has_payload;
                 if primary(ui, label, ok) {
                     if self.uninstall {
@@ -306,7 +385,10 @@ impl Setup {
                 }
             }
             Page::Working => {
-                ui.add_enabled(false, egui::Button::new("Bitte warten …").min_size(egui::vec2(110.0, 32.0)));
+                ui.add_enabled(
+                    false,
+                    egui::Button::new("Bitte warten …").min_size(egui::vec2(110.0, 32.0)),
+                );
             }
             Page::Finished => {
                 if primary(ui, "Schließen", true) {
@@ -327,13 +409,23 @@ impl Setup {
     fn body(&mut self, ui: &mut egui::Ui) {
         match self.page {
             Page::Welcome if self.uninstall => {
-                heading(ui, "freeRGB deinstallieren", "freeRGB wird von diesem Computer entfernt.");
+                heading(
+                    ui,
+                    "freeRGB deinstallieren",
+                    "freeRGB wird von diesem Computer entfernt.",
+                );
                 ui.label(format!("Installationsordner:\n{}", self.opts.dir.display()));
                 ui.add_space(10.0);
-                ui.label(egui::RichText::new("Deine Profile und Einstellungen bleiben erhalten.").weak());
+                ui.label(
+                    egui::RichText::new("Deine Profile und Einstellungen bleiben erhalten.").weak(),
+                );
             }
             Page::Welcome => {
-                heading(ui, "Willkommen bei freeRGB", "Freie RGB-Steuerung für alle deine Geräte.");
+                heading(
+                    ui,
+                    "Willkommen bei freeRGB",
+                    "Freie RGB-Steuerung für alle deine Geräte.",
+                );
                 ui.label("Dieser Assistent installiert freeRGB auf deinem Computer.");
                 ui.add_space(8.0);
                 ui.label("Schließe vorher alle laufenden freeRGB-Fenster. Klicke auf „Weiter“, um fortzufahren.");
@@ -346,22 +438,32 @@ impl Setup {
                 }
             }
             Page::License => {
-                heading(ui, "Lizenz und Hinweise", "Bitte lies die folgenden Bedingungen.");
+                heading(
+                    ui,
+                    "Lizenz und Hinweise",
+                    "Bitte lies die folgenden Bedingungen.",
+                );
                 egui::Frame::none()
                     .fill(ui.visuals().extreme_bg_color)
                     .rounding(6.0_f32)
                     .inner_margin(10.0_f32)
                     .show(ui, |ui| {
-                        egui::ScrollArea::vertical().max_height(200.0).show(ui, |ui| {
-                            ui.set_width(ui.available_width());
-                            ui.label(egui::RichText::new(LICENSE).small().monospace());
-                        });
+                        egui::ScrollArea::vertical()
+                            .max_height(200.0)
+                            .show(ui, |ui| {
+                                ui.set_width(ui.available_width());
+                                ui.label(egui::RichText::new(LICENSE).small().monospace());
+                            });
                     });
                 ui.add_space(10.0);
                 ui.checkbox(&mut self.accepted, "Ich akzeptiere die Bedingungen");
             }
             Page::Options => {
-                heading(ui, "Optionen", "Wo und wie soll freeRGB installiert werden?");
+                heading(
+                    ui,
+                    "Optionen",
+                    "Wo und wie soll freeRGB installiert werden?",
+                );
                 ui.label("Installationsordner");
                 ui.horizontal(|ui| {
                     ui.add(egui::TextEdit::singleline(&mut self.dir_text).desired_width(330.0));
@@ -373,18 +475,32 @@ impl Setup {
                 ui.checkbox(&mut self.opts.start_menu, "Startmenü-Eintrag anlegen");
                 ui.checkbox(&mut self.opts.desktop, "Desktop-Verknüpfung anlegen");
                 ui.checkbox(&mut self.opts.autostart, "freeRGB beim Anmelden starten");
-                ui.checkbox(&mut self.opts.launch, "freeRGB nach der Installation öffnen");
+                ui.checkbox(
+                    &mut self.opts.launch,
+                    "freeRGB nach der Installation öffnen",
+                );
             }
             Page::Working => {
-                let title = if self.uninstall { "Wird entfernt …" } else { "Wird installiert …" };
+                let title = if self.uninstall {
+                    "Wird entfernt …"
+                } else {
+                    "Wird installiert …"
+                };
                 heading(ui, title, &self.status.clone());
-                ui.add(egui::ProgressBar::new(self.progress).fill(theme::ACCENT).show_percentage());
+                ui.add(
+                    egui::ProgressBar::new(self.progress)
+                        .fill(theme::ACCENT)
+                        .show_percentage(),
+                );
                 ui.add_space(10.0);
                 self.log_box(ui);
             }
             Page::Finished => {
                 let (title, sub) = if self.uninstall {
-                    ("freeRGB wurde entfernt", "Danke, dass du freeRGB benutzt hast.")
+                    (
+                        "freeRGB wurde entfernt",
+                        "Danke, dass du freeRGB benutzt hast.",
+                    )
                 } else {
                     ("Installation abgeschlossen", "freeRGB ist bereit.")
                 };
@@ -400,7 +516,11 @@ impl Setup {
                 }
             }
             Page::Failed => {
-                heading(ui, "Das hat nicht geklappt", "Die Aktion wurde abgebrochen.");
+                heading(
+                    ui,
+                    "Das hat nicht geklappt",
+                    "Die Aktion wurde abgebrochen.",
+                );
                 ui.colored_label(theme::BAD, &self.error);
                 ui.add_space(10.0);
                 self.log_box(ui);
@@ -414,12 +534,15 @@ impl Setup {
             .rounding(6.0_f32)
             .inner_margin(8.0_f32)
             .show(ui, |ui| {
-                egui::ScrollArea::vertical().max_height(170.0).stick_to_bottom(true).show(ui, |ui| {
-                    ui.set_width(ui.available_width());
-                    for line in &self.log {
-                        ui.label(egui::RichText::new(line).small().weak());
-                    }
-                });
+                egui::ScrollArea::vertical()
+                    .max_height(170.0)
+                    .stick_to_bottom(true)
+                    .show(ui, |ui| {
+                        ui.set_width(ui.available_width());
+                        for line in &self.log {
+                            ui.label(egui::RichText::new(line).small().weak());
+                        }
+                    });
             });
     }
 }
