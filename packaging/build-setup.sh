@@ -9,7 +9,7 @@ bin=${1:?release bin dir}; out=${2:?output}
 stage=$(mktemp -d); trap 'rm -rf "$stage"' EXIT
 case "$(uname -s)" in
   MINGW*|MSYS*|CYGWIN*)
-    for f in freergb-launcher freergb-gui freergb-desktop freergb-tray freergbd freergb-mainboard \
+    for f in freergb-launcher freergb-gui freergb-tray freergbd freergb-mainboard \
              freergb-keyboard-input freergb-mainboard-service freergb; do
       [ -f "$bin/$f.exe" ] && cp "$bin/$f.exe" "$stage/"
     done

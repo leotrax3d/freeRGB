@@ -459,16 +459,12 @@ fn integrate(opts: &Options) -> io::Result<Vec<PathBuf>> {
     if let Some(desktop) = &desktop {
         let _ = fs::remove_file(desktop);
     }
+    // The Tauri GUI was replaced by the native freergb-gui.exe.
+    let _ = fs::remove_file(dir.join("freergb-desktop.exe"));
     if let (true, Some(group)) = (opts.start_menu, group) {
         fs::create_dir_all(&group)?;
         shortcut(&group.join("freeRGB.lnk"), &launcher, "", dir);
         shortcut(&group.join("freeRGB Demo.lnk"), &launcher, "--demo", dir);
-        shortcut(
-            &group.join("freeRGB Classic.lnk"),
-            &launcher,
-            "--classic",
-            dir,
-        );
         shortcut(
             &group.join("Uninstall freeRGB.lnk"),
             &dir.join(UNINSTALLER),

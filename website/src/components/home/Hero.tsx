@@ -1,11 +1,8 @@
 import { Fragment } from "react"
 import { WordDrum } from "@/components/home/WordDrum"
-import { ArrowUpRight } from "lucide-react"
-import { Button } from "@/components/ui/button"
 import { Screenshot } from "@/components/site/Screenshot"
 import { DownloadButton } from "@/components/home/DownloadButton"
 import { hero } from "@/content/site"
-import { href } from "@/lib/paths"
 
 export function Hero() {
   return (
@@ -34,13 +31,6 @@ export function Hero() {
           </p>
           <div className="mt-9 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
             <DownloadButton />
-            <Button size="lg" variant="outline" asChild>
-              <a href={href("demo/")} target="_blank" rel="noopener">
-                {hero.secondary}
-                <ArrowUpRight aria-hidden />
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-            </Button>
           </div>
           <p className="mt-5 text-small text-subtle-foreground">{hero.note}</p>
         </div>

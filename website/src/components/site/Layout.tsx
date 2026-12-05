@@ -112,7 +112,7 @@ function Header({ page }: { page: PageId }) {
 
 function Footer() {
   const columns = [
-    { title: "Product", links: [{ label: "Download", url: href("download/") }, { label: "Devices", url: href("devices/") }, { label: "Web demo", url: href("demo/") }] },
+    { title: "Product", links: [{ label: "Download", url: href("download/") }, { label: "Devices", url: href("devices/") }] },
     { title: "Docs", links: [{ label: "User guide", url: href("docs/") }, { label: "Install guide", url: blob("docs/INSTALL.md") }, { label: "Project status", url: blob("docs/STATUS.md") }] },
     { title: "Project", links: [{ label: "Source code", url: repo }, { label: "Report a bug", url: `${repo}/issues` }, { label: "Privacy and legal", url: href("privacy/") }, { label: "Impressum", url: legal.imprint }, { label: "Datenschutzerklärung", url: legal.privacy }] },
   ]

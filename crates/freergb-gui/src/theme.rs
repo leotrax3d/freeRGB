@@ -1,5 +1,5 @@
 //! Visual identity of the native GUI. Mirrors the design tokens of the former
-//! Tauri/web desktop app (`apps/desktop/src/styles/globals.css`) so the native
+//! retired Tauri/web desktop app (its `globals.css`) so the native
 //! client looks the same: black canvas, neutral surfaces, green accent.
 
 use eframe::egui::{self, Color32, FontFamily, FontId, Rounding, Stroke, TextStyle};

@@ -17,20 +17,14 @@ def versions(root=ROOT, tag=None):
     source_workspace = tomllib.loads((root / "modules/razer-chroma/source-workspace.toml").read_text())["workspace"]
     if source_workspace["package"] != workspace["package"]:
         raise ValueError("Module source archive workspace metadata is stale")
-    inherited = {"freergb-desktop"}
+    inherited = set()
     for member in workspace["members"]:
         package = tomllib.loads((root / member / "Cargo.toml").read_text())["package"]
         if isinstance(package.get("version"), dict) and package["version"].get("workspace"):
             inherited.add(package["name"])
     if not re.fullmatch(r"\d+\.\d+\.\d+(?:-[a-z]+\.\d+)?", version):
         raise ValueError("Application version must be a stable or numbered prerelease SemVer")
-    for path in ("apps/desktop/package.json", "apps/desktop/package-lock.json", "apps/desktop/src-tauri/tauri.conf.json"):
-        data = json.loads((root / path).read_text())
-        if data["version"] != version or ("packages" in data and data["packages"][""]["version"] != version):
-            raise ValueError(f"Version mismatch: {path}")
-    if tomllib.loads((root / "apps/desktop/src-tauri/Cargo.toml").read_text())["package"]["version"] != version:
-        raise ValueError("Tauri Rust version differs from workspace")
-    for path in ("Cargo.lock", "apps/desktop/src-tauri/Cargo.lock"):
+    for path in ("Cargo.lock",):
         for package in tomllib.loads((root / path).read_text())["package"]:
             if package["name"] in inherited and package["version"] != version:
                 raise ValueError(f"Stale local package version in {path}: {package['name']}")

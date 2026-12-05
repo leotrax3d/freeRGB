@@ -55,7 +55,7 @@ Architecture: $debarch
 Maintainer: freeRGB contributors <noreply@github.com>
 Depends: $dependencies, pulseaudio-utils
 Recommends: xdg-desktop-portal, pipewire-pulse
-Description: freeRGB lighting daemon, CLI and Classic desktop
+Description: freeRGB lighting daemon, CLI and desktop GUI
  Audio monitor, portal/X11 screen capture and optional read-only evdev input.
 EOF
     dpkg-deb --root-owner-group --build "$app" "$out/freergb-$version-$debarch.deb"
@@ -71,7 +71,7 @@ rpm)
 Name: freergb
 Version: $rpmversion
 Release: $rpmrelease
-Summary: freeRGB lighting daemon, CLI and Classic desktop
+Summary: freeRGB lighting daemon, CLI and desktop GUI
 License: MIT AND Apache-2.0
 Source0: payload.tar.gz
 Requires: pulseaudio-utils, systemd

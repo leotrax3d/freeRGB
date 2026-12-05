@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 # Layout (docs/TESTING.md "CI timings"): the workspace job keeps its check
-# names (windows-latest, ubuntu-latest); the desktop app and the Windows
+# names (windows-latest, ubuntu-latest); the Windows
 # release smoke run as parallel jobs. Caches are written only on main, PRs
 # restore them. Docs-only changes skip the heavy jobs.
 jobs:
@@ -196,53 +196,16 @@ jobs:
         shell: pwsh
         run: ./scripts/test-cooling-session-api.ps1 -Daemon ./target/release/freergbd.exe
 
-  desktop:
-    name: desktop (${{ matrix.os }})
+  community:
+    name: community backend (mock)
     needs: changes
     if: needs.changes.outputs.code == 'true'
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest, ubuntu-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - name: Linux system libraries (WebKitGTK for Tauri)
-        if: runner.os == 'Linux'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libudev-dev libxkbcommon-dev libwayland-dev libx11-dev \
-            libgl1-mesa-dev libclang-dev libasound2-dev libpipewire-0.3-dev libspa-0.2-dev \
-            libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
-      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable action, pinned toolchain below
-        with:
-          toolchain: 1.99.1
-          components: rustfmt, clippy
-      - uses: Swatinem/rust-cache@e9d7b9f1e587218970671bac74e5511ed9506e6a # v2
-        with:
-          shared-key: desktop
-          workspaces: apps/desktop/src-tauri -> target
-          save-if: ${{ github.ref == 'refs/heads/main' }}
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24.19.0
-      - name: Desktop frontend dependencies
-        working-directory: apps/desktop
-        run: npm ci
-      - name: Desktop frontend tests
-        working-directory: apps/desktop
-        run: npm test
       - name: Community identity, quota and privacy tests (mock backend)
         working-directory: appwrite/community
         run: npm test
-      - name: Desktop frontend build
-        working-directory: apps/desktop
-        run: npm run build
-      - name: Desktop formatting
-        run: cargo fmt --manifest-path apps/desktop/src-tauri/Cargo.toml -- --check
-      - name: Desktop clippy
-        run: cargo clippy --manifest-path apps/desktop/src-tauri/Cargo.toml --all-targets --locked -- -D warnings
-      - name: Desktop Rust tests
-        run: cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml --locked
-      - name: Desktop build
-        run: cargo build --manifest-path apps/desktop/src-tauri/Cargo.toml --features tauri/custom-protocol --locked
