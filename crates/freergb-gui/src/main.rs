@@ -828,160 +828,217 @@ impl eframe::App for App {
         }
 
         let warnings = self.panels.sensor_warnings();
-        egui::TopBottomPanel::top("status").show(ctx, |ui| {
-            if self.app_profiles.active()
-                && ui.button("Application profiles active — pause").clicked()
-            {
-                self.app_profiles.disable();
-                self.toasts.success("Application profiles paused");
-            }
-            if warnings > 0
-                && ui
-                    .button(format!("⚠ {warnings} sensor warning(s) — open Monitoring"))
-                    .clicked()
-            {
-                self.panels.page = 4;
-            }
-            if self.panels.hotkeys_active() {
-                ui.colored_label(
-                    theme::GOOD,
-                    "Global macro shortcuts active · Ctrl+Shift+F11 cancels",
-                );
-            }
-            if let Some(e) = &error {
-                ui.colored_label(theme::BAD, e);
-            }
-            let conflicts: Vec<&str> = diag
-                .as_ref()
-                .and_then(|d| d.get("conflicts"))
-                .and_then(Value::as_array)
-                .map(|a| a.iter().filter_map(Value::as_str).collect())
-                .unwrap_or_default();
-            if !conflicts.is_empty() {
-                ui.colored_label(
-                    theme::WARN,
-                    format!(
+        egui::TopBottomPanel::top("status")
+            .frame(
+                egui::Frame::none()
+                    .fill(theme::BG)
+                    .inner_margin(egui::Margin::symmetric(16.0, 6.0)),
+            )
+            .show(ctx, |ui| {
+                if self.app_profiles.active()
+                    && ui.button("Application profiles active — pause").clicked()
+                {
+                    self.app_profiles.disable();
+                    self.toasts.success("Application profiles paused");
+                }
+                if warnings > 0
+                    && ui
+                        .button(format!("⚠ {warnings} sensor warning(s) — open Monitoring"))
+                        .clicked()
+                {
+                    self.panels.page = 4;
+                }
+                if self.panels.hotkeys_active() {
+                    ui.colored_label(
+                        theme::GOOD,
+                        "Global macro shortcuts active · Ctrl+Shift+F11 cancels",
+                    );
+                }
+                if let Some(e) = &error {
+                    ui.colored_label(theme::BAD, e);
+                }
+                let conflicts: Vec<&str> = diag
+                    .as_ref()
+                    .and_then(|d| d.get("conflicts"))
+                    .and_then(Value::as_array)
+                    .map(|a| a.iter().filter_map(Value::as_str).collect())
+                    .unwrap_or_default();
+                if !conflicts.is_empty() {
+                    ui.colored_label(
+                        theme::WARN,
+                        format!(
                         "{} is running – freeRGB leaves your hardware alone until it is closed.",
                         conflicts.join(", ")
                     ),
-                );
-            }
-        });
+                    );
+                }
+            });
 
-        // Navigation rail with the daemon status pinned to the bottom.
+        // Sidebar laid out like the former web app: brand, grouped views,
+        // settings/updates in the footer, daemon status pinned to the bottom.
         egui::SidePanel::left("nav")
             .resizable(false)
-            .min_width(170.0)
+            .exact_width(240.0)
+            .frame(
+                egui::Frame::none()
+                    .fill(theme::BG)
+                    .inner_margin(egui::Margin {
+                        left: 12.0,
+                        right: 12.0,
+                        top: 20.0,
+                        bottom: 12.0,
+                    }),
+            )
             .show(ctx, |ui| {
                 ui.with_layout(egui::Layout::top_down(egui::Align::LEFT), |ui| {
-                    ui.add_space(2.0);
-                    ui.strong("freeRGB · Classic");
-                    ui.add_space(6.0);
-                    for (page, name) in [
-                        (0, "Lighting"),
-                        (1, "Cooling"),
-                        (5, "Headers"),
-                        (2, "Macros"),
-                        (4, "Monitoring"),
-                        (3, "Updates"),
-                    ] {
-                        let text = if page == 4 && warnings > 0 {
-                            format!("{name}  ⚠ {warnings}")
-                        } else {
-                            name.to_owned()
-                        };
-                        let mut button = egui::Button::new(egui::RichText::new(text).size(15.0));
-                        if self.panels.page == page {
-                            button = button
-                                .fill(theme::SELECTION)
-                                .stroke(egui::Stroke::new(1.0_f32, theme::ACCENT));
+                    ui.horizontal(|ui| {
+                        ui.add_space(12.0);
+                        ui.label(
+                            egui::RichText::new("freeRGB")
+                                .size(16.0)
+                                .strong()
+                                .color(theme::TEXT),
+                        );
+                    });
+                    ui.add_space(20.0);
+                    let groups: [(&str, &[(u8, &str)]); 3] = [
+                        ("Light", &[(0, "Lighting"), (7, "Layout"), (8, "Profiles")]),
+                        (
+                            "Hardware",
+                            &[
+                                (6, "Devices"),
+                                (5, "Headers"),
+                                (1, "Cooling"),
+                                (4, "Monitoring"),
+                            ],
+                        ),
+                        ("Automation", &[(2, "Macros")]),
+                    ];
+                    for (group, items) in groups {
+                        ui.horizontal(|ui| {
+                            ui.add_space(12.0);
+                            ui.label(
+                                egui::RichText::new(group)
+                                    .size(12.0)
+                                    .color(theme::TEXT_SUBTLE),
+                            );
+                        });
+                        for &(page, name) in items {
+                            let badge = (page == 4 && warnings > 0).then_some(warnings);
+                            nav_item(ui, &mut self.panels.page, page, name, badge);
                         }
-                        if ui.add_sized([140.0, 30.0], button).clicked() {
-                            self.panels.page = page;
-                        }
+                        ui.add_space(12.0);
                     }
                 });
                 ui.with_layout(egui::Layout::bottom_up(egui::Align::LEFT), |ui| {
-                    if connected {
-                        let fps = diag
-                            .as_ref()
-                            .and_then(|d| d.get("measured_fps"))
-                            .and_then(Value::as_f64)
-                            .unwrap_or(0.0);
-                        ui.small(format!("{fps:.1} fps"));
-                        ui.colored_label(theme::GOOD, "● daemon connected");
-                    } else {
-                        ui.colored_label(theme::BAD, "● daemon not reachable");
-                        ui.small("Start freergbd to connect.");
-                    }
-                });
-            });
-
-        egui::SidePanel::left("devices")
-            .min_width(240.0)
-            .show(ctx, |ui| {
-                ui.heading("Devices");
-                if devices.is_empty() {
-                    ui.label(if connected {
-                        "No devices."
-                    } else {
-                        "Start freergbd to see devices."
+                    ui.horizontal(|ui| {
+                        ui.add_space(12.0);
+                        if connected {
+                            let fps = diag
+                                .as_ref()
+                                .and_then(|d| d.get("measured_fps"))
+                                .and_then(Value::as_f64)
+                                .unwrap_or(0.0);
+                            status_dot(ui, theme::GOOD);
+                            ui.label(
+                                egui::RichText::new(format!("Connected · {fps:.0} fps"))
+                                    .size(13.0)
+                                    .color(theme::TEXT_SUBTLE),
+                            );
+                        } else {
+                            status_dot(ui, theme::BAD);
+                            ui.label(
+                                egui::RichText::new("Daemon not reachable")
+                                    .size(13.0)
+                                    .color(theme::TEXT_SUBTLE),
+                            );
+                        }
                     });
-                }
-                egui::ScrollArea::vertical().show(ui, |ui| {
-                    for d in &devices {
-                        if let Some((id, b)) = device_row(ui, d, &mut self.device_brightness) {
-                            self.send("devices.set_brightness", json!({"id": id, "value": b}));
-                        }
-                    }
-                    if !plugins.is_empty() {
-                        ui.separator();
-                        ui.heading("Plugins");
-                        for plugin in &plugins {
-                            let id = plugin["id"].as_str().unwrap_or_default();
-                            ui.push_id(id, |ui| {
-                                ui.label(plugin["name"].as_str().unwrap_or(id));
-                                let enabled = plugin["enabled"].as_bool().unwrap_or(false);
-                                let allowed = plugin["allowed"].as_bool().unwrap_or(false);
-                                if ui
-                                    .add_enabled(
-                                        connected && allowed,
-                                        egui::Button::new(if enabled {
-                                            "Stop plugin"
-                                        } else {
-                                            "Start plugin"
-                                        }),
-                                    )
-                                    .clicked()
-                                {
-                                    self.send(
-                                        if enabled {
-                                            "plugins.stop"
-                                        } else {
-                                            "plugins.start"
-                                        },
-                                        json!({"id": id}),
-                                    );
-                                }
-                                if !allowed {
-                                    ui.small("Hardware disabled for this daemon.");
-                                }
-                                if let Some(error) = plugin["last_error"].as_str() {
-                                    ui.colored_label(egui::Color32::LIGHT_RED, error);
-                                }
-                            });
-                        }
-                    }
+                    ui.add_space(4.0);
+                    nav_item(ui, &mut self.panels.page, 3, "Settings & updates", None);
+                    ui.separator();
                 });
             });
 
-        egui::CentralPanel::default().show(ctx, |ui| {
-            if self.panels.page != 0 {
+        if self.panels.page == 6 {
+            egui::CentralPanel::default()
+                .frame(content_frame())
+                .show(ctx, |ui| {
+                    page_header(
+                        ui,
+                        "Devices",
+                        "Connected hardware, per-device brightness and plugins.",
+                    );
+                    if devices.is_empty() {
+                        ui.label(if connected {
+                            "No devices."
+                        } else {
+                            "Start freergbd to see devices."
+                        });
+                    }
+                    egui::ScrollArea::vertical().show(ui, |ui| {
+                        for d in &devices {
+                            if let Some((id, b)) = device_row(ui, d, &mut self.device_brightness) {
+                                self.send("devices.set_brightness", json!({"id": id, "value": b}));
+                            }
+                        }
+                        if !plugins.is_empty() {
+                            ui.separator();
+                            ui.heading("Plugins");
+                            for plugin in &plugins {
+                                let id = plugin["id"].as_str().unwrap_or_default();
+                                ui.push_id(id, |ui| {
+                                    ui.label(plugin["name"].as_str().unwrap_or(id));
+                                    let enabled = plugin["enabled"].as_bool().unwrap_or(false);
+                                    let allowed = plugin["allowed"].as_bool().unwrap_or(false);
+                                    if ui
+                                        .add_enabled(
+                                            connected && allowed,
+                                            egui::Button::new(if enabled {
+                                                "Stop plugin"
+                                            } else {
+                                                "Start plugin"
+                                            }),
+                                        )
+                                        .clicked()
+                                    {
+                                        self.send(
+                                            if enabled {
+                                                "plugins.stop"
+                                            } else {
+                                                "plugins.start"
+                                            },
+                                            json!({"id": id}),
+                                        );
+                                    }
+                                    if !allowed {
+                                        ui.small("Hardware disabled for this daemon.");
+                                    }
+                                    if let Some(error) = plugin["last_error"].as_str() {
+                                        ui.colored_label(egui::Color32::LIGHT_RED, error);
+                                    }
+                                });
+                            }
+                        }
+                    });
+                });
+        }
+        if self.panels.page == 6 {
+            return;
+        }
+
+        egui::CentralPanel::default()
+            .frame(content_frame())
+            .show(ctx, |ui| {
+            if !matches!(self.panels.page, 0 | 7 | 8) {
                 let snapshot = self.state.lock().unwrap_or_else(|e| e.into_inner());
                 self.panels.draw(ui, &self.tx, &snapshot, &mut self.toasts);
                 return;
             }
             ui.add_enabled_ui(connected, |ui| {
+                let page = self.panels.page;
+                if page == 0 {
+                page_header(ui, "Lighting", "Pick an effect, tune it and set the global brightness.");
                 ui.heading("Effect");
                 ui.small(
                     "Live preview, rendered locally with the effect engine (audio and screen effects stay static).",
@@ -1066,9 +1123,10 @@ impl eframe::App for App {
                     self.send("brightness.set", json!({"value": self.brightness}));
                 }
 
-                ui.separator();
-                ui.heading("Layout");
-                ui.label("Where each device sits on the effect canvas. Drag to move, drag the corner to resize, right-click to reset to the full canvas.");
+                }
+                if page == 7 {
+                page_header(ui, "Layout", "Where each device sits on the effect canvas.");
+                ui.label("Drag to move, drag the corner to resize, right-click to reset to the full canvas.");
                 let (layout_changed, layout_reset) =
                     layout_editor(ui, &devices, &mut self.device_regions);
                 if let Some((id, r)) = layout_changed {
@@ -1083,8 +1141,9 @@ impl eframe::App for App {
                     self.send("devices.set_region", params);
                 }
 
-                ui.separator();
-                ui.heading("Profiles");
+                }
+                if page == 8 {
+                page_header(ui, "Profiles", "Save, load and automate complete setups.");
                 let cooling: Vec<String> = self.state.lock().unwrap_or_else(|e| e.into_inner()).control["cooling_profiles"]["profiles"]
                     .as_array()
                     .into_iter()
@@ -1155,9 +1214,80 @@ impl eframe::App for App {
                         });
                     }
                 }
-
+                }
             });
         });
+    }
+}
+
+/// Page frame: raised surface with the rounded top-left corner of the web app.
+fn content_frame() -> egui::Frame {
+    egui::Frame::none()
+        .fill(theme::SURFACE)
+        .rounding(egui::Rounding {
+            nw: 20.0,
+            ..Default::default()
+        })
+        .inner_margin(egui::Margin::same(24.0))
+}
+
+/// Page title (`text-page font-semibold`) with a muted description.
+fn page_header(ui: &mut egui::Ui, title: &str, description: &str) {
+    ui.label(
+        egui::RichText::new(title)
+            .font(theme::semibold(28.0))
+            .color(theme::TEXT),
+    );
+    ui.label(egui::RichText::new(description).color(theme::TEXT_MUTED));
+    ui.add_space(16.0);
+}
+
+/// Small status dot (painted, so it does not depend on font glyphs).
+fn status_dot(ui: &mut egui::Ui, color: egui::Color32) {
+    let (rect, _) = ui.allocate_exact_size(egui::vec2(8.0, 8.0), egui::Sense::hover());
+    ui.painter().circle_filled(rect.center(), 4.0, color);
+}
+
+/// One sidebar entry (`h-9 rounded-control`, raised fill when active).
+fn nav_item(ui: &mut egui::Ui, current: &mut u8, page: u8, name: &str, badge: Option<usize>) {
+    let active = *current == page;
+    let (rect, response) =
+        ui.allocate_exact_size(egui::vec2(ui.available_width(), 36.0), egui::Sense::click());
+    let fill = if active {
+        theme::SURFACE_RAISED
+    } else if response.hovered() {
+        theme::SURFACE
+    } else {
+        egui::Color32::TRANSPARENT
+    };
+    ui.painter()
+        .rect_filled(rect, egui::Rounding::same(theme::RADIUS_CONTROL), fill);
+    let color = if active {
+        theme::TEXT
+    } else {
+        theme::TEXT_MUTED
+    };
+    ui.painter().text(
+        rect.left_center() + egui::vec2(12.0, 0.0),
+        egui::Align2::LEFT_CENTER,
+        name,
+        egui::FontId::proportional(14.0),
+        color,
+    );
+    if let Some(n) = badge {
+        ui.painter().text(
+            rect.right_center() - egui::vec2(12.0, 0.0),
+            egui::Align2::RIGHT_CENTER,
+            format!("⚠ {n}"),
+            egui::FontId::proportional(12.0),
+            theme::WARN,
+        );
+    }
+    if response
+        .on_hover_cursor(egui::CursorIcon::PointingHand)
+        .clicked()
+    {
+        *current = page;
     }
 }
 
@@ -1171,7 +1301,8 @@ fn main() -> eframe::Result {
                 ))
                 .expect("embedded project icon"),
             )
-            .with_inner_size([760.0, 460.0]),
+            .with_inner_size([1200.0, 780.0])
+            .with_min_inner_size([900.0, 600.0]),
         ..Default::default()
     };
     eframe::run_native(
