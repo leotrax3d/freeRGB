@@ -7,8 +7,7 @@
 mod diagnostics;
 mod external;
 mod memory;
-mod poller;
-mod queue;
+use freergb_session::{poller, queue};
 mod updates;
 
 use serde_json::Value;
