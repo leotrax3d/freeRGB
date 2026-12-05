@@ -131,7 +131,14 @@ impl ProcessClient {
             return Err("Invalid effect initialization reply".into());
         }
         // Activation and reload are transactional, including the first frame.
-        effect.frame(Duration::ZERO, &mut Canvas::new(128, 64))?;
+        // That frame pays one-time warm-up (lazy init, first allocations), so
+        // it gets the load budget instead of the per-frame 250 ms deadline,
+        // which slow or busy machines (and CI runners) can exceed.
+        effect.render(
+            Duration::ZERO,
+            &mut Canvas::new(128, 64),
+            Duration::from_secs(3),
+        )?;
         Ok(effect)
     }
     fn exchange(&mut self, command: Operation, deadline: Duration) -> Result<String, String> {
@@ -175,6 +182,14 @@ impl ProcessClient {
             .map_err(|e| e.to_string())
     }
     pub fn frame(&mut self, time: Duration, canvas: &mut Canvas) -> Result<(), String> {
+        self.render(time, canvas, Duration::from_millis(250))
+    }
+    fn render(
+        &mut self,
+        time: Duration,
+        canvas: &mut Canvas,
+        deadline: Duration,
+    ) -> Result<(), String> {
         let (w, h) = (canvas.width().min(128), canvas.height().min(64));
         let data = self.exchange(
             Operation::Render {
@@ -182,7 +197,7 @@ impl ProcessClient {
                 width: w,
                 height: h,
             },
-            Duration::from_millis(250),
+            deadline,
         )?;
         let data = STANDARD.decode(data).map_err(|e| e.to_string())?;
         if data.len() != w * h * 3 {
