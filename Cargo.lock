@@ -1933,6 +1933,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "freergb-installer"
+version = "0.1.0-beta.5"
+dependencies = [
+ "eframe",
+ "winresource",
+]
+
+[[package]]
 name = "freergb-module-a4tech"
 version = "0.1.0"
 dependencies = [
