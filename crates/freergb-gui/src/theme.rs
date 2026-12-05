@@ -2,7 +2,7 @@
 //! Tauri/web desktop app (`apps/desktop/src/styles/globals.css`) so the native
 //! client looks the same: black canvas, neutral surfaces, green accent.
 
-use eframe::egui::{self, Color32, FontId, Rounding, Stroke, TextStyle};
+use eframe::egui::{self, Color32, FontFamily, FontId, Rounding, Stroke, TextStyle};
 
 const fn hex(rgb: u32) -> Color32 {
     Color32::from_rgb((rgb >> 16) as u8, (rgb >> 8) as u8, rgb as u8)
@@ -42,8 +42,42 @@ pub const RADIUS_CONTROL: f32 = 10.0;
 /// `--radius-card`
 pub const RADIUS_CARD: f32 = 14.0;
 
+/// Semibold Inter, used for headings and strong text (`font-semibold`).
+pub fn semibold(size: f32) -> FontId {
+    FontId::new(size, FontFamily::Name("semibold".into()))
+}
+
+/// Embeds Inter (the web app's `--font-sans`), keeping egui's defaults as
+/// fallback for symbols and scripts Inter lacks.
+fn install_fonts(ctx: &egui::Context) {
+    let mut fonts = egui::FontDefinitions::default();
+    fonts.font_data.insert(
+        "inter".into(),
+        egui::FontData::from_static(include_bytes!("../assets/fonts/Inter-Regular.ttf")).into(),
+    );
+    fonts.font_data.insert(
+        "inter-semibold".into(),
+        egui::FontData::from_static(include_bytes!("../assets/fonts/Inter-SemiBold.ttf")).into(),
+    );
+    let fallback = fonts
+        .families
+        .get(&FontFamily::Proportional)
+        .cloned()
+        .unwrap_or_default();
+    if let Some(list) = fonts.families.get_mut(&FontFamily::Proportional) {
+        list.insert(0, "inter".into());
+    }
+    let mut bold = vec!["inter-semibold".to_owned()];
+    bold.extend(fallback);
+    fonts
+        .families
+        .insert(FontFamily::Name("semibold".into()), bold);
+    ctx.set_fonts(fonts);
+}
+
 /// Installs the shared style on the egui context (call once on startup).
 pub fn install(ctx: &egui::Context) {
+    install_fonts(ctx);
     let mut v = egui::Visuals::dark();
     v.panel_fill = BG;
     v.window_fill = SURFACE;
@@ -57,7 +91,8 @@ pub fn install(ctx: &egui::Context) {
     v.warn_fg_color = WARN;
     v.error_fg_color = BAD;
     v.override_text_color = None;
-    v.selection.bg_fill = SELECTION;
+    // Slider fill (`bg-text` rail) and text selection share this colour.
+    v.selection.bg_fill = Color32::from_rgba_premultiplied(160, 160, 160, 170);
     v.selection.stroke = Stroke::new(1.0_f32, ACCENT);
     let radius = Rounding::same(RADIUS_CONTROL);
     let w = &mut v.widgets;
@@ -65,18 +100,19 @@ pub fn install(ctx: &egui::Context) {
     w.noninteractive.weak_bg_fill = SURFACE;
     w.noninteractive.bg_stroke = Stroke::new(1.0_f32, BORDER);
     w.noninteractive.fg_stroke = Stroke::new(1.0_f32, TEXT_MUTED);
+    // bg_fill = slider thumbs / checkbox boxes (outlined by fg_stroke); weak_bg_fill = buttons.
     w.inactive.bg_fill = SURFACE_RAISED;
-    w.inactive.weak_bg_fill = SURFACE;
-    w.inactive.bg_stroke = Stroke::new(1.0_f32, BORDER);
-    w.inactive.fg_stroke = Stroke::new(1.0_f32, TEXT);
-    w.hovered.bg_fill = SURFACE_RAISED;
-    w.hovered.weak_bg_fill = SURFACE_RAISED;
-    w.hovered.bg_stroke = Stroke::new(1.0_f32, BORDER_STRONG);
+    w.inactive.weak_bg_fill = SURFACE_RAISED;
+    w.inactive.bg_stroke = Stroke::NONE;
+    w.inactive.fg_stroke = Stroke::new(1.5_f32, TEXT);
+    w.hovered.bg_fill = hex(0x3a3a3a);
+    w.hovered.weak_bg_fill = hex(0x3a3a3a);
+    w.hovered.bg_stroke = Stroke::NONE;
     w.hovered.fg_stroke = Stroke::new(1.0_f32, TEXT);
     w.hovered.expansion = 0.0;
-    w.active.bg_fill = ACCENT;
-    w.active.weak_bg_fill = SURFACE_RAISED;
-    w.active.bg_stroke = Stroke::new(1.0_f32, ACCENT);
+    w.active.bg_fill = Color32::WHITE;
+    w.active.weak_bg_fill = hex(0x3a3a3a);
+    w.active.bg_stroke = Stroke::NONE;
     w.active.fg_stroke = Stroke::new(1.0_f32, TEXT);
     w.open.weak_bg_fill = SURFACE_RAISED;
     w.open.bg_stroke = Stroke::new(1.0_f32, BORDER_STRONG);
@@ -101,12 +137,14 @@ pub fn install(ctx: &egui::Context) {
         (TextStyle::Body, FontId::proportional(14.0)),
         (TextStyle::Button, FontId::proportional(14.0)),
         (TextStyle::Monospace, FontId::monospace(13.0)),
-        (TextStyle::Heading, FontId::proportional(20.0)),
+        (TextStyle::Heading, semibold(20.0)),
     ]
     .into();
     style.spacing.item_spacing = egui::vec2(10.0, 8.0);
-    style.spacing.button_padding = egui::vec2(12.0, 7.0);
-    style.spacing.interact_size.y = 32.0;
-    style.spacing.slider_rail_height = 4.0;
+    style.spacing.button_padding = egui::vec2(16.0, 9.0);
+    // 20 px row => 16 px slider thumb (`size-4`), 6 px rail (`h-1.5`).
+    style.spacing.interact_size.y = 20.0;
+    style.spacing.slider_rail_height = 6.0;
+    style.spacing.combo_height = 300.0;
     ctx.set_style(style);
 }
