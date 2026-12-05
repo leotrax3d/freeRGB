@@ -828,98 +828,141 @@ impl eframe::App for App {
         }
 
         let warnings = self.panels.sensor_warnings();
-        egui::TopBottomPanel::top("status").show(ctx, |ui| {
-            if self.app_profiles.active()
-                && ui.button("Application profiles active — pause").clicked()
-            {
-                self.app_profiles.disable();
-                self.toasts.success("Application profiles paused");
-            }
-            if warnings > 0
-                && ui
-                    .button(format!("⚠ {warnings} sensor warning(s) — open Monitoring"))
-                    .clicked()
-            {
-                self.panels.page = 4;
-            }
-            if self.panels.hotkeys_active() {
-                ui.colored_label(
-                    theme::GOOD,
-                    "Global macro shortcuts active · Ctrl+Shift+F11 cancels",
-                );
-            }
-            if let Some(e) = &error {
-                ui.colored_label(theme::BAD, e);
-            }
-            let conflicts: Vec<&str> = diag
-                .as_ref()
-                .and_then(|d| d.get("conflicts"))
-                .and_then(Value::as_array)
-                .map(|a| a.iter().filter_map(Value::as_str).collect())
-                .unwrap_or_default();
-            if !conflicts.is_empty() {
-                ui.colored_label(
-                    theme::WARN,
-                    format!(
+        egui::TopBottomPanel::top("status")
+            .frame(
+                egui::Frame::none()
+                    .fill(theme::BG)
+                    .inner_margin(egui::Margin::symmetric(16.0, 6.0)),
+            )
+            .show(ctx, |ui| {
+                if self.app_profiles.active()
+                    && ui.button("Application profiles active — pause").clicked()
+                {
+                    self.app_profiles.disable();
+                    self.toasts.success("Application profiles paused");
+                }
+                if warnings > 0
+                    && ui
+                        .button(format!("⚠ {warnings} sensor warning(s) — open Monitoring"))
+                        .clicked()
+                {
+                    self.panels.page = 4;
+                }
+                if self.panels.hotkeys_active() {
+                    ui.colored_label(
+                        theme::GOOD,
+                        "Global macro shortcuts active · Ctrl+Shift+F11 cancels",
+                    );
+                }
+                if let Some(e) = &error {
+                    ui.colored_label(theme::BAD, e);
+                }
+                let conflicts: Vec<&str> = diag
+                    .as_ref()
+                    .and_then(|d| d.get("conflicts"))
+                    .and_then(Value::as_array)
+                    .map(|a| a.iter().filter_map(Value::as_str).collect())
+                    .unwrap_or_default();
+                if !conflicts.is_empty() {
+                    ui.colored_label(
+                        theme::WARN,
+                        format!(
                         "{} is running – freeRGB leaves your hardware alone until it is closed.",
                         conflicts.join(", ")
                     ),
-                );
-            }
-        });
+                    );
+                }
+            });
 
-        // Navigation rail with the daemon status pinned to the bottom.
+        // Sidebar laid out like the former web app: brand, grouped views,
+        // settings/updates in the footer, daemon status pinned to the bottom.
         egui::SidePanel::left("nav")
             .resizable(false)
-            .min_width(170.0)
+            .exact_width(240.0)
+            .frame(
+                egui::Frame::none()
+                    .fill(theme::BG)
+                    .inner_margin(egui::Margin {
+                        left: 12.0,
+                        right: 12.0,
+                        top: 20.0,
+                        bottom: 12.0,
+                    }),
+            )
             .show(ctx, |ui| {
                 ui.with_layout(egui::Layout::top_down(egui::Align::LEFT), |ui| {
-                    ui.add_space(2.0);
-                    ui.strong("freeRGB · Classic");
-                    ui.add_space(6.0);
-                    for (page, name) in [
-                        (0, "Lighting"),
-                        (1, "Cooling"),
-                        (5, "Headers"),
-                        (2, "Macros"),
-                        (4, "Monitoring"),
-                        (3, "Updates"),
-                    ] {
-                        let text = if page == 4 && warnings > 0 {
-                            format!("{name}  ⚠ {warnings}")
-                        } else {
-                            name.to_owned()
-                        };
-                        let mut button = egui::Button::new(egui::RichText::new(text).size(15.0));
-                        if self.panels.page == page {
-                            button = button
-                                .fill(theme::SELECTION)
-                                .stroke(egui::Stroke::new(1.0_f32, theme::ACCENT));
+                    ui.horizontal(|ui| {
+                        ui.add_space(12.0);
+                        ui.label(
+                            egui::RichText::new("freeRGB")
+                                .size(16.0)
+                                .strong()
+                                .color(theme::TEXT),
+                        );
+                    });
+                    ui.add_space(20.0);
+                    let groups: [(&str, &[(u8, &str)]); 3] = [
+                        ("Light", &[(0, "Lighting")]),
+                        (
+                            "Hardware",
+                            &[(5, "Headers"), (1, "Cooling"), (4, "Monitoring")],
+                        ),
+                        ("Automation", &[(2, "Macros")]),
+                    ];
+                    for (group, items) in groups {
+                        ui.horizontal(|ui| {
+                            ui.add_space(12.0);
+                            ui.label(
+                                egui::RichText::new(group)
+                                    .size(12.0)
+                                    .color(theme::TEXT_SUBTLE),
+                            );
+                        });
+                        for &(page, name) in items {
+                            let badge = (page == 4 && warnings > 0).then_some(warnings);
+                            nav_item(ui, &mut self.panels.page, page, name, badge);
                         }
-                        if ui.add_sized([140.0, 30.0], button).clicked() {
-                            self.panels.page = page;
-                        }
+                        ui.add_space(12.0);
                     }
                 });
                 ui.with_layout(egui::Layout::bottom_up(egui::Align::LEFT), |ui| {
-                    if connected {
-                        let fps = diag
-                            .as_ref()
-                            .and_then(|d| d.get("measured_fps"))
-                            .and_then(Value::as_f64)
-                            .unwrap_or(0.0);
-                        ui.small(format!("{fps:.1} fps"));
-                        ui.colored_label(theme::GOOD, "● daemon connected");
-                    } else {
-                        ui.colored_label(theme::BAD, "● daemon not reachable");
-                        ui.small("Start freergbd to connect.");
-                    }
+                    ui.horizontal(|ui| {
+                        ui.add_space(12.0);
+                        if connected {
+                            let fps = diag
+                                .as_ref()
+                                .and_then(|d| d.get("measured_fps"))
+                                .and_then(Value::as_f64)
+                                .unwrap_or(0.0);
+                            status_dot(ui, theme::GOOD);
+                            ui.label(
+                                egui::RichText::new(format!("Connected · {fps:.0} fps"))
+                                    .size(13.0)
+                                    .color(theme::TEXT_SUBTLE),
+                            );
+                        } else {
+                            status_dot(ui, theme::BAD);
+                            ui.label(
+                                egui::RichText::new("Daemon not reachable")
+                                    .size(13.0)
+                                    .color(theme::TEXT_SUBTLE),
+                            );
+                        }
+                    });
+                    ui.add_space(4.0);
+                    nav_item(ui, &mut self.panels.page, 3, "Settings & updates", None);
+                    ui.separator();
                 });
             });
 
         egui::SidePanel::left("devices")
             .min_width(240.0)
-            .show(ctx, |ui| {
+            .frame(
+                egui::Frame::none()
+                    .fill(theme::SURFACE_SUNKEN)
+                    .inner_margin(egui::Margin::same(16.0)),
+            )
+            .show_animated(ctx, self.panels.page == 0, |ui| {
                 ui.heading("Devices");
                 if devices.is_empty() {
                     ui.label(if connected {
@@ -975,7 +1018,14 @@ impl eframe::App for App {
                 });
             });
 
-        egui::CentralPanel::default().show(ctx, |ui| {
+        egui::CentralPanel::default()
+            .frame(
+                egui::Frame::none()
+                    .fill(theme::SURFACE)
+                    .rounding(egui::Rounding { nw: 20.0, ..Default::default() })
+                    .inner_margin(egui::Margin::same(24.0)),
+            )
+            .show(ctx, |ui| {
             if self.panels.page != 0 {
                 let snapshot = self.state.lock().unwrap_or_else(|e| e.into_inner());
                 self.panels.draw(ui, &self.tx, &snapshot, &mut self.toasts);
@@ -1161,6 +1211,55 @@ impl eframe::App for App {
     }
 }
 
+/// Small status dot (painted, so it does not depend on font glyphs).
+fn status_dot(ui: &mut egui::Ui, color: egui::Color32) {
+    let (rect, _) = ui.allocate_exact_size(egui::vec2(8.0, 8.0), egui::Sense::hover());
+    ui.painter().circle_filled(rect.center(), 4.0, color);
+}
+
+/// One sidebar entry (`h-9 rounded-control`, raised fill when active).
+fn nav_item(ui: &mut egui::Ui, current: &mut u8, page: u8, name: &str, badge: Option<usize>) {
+    let active = *current == page;
+    let (rect, response) =
+        ui.allocate_exact_size(egui::vec2(ui.available_width(), 36.0), egui::Sense::click());
+    let fill = if active {
+        theme::SURFACE_RAISED
+    } else if response.hovered() {
+        theme::SURFACE
+    } else {
+        egui::Color32::TRANSPARENT
+    };
+    ui.painter()
+        .rect_filled(rect, egui::Rounding::same(theme::RADIUS_CONTROL), fill);
+    let color = if active {
+        theme::TEXT
+    } else {
+        theme::TEXT_MUTED
+    };
+    ui.painter().text(
+        rect.left_center() + egui::vec2(12.0, 0.0),
+        egui::Align2::LEFT_CENTER,
+        name,
+        egui::FontId::proportional(14.0),
+        color,
+    );
+    if let Some(n) = badge {
+        ui.painter().text(
+            rect.right_center() - egui::vec2(12.0, 0.0),
+            egui::Align2::RIGHT_CENTER,
+            format!("⚠ {n}"),
+            egui::FontId::proportional(12.0),
+            theme::WARN,
+        );
+    }
+    if response
+        .on_hover_cursor(egui::CursorIcon::PointingHand)
+        .clicked()
+    {
+        *current = page;
+    }
+}
+
 fn main() -> eframe::Result {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
@@ -1171,7 +1270,8 @@ fn main() -> eframe::Result {
                 ))
                 .expect("embedded project icon"),
             )
-            .with_inner_size([760.0, 460.0]),
+            .with_inner_size([1200.0, 780.0])
+            .with_min_inner_size([900.0, 600.0]),
         ..Default::default()
     };
     eframe::run_native(
