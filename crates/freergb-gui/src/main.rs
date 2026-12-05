@@ -902,10 +902,15 @@ impl eframe::App for App {
                     });
                     ui.add_space(20.0);
                     let groups: [(&str, &[(u8, &str)]); 3] = [
-                        ("Light", &[(0, "Lighting")]),
+                        ("Light", &[(0, "Lighting"), (7, "Layout"), (8, "Profiles")]),
                         (
                             "Hardware",
-                            &[(5, "Headers"), (1, "Cooling"), (4, "Monitoring")],
+                            &[
+                                (6, "Devices"),
+                                (5, "Headers"),
+                                (1, "Cooling"),
+                                (4, "Monitoring"),
+                            ],
                         ),
                         ("Automation", &[(2, "Macros")]),
                     ];
@@ -955,83 +960,85 @@ impl eframe::App for App {
                 });
             });
 
-        egui::SidePanel::left("devices")
-            .min_width(240.0)
-            .frame(
-                egui::Frame::none()
-                    .fill(theme::SURFACE_SUNKEN)
-                    .inner_margin(egui::Margin::same(16.0)),
-            )
-            .show_animated(ctx, self.panels.page == 0, |ui| {
-                ui.heading("Devices");
-                if devices.is_empty() {
-                    ui.label(if connected {
-                        "No devices."
-                    } else {
-                        "Start freergbd to see devices."
+        if self.panels.page == 6 {
+            egui::CentralPanel::default()
+                .frame(content_frame())
+                .show(ctx, |ui| {
+                    page_header(
+                        ui,
+                        "Devices",
+                        "Connected hardware, per-device brightness and plugins.",
+                    );
+                    if devices.is_empty() {
+                        ui.label(if connected {
+                            "No devices."
+                        } else {
+                            "Start freergbd to see devices."
+                        });
+                    }
+                    egui::ScrollArea::vertical().show(ui, |ui| {
+                        for d in &devices {
+                            if let Some((id, b)) = device_row(ui, d, &mut self.device_brightness) {
+                                self.send("devices.set_brightness", json!({"id": id, "value": b}));
+                            }
+                        }
+                        if !plugins.is_empty() {
+                            ui.separator();
+                            ui.heading("Plugins");
+                            for plugin in &plugins {
+                                let id = plugin["id"].as_str().unwrap_or_default();
+                                ui.push_id(id, |ui| {
+                                    ui.label(plugin["name"].as_str().unwrap_or(id));
+                                    let enabled = plugin["enabled"].as_bool().unwrap_or(false);
+                                    let allowed = plugin["allowed"].as_bool().unwrap_or(false);
+                                    if ui
+                                        .add_enabled(
+                                            connected && allowed,
+                                            egui::Button::new(if enabled {
+                                                "Stop plugin"
+                                            } else {
+                                                "Start plugin"
+                                            }),
+                                        )
+                                        .clicked()
+                                    {
+                                        self.send(
+                                            if enabled {
+                                                "plugins.stop"
+                                            } else {
+                                                "plugins.start"
+                                            },
+                                            json!({"id": id}),
+                                        );
+                                    }
+                                    if !allowed {
+                                        ui.small("Hardware disabled for this daemon.");
+                                    }
+                                    if let Some(error) = plugin["last_error"].as_str() {
+                                        ui.colored_label(egui::Color32::LIGHT_RED, error);
+                                    }
+                                });
+                            }
+                        }
                     });
-                }
-                egui::ScrollArea::vertical().show(ui, |ui| {
-                    for d in &devices {
-                        if let Some((id, b)) = device_row(ui, d, &mut self.device_brightness) {
-                            self.send("devices.set_brightness", json!({"id": id, "value": b}));
-                        }
-                    }
-                    if !plugins.is_empty() {
-                        ui.separator();
-                        ui.heading("Plugins");
-                        for plugin in &plugins {
-                            let id = plugin["id"].as_str().unwrap_or_default();
-                            ui.push_id(id, |ui| {
-                                ui.label(plugin["name"].as_str().unwrap_or(id));
-                                let enabled = plugin["enabled"].as_bool().unwrap_or(false);
-                                let allowed = plugin["allowed"].as_bool().unwrap_or(false);
-                                if ui
-                                    .add_enabled(
-                                        connected && allowed,
-                                        egui::Button::new(if enabled {
-                                            "Stop plugin"
-                                        } else {
-                                            "Start plugin"
-                                        }),
-                                    )
-                                    .clicked()
-                                {
-                                    self.send(
-                                        if enabled {
-                                            "plugins.stop"
-                                        } else {
-                                            "plugins.start"
-                                        },
-                                        json!({"id": id}),
-                                    );
-                                }
-                                if !allowed {
-                                    ui.small("Hardware disabled for this daemon.");
-                                }
-                                if let Some(error) = plugin["last_error"].as_str() {
-                                    ui.colored_label(egui::Color32::LIGHT_RED, error);
-                                }
-                            });
-                        }
-                    }
                 });
-            });
+        }
+        if self.panels.page == 6 {
+            return;
+        }
 
         egui::CentralPanel::default()
-            .frame(
-                egui::Frame::none()
-                    .fill(theme::SURFACE)
-                    .rounding(egui::Rounding { nw: 20.0, ..Default::default() })
-                    .inner_margin(egui::Margin::same(24.0)),
-            )
+            .frame(content_frame())
             .show(ctx, |ui| {
-            if self.panels.page != 0 {
+            if !matches!(self.panels.page, 0 | 7 | 8) {
                 let snapshot = self.state.lock().unwrap_or_else(|e| e.into_inner());
                 self.panels.draw(ui, &self.tx, &snapshot, &mut self.toasts);
                 return;
             }
             ui.add_enabled_ui(connected, |ui| {
+                let page = self.panels.page;
+                if page == 0 {
+                page_header(ui, "Lighting", "Pick an effect, tune it and set the global brightness.");
                 ui.heading("Effect");
                 ui.small(
                     "Live preview, rendered locally with the effect engine (audio and screen effects stay static).",
@@ -1116,9 +1123,10 @@ impl eframe::App for App {
                     self.send("brightness.set", json!({"value": self.brightness}));
                 }
 
-                ui.separator();
-                ui.heading("Layout");
-                ui.label("Where each device sits on the effect canvas. Drag to move, drag the corner to resize, right-click to reset to the full canvas.");
+                }
+                if page == 7 {
+                page_header(ui, "Layout", "Where each device sits on the effect canvas.");
+                ui.label("Drag to move, drag the corner to resize, right-click to reset to the full canvas.");
                 let (layout_changed, layout_reset) =
                     layout_editor(ui, &devices, &mut self.device_regions);
                 if let Some((id, r)) = layout_changed {
@@ -1133,8 +1141,9 @@ impl eframe::App for App {
                     self.send("devices.set_region", params);
                 }
 
-                ui.separator();
-                ui.heading("Profiles");
+                }
+                if page == 8 {
+                page_header(ui, "Profiles", "Save, load and automate complete setups.");
                 let cooling: Vec<String> = self.state.lock().unwrap_or_else(|e| e.into_inner()).control["cooling_profiles"]["profiles"]
                     .as_array()
                     .into_iter()
@@ -1205,10 +1214,32 @@ impl eframe::App for App {
                         });
                     }
                 }
-
+                }
             });
         });
     }
+}
+
+/// Page frame: raised surface with the rounded top-left corner of the web app.
+fn content_frame() -> egui::Frame {
+    egui::Frame::none()
+        .fill(theme::SURFACE)
+        .rounding(egui::Rounding {
+            nw: 20.0,
+            ..Default::default()
+        })
+        .inner_margin(egui::Margin::same(24.0))
+}
+
+/// Page title (`text-page font-semibold`) with a muted description.
+fn page_header(ui: &mut egui::Ui, title: &str, description: &str) {
+    ui.label(
+        egui::RichText::new(title)
+            .font(theme::semibold(28.0))
+            .color(theme::TEXT),
+    );
+    ui.label(egui::RichText::new(description).color(theme::TEXT_MUTED));
+    ui.add_space(16.0);
 }
 
 /// Small status dot (painted, so it does not depend on font glyphs).
