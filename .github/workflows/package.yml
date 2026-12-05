@@ -28,11 +28,6 @@ jobs:
             python scripts/check-release.py --tag $env:GITHUB_REF_NAME
             if ($LASTEXITCODE -ne 0) { throw 'Release tag/version mismatch.' }
           }
-      - name: Ensure installer compiler
-        shell: pwsh
-        run: |
-          $compiler = ./scripts/install-inno-compiler.ps1 -Destination "$env:RUNNER_TEMP/InnoSetup-6.7.3"
-          "INNO_COMPILER=$compiler" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
       - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable action, pinned toolchain below
         with:
           toolchain: 1.99.1
@@ -79,7 +74,7 @@ jobs:
         run: cargo build --workspace --release --locked
       - name: Build installer
         shell: pwsh
-        run: ./packaging/windows/build-installer.ps1 -Compiler $env:INNO_COMPILER
+        run: ./packaging/windows/build-installer.ps1
       - name: Verify candidate artifact checksums and provenance
         run: python scripts/check-release.py --artifacts target/dist
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -92,7 +87,7 @@ jobs:
         run: ./scripts/smoke-daemon.ps1 -WithPlugin
       - name: Isolated installer lifecycle acceptance
         shell: pwsh
-        run: ./scripts/test-installer.ps1 -Compiler $env:INNO_COMPILER
+        run: ./scripts/test-installer.ps1
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:

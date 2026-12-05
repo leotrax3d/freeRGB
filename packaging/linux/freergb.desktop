@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=freeRGB Classic
+Name=freeRGB
 Comment=Configure freeRGB lighting
 Exec=freergb-gui
 Icon=freergb
