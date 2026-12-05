@@ -1,19 +1,20 @@
 //! freeRGB Setup: self-written installer and uninstaller in the app's design.
 //!
-//! Usage:
-//!   freergb-setup                         install (payload must be attached)
-//!   freergb-setup --uninstall             uninstall (used by the installed copy)
-//!   freergb-setup --pack <dir> <out>      attach `<dir>` as payload, write `<out>`
-//!   freergb-setup --silent [--dir <path>] install without window
+//! Usage (Inno-compatible switches are accepted for scripts and CI):
+//!   freergb-setup                               install wizard (payload must be attached)
+//!   freergb-setup /VERYSILENT [/DIR="…"] [/TASKS=startmenu,desktopicon] [/LOG="…"] [/WITHMAINBOARD]
+//!   unins000.exe | freergb-setup --uninstall    uninstall (add /VERYSILENT for no window)
+//!   freergb-setup --pack <dir> <out>            attach `<dir>` as payload, write `<out>`
 
 #![cfg_attr(windows, windows_subsystem = "windows")]
 
 mod payload;
 mod platform;
+mod policy;
 mod theme;
 
 use eframe::egui;
-use platform::Options;
+use platform::{Competitor, Options};
 use std::path::PathBuf;
 use std::sync::mpsc;
 
@@ -25,12 +26,6 @@ const LICENSE: &str = concat!(
 
 fn main() -> eframe::Result<()> {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    let arg_after = |flag: &str| {
-        args.iter()
-            .position(|a| a == flag)
-            .and_then(|i| args.get(i + 1))
-            .cloned()
-    };
 
     if args.first().map(String::as_str) == Some("--pack") {
         let (Some(dir), Some(out)) = (args.get(1), args.get(2)) else {
@@ -48,36 +43,23 @@ fn main() -> eframe::Result<()> {
         return Ok(());
     }
 
-    let uninstall = args.iter().any(|a| a == "--uninstall");
+    let cli = policy::parse_cli(&args);
+    let uninstall = cli.uninstall || platform::is_uninstaller_exe();
 
     #[cfg(windows)]
-    if !platform::is_elevated() && platform::relaunch_elevated() {
-        return Ok(());
+    if !platform::is_elevated() {
+        // Silent runs never raise a UAC prompt; they fail like Inno's /VERYSILENT.
+        if cli.silent {
+            silent_log(&cli, "Fehler: Administratorrechte erforderlich.");
+            std::process::exit(5);
+        }
+        if platform::relaunch_elevated() {
+            return Ok(());
+        }
     }
 
-    if args.iter().any(|a| a == "--silent") {
-        let report = |_: f32, msg: String| println!("{msg}");
-        let result = if uninstall {
-            platform::installed_dir()
-                .ok_or_else(|| std::io::Error::other("keine Installation gefunden"))
-                .and_then(|d| platform::uninstall(&d, &report))
-        } else {
-            let opts = Options {
-                dir: arg_after("--dir")
-                    .map(PathBuf::from)
-                    .unwrap_or_else(platform::default_dir),
-                start_menu: true,
-                desktop: false,
-                autostart: true,
-                launch: false,
-            };
-            platform::install(&opts, &report)
-        };
-        if let Err(e) = result {
-            eprintln!("Fehler: {e}");
-            std::process::exit(1);
-        }
-        return Ok(());
+    if cli.silent {
+        std::process::exit(run_silent(&cli, uninstall));
     }
 
     let icon =
@@ -89,7 +71,7 @@ fn main() -> eframe::Result<()> {
         } else {
             "freeRGB Setup"
         })
-        .with_inner_size([640.0, 440.0])
+        .with_inner_size([660.0, 460.0])
         .with_resizable(false);
     if let Some(icon) = icon {
         viewport = viewport.with_icon(icon);
@@ -107,10 +89,80 @@ fn main() -> eframe::Result<()> {
     )
 }
 
+fn silent_log(cli: &policy::Cli, line: &str) {
+    if let Some(path) = &cli.log {
+        use std::io::Write;
+        if let Ok(mut f) = std::fs::OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(path)
+        {
+            let _ = writeln!(f, "{line}");
+        }
+    }
+    println!("{line}");
+}
+
+fn run_silent(cli: &policy::Cli, uninstall: bool) -> i32 {
+    let report = |_: f32, msg: String| silent_log(cli, &msg);
+    silent_log(
+        cli,
+        &format!(
+            "freeRGB Setup {} ({})",
+            platform::VERSION,
+            if uninstall {
+                "Deinstallation"
+            } else {
+                "Installation"
+            }
+        ),
+    );
+    let result = if uninstall {
+        platform::installed_dir()
+            .ok_or_else(|| {
+                std::io::Error::other("Keine freeRGB-Installation neben diesem Programm gefunden.")
+            })
+            .and_then(|d| platform::uninstall(&d, true, &report))
+    } else {
+        // Inno defaults: Start menu on, desktop off; /TASKS replaces the set.
+        let tasks = cli
+            .tasks
+            .clone()
+            .unwrap_or_else(|| vec!["startmenu".into()]);
+        let opts = Options {
+            dir: cli
+                .dir
+                .clone()
+                .map(PathBuf::from)
+                .unwrap_or_else(platform::default_dir),
+            start_menu: tasks.iter().any(|t| t == "startmenu"),
+            desktop: tasks.iter().any(|t| t == "desktopicon"),
+            autostart: true,
+            launch: false,
+            mainboard: cli.with_mainboard,
+            silent: true,
+        };
+        platform::install(&opts, &report)
+    };
+    match result {
+        Ok(notices) => {
+            for n in notices {
+                silent_log(cli, &format!("Hinweis: {n}"));
+            }
+            0
+        }
+        Err(e) => {
+            silent_log(cli, &format!("Fehler: {e}"));
+            1
+        }
+    }
+}
+
 #[derive(PartialEq, Clone, Copy)]
 enum Page {
     Welcome,
     License,
+    Competitors,
     Options,
     Working,
     Finished,
@@ -119,7 +171,9 @@ enum Page {
 
 enum Msg {
     Progress(f32, String),
-    Done(Result<(), String>),
+    Done(Result<platform::Notices, String>),
+    Competitor(usize, Result<String, String>),
+    CompetitorsDone,
 }
 
 struct Setup {
@@ -132,8 +186,13 @@ struct Setup {
     status: String,
     log: Vec<String>,
     error: String,
+    notices: Vec<String>,
     rx: Option<mpsc::Receiver<Msg>>,
     has_payload: bool,
+    competitors: Vec<Competitor>,
+    confirm_competitors: bool,
+    competitor_busy: bool,
+    competitor_hint: String,
 }
 
 impl Setup {
@@ -147,6 +206,11 @@ impl Setup {
             .ok()
             .and_then(|e| payload::read_index(&e).ok().flatten())
             .is_some();
+        let competitors = if uninstall {
+            Vec::new()
+        } else {
+            platform::scan_competitors()
+        };
         Self {
             uninstall,
             page: Page::Welcome,
@@ -155,16 +219,23 @@ impl Setup {
             opts: Options {
                 dir,
                 start_menu: true,
-                desktop: true,
+                desktop: false,
                 autostart: true,
                 launch: true,
+                mainboard: cfg!(windows),
+                silent: false,
             },
             progress: 0.0,
             status: String::new(),
             log: Vec::new(),
             error: String::new(),
+            notices: Vec::new(),
             rx: None,
             has_payload,
+            competitors,
+            confirm_competitors: false,
+            competitor_busy: false,
+            competitor_hint: String::new(),
         }
     }
 
@@ -180,7 +251,7 @@ impl Setup {
                 ctx.request_repaint();
             };
             let result = if uninstall {
-                platform::uninstall(&opts.dir, &report)
+                platform::uninstall(&opts.dir, false, &report)
             } else {
                 platform::install(&opts, &report)
             };
@@ -189,6 +260,29 @@ impl Setup {
         });
         self.rx = Some(rx);
         self.page = Page::Working;
+    }
+
+    fn run_competitor_uninstallers(&mut self, ctx: &egui::Context) {
+        let jobs: Vec<(usize, Competitor)> = self
+            .competitors
+            .iter()
+            .enumerate()
+            .filter(|(_, c)| c.selected && !c.attempted)
+            .map(|(i, c)| (i, c.clone()))
+            .collect();
+        let (tx, rx) = mpsc::channel();
+        let ctx = ctx.clone();
+        std::thread::spawn(move || {
+            for (i, c) in jobs {
+                let _ = tx.send(Msg::Competitor(i, platform::uninstall_competitor(&c)));
+                ctx.request_repaint();
+            }
+            let _ = tx.send(Msg::CompetitorsDone);
+            ctx.request_repaint();
+        });
+        self.rx = Some(rx);
+        self.competitor_busy = true;
+        self.competitor_hint = "Hersteller-Deinstaller laufen …".into();
     }
 
     fn poll(&mut self) {
@@ -200,31 +294,51 @@ impl Setup {
                     self.status = m.clone();
                     self.log.push(m);
                 }
-                Msg::Done(Ok(())) => self.page = Page::Finished,
+                Msg::Done(Ok(notices)) => {
+                    self.notices = notices;
+                    self.page = Page::Finished;
+                }
                 Msg::Done(Err(e)) => {
                     self.error = e;
                     self.page = Page::Failed;
+                }
+                Msg::Competitor(i, result) => {
+                    if let Some(c) = self.competitors.get_mut(i) {
+                        if result.is_ok() {
+                            c.attempted = true;
+                            c.selected = false;
+                        }
+                    }
+                    self.log.push(result.unwrap_or_else(|e| e));
+                }
+                Msg::CompetitorsDone => {
+                    self.competitor_busy = false;
+                    self.competitor_hint = "Deinstaller beendet. Bitte in Windows-Apps prüfen, ob das Produkt entfernt \
+                                            wurde. „Weiter“ installiert freeRGB."
+                        .into();
                 }
             }
         }
     }
 
-    fn steps(&self) -> &'static [(&'static str, Page)] {
+    fn steps(&self) -> Vec<(&'static str, Page)> {
         if self.uninstall {
-            &[
+            return vec![
                 ("Start", Page::Welcome),
                 ("Entfernen", Page::Working),
                 ("Fertig", Page::Finished),
-            ]
-        } else {
-            &[
-                ("Willkommen", Page::Welcome),
-                ("Lizenz", Page::License),
-                ("Optionen", Page::Options),
-                ("Installation", Page::Working),
-                ("Fertig", Page::Finished),
-            ]
+            ];
         }
+        let mut steps = vec![("Willkommen", Page::Welcome), ("Lizenz", Page::License)];
+        if !self.competitors.is_empty() {
+            steps.push(("Andere RGB-Programme", Page::Competitors));
+        }
+        steps.extend([
+            ("Optionen", Page::Options),
+            ("Installation", Page::Working),
+            ("Fertig", Page::Finished),
+        ]);
+        steps
     }
 }
 
@@ -234,7 +348,7 @@ impl eframe::App for Setup {
 
         // Left rail: logo + step list, like the app's navigation sidebar.
         egui::SidePanel::left("steps")
-            .exact_width(170.0)
+            .exact_width(180.0)
             .resizable(false)
             .frame(
                 egui::Frame::none()
@@ -263,12 +377,9 @@ impl eframe::App for Setup {
                 } else {
                     self.page
                 };
-                let idx = self
-                    .steps()
-                    .iter()
-                    .position(|(_, p)| *p == current)
-                    .unwrap_or(0);
-                for (i, (name, _)) in self.steps().iter().enumerate() {
+                let steps = self.steps();
+                let idx = steps.iter().position(|(_, p)| *p == current).unwrap_or(0);
+                for (i, (name, _)) in steps.iter().enumerate() {
                     let (dot, color) = if i < idx {
                         ("✓", theme::GOOD)
                     } else if i == idx {
@@ -289,7 +400,6 @@ impl eframe::App for Setup {
                 }
             });
 
-        // Bottom button bar.
         egui::TopBottomPanel::bottom("buttons")
             .frame(
                 egui::Frame::none()
@@ -308,7 +418,7 @@ impl eframe::App for Setup {
                     .fill(ctx.style().visuals.panel_fill)
                     .inner_margin(24.0_f32),
             )
-            .show(ctx, |ui| self.body(ui));
+            .show(ctx, |ui| self.body(ui, ctx));
     }
 }
 
@@ -327,9 +437,12 @@ fn primary(ui: &mut egui::Ui, text: &str, enabled: bool) -> bool {
     ui.add_enabled(enabled, button).clicked()
 }
 
-fn secondary(ui: &mut egui::Ui, text: &str) -> bool {
-    ui.add(egui::Button::new(text).min_size(egui::vec2(90.0, 32.0)))
-        .clicked()
+fn secondary(ui: &mut egui::Ui, text: &str, enabled: bool) -> bool {
+    ui.add_enabled(
+        enabled,
+        egui::Button::new(text).min_size(egui::vec2(90.0, 32.0)),
+    )
+    .clicked()
 }
 
 fn heading(ui: &mut egui::Ui, title: &str, sub: &str) {
@@ -344,7 +457,23 @@ fn heading(ui: &mut egui::Ui, title: &str, sub: &str) {
     ui.add_space(16.0);
 }
 
+fn dark_box(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui)) {
+    egui::Frame::none()
+        .fill(ui.visuals().extreme_bg_color)
+        .rounding(6.0_f32)
+        .inner_margin(10.0_f32)
+        .show(ui, add);
+}
+
 impl Setup {
+    fn after_license(&self) -> Page {
+        if self.competitors.is_empty() {
+            Page::Options
+        } else {
+            Page::Competitors
+        }
+    }
+
     fn buttons(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
         let close = |ctx: &egui::Context| ctx.send_viewport_cmd(egui::ViewportCommand::Close);
         match self.page {
@@ -362,24 +491,33 @@ impl Setup {
                         self.page = Page::License;
                     }
                 }
-                if secondary(ui, "Abbrechen") {
+                if secondary(ui, "Abbrechen", true) {
                     close(ctx);
                 }
             }
             Page::License => {
                 if primary(ui, "Weiter", self.accepted) {
+                    self.page = self.after_license();
+                }
+                if secondary(ui, "Zurück", true) {
+                    self.page = Page::Welcome;
+                }
+            }
+            Page::Competitors => {
+                let free = !self.competitor_busy;
+                if primary(ui, "Weiter", free) {
                     self.page = Page::Options;
                 }
-                if secondary(ui, "Zurück") {
-                    self.page = Page::Welcome;
+                if secondary(ui, "Zurück", free) {
+                    self.page = Page::License;
                 }
             }
             Page::Options => {
                 if primary(ui, "Installieren", !self.dir_text.trim().is_empty()) {
                     self.start(ctx);
                 }
-                if secondary(ui, "Zurück") {
-                    self.page = Page::License;
+                if secondary(ui, "Zurück", true) {
+                    self.page = self.after_license();
                 }
             }
             Page::Working => {
@@ -404,7 +542,7 @@ impl Setup {
         }
     }
 
-    fn body(&mut self, ui: &mut egui::Ui) {
+    fn body(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
         match self.page {
             Page::Welcome if self.uninstall => {
                 heading(
@@ -429,10 +567,7 @@ impl Setup {
                 ui.label("Schließe vorher alle laufenden freeRGB-Fenster. Klicke auf „Weiter“, um fortzufahren.");
                 if !self.has_payload {
                     ui.add_space(14.0);
-                    ui.colored_label(
-                        theme::BAD,
-                        "Dieses Setup enthält keine Programmdateien. Es muss mit --pack erzeugt werden.",
-                    );
+                    ui.colored_label(theme::BAD, "Dieses Setup enthält keine Programmdateien. Es muss mit --pack erzeugt werden.");
                 }
             }
             Page::License => {
@@ -441,21 +576,18 @@ impl Setup {
                     "Lizenz und Hinweise",
                     "Bitte lies die folgenden Bedingungen.",
                 );
-                egui::Frame::none()
-                    .fill(ui.visuals().extreme_bg_color)
-                    .rounding(6.0_f32)
-                    .inner_margin(10.0_f32)
-                    .show(ui, |ui| {
-                        egui::ScrollArea::vertical()
-                            .max_height(200.0)
-                            .show(ui, |ui| {
-                                ui.set_width(ui.available_width());
-                                ui.label(egui::RichText::new(LICENSE).small().monospace());
-                            });
-                    });
+                dark_box(ui, |ui| {
+                    egui::ScrollArea::vertical()
+                        .max_height(200.0)
+                        .show(ui, |ui| {
+                            ui.set_width(ui.available_width());
+                            ui.label(egui::RichText::new(LICENSE).small().monospace());
+                        });
+                });
                 ui.add_space(10.0);
                 ui.checkbox(&mut self.accepted, "Ich akzeptiere die Bedingungen");
             }
+            Page::Competitors => self.competitors_page(ui, ctx),
             Page::Options => {
                 heading(
                     ui,
@@ -472,7 +604,15 @@ impl Setup {
                 ui.add_space(12.0);
                 ui.checkbox(&mut self.opts.start_menu, "Startmenü-Eintrag anlegen");
                 ui.checkbox(&mut self.opts.desktop, "Desktop-Verknüpfung anlegen");
-                ui.checkbox(&mut self.opts.autostart, "freeRGB beim Anmelden starten");
+                if cfg!(windows) {
+                    ui.checkbox(&mut self.opts.mainboard, "Mainboard-Lüfter- und Sensorunterstützung einrichten")
+                        .on_hover_text(".NET 4.8, PawnIO-Treiber und den geschützten freeRGB-Dienst installieren, falls nötig.");
+                } else {
+                    ui.checkbox(
+                        &mut self.opts.autostart,
+                        "freeRGB-Dienst beim Anmelden starten",
+                    );
+                }
                 ui.checkbox(
                     &mut self.opts.launch,
                     "freeRGB nach der Installation öffnen",
@@ -504,12 +644,15 @@ impl Setup {
                 };
                 heading(ui, title, sub);
                 ui.colored_label(theme::GOOD, "✓ Alles erledigt.");
+                for notice in &self.notices {
+                    ui.add_space(8.0);
+                    ui.colored_label(theme::WARN, notice);
+                }
                 if !self.uninstall && platform::needs_udev_hint(&self.opts) {
                     ui.add_space(10.0);
                     ui.colored_label(
                         theme::WARN,
-                        "Hinweis: Für USB-Gerätezugriff ohne root das Setup einmal mit sudo starten \
-                         (installiert die udev-Regeln).",
+                        "Hinweis: Für USB-Gerätezugriff ohne root das Setup einmal mit sudo starten (installiert die udev-Regeln).",
                     );
                 }
             }
@@ -526,21 +669,80 @@ impl Setup {
         }
     }
 
-    fn log_box(&self, ui: &mut egui::Ui) {
-        egui::Frame::none()
-            .fill(ui.visuals().extreme_bg_color)
-            .rounding(6.0_f32)
-            .inner_margin(8.0_f32)
-            .show(ui, |ui| {
-                egui::ScrollArea::vertical()
-                    .max_height(170.0)
-                    .stick_to_bottom(true)
-                    .show(ui, |ui| {
-                        ui.set_width(ui.available_width());
-                        for line in &self.log {
-                            ui.label(egui::RichText::new(line).small().weak());
+    fn competitors_page(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
+        heading(
+            ui,
+            "Andere RGB-Programme",
+            "Optional: Konkurrenzprodukte deinstallieren. Nichts ist vorausgewählt; „Weiter“ allein entfernt nichts.",
+        );
+        dark_box(ui, |ui| {
+            egui::ScrollArea::vertical()
+                .max_height(130.0)
+                .show(ui, |ui| {
+                    ui.set_width(ui.available_width());
+                    for c in &mut self.competitors {
+                        let label = format!("{} ({})", c.name, c.publisher);
+                        if c.attempted {
+                            ui.colored_label(theme::GOOD, format!("✓ {label}"));
+                        } else {
+                            ui.add_enabled(
+                                !self.competitor_busy,
+                                egui::Checkbox::new(&mut c.selected, label),
+                            );
                         }
-                    });
+                    }
+                });
+        });
+        ui.add_space(8.0);
+        let any = self.competitors.iter().any(|c| c.selected && !c.attempted);
+        if self.confirm_competitors {
+            ui.colored_label(
+                theme::WARN,
+                "Einstellungen und Funktionen dieser Produkte können verloren gehen. Herstellerdialoge und ggf. eine \
+                 Windows-Administratorabfrage folgen. freeRGB löscht keine Treiber oder Reste selbst.",
+            );
+            ui.horizontal(|ui| {
+                if primary(ui, "Ja, Deinstaller starten", true) {
+                    self.confirm_competitors = false;
+                    self.run_competitor_uninstallers(ctx);
+                }
+                if secondary(ui, "Abbrechen", true) {
+                    self.confirm_competitors = false;
+                }
             });
+        } else if ui
+            .add_enabled(
+                any && !self.competitor_busy,
+                egui::Button::new("Ausgewählte Hersteller-Deinstaller starten"),
+            )
+            .clicked()
+        {
+            self.confirm_competitors = true;
+        }
+        ui.add_space(6.0);
+        let hint = if self.competitor_hint.is_empty() {
+            "SignalRGB, Razer Synapse/Chroma/Central, Corsair iCUE, OpenRGB und Logitech G HUB werden anhand ihrer \
+             Windows-App-Einträge erkannt."
+        } else {
+            self.competitor_hint.as_str()
+        };
+        ui.label(egui::RichText::new(hint).small().weak());
+        for line in self.log.iter().rev().take(3) {
+            ui.label(egui::RichText::new(line).small());
+        }
+    }
+
+    fn log_box(&self, ui: &mut egui::Ui) {
+        dark_box(ui, |ui| {
+            egui::ScrollArea::vertical()
+                .max_height(170.0)
+                .stick_to_bottom(true)
+                .show(ui, |ui| {
+                    ui.set_width(ui.available_width());
+                    for line in &self.log {
+                        ui.label(egui::RichText::new(line).small().weak());
+                    }
+                });
+        });
     }
 }

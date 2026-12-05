@@ -1,5 +1,4 @@
 param(
-    [string]$Compiler,
     [string]$Installer,
     [string]$BinDir = "$PSScriptRoot/../target/release",
     [switch]$ModelOnly
@@ -9,11 +8,6 @@ if (-not $IsWindows) { throw 'Windows is required.' }
 if (-not $ModelOnly -and ($env:GITHUB_ACTIONS -ne 'true' -or -not $env:RUNNER_TEMP)) {
     throw 'Installation lifecycle tests run only on an ephemeral GitHub Windows runner. Use -ModelOnly locally.'
 }
-if (-not $Compiler) {
-    $Compiler = @("${env:ProgramFiles(x86)}/Inno Setup 6/ISCC.exe", "$env:ProgramFiles/Inno Setup 7/ISCC.exe", "$env:ProgramFiles/Inno Setup 6/ISCC.exe") |
-        Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
-}
-if (-not $Compiler) { throw 'Pass -Compiler with an Inno Setup compiler.' }
 function Assert-True($Condition, [string]$Message) { if (-not $Condition) { throw $Message } }
 function Invoke-TestProcess([string]$File, [string[]]$Arguments, [int[]]$Allowed = @(0), [int]$Timeout = 60000) {
     $process = Start-Process -FilePath $File -ArgumentList $Arguments -WindowStyle Hidden -PassThru
@@ -26,13 +20,10 @@ function Invoke-TestProcess([string]$File, [string[]]$Arguments, [int[]]$Allowed
 $workspace = (Resolve-Path "$PSScriptRoot/..").Path
 $logs = Join-Path $workspace 'target/installer-acceptance'
 New-Item -ItemType Directory -Path $logs -Force | Out-Null
-& $Compiler "$workspace/packaging/windows/installer-tests.iss" *> "$logs/model-compile.log"
-if ($LASTEXITCODE -ne 0) { throw 'Installer model harness compilation failed.' }
-$marker = Join-Path $logs 'model-result.txt'
-if (Test-Path -LiteralPath $marker) { Remove-Item -LiteralPath $marker }
-Invoke-TestProcess "$workspace/target/installer-tests/installer-model-tests.exe" @('/VERYSILENT','/SUPPRESSMSGBOXES',('/RESULT="{0}"' -f $marker)) @(1)
-Assert-True ((Test-Path -LiteralPath $marker) -and (Get-Content -LiteralPath $marker -Raw).StartsWith('PASS:')) 'Installer model assertions failed.'
-Get-Content -LiteralPath $marker
+# Installer policy model (product matching, uninstall command parsing, opt-in flags).
+& cargo test -p freergb-installer --locked *> "$logs/model-tests.log"
+if ($LASTEXITCODE -ne 0) { throw 'Installer model assertions failed.' }
+'PASS: installer matching and command parsing'
 if ($ModelOnly) { exit 0 }
 if (-not $Installer) {
     $metadata = & cargo metadata --manifest-path "$workspace/Cargo.toml" --format-version 1 --no-deps --locked | ConvertFrom-Json
