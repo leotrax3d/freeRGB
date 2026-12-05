@@ -12,6 +12,7 @@ mod payload;
 mod platform;
 mod policy;
 mod theme;
+mod update_check;
 
 use eframe::egui;
 use platform::{Competitor, Options};
@@ -84,7 +85,11 @@ fn main() -> eframe::Result<()> {
         },
         Box::new(move |cc| {
             theme::install(&cc.egui_ctx);
-            Ok(Box::new(Setup::new(uninstall)))
+            let mut setup = Setup::new(uninstall);
+            if !uninstall {
+                setup.update = Some(update_check::spawn_check(&cc.egui_ctx));
+            }
+            Ok(Box::new(setup))
         }),
     )
 }
@@ -193,6 +198,7 @@ struct Setup {
     confirm_competitors: bool,
     competitor_busy: bool,
     competitor_hint: String,
+    update: Option<update_check::Shared>,
 }
 
 impl Setup {
@@ -236,6 +242,7 @@ impl Setup {
             confirm_competitors: false,
             competitor_busy: false,
             competitor_hint: String::new(),
+            update: None,
         }
     }
 
@@ -474,6 +481,60 @@ impl Setup {
         }
     }
 
+    fn update_banner(&mut self, ui: &mut egui::Ui) {
+        use update_check::State;
+        let Some(shared) = &self.update else { return };
+        let state = update_check::get(shared);
+        ui.add_space(14.0);
+        match state {
+            State::Checking => {
+                ui.horizontal(|ui| {
+                    ui.spinner();
+                    ui.label(egui::RichText::new("Suche nach neuerer Version …").weak());
+                });
+            }
+            State::Current => {}
+            State::Available(update) => {
+                egui::Frame::group(ui.style()).show(ui, |ui| {
+                    ui.colored_label(
+                        theme::ACCENT,
+                        format!(
+                            "Eine neuere Version ist verfügbar: {} (dieses Setup: {})",
+                            update.version,
+                            env!("CARGO_PKG_VERSION")
+                        ),
+                    );
+                    ui.add_space(6.0);
+                    ui.horizontal(|ui| {
+                        if primary(ui, "Neueste Version installieren", true) {
+                            update_check::spawn_update(shared, ui.ctx());
+                        }
+                        if secondary(ui, "Diese Version verwenden", true) {
+                            *shared.lock().unwrap_or_else(|e| e.into_inner()) = State::Current;
+                        }
+                    });
+                });
+            }
+            State::Downloading(version) => {
+                ui.horizontal(|ui| {
+                    ui.spinner();
+                    ui.label(format!(
+                        "Lade freeRGB {version} herunter und prüfe die Signatur …"
+                    ));
+                });
+            }
+            State::Started => {
+                ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close);
+            }
+            State::Failed(error) => {
+                ui.colored_label(
+                    theme::WARN,
+                    format!("Update fehlgeschlagen, es wird diese Version installiert: {error}"),
+                );
+            }
+        }
+    }
+
     fn buttons(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
         let close = |ctx: &egui::Context| ctx.send_viewport_cmd(egui::ViewportCommand::Close);
         match self.page {
@@ -565,6 +626,7 @@ impl Setup {
                 ui.label("Dieser Assistent installiert freeRGB auf deinem Computer.");
                 ui.add_space(8.0);
                 ui.label("Schließe vorher alle laufenden freeRGB-Fenster. Klicke auf „Weiter“, um fortzufahren.");
+                self.update_banner(ui);
                 if !self.has_payload {
                     ui.add_space(14.0);
                     ui.colored_label(theme::BAD, "Dieses Setup enthält keine Programmdateien. Es muss mit --pack erzeugt werden.");

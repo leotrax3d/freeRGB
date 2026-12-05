@@ -1937,6 +1937,7 @@ name = "freergb-installer"
 version = "0.1.0-beta.5"
 dependencies = [
  "eframe",
+ "freergb-update",
  "winresource",
 ]
 
