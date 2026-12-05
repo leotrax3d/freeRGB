@@ -44,7 +44,7 @@ SetupMutex=freeRGBSetup,Global\freeRGBSetup
 SetupIconFile=..\..\assets\icons\freergb.ico
 ; Current brand mark (assets/ASSETS.md) in the wizard header.
 WizardSmallImageFile=..\..\assets\icons\freergb-64.png
-UninstallDisplayIcon={app}\freergb-desktop.exe
+UninstallDisplayIcon={app}\freergb-gui.exe
 
 [Languages]
 Name: deutsch; MessagesFile: "compiler:Languages\German.isl"; LicenseFile: "disclaimer-de.txt"
@@ -57,7 +57,6 @@ Name: desktopicon; Description: "Desktop-Verknüpfung erstellen"; GroupDescripti
 [Files]
 Source: "{#BinDir}\freergb-launcher.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#BinDir}\freergb-gui.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "{#BinDir}\freergb-desktop.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#BinDir}\freergb-tray.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#BinDir}\freergbd.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#BinDir}\freergb-mainboard.exe"; DestDir: "{app}"; Flags: ignoreversion
@@ -87,7 +86,6 @@ Source: "..\..\vendor\glib\FREERGB_BACKPORT.md"; DestDir: "{app}\licenses"; Flag
 [Icons]
 Name: "{group}\freeRGB"; Filename: "{app}\freergb-launcher.exe"; AppUserModelID: "freeRGB.Desktop"; Tasks: startmenu
 Name: "{group}\freeRGB Demo"; Filename: "{app}\freergb-launcher.exe"; Parameters: "--demo"; Tasks: startmenu
-Name: "{group}\freeRGB Classic"; Filename: "{app}\freergb-launcher.exe"; Parameters: "--classic"; Tasks: startmenu
 Name: "{group}\Uninstall freeRGB"; Filename: "{uninstallexe}"; Tasks: startmenu
 Name: "{autodesktop}\freeRGB"; Filename: "{app}\freergb-launcher.exe"; Tasks: desktopicon
 
@@ -99,7 +97,9 @@ Root: HKA; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: s
 [InstallDelete]
 Type: files; Name: "{group}\freeRGB.lnk"; Check: not WizardIsTaskSelected('startmenu')
 Type: files; Name: "{group}\freeRGB Demo.lnk"; Check: not WizardIsTaskSelected('startmenu')
-Type: files; Name: "{group}\freeRGB Classic.lnk"; Check: not WizardIsTaskSelected('startmenu')
+Type: files; Name: "{group}\freeRGB Classic.lnk"
+; The Tauri GUI was replaced by the native freergb-gui.exe.
+Type: files; Name: "{app}\freergb-desktop.exe"
 Type: files; Name: "{group}\Uninstall freeRGB.lnk"; Check: not WizardIsTaskSelected('startmenu')
 Type: files; Name: "{autodesktop}\freeRGB.lnk"; Check: not WizardIsTaskSelected('desktopicon')
 

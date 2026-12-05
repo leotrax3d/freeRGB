@@ -88,7 +88,6 @@ fn icon(dimmed: bool, recording: bool) -> Option<Icon> {
 
 enum Action {
     OpenGui,
-    OpenClassic,
     StartService,
     PauseLighting(bool),
     Brightness(f64),
@@ -130,14 +129,6 @@ fn build_menu(state: &TrayState) -> Menus {
         &open,
         open.id().clone(),
         Action::OpenGui,
-    );
-    let classic = MenuItem::new("Open freeRGB Classic", true, None);
-    add(
-        &menu,
-        &mut actions,
-        &classic,
-        classic.id().clone(),
-        Action::OpenClassic,
     );
     let _ = menu.append(&PredefinedMenuItem::separator());
     if !state.connected {
@@ -228,8 +219,7 @@ fn build_menu(state: &TrayState) -> Menus {
 /// Runs an action without blocking the message loop; `done` triggers a refresh.
 fn perform(action: &Action, done: mpsc::Sender<()>) -> bool {
     match action {
-        Action::OpenGui => spawn("freergb-desktop.exe", &[]),
-        Action::OpenClassic => spawn("freergb-gui.exe", &[]),
+        Action::OpenGui => spawn("freergb-gui.exe", &[]),
         Action::StartService => spawn("freergb-launcher.exe", &["--daemon-only"]),
         Action::Quit => {
             // Stops the service; lighting returns to hardware mode and fans to
@@ -334,7 +324,7 @@ pub fn run() {
                 ..
             } = event
             {
-                spawn("freergb-desktop.exe", &[]);
+                spawn("freergb-gui.exe", &[]);
             }
         }
         while let Ok(event) = MenuEvent::receiver().try_recv() {

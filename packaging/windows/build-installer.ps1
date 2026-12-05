@@ -14,7 +14,6 @@ $outputPath = [System.IO.Path]::GetFullPath($OutputDir)
 New-Item -ItemType Directory -Path $outputPath -Force | Out-Null
 if (Get-ChildItem -LiteralPath $outputPath -Force) { throw 'Installer output directory must be empty; use a new OutputDir to avoid uploading stale artifacts.' }
 $binPath = (Resolve-Path -LiteralPath $BinDir).Path
-& "$PSScriptRoot/../../scripts/build-desktop.ps1" -OutputDirectory $binPath
 & "$PSScriptRoot/../../scripts/build-mainboard-helper.ps1" -OutputDirectory $binPath -Mode Production
 & "$PSScriptRoot/../../scripts/build-keyboard-helper.ps1" -OutputDirectory $binPath
 Import-Module "$PSScriptRoot/mainboard-prerequisites.psm1" -Force
@@ -32,7 +31,7 @@ $installer = Join-Path $outputPath "freeRGB-$version-windows-x86_64-setup.exe"
 $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $installer).Hash.ToLowerInvariant()
 [System.IO.File]::WriteAllText("$installer.sha256", "$hash  $([System.IO.Path]::GetFileName($installer))`n")
 $payload = [ordered]@{}
-foreach ($file in @('freergb.exe','freergbd.exe','freergb-launcher.exe','freergb-gui.exe','freergb-desktop.exe','freergb-tray.exe','freergb-mainboard.exe','freergb-mainboard-service.exe','freergb-keyboard-input.exe')) {
+foreach ($file in @('freergb.exe','freergbd.exe','freergb-launcher.exe','freergb-gui.exe','freergb-tray.exe','freergb-mainboard.exe','freergb-mainboard-service.exe','freergb-keyboard-input.exe')) {
     $payload[$file] = (Get-FileHash -LiteralPath (Join-Path $binPath $file) -Algorithm SHA256).Hash.ToLowerInvariant()
 }
 $commit = (& git -C $workspace rev-parse HEAD).Trim()
