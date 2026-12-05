@@ -2871,6 +2871,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "freergb-session"
+version = "0.1.0-beta.5"
+dependencies = [
+ "freergb-client",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "freergb-storage-temp"
 version = "0.1.0-beta.5"
 

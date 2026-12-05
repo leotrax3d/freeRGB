@@ -11,6 +11,7 @@ members = [
     "crates/freergb-cli",
     "crates/freergb-daemon",
     "crates/freergb-client",
+    "crates/freergb-session",
     "crates/freergb-gui",
     "crates/freergb-gui-win32",
     "crates/freergb-audio",
@@ -139,6 +140,7 @@ freergb-protocols = { path = "crates/freergb-protocols" }
 freergb-effects = { path = "crates/freergb-effects" }
 freergb-hid = { path = "crates/freergb-hid" }
 freergb-client = { path = "crates/freergb-client" }
+freergb-session = { path = "crates/freergb-session" }
 freergb-audio = { path = "crates/freergb-audio" }
 freergb-screen = { path = "crates/freergb-screen" }
 freergb-plugins = { path = "crates/freergb-plugins" }

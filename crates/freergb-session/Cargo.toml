@@ -1,0 +1,15 @@
+[package]
+name = "freergb-session"
+description = "GUI-neutral daemon session layer: serialized command queue and state poller shared by every freeRGB frontend"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+freergb-client.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
