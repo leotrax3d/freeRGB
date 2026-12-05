@@ -1,5 +1,7 @@
 # Installation and first-run wizard
 
+> Seit Dezember 2026 wird das Setup nicht mehr mit Inno Setup gebaut, sondern ist selbst geschrieben (`crates/freergb-installer`, Binary `freergb-setup`). Verhalten, Registry-Schlüssel, `unins000.exe` und die Schalter `/VERYSILENT /DIR= /TASKS= /LOG= /WITHMAINBOARD` bleiben kompatibel.
+
 Goal: Installation -> automatic GUI start -> first-run wizard -> safety
 confirmation -> device detection -> extension downloads -> fan tests -> GUI.
 

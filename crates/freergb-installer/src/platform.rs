@@ -1,5 +1,10 @@
 //! Install / uninstall steps for Windows and Linux. Everything runs on a
 //! worker thread and reports progress through `report`.
+//!
+//! Windows behaviour matches the former Inno Setup installer (same uninstall
+//! registry key, `unins000.exe`, Start-menu group, `--daemon-only` autostart,
+//! motherboard prerequisites through the existing PowerShell scripts), so an
+//! upgrade over an Inno installation keeps working.
 
 use crate::payload;
 use std::fs;
@@ -12,18 +17,39 @@ pub const APP_NAME: &str = "freeRGB";
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const MANIFEST: &str = "install-manifest.txt";
 #[cfg(windows)]
-pub const UNINSTALLER: &str = "uninstall.exe";
+pub const UNINSTALLER: &str = "unins000.exe";
 #[cfg(not(windows))]
 pub const UNINSTALLER: &str = "freergb-uninstall";
+/// Payload folder with bundled prerequisites; extracted to a temp cache only.
+const PREREQ_DIR: &str = "prerequisites/";
+
+#[cfg(windows)]
+const UNINSTALL_KEY: &str =
+    "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{A635E27A-ADBF-4DC2-8BF4-4237EC0C96ED}_is1";
+#[cfg(windows)]
+const LEGACY_USER_KEY: &str =
+    "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{A635E27A-ADBF-4DC2-8BF4-4237EC0C96ED}_is1";
+#[cfg(windows)]
+const RUN_KEY: &str = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run";
+#[cfg(windows)]
+const SERVICE_KEY: &str = "HKLM\\SYSTEM\\CurrentControlSet\\Services\\freeRGBMainboard";
 
 #[derive(Clone)]
 pub struct Options {
     pub dir: PathBuf,
     pub start_menu: bool,
     pub desktop: bool,
+    /// Linux only; Windows always registers the daemon autostart.
     pub autostart: bool,
     pub launch: bool,
+    /// Windows: install motherboard fan/sensor prerequisites.
+    pub mainboard: bool,
+    #[cfg_attr(not(windows), allow(dead_code))]
+    pub silent: bool,
 }
+
+/// Messages shown on the final page (restart needed, partial mainboard setup …).
+pub type Notices = Vec<String>;
 
 pub fn default_dir() -> PathBuf {
     #[cfg(windows)]
@@ -84,7 +110,7 @@ pub fn relaunch_elevated() -> bool {
     if !args.is_empty() {
         script.push_str(&format!(" -ArgumentList {}", args.join(",")));
     }
-    hidden(Command::new("powershell").args(["-NoProfile", "-Command", &script]))
+    hidden(Command::new(powershell()).args(["-NoProfile", "-Command", &script]))
         .status()
         .map(|s| s.success())
         .unwrap_or(false)
@@ -99,14 +125,71 @@ fn hidden(cmd: &mut Command) -> &mut Command {
     cmd
 }
 
-fn run_quiet(cmd: &mut Command) {
-    let _ = hidden(cmd)
+fn quiet(cmd: &mut Command) -> Option<i32> {
+    hidden(cmd)
         .stdout(std::process::Stdio::null())
         .stderr(std::process::Stdio::null())
-        .status();
+        .status()
+        .ok()
+        .and_then(|s| s.code())
 }
 
-pub fn install(opts: &Options, report: &dyn Fn(f32, String)) -> io::Result<()> {
+#[cfg(windows)]
+fn powershell() -> PathBuf {
+    let root = std::env::var_os("SystemRoot").unwrap_or_else(|| "C:\\Windows".into());
+    PathBuf::from(root).join("System32\\WindowsPowerShell\\v1.0\\powershell.exe")
+}
+
+#[cfg(windows)]
+fn system_dir() -> String {
+    let root = std::env::var_os("SystemRoot").unwrap_or_else(|| "C:\\Windows".into());
+    format!("{}\\System32", PathBuf::from(root).display())
+}
+
+/// Runs a bundled PowerShell script hidden; returns its exit code.
+#[cfg(windows)]
+fn run_script(script: &Path, args: &[&std::ffi::OsStr]) -> Option<i32> {
+    let mut cmd = Command::new(powershell());
+    cmd.args(["-NoProfile", "-ExecutionPolicy", "Bypass", "-File"])
+        .arg(script)
+        .args(args);
+    quiet(&mut cmd)
+}
+
+#[cfg(windows)]
+fn reg_exists(key: &str, value: Option<&str>) -> bool {
+    let mut cmd = Command::new("reg");
+    cmd.args(["query", key]);
+    if let Some(v) = value {
+        cmd.args(["/v", v]);
+    }
+    quiet(&mut cmd) == Some(0)
+}
+
+fn temp_dir() -> io::Result<PathBuf> {
+    let dir = std::env::temp_dir().join(format!("freergb-setup-{}", std::process::id()));
+    fs::create_dir_all(&dir)?;
+    Ok(dir)
+}
+
+/// Extracts one payload file (by payload path) into `dir`.
+#[cfg_attr(not(windows), allow(dead_code))]
+fn extract_named(
+    exe: &Path,
+    entries: &[payload::Entry],
+    name: &str,
+    dir: &Path,
+) -> io::Result<PathBuf> {
+    let entry = entries
+        .iter()
+        .find(|e| e.path == name)
+        .ok_or_else(|| io::Error::new(io::ErrorKind::NotFound, format!("{name} fehlt im Setup")))?;
+    let dest = dir.join(name.rsplit('/').next().unwrap_or(name));
+    payload::extract(exe, entry, &dest)?;
+    Ok(dest)
+}
+
+pub fn install(opts: &Options, report: &dyn Fn(f32, String)) -> io::Result<Notices> {
     let exe = std::env::current_exe()?;
     let entries = payload::read_index(&exe)?.ok_or_else(|| {
         io::Error::new(
@@ -114,46 +197,73 @@ pub fn install(opts: &Options, report: &dyn Fn(f32, String)) -> io::Result<()> {
             "Dieses Setup enthält keine Programmdateien (Payload fehlt).",
         )
     })?;
-    fs::create_dir_all(&opts.dir)?;
+    let tmp = temp_dir()?;
+    let result = install_inner(opts, report, &exe, &entries, &tmp);
+    let _ = fs::remove_dir_all(&tmp);
+    result
+}
 
-    report(0.02, "Laufende freeRGB-Prozesse werden beendet …".into());
-    stop_running(&opts.dir);
+fn install_inner(
+    opts: &Options,
+    report: &dyn Fn(f32, String),
+    exe: &Path,
+    entries: &[payload::Entry],
+    tmp: &Path,
+) -> io::Result<Notices> {
+    report(
+        0.02,
+        "Vorbereitung: laufende freeRGB-Komponenten werden beendet …".into(),
+    );
+    prepare(opts, exe, entries, tmp)?;
+    fs::create_dir_all(&opts.dir)?;
 
     let total: u64 = entries.iter().map(|e| e.len).sum::<u64>().max(1);
     let mut done = 0u64;
     let mut manifest = String::new();
-    for entry in &entries {
+    for entry in entries {
         report(
-            0.05 + 0.80 * done as f32 / total as f32,
+            0.05 + 0.65 * done as f32 / total as f32,
             format!("Kopiere {}", entry.path),
         );
-        let dest = opts
-            .dir
-            .join(entry.path.replace('/', std::path::MAIN_SEPARATOR_STR));
-        payload::extract(&exe, entry, &dest)?;
-        manifest.push_str(&entry.path);
-        manifest.push('\n');
+        let base = if entry.path.starts_with(PREREQ_DIR) {
+            tmp
+        } else {
+            opts.dir.as_path()
+        };
+        let dest = base.join(entry.path.replace('/', std::path::MAIN_SEPARATOR_STR));
+        payload::extract(exe, entry, &dest)?;
+        if !entry.path.starts_with(PREREQ_DIR) {
+            manifest.push_str(&entry.path);
+            manifest.push('\n');
+        }
         done += entry.len;
     }
 
-    report(0.86, "Deinstallationsprogramm wird angelegt …".into());
+    report(0.72, "Deinstallationsprogramm wird angelegt …".into());
     let uninstaller = opts.dir.join(UNINSTALLER);
     if exe != uninstaller {
-        write_stub(&exe, &uninstaller)?;
+        write_stub(exe, &uninstaller)?;
     }
+    // Leftover of an Inno Setup installation replaced by this uninstaller.
+    let _ = fs::remove_file(opts.dir.join("unins000.dat"));
     manifest.push_str(UNINSTALLER);
     manifest.push('\n');
 
-    report(0.90, "Verknüpfungen und Systemintegration …".into());
-    let extra = integrate(opts)?;
-    for path in extra {
+    report(0.75, "Verknüpfungen und Systemintegration …".into());
+    for path in integrate(opts)? {
         manifest.push('@');
         manifest.push_str(&path.to_string_lossy());
         manifest.push('\n');
     }
     fs::write(opts.dir.join(MANIFEST), manifest)?;
+
+    let notices = if opts.mainboard {
+        mainboard(opts, tmp, report)
+    } else {
+        Vec::new()
+    };
     report(1.0, "Fertig.".into());
-    Ok(())
+    Ok(notices)
 }
 
 /// Copies only the executable part (without payload) of `exe` to `dest`.
@@ -166,41 +276,162 @@ fn write_stub(exe: &Path, dest: &Path) -> io::Result<()> {
     file.read_exact(&mut trailer)?;
     let stub_len = u64::from_le_bytes(trailer[..8].try_into().unwrap_or([0; 8]));
     file.seek(SeekFrom::Start(0))?;
-    let mut out = fs::File::create(dest)?;
+    let tmp = dest.with_extension("frgb-new");
+    let mut out = fs::File::create(&tmp)?;
     io::copy(&mut file.take(stub_len), &mut out)?;
     drop(out);
+    if dest.exists() {
+        // A running uninstaller cannot be deleted, but it can be renamed.
+        let old = dest.with_extension("frgb-old");
+        let _ = fs::remove_file(&old);
+        let _ = fs::rename(dest, &old);
+    }
+    fs::rename(&tmp, dest)?;
     payload::set_executable(dest)
 }
 
-fn stop_running(dir: &Path) {
-    #[cfg(windows)]
-    {
-        let cli = dir.join("freergb.exe");
-        if cli.exists() {
-            run_quiet(
-                Command::new(&cli)
-                    .arg("stop-installed-daemon")
-                    .arg("--directory")
-                    .arg(dir),
-            );
-        }
-        for name in [
-            "freergb-tray.exe",
-            "freergb-desktop.exe",
-            "freergb-gui.exe",
-            "freergb-launcher.exe",
-        ] {
-            run_quiet(Command::new("taskkill").args(["/F", "/IM", name]));
+/// Checks and stops before any program file is replaced (Inno `PrepareToInstall`).
+#[cfg(windows)]
+fn prepare(opts: &Options, exe: &Path, entries: &[payload::Entry], tmp: &Path) -> io::Result<()> {
+    use std::ffi::OsStr;
+    let fail = |m: &str| Err(io::Error::other(m.to_string()));
+    // HKCU uninstall commands are user-controlled: never run them elevated.
+    if reg_exists(LEGACY_USER_KEY, Some("UninstallString")) {
+        return fail(
+            "Bitte die frühere Installation für diesen Benutzer zuerst über Windows-Einstellungen > Apps \
+             deinstallieren und Setup erneut starten. Benutzerprofile bleiben erhalten.",
+        );
+    }
+    let service = extract_named(exe, entries, "freergb-mainboard-service.exe", tmp)?;
+    let script = extract_named(exe, entries, "prepare-mainboard.ps1", tmp)?;
+    let mut args: Vec<&OsStr> = vec![OsStr::new("-MaintenanceBinary"), service.as_os_str()];
+    if opts.silent {
+        args.push(OsStr::new("-Silent"));
+    }
+    match run_script(&script, &args) {
+        None => return fail("Mainboard-Wartung konnte nicht gestartet werden. Programmdateien bleiben erhalten."),
+        Some(0) => {}
+        Some(_) => return fail("Mainboard-Rückgabe nicht bestätigt oder UAC abgebrochen. Programmdateien bleiben erhalten."),
+    }
+    let stop = extract_named(exe, entries, "stop-installed-tray.ps1", tmp)?;
+    if run_script(&stop, &[OsStr::new("-InstallRoot"), opts.dir.as_os_str()]) != Some(0) {
+        return fail(
+            "Bitte die installierte freeRGB-Tray-Anwendung schließen und Setup erneut starten.",
+        );
+    }
+    if opts.dir.join("freergbd.exe").exists() {
+        let cli = extract_named(exe, entries, "freergb.exe", tmp)?;
+        match quiet(
+            Command::new(cli)
+                .arg("stop-installed-daemon")
+                .arg("--directory")
+                .arg(&opts.dir),
+        ) {
+            None => {
+                return fail("freeRGB konnte nicht geprüft werden. Bitte GUI und Daemon schließen.")
+            }
+            Some(0) => {}
+            Some(_) => {
+                return fail(
+                    "Bitte freeRGB schließen und den Daemon beenden, dann erneut versuchen. \
+                     Ältere Daemons müssen manuell geschlossen werden.",
+                )
+            }
         }
     }
-    #[cfg(not(windows))]
-    {
-        let _ = dir;
-        run_quiet(Command::new("systemctl").args(["--user", "stop", "freergbd.service"]));
-        for name in ["freergb-gui", "freergb-tray", "freergbd"] {
-            run_quiet(Command::new("pkill").args(["-x", name]));
+    Ok(())
+}
+
+#[cfg(not(windows))]
+fn prepare(
+    _opts: &Options,
+    _exe: &Path,
+    _entries: &[payload::Entry],
+    _tmp: &Path,
+) -> io::Result<()> {
+    quiet(Command::new("systemctl").args(["--user", "stop", "freergbd.service"]));
+    for name in ["freergb-gui", "freergb-tray", "freergbd"] {
+        quiet(Command::new("pkill").args(["-x", name]));
+    }
+    Ok(())
+}
+
+/// Motherboard fan/sensor prerequisites (.NET 4.8, PawnIO, LHM runtime,
+/// protected service) via the existing `install-mainboard.ps1`. Failures do
+/// not fail the install: lighting works without them.
+#[cfg(windows)]
+fn mainboard(opts: &Options, tmp: &Path, report: &dyn Fn(f32, String)) -> Notices {
+    use std::io::BufRead;
+    report(
+        0.78,
+        "Mainboard-Lüfter- und Sensorunterstützung wird eingerichtet …".into(),
+    );
+    let Some(owner) = original_user_sid(tmp) else {
+        return vec!["Der angemeldete Benutzer konnte nicht ermittelt werden. Mainboard-Komponenten wurden nicht \
+                     installiert. Die Beleuchtung funktioniert trotzdem; Setup bitte vom gewünschten Konto erneut starten."
+            .into()];
+    };
+    let mut cmd = Command::new(powershell());
+    cmd.args(["-NoProfile", "-ExecutionPolicy", "Bypass", "-File"])
+        .arg(opts.dir.join("install-mainboard.ps1"))
+        .arg("-InstallRoot")
+        .arg(&opts.dir)
+        .arg("-ConsentToInstall")
+        .arg("-CacheDirectory")
+        .arg(tmp.join("prerequisites"))
+        .arg("-OwnerSid")
+        .arg(&owner)
+        .current_dir(&opts.dir)
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::null());
+    let Ok(mut child) = hidden(&mut cmd).spawn() else {
+        return vec!["Die Mainboard-Komponenten konnten nicht gestartet werden.".into()];
+    };
+    if let Some(out) = child.stdout.take() {
+        // Lines "PROGRESS:<percent>:<text>" drive the progress bar.
+        for line in io::BufReader::new(out).lines().map_while(Result::ok) {
+            if let Some((pct, text)) = line
+                .strip_prefix("PROGRESS:")
+                .and_then(|r| r.split_once(':'))
+            {
+                let pct: f32 = pct.trim().parse().unwrap_or(0.0);
+                report(0.78 + 0.2 * pct.clamp(0.0, 100.0) / 100.0, text.to_string());
+            }
         }
     }
+    match child.wait().ok().and_then(|s| s.code()) {
+        Some(0) => Vec::new(),
+        Some(3010) | Some(1641) => vec!["Windows muss neu gestartet werden, um die Treiberinstallation abzuschließen. \
+                                         Danach freeRGB Setup erneut ausführen, um den geschützten Lüfterdienst fertig einzurichten."
+            .into()],
+        _ => vec!["Die Mainboard-Komponenten wurden nicht vollständig eingerichtet (z. B. Treiber-Setup oder \
+                   Administratorabfrage abgebrochen, Download fehlgeschlagen). Die Beleuchtung funktioniert trotzdem; \
+                   Lüftersteuerung bleibt bis zum erneuten Setup aus. Details: mainboard-install-result.json im Installationsordner."
+            .into()],
+    }
+}
+
+#[cfg(not(windows))]
+fn mainboard(_opts: &Options, _tmp: &Path, _report: &dyn Fn(f32, String)) -> Notices {
+    Vec::new()
+}
+
+/// SID of the signed-in user of this session (owner of its explorer.exe).
+#[cfg(windows)]
+fn original_user_sid(tmp: &Path) -> Option<String> {
+    let target = tmp.join("original-user-sid.txt");
+    let script = format!(
+        "$s=(Get-Process -Id $PID).SessionId; \
+         $o=@(Get-CimInstance Win32_Process -Filter (\"Name='explorer.exe' AND SessionId=\"+$s) | \
+         ForEach-Object {{ (Invoke-CimMethod -InputObject $_ -MethodName GetOwnerSid).Sid }} | Sort-Object -Unique); \
+         if ($o.Count -ne 1) {{ exit 1 }}; [IO.File]::WriteAllText('{}',$o[0])",
+        target.display().to_string().replace('\'', "''")
+    );
+    if quiet(Command::new(powershell()).args(["-NoProfile", "-Command", &script])) != Some(0) {
+        return None;
+    }
+    let sid = fs::read_to_string(target).ok()?.trim().to_string();
+    (!sid.is_empty()).then_some(sid)
 }
 
 /// Shortcuts, registry, desktop files … Returns extra paths for the manifest.
@@ -210,62 +441,94 @@ fn integrate(opts: &Options) -> io::Result<Vec<PathBuf>> {
     let launcher = dir.join("freergb-launcher.exe");
     let mut extra = Vec::new();
     let common = |var: &str| std::env::var_os(var).map(PathBuf::from);
-    if opts.start_menu {
-        if let Some(pd) = common("ProgramData") {
-            let group = pd.join("Microsoft\\Windows\\Start Menu\\Programs\\freeRGB");
-            fs::create_dir_all(&group)?;
-            shortcut(&group.join("freeRGB.lnk"), &launcher, "", dir);
-            shortcut(
-                &group.join("freeRGB deinstallieren.lnk"),
-                &dir.join(UNINSTALLER),
-                "--uninstall",
-                dir,
-            );
-            extra.push(group);
+    // Deselected options must disappear on upgrade (Inno [InstallDelete]).
+    let group = common("ProgramData")
+        .map(|pd| pd.join("Microsoft\\Windows\\Start Menu\\Programs\\freeRGB"));
+    let desktop = common("PUBLIC").map(|p| p.join("Desktop\\freeRGB.lnk"));
+    if let Some(group) = &group {
+        for name in [
+            "freeRGB.lnk",
+            "freeRGB Demo.lnk",
+            "freeRGB Classic.lnk",
+            "Uninstall freeRGB.lnk",
+        ] {
+            let _ = fs::remove_file(group.join(name));
         }
+        let _ = fs::remove_dir(group);
     }
-    if opts.desktop {
-        if let Some(public) = common("PUBLIC") {
-            let link = public.join("Desktop\\freeRGB.lnk");
-            shortcut(&link, &launcher, "", dir);
-            extra.push(link);
-        }
+    if let Some(desktop) = &desktop {
+        let _ = fs::remove_file(desktop);
     }
-    let key = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\freeRGB";
-    let uninstall = format!("\"{}\" --uninstall", dir.join(UNINSTALLER).display());
+    if let (true, Some(group)) = (opts.start_menu, group) {
+        fs::create_dir_all(&group)?;
+        shortcut(&group.join("freeRGB.lnk"), &launcher, "", dir);
+        shortcut(&group.join("freeRGB Demo.lnk"), &launcher, "--demo", dir);
+        shortcut(
+            &group.join("freeRGB Classic.lnk"),
+            &launcher,
+            "--classic",
+            dir,
+        );
+        shortcut(
+            &group.join("Uninstall freeRGB.lnk"),
+            &dir.join(UNINSTALLER),
+            "",
+            dir,
+        );
+        extra.push(group);
+    }
+    if let (true, Some(desktop)) = (opts.desktop, desktop) {
+        shortcut(&desktop, &launcher, "", dir);
+        extra.push(desktop);
+    }
+    let uninstall = format!("\"{}\"", dir.join(UNINSTALLER).display());
+    let quiet_uninstall = format!("\"{}\" /VERYSILENT", dir.join(UNINSTALLER).display());
     let icon = launcher.display().to_string();
-    let location = dir.display().to_string();
+    let location = format!("{}\\", dir.display());
     for (name, value) in [
         ("DisplayName", APP_NAME),
         ("DisplayVersion", VERSION),
         ("Publisher", "freeRGB Team"),
         ("DisplayIcon", icon.as_str()),
         ("InstallLocation", location.as_str()),
+        ("Inno Setup: App Path", location.trim_end_matches('\\')),
         ("UninstallString", uninstall.as_str()),
+        ("QuietUninstallString", quiet_uninstall.as_str()),
     ] {
-        run_quiet(
-            Command::new("reg").args(["add", key, "/v", name, "/t", "REG_SZ", "/d", value, "/f"]),
-        );
-    }
-    run_quiet(Command::new("reg").args([
-        "add",
-        key,
-        "/v",
-        "NoModify",
-        "/t",
-        "REG_DWORD",
-        "/d",
-        "1",
-        "/f",
-    ]));
-    let run_key = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run";
-    if opts.autostart {
-        let tray = format!("\"{}\"", dir.join("freergb-tray.exe").display());
-        run_quiet(Command::new("reg").args([
-            "add", run_key, "/v", "freeRGB", "/t", "REG_SZ", "/d", &tray, "/f",
+        quiet(Command::new("reg").args([
+            "add",
+            UNINSTALL_KEY,
+            "/v",
+            name,
+            "/t",
+            "REG_SZ",
+            "/d",
+            value,
+            "/f",
         ]));
-    } else {
-        run_quiet(Command::new("reg").args(["delete", run_key, "/v", "freeRGB", "/f"]));
+    }
+    for name in ["NoModify", "NoRepair"] {
+        quiet(Command::new("reg").args([
+            "add",
+            UNINSTALL_KEY,
+            "/v",
+            name,
+            "/t",
+            "REG_DWORD",
+            "/d",
+            "1",
+            "/f",
+        ]));
+    }
+    // The daemon autostart always stays registered (lighting after login).
+    let run = format!("\"{}\" --daemon-only", launcher.display());
+    if quiet(Command::new("reg").args([
+        "add", RUN_KEY, "/v", "freeRGB", "/t", "REG_SZ", "/d", &run, "/f",
+    ])) != Some(0)
+    {
+        return Err(io::Error::other(
+            "Autostart-Eintrag konnte nicht angelegt werden.",
+        ));
     }
     Ok(extra)
 }
@@ -280,7 +543,7 @@ fn shortcut(link: &Path, target: &Path, args: &str, workdir: &Path) {
         args.replace('\'', "''"),
         q(workdir)
     );
-    run_quiet(Command::new("powershell").args(["-NoProfile", "-Command", &script]));
+    quiet(Command::new(powershell()).args(["-NoProfile", "-Command", &script]));
 }
 
 #[cfg(not(windows))]
@@ -322,32 +585,35 @@ fn integrate(opts: &Options) -> io::Result<Vec<PathBuf>> {
         fs::copy(&icon_src, &icon)?;
         extra.push(icon);
     }
-    if opts.start_menu {
-        if let Ok(text) = fs::read_to_string(share.join("freergb.desktop")) {
+    let desktop_dir = desktop_dir();
+    let _ = fs::remove_file(apps_dir.join("freergb.desktop"));
+    if let Some(d) = &desktop_dir {
+        let _ = fs::remove_file(d.join("freergb.desktop"));
+    }
+    if let Ok(text) = fs::read_to_string(share.join("freergb.desktop")) {
+        let gui = dir.join("bin/freergb-gui");
+        let text: String = text
+            .lines()
+            .map(|l| {
+                if l.starts_with("Exec=") {
+                    format!("Exec={}", gui.display())
+                } else {
+                    l.to_string()
+                }
+            })
+            .collect::<Vec<_>>()
+            .join("\n");
+        if opts.start_menu {
             fs::create_dir_all(&apps_dir)?;
-            let gui = dir.join("bin/freergb-gui");
-            let text: String = text
-                .lines()
-                .map(|l| {
-                    if l.starts_with("Exec=") {
-                        format!("Exec={}", gui.display())
-                    } else {
-                        l.to_string()
-                    }
-                })
-                .collect::<Vec<_>>()
-                .join("\n");
             let desktop = apps_dir.join("freergb.desktop");
             fs::write(&desktop, &text)?;
             extra.push(desktop);
-            if opts.desktop {
-                if let Some(desk) = desktop_dir() {
-                    let file = desk.join("freergb.desktop");
-                    if fs::write(&file, &text).is_ok() {
-                        let _ = payload::set_executable(&file);
-                        extra.push(file);
-                    }
-                }
+        }
+        if let (true, Some(desk)) = (opts.desktop, desktop_dir) {
+            let file = desk.join("freergb.desktop");
+            if fs::write(&file, &text).is_ok() {
+                let _ = payload::set_executable(&file);
+                extra.push(file);
             }
         }
     }
@@ -369,14 +635,9 @@ fn integrate(opts: &Options) -> io::Result<Vec<PathBuf>> {
         fs::write(&path, unit)?;
         extra.push(path);
         if !root {
-            run_quiet(Command::new("systemctl").args(["--user", "daemon-reload"]));
+            quiet(Command::new("systemctl").args(["--user", "daemon-reload"]));
             let verb = if opts.autostart { "enable" } else { "disable" };
-            run_quiet(Command::new("systemctl").args([
-                "--user",
-                verb,
-                "--now",
-                "freergbd.service",
-            ]));
+            quiet(Command::new("systemctl").args(["--user", verb, "--now", "freergbd.service"]));
         }
     }
     let rules = share.join("60-freergb.rules");
@@ -384,8 +645,8 @@ fn integrate(opts: &Options) -> io::Result<Vec<PathBuf>> {
         let dest = PathBuf::from("/etc/udev/rules.d/60-freergb.rules");
         fs::copy(&rules, &dest)?;
         extra.push(dest);
-        run_quiet(Command::new("udevadm").args(["control", "--reload-rules"]));
-        run_quiet(Command::new("udevadm").arg("trigger"));
+        quiet(Command::new("udevadm").args(["control", "--reload-rules"]));
+        quiet(Command::new("udevadm").arg("trigger"));
     }
     Ok(extra)
 }
@@ -410,6 +671,14 @@ pub fn needs_udev_hint(opts: &Options) -> bool {
     }
 }
 
+/// True when this executable is an installed uninstaller (by file name).
+pub fn is_uninstaller_exe() -> bool {
+    std::env::current_exe()
+        .ok()
+        .and_then(|e| e.file_name().map(|n| n.to_string_lossy().to_lowercase()))
+        .is_some_and(|n| n == UNINSTALLER)
+}
+
 /// Directory of an installed copy when running as its uninstaller.
 pub fn installed_dir() -> Option<PathBuf> {
     let exe = std::env::current_exe().ok()?;
@@ -417,11 +686,9 @@ pub fn installed_dir() -> Option<PathBuf> {
     dir.join(MANIFEST).exists().then_some(dir)
 }
 
-pub fn uninstall(dir: &Path, report: &dyn Fn(f32, String)) -> io::Result<()> {
-    report(0.05, "Laufende freeRGB-Prozesse werden beendet …".into());
-    stop_running(dir);
-    #[cfg(not(windows))]
-    run_quiet(Command::new("systemctl").args(["--user", "disable", "freergbd.service"]));
+pub fn uninstall(dir: &Path, silent: bool, report: &dyn Fn(f32, String)) -> io::Result<Notices> {
+    report(0.05, "Laufende freeRGB-Komponenten werden beendet …".into());
+    stop_for_uninstall(dir, silent)?;
     let manifest = fs::read_to_string(dir.join(MANIFEST))?;
     let lines: Vec<&str> = manifest.lines().filter(|l| !l.is_empty()).collect();
     let count = lines.len().max(1) as f32;
@@ -439,23 +706,17 @@ pub fn uninstall(dir: &Path, report: &dyn Fn(f32, String)) -> io::Result<()> {
         }
     }
     let _ = fs::remove_file(dir.join(MANIFEST));
+    let _ = fs::remove_file(dir.join("mainboard-provider.json"));
     #[cfg(windows)]
     {
-        run_quiet(Command::new("reg").args([
-            "delete",
-            "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\freeRGB",
-            "/f",
-        ]));
-        run_quiet(Command::new("reg").args([
-            "delete",
-            "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
-            "/v",
-            "freeRGB",
-            "/f",
-        ]));
-        // A running exe cannot delete itself: let cmd remove the folder after we exit.
+        quiet(Command::new("reg").args(["delete", UNINSTALL_KEY, "/f"]));
+        quiet(Command::new("reg").args(["delete", RUN_KEY, "/v", "freeRGB", "/f"]));
+        let _ = fs::remove_file(dir.join("unins000.frgb-old"));
+        // A running exe cannot delete itself: let cmd remove it after we exit.
+        let me = dir.join(UNINSTALLER);
         let script = format!(
-            "ping -n 3 127.0.0.1 >nul & rmdir /s /q \"{}\"",
+            "ping -n 3 127.0.0.1 >nul & del /f /q \"{}\" & rmdir \"{}\"",
+            me.display(),
             dir.display()
         );
         let _ = hidden(Command::new("cmd").args(["/C", &script])).spawn();
@@ -466,6 +727,69 @@ pub fn uninstall(dir: &Path, report: &dyn Fn(f32, String)) -> io::Result<()> {
         remove_empty_dirs(dir);
     }
     report(1.0, "Fertig.".into());
+    Ok(Vec::new())
+}
+
+/// Inno `CurUninstallStepChanged`: remove the owned mainboard service and stop
+/// the installed tray/daemon before any file is removed; abort otherwise.
+#[cfg(windows)]
+fn stop_for_uninstall(dir: &Path, silent: bool) -> io::Result<()> {
+    use std::ffi::OsStr;
+    let broker = std::env::var_os("ProgramFiles")
+        .map(|p| PathBuf::from(p).join("freeRGB\\MainboardBroker"))
+        .is_some_and(|p| p.exists());
+    if reg_exists(SERVICE_KEY, None) || broker {
+        let mut args: Vec<&OsStr> = vec![
+            OsStr::new("-InstallRoot"),
+            dir.as_os_str(),
+            OsStr::new("-ConsentToRemove"),
+        ];
+        if silent {
+            args.push(OsStr::new("-Silent"));
+        }
+        match run_script(&dir.join("remove-mainboard.ps1"), &args) {
+            None => {
+                return Err(io::Error::other(
+                    "Der Mainboard-Dienst konnte nicht entfernt werden. Die Deinstallation wurde vor dem Entfernen \
+                     der Programmdateien angehalten.",
+                ))
+            }
+            Some(0) => {}
+            Some(_) => {
+                return Err(io::Error::other(
+                    "Der Mainboard-Dienst wurde nicht entfernt oder die Administratorabfrage wurde abgebrochen. \
+                     freeRGB bleibt für einen erneuten Versuch installiert. Details: Program Files\\freeRGB\\mainboard-maintenance-result.json",
+                ))
+            }
+        }
+    }
+    if run_script(
+        &dir.join("stop-installed-tray.ps1"),
+        &[OsStr::new("-InstallRoot"), dir.as_os_str()],
+    ) != Some(0)
+    {
+        return Err(io::Error::other(
+            "Die installierte freeRGB-Tray-Anwendung konnte nicht beendet werden. Programmdateien bleiben erhalten.",
+        ));
+    }
+    let cli = dir.join("freergb.exe");
+    if cli.exists() {
+        quiet(
+            Command::new(&cli)
+                .arg("stop-installed-daemon")
+                .arg("--directory")
+                .arg(dir),
+        );
+    }
+    Ok(())
+}
+
+#[cfg(not(windows))]
+fn stop_for_uninstall(_dir: &Path, _silent: bool) -> io::Result<()> {
+    quiet(Command::new("systemctl").args(["--user", "disable", "--now", "freergbd.service"]));
+    for name in ["freergb-gui", "freergb-tray", "freergbd"] {
+        quiet(Command::new("pkill").args(["-x", name]));
+    }
     Ok(())
 }
 
@@ -487,4 +811,138 @@ pub fn launch_app(dir: &Path) {
     #[cfg(not(windows))]
     let target = dir.join("bin/freergb-gui");
     let _ = Command::new(target).current_dir(dir).spawn();
+}
+
+/// Another RGB product found in Windows' app list.
+#[derive(Clone)]
+#[cfg_attr(not(windows), allow(dead_code))]
+pub struct Competitor {
+    pub hive: String,
+    pub key: String,
+    pub name: String,
+    pub publisher: String,
+    pub command: String,
+    pub selected: bool,
+    pub attempted: bool,
+}
+
+/// Scans the uninstall entries of HKLM/HKCU (64 and 32 bit) for known products.
+#[cfg(windows)]
+pub fn scan_competitors() -> Vec<Competitor> {
+    let script = "foreach($h in 'HKLM','HKCU'){foreach($p in 'Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall',\
+        'Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall'){\
+        Get-ChildItem -LiteralPath \"${h}:\\$p\" -ErrorAction SilentlyContinue | ForEach-Object {\
+        $v=Get-ItemProperty -LiteralPath $_.PSPath -ErrorAction SilentlyContinue;\
+        if($v.DisplayName -and $v.UninstallString){\
+        [Console]::Out.WriteLine(($h,(\"$p\\\"+$_.PSChildName),$v.DisplayName,$v.Publisher,$v.UninstallString) -join \"`t\")}}}}";
+    let Ok(out) =
+        hidden(Command::new(powershell()).args(["-NoProfile", "-Command", script])).output()
+    else {
+        return Vec::new();
+    };
+    let mut found: Vec<Competitor> = Vec::new();
+    for line in String::from_utf8_lossy(&out.stdout).lines() {
+        let parts: Vec<&str> = line.split('\t').collect();
+        let [hive, key, name, publisher, command] = parts[..] else {
+            continue;
+        };
+        if crate::policy::product_family(name, publisher).is_none() {
+            continue;
+        }
+        if found
+            .iter()
+            .any(|c| c.name.eq_ignore_ascii_case(name) && c.command.eq_ignore_ascii_case(command))
+        {
+            continue;
+        }
+        found.push(Competitor {
+            hive: hive.into(),
+            key: key.into(),
+            name: name.into(),
+            publisher: publisher.into(),
+            command: command.into(),
+            selected: false,
+            attempted: false,
+        });
+        if found.len() >= 64 {
+            break;
+        }
+    }
+    found
+}
+
+#[cfg(not(windows))]
+pub fn scan_competitors() -> Vec<Competitor> {
+    Vec::new()
+}
+
+/// Starts one vendor uninstaller (re-validated) and waits; returns a message.
+#[cfg(windows)]
+pub fn uninstall_competitor(c: &Competitor) -> Result<String, String> {
+    use std::os::windows::process::CommandExt;
+    if !crate::policy::machine_uninstaller(&c.hive) {
+        return Err(format!(
+            "Programmeinträge dieses Benutzers werden aus Sicherheitsgründen nicht erhöht ausgeführt. \
+             Bitte {} über Windows-Einstellungen > Apps entfernen.",
+            c.name
+        ));
+    }
+    // Re-read the exact registered entry; never execute a stale changed command.
+    let full = format!("{}\\{}", c.hive, c.key);
+    let read = |value: &str| -> Option<String> {
+        let out = Command::new("reg")
+            .args(["query", &full, "/v", value])
+            .output()
+            .ok()?;
+        let text = String::from_utf8_lossy(&out.stdout).to_string();
+        let line = text.lines().find(|l| l.trim_start().starts_with(value))?;
+        let rest = &line[line.find("REG_")?..];
+        let data = rest.split_once("    ").map(|(_, d)| d)?;
+        Some(data.trim().to_string())
+    };
+    if read("DisplayName").as_deref() != Some(c.name.as_str())
+        || read("UninstallString").as_deref() != Some(c.command.as_str())
+    {
+        return Err(format!(
+            "Der Eintrag wurde geändert oder entfernt: {}. Bitte Windows-Einstellungen > Apps verwenden.",
+            c.name
+        ));
+    }
+    let Some((file, params)) = crate::policy::split_uninstaller(&c.command, &system_dir()) else {
+        return Err(format!(
+            "Dieser Deinstallationsbefehl kann nicht eindeutig gestartet werden: {}. Bitte Windows-Einstellungen > Apps verwenden.",
+            c.name
+        ));
+    };
+    if !Path::new(&file).exists() {
+        return Err(format!(
+            "Deinstaller nicht gefunden: {}. Bitte Windows-Einstellungen > Apps verwenden.",
+            c.name
+        ));
+    }
+    let mut cmd = Command::new(&file);
+    cmd.raw_arg(&params);
+    if let Some(parent) = Path::new(&file).parent() {
+        cmd.current_dir(parent);
+    }
+    match cmd.status() {
+        Ok(s) => match s.code() {
+            Some(0) => Ok(format!("{}: Deinstaller beendet.", c.name)),
+            Some(3010) | Some(1641) => Ok(format!(
+                "{}: Der Hersteller meldet einen nötigen Neustart. Bitte vor der Hardware-Nutzung neu starten.",
+                c.name
+            )),
+            code => Ok(format!(
+                "{}: Rückgabecode {}. Möglicherweise wurde abgebrochen. Bitte den Herstellerdialog bzw. Windows-Apps prüfen.",
+                c.name,
+                code.unwrap_or(-1)
+            )),
+        },
+        Err(e) => Err(format!("Deinstaller konnte nicht gestartet werden: {} ({e})", c.name)),
+    }
+}
+
+#[cfg(not(windows))]
+pub fn uninstall_competitor(_c: &Competitor) -> Result<String, String> {
+    Err("Nur unter Windows verfügbar.".into())
 }
