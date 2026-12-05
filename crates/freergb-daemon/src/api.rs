@@ -352,12 +352,17 @@ pub fn handle_line(engine: &SharedEngine, line: &str) -> Reply {
         "marketplace.enable" | "marketplace.disable" | "marketplace.uninstall" => {
             let engine = lock(engine);
             let id = params["id"].as_str().unwrap_or_default();
+            // The running effect keeps its files; refuse to pull it out from under it.
+            let active = serde_json::to_value(engine.effect()).unwrap_or_default();
+            let in_use = method == "marketplace.uninstall" && active["type"] == "marketplace" && active["id"] == id;
+            if in_use { Err((-32000, "Effect is in use; choose another effect before uninstalling".into())) } else {
             engine.marketplace.as_ref().ok_or((-32003,"Marketplace is unavailable".into()))
                 .and_then(|manager| {
                     let result = if method == "marketplace.uninstall" { manager.uninstall(id) }
                         else { manager.set_enabled(id, method == "marketplace.enable") };
                     result.map(|()|json!(true)).map_err(|e|(-32000,e))
                 })
+            }
         }
         "daemon.version" => Ok(json!({
             "api_version": API_VERSION,
