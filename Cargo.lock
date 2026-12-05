@@ -1727,7 +1727,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-audio"
-version = "0.1.0-beta.6"
+version = "0.1.0-beta.7"
 dependencies = [
  "cpal",
  "freergb-core",
@@ -1739,7 +1739,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-cli"
-version = "0.1.0-beta.6"
+version = "0.1.0-beta.7"
 dependencies = [
  "anyhow",
  "clap",
@@ -1759,7 +1759,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-client"
-version = "0.1.0-beta.6"
+version = "0.1.0-beta.7"
 dependencies = [
  "serde",
  "serde_json",
@@ -1769,7 +1769,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-control"
-version = "0.1.0-beta.6"
+version = "0.1.0-beta.7"
 dependencies = [
  "freergb-core",
  "freergb-effects",
@@ -1796,7 +1796,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-core"
-version = "0.1.0-beta.6"
+version = "0.1.0-beta.7"
 dependencies = [
  "serde",
  "serde_json",
@@ -1805,7 +1805,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-daemon"
-version = "0.1.0-beta.6"
+version = "0.1.0-beta.7"
 dependencies = [
  "anyhow",
  "clap",
@@ -1838,7 +1838,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-device-api"
-version = "0.1.0-beta.6"
+version = "0.1.0-beta.7"
 dependencies = [
  "freergb-core",
  "serde",
@@ -1849,7 +1849,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-effect-host"
-version = "0.1.0-beta.6"
+version = "0.1.0-beta.7"
 dependencies = [
  "base64 0.22.1",
  "ed25519-dalek",
@@ -1868,7 +1868,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-effects"
-version = "0.1.0-beta.6"
+version = "0.1.0-beta.7"
 dependencies = [
  "freergb-core",
  "serde",
@@ -1877,21 +1877,21 @@ dependencies = [
 
 [[package]]
 name = "freergb-gpu-adlx"
-version = "0.1.0-beta.6"
+version = "0.1.0-beta.7"
 dependencies = [
  "libloading 0.8.9",
 ]
 
 [[package]]
 name = "freergb-gpu-nvml"
-version = "0.1.0-beta.6"
+version = "0.1.0-beta.7"
 dependencies = [
  "libloading 0.8.9",
 ]
 
 [[package]]
 name = "freergb-gui"
-version = "0.1.0-beta.6"
+version = "0.1.0-beta.7"
 dependencies = [
  "active-win-pos-rs",
  "eframe",
@@ -1909,7 +1909,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-gui-win32"
-version = "0.1.0-beta.6"
+version = "0.1.0-beta.7"
 dependencies = [
  "freergb-client",
  "freergb-control",
@@ -1924,7 +1924,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-hid"
-version = "0.1.0-beta.6"
+version = "0.1.0-beta.7"
 dependencies = [
  "freergb-device-api",
  "hidapi",
@@ -1935,7 +1935,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-installer"
-version = "0.1.0-beta.6"
+version = "0.1.0-beta.7"
 dependencies = [
  "eframe",
  "freergb-update",
@@ -2007,7 +2007,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-api"
-version = "0.1.0-beta.6"
+version = "0.1.0-beta.7"
 dependencies = [
  "base64 0.22.1",
  "freergb-core",
@@ -2783,7 +2783,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-tool"
-version = "0.1.0-beta.6"
+version = "0.1.0-beta.7"
 dependencies = [
  "anyhow",
  "clap",
@@ -2827,7 +2827,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-modules"
-version = "0.1.0-beta.6"
+version = "0.1.0-beta.7"
 dependencies = [
  "ed25519-dalek",
  "freergb-control",
@@ -2847,7 +2847,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-plugins"
-version = "0.1.0-beta.6"
+version = "0.1.0-beta.7"
 dependencies = [
  "freergb-core",
  "freergb-device-api",
@@ -2858,7 +2858,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-protocols"
-version = "0.1.0-beta.6"
+version = "0.1.0-beta.7"
 dependencies = [
  "freergb-core",
  "freergb-device-api",
@@ -2871,7 +2871,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-screen"
-version = "0.1.0-beta.6"
+version = "0.1.0-beta.7"
 dependencies = [
  "freergb-core",
  "glib",
@@ -2882,7 +2882,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-session"
-version = "0.1.0-beta.6"
+version = "0.1.0-beta.7"
 dependencies = [
  "freergb-client",
  "serde",
@@ -2891,11 +2891,11 @@ dependencies = [
 
 [[package]]
 name = "freergb-storage-temp"
-version = "0.1.0-beta.6"
+version = "0.1.0-beta.7"
 
 [[package]]
 name = "freergb-tray"
-version = "0.1.0-beta.6"
+version = "0.1.0-beta.7"
 dependencies = [
  "freergb-client",
  "png 0.18.1",
@@ -2907,7 +2907,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-update"
-version = "0.1.0-beta.6"
+version = "0.1.0-beta.7"
 dependencies = [
  "dunce",
  "ed25519-dalek",

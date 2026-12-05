@@ -1,4 +1,4 @@
-# freeRGB 0.1.0-beta.6
+# freeRGB 0.1.0-beta.7
 
 Test release on top of [0.1.0-beta.5](RELEASE_NOTES_0.1.0-beta.5.md). This is a beta:
 most hardware support has **not** been tested on real devices. The "Untested
