@@ -15,5 +15,5 @@ target/debug/freergb-gui 2>/tmp/err &
 sleep 6
 W=$(xdotool search --name freeRGB | head -1); xdotool windowmove $W 0 0 windowsize $W 1600 1000; sleep 2
 shot(){ xdotool mousemove 100 $2 click 1; sleep 2; import -window root -crop 1600x1000+0+0 /tmp/caps/$1.png; }
-shot marketplace 134; shot lighting 178; shot layout 222; shot profiles 266; shot devices 350; shot headers 394; shot cooling 438; shot monitoring 482; shot macros 566; shot settings 938
+shot marketplace 134; shot lighting 178; shot layout 222; shot profiles 266; shot devices 350; shot headers 394; shot cooling 438; shot monitoring 482; shot macros 590; shot settings 938
 kill %1 %2

@@ -1,5 +1,7 @@
 # Integration status
 
+> **Historisch / Historical (Stand 0.1.0-beta.8):** Der Tauri/React-Client wurde entfernt. Die einzige GUI ist die native Rust/egui-App (`crates/freergb-gui`, shadcn-Design). Verweise auf Tauri/Electron/`apps/desktop` unten beschreiben nur den damaligen Stand.
+
 The implementation from `codex/integrate-tauri-main` was integrated into local
 `main` on 22 October 2026 with user approval.
 Current architecture, completed work and remaining acceptance checks are tracked
