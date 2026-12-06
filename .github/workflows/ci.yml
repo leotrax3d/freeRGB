@@ -178,6 +178,31 @@ jobs:
         if: runner.os == 'Linux'
         run: python3 scripts/test-effect-marketplace.py target/release/freergbd
 
+      - name: GUI smoke test (xvfb, software GL)
+        if: runner.os == 'Linux'
+        shell: bash
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y xvfb libxkbcommon-x11-0 x11-apps imagemagick
+          mkdir -p target/gui-smoke
+          xvfb-run -a -s '-screen 0 1280x800x24' bash -c '
+            target/release/freergb-gui > target/gui-smoke/gui.log 2>&1 &
+            pid=$!
+            sleep 12
+            if ! kill -0 $pid 2>/dev/null; then wait $pid; echo "GUI exited early (code $?)"; cat target/gui-smoke/gui.log; exit 1; fi
+            xwd -root -silent | convert xwd:- target/gui-smoke/gui.png
+            kill $pid; wait $pid || true'
+          ls -l target/gui-smoke
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always() && runner.os == 'Linux'
+        with:
+          name: gui-smoke-screenshot
+          path: target/gui-smoke/*
+          if-no-files-found: warn
+
       - name: Linux package staging and Debian package
         if: runner.os == 'Linux'
         shell: bash
