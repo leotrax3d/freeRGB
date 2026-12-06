@@ -252,15 +252,15 @@ impl Panels {
         egui::ScrollArea::vertical().show(ui, |ui| {
             match self.page {
                 1 => {
-                    ui.heading("Cooling / fan curves");
+                    crate::page_title(ui, "Cooling / fan curves");
                     if snapshot.control["hwmon"]["started"] == true {
                         let curve = self.curve.clone();
-                        ui.collapsing("Motherboard fans (Linux hwmon)", |ui| self.hwmon.show(ui, snapshot, tx, &curve));
+                        crate::theme::collapsing(ui, "Motherboard fans (Linux hwmon)", |ui| self.hwmon.show(ui, snapshot, tx, &curve));
                     }
-                    ui.collapsing("Motherboard channel assignments", |ui| {
+                    crate::theme::collapsing(ui, "Motherboard channel assignments", |ui| {
                         self.channel_bindings.show(ui, snapshot, tx);
                     });
-                    ui.collapsing("Motherboard providers and channels", |ui| {
+                    crate::theme::collapsing(ui, "Motherboard providers and channels", |ui| {
                         if let Some(providers) = snapshot.control["cooling_providers"].as_array() {
                             for provider in providers {
                                 ui.label(format!("{}: {}", provider["name"].as_str().unwrap_or("Provider"), provider["status"].as_str().unwrap_or("unavailable")));
@@ -274,7 +274,7 @@ impl Panels {
                         }
                         ui.small("Header/control pairing and PWM/DC mode require verification. RGB/ARGB is a separate connection.");
                     });
-                    ui.colored_label(egui::Color32::YELLOW, "Curve editor and simulation; live fan control is a separate explicit action below.");
+                    ui.colored_label(crate::theme::WARN, "Curve editor and simulation; live fan control is a separate explicit action below.");
                     ui.label("Edit, save and preview a temperature curve. Missing or stale sensors select 100% duty.");
                     ui.horizontal(|ui| { ui.label("Name"); ui.text_edit_singleline(&mut self.curve_name); });
                     if let Some(curves) = snapshot.control.get("curves").and_then(Value::as_object) {
@@ -304,9 +304,9 @@ impl Panels {
                     ui.add(egui::Slider::new(&mut self.curve.critical_c, 40.0..=110.0).text("Emergency temperature °C"));
                     ui.add(egui::Slider::new(&mut self.curve.hysteresis_c, 0.0..=10.0).text("Cooling hysteresis °C"));
                     let validation = self.curve.validate();
-                    if let Err(error) = &validation { ui.colored_label(egui::Color32::LIGHT_RED, error); }
+                    if let Err(error) = &validation { ui.colored_label(crate::theme::BAD, error); }
                     ui.horizontal(|ui| {
-                        if ui.add_enabled(snapshot.connected && validation.is_ok(), egui::Button::new("Save curve")).clicked() { send("cooling.curves.save", json!({"name":self.curve_name,"curve":self.curve})); toasts.success(format!("Curve “{}” saved", self.curve_name)); }
+                        if ui.add_enabled(snapshot.connected && validation.is_ok(), crate::theme::primary("Save curve")).clicked() { send("cooling.curves.save", json!({"name":self.curve_name,"curve":self.curve})); toasts.success(format!("Curve “{}” saved", self.curve_name)); }
                         if ui.button("Delete saved curve").clicked() { send("cooling.curves.delete", json!({"name":self.curve_name})); toasts.success(format!("Curve “{}” deleted", self.curve_name)); }
                     });
                     draw_curve_graph(self, ui);
@@ -315,17 +315,17 @@ impl Panels {
                     ui.label(format!("Target fan output: {:.1}% (preview)", self.curve.duty(Some(self.temperature), 0)));
                     self.custom_sensors.ui(ui,tx,snapshot,&self.curve);
                     self.composite_curves.ui(ui,tx,snapshot,&self.curve);
-                    ui.collapsing("Live motherboard fan control",|ui|{self.mainboard_cooling.show(ui,snapshot,tx,&self.curve);});
+                    crate::theme::collapsing(ui, "Live motherboard fan control",|ui|{self.mainboard_cooling.show(ui,snapshot,tx,&self.curve);});
                 }
                 2 => {
-                    ui.heading("Macros");
+                    crate::page_title(ui, "Macros");
                     self.recording.ui(ui,tx);
                     self.macro_device_keys.ui(ui,tx,snapshot,&self.macro_name);
                     self.hotkeys.ui(ui,snapshot);
                     let running = &snapshot.control["macro_status"];
                     ui.label(format!("Running: {}", running["running"].as_str().unwrap_or("none")));
                     if !running["input_enabled"].as_bool().unwrap_or(false) { ui.label("RGB macros enabled. Text/keys require daemon --enable-input-macros (Windows)."); }
-                    if let Some(error) = running["error"].as_str() { ui.colored_label(egui::Color32::LIGHT_RED, error); }
+                    if let Some(error) = running["error"].as_str() { ui.colored_label(crate::theme::BAD, error); }
                     if let Some(macros) = snapshot.control["macros"].as_object() {
                         ui.horizontal_wrapped(|ui| { for (name, definition) in macros { if ui.button(name).clicked() { self.macro_name = name.clone(); self.macro_json = serde_json::to_string_pretty(definition).unwrap_or_default(); } } });
                     }
@@ -333,16 +333,16 @@ impl Panels {
                     ui.label("Add, edit and reorder steps. Text, keys and shortcuts target the foreground application.");
                     super::macro_editor::edit(ui, &mut self.macro_json);
                     let parsed = serde_json::from_str::<freergb_control::MacroDefinition>(&self.macro_json).map_err(|e| e.to_string()).and_then(|m| m.validate().map(|()| m));
-                    if let Err(error) = &parsed { ui.colored_label(egui::Color32::LIGHT_RED, error); }
+                    if let Err(error) = &parsed { ui.colored_label(crate::theme::BAD, error); }
                     ui.horizontal(|ui| {
-                        if ui.add_enabled(snapshot.connected && parsed.is_ok(), egui::Button::new("Save macro")).clicked() { send("macros.save", json!({"name":self.macro_name,"definition":parsed.as_ref().unwrap()})); toasts.success(format!("Macro “{}” saved", self.macro_name)); }
+                        if ui.add_enabled(snapshot.connected && parsed.is_ok(), crate::theme::primary("Save macro")).clicked() { send("macros.save", json!({"name":self.macro_name,"definition":parsed.as_ref().unwrap()})); toasts.success(format!("Macro “{}” saved", self.macro_name)); }
                         if ui.button("Run saved macro").clicked() { send("macros.run", json!({"name":self.macro_name})); toasts.success(format!("Macro “{}” started", self.macro_name)); }
                         if ui.button("Cancel").clicked() { send("macros.cancel", json!({})); }
                         if ui.button("Delete saved macro").clicked() { send("macros.delete", json!({"name":self.macro_name})); toasts.success(format!("Macro “{}” deleted", self.macro_name)); }
                     });
                 }
                 3 => {
-                    ui.heading("Updates & installation");
+                    crate::page_title(ui, "Updates & installation");
                     ui.label(format!("Installed build: {}", env!("CARGO_PKG_VERSION")));
                     let view = self.updates.lock().unwrap_or_else(|e| e.into_inner()).clone();
                     let mut automatic = view.automatic;
@@ -363,12 +363,12 @@ impl Panels {
                     }
                     if let Some(message) = &self.message { ui.label(message); }
                 }
-                5 => { ui.heading("Headers"); self.mainboard_rgb.show(ui, snapshot, tx); }
+                5 => { crate::page_title(ui, "Headers"); self.mainboard_rgb.show(ui, snapshot, tx); }
                 4 => {
-                    ui.heading("Monitoring");
+                    crate::page_title(ui, "Monitoring");
 
                     self.alerts.ui(ui);
-                    if ui.add_enabled(snapshot.connected,egui::Button::new("Save diagnostic report")).clicked() { send("gui.export_diagnostics",Value::Null); toasts.success("Diagnostic report exported"); }
+                    if ui.add_enabled(snapshot.connected,crate::theme::primary("Save diagnostic report")).clicked() { send("gui.export_diagnostics",Value::Null); toasts.success("Diagnostic report exported"); }
                     if ui.add_enabled(snapshot.connected,egui::Button::new("…with fan hardware details")).on_hover_text("Adds board model, BIOS, chip, support tier and channel-test result (no serials or readings).").clicked() { send("gui.export_diagnostics",serde_json::json!({"include_cooling_hardware":true})); toasts.success("Diagnostic report exported (with cooling hardware)"); }
                     if let Some(path)=&snapshot.exported_report { ui.label(format!("Report saved: {}",path.display())); }
                     ui.label("Cached device sensors; missing or stale samples are marked. No synthetic CPU/GPU readings.");
@@ -380,7 +380,7 @@ impl Panels {
                     }
                     for device in &snapshot.devices {
                         if let Some(sensors) = device["sensors"].as_array().filter(|s| !s.is_empty()) {
-                            ui.heading(device["info"]["name"].as_str().unwrap_or("Device"));
+                            crate::theme::section_title(ui, device["info"]["name"].as_str().unwrap_or("Device"));
                             for sensor in sensors {
                                 let age = sensor["age_ms"].as_u64().unwrap_or(u64::MAX);
                                 let value = sensor["value"].as_f64().map_or_else(|| "missing".into(), |v| format!("{v:.0}"));
@@ -393,7 +393,7 @@ impl Panels {
                         }
                     }
                     if let Some(diagnostics) = &snapshot.diagnostics {
-                        ui.collapsing("Diagnostics JSON", |ui| {
+                        crate::theme::collapsing(ui, "Diagnostics JSON", |ui| {
                             ui.monospace(serde_json::to_string_pretty(diagnostics).unwrap_or_default());
                         });
                     }

@@ -185,11 +185,11 @@ impl MainboardCooling {
             if ui.add_enabled(ready,egui::Button::new("Calibrate fan (UAC)")).clicked(){
                 let _=tx.send(Command {method:"cooling.sessions.start",params:json!({"mode":"calibration","control_id":self.control,"temperature_id":self.temperature,"rpm_id":self.rpm,"confirmed_fan":self.confirmed,"critical_c":curve.critical_c})});
             }
-            if ui.add_enabled(ready,egui::Button::new("Run channel test (UAC)")).on_hover_text("100 → 70 → 50% (never below 40%), then firmware control").clicked(){
+            if ui.add_enabled(ready,crate::theme::primary("Run channel test (UAC)")).on_hover_text("100 → 70 → 50% (never below 40%), then firmware control").clicked(){
                 let _=tx.send(Command {method:"cooling.sessions.start",params:json!({"mode":"channel_test","control_id":self.control,"temperature_id":self.temperature,"rpm_id":self.rpm,"confirmed_fan":self.confirmed,"critical_c":curve.critical_c})});
             }
             ui.add(egui::Slider::new(&mut self.manual_duty, 0..=100).text("Fixed %"));
-            if ui.add_enabled(ready,egui::Button::new("Run fixed duty (UAC)")).on_hover_text("Below 40% only on unlocked channels; critical temperature still forces 100%").clicked(){
+            if ui.add_enabled(ready,crate::theme::primary("Run fixed duty (UAC)")).on_hover_text("Below 40% only on unlocked channels; critical temperature still forces 100%").clicked(){
                 let _=tx.send(Command {method:"cooling.sessions.start",params:json!({"mode":"manual","control_id":self.control,"temperature_id":self.temperature,"rpm_id":self.rpm,"confirmed_fan":self.confirmed,"duty_percent":self.manual_duty})});
             }
             if ui.add_enabled(snapshot.connected && busy,egui::Button::new("Stop and return to firmware")).clicked(){
@@ -261,7 +261,7 @@ impl MainboardCooling {
             ui.horizontal(|ui| {
                 let duplicate = saved.iter().any(|c| c["control_id"] == self.control.as_str());
                 if ui
-                    .add_enabled(ready && !applying && !duplicate && saved.len() < 8, egui::Button::new("Run current curve in background (UAC)"))
+                    .add_enabled(ready && !applying && !duplicate && saved.len() < 8, crate::theme::primary("Run current curve in background (UAC)"))
                     .clicked()
                 {
                     let mut next = saved.clone();
@@ -313,7 +313,7 @@ impl MainboardCooling {
                 if ui
                     .add_enabled(
                         snapshot.connected && !self.profile.is_empty(),
-                        egui::Button::new("Delete"),
+                        crate::theme::destructive("Delete"),
                     )
                     .clicked()
                 {
@@ -330,7 +330,7 @@ impl MainboardCooling {
                 if ui
                     .add_enabled(
                         snapshot.connected && !name.is_empty(),
-                        egui::Button::new("Save current background as profile"),
+                        crate::theme::primary("Save current background as profile"),
                     )
                     .clicked()
                 {
@@ -343,10 +343,10 @@ impl MainboardCooling {
                 }
             });
             if let Some(error) = profiles["error"].as_str() {
-                ui.colored_label(egui::Color32::LIGHT_RED, error);
+                ui.colored_label(crate::theme::BAD, error);
             }
             if let Some(error) = background["apply"]["error"].as_str() {
-                ui.colored_label(egui::Color32::LIGHT_RED, error);
+                ui.colored_label(crate::theme::BAD, error);
             }
         }
         ui.label(format!(
@@ -359,10 +359,10 @@ impl MainboardCooling {
                 .unwrap_or_default()
         ));
         if let Some(error) = status["error"].as_str() {
-            ui.colored_label(egui::Color32::LIGHT_RED, error);
+            ui.colored_label(crate::theme::BAD, error);
         }
         if !status["report"].is_null() {
-            ui.collapsing("Last execution / calibration result", |ui| {
+            crate::theme::collapsing(ui, "Last execution / calibration result", |ui| {
                 ui.monospace(serde_json::to_string_pretty(&status["report"]).unwrap_or_default());
             });
         }

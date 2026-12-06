@@ -20,7 +20,7 @@ pub fn edit(ui: &mut egui::Ui, source: &mut String) {
     let count = definition.steps.len();
     for (index, step) in definition.steps.iter_mut().enumerate() {
         ui.push_id(index, |ui| {
-            ui.group(|ui| {
+            crate::theme::card().show(ui, |ui| {
                 ui.horizontal(|ui| {
                     ui.strong(format!("Step {}", index + 1));
                     if ui.add_enabled(index > 0, egui::Button::new("Up")).clicked() {

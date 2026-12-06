@@ -96,27 +96,38 @@ impl CompositeCurves {
         snapshot: &Snapshot,
         curve: &FanCurve,
     ) {
-        ui.collapsing("Composite curves", |ui| {
+        crate::theme::collapsing(ui, "Composite curves", |ui| {
             ui.label("Graph, linear, adaptive, constant, trigger, mix and follow nodes. A failed or critical input runs the output at 100 %. Values below are simulated by the daemon; no fan is changed by editing.");
             ui.horizontal(|ui| {
                 if ui.button("Reload saved curves").clicked() {
                     self.reload(snapshot);
                 }
                 if ui
-                    .add_enabled(snapshot.connected && self.error.is_none(), egui::Button::new("Save composite curves"))
+                    .add_enabled(
+                        snapshot.connected && self.error.is_none(),
+                        crate::theme::primary("Save composite curves"),
+                    )
                     .clicked()
                 {
                     if let Ok(set) = serde_json::from_str::<CurveSet>(&self.text) {
-                        let _ = tx.send(Command { method: "cooling.curve_set.save", params: json!({ "set": set }) });
+                        let _ = tx.send(Command {
+                            method: "cooling.curve_set.save",
+                            params: json!({ "set": set }),
+                        });
                     }
                 }
             });
             let Ok(mut set) = serde_json::from_str::<CurveSet>(&self.text) else {
-                ui.collapsing("Advanced JSON", |ui| {
-                    ui.add(egui::TextEdit::multiline(&mut self.text).code_editor().desired_rows(10).desired_width(f32::INFINITY));
+                crate::theme::collapsing(ui, "Advanced JSON", |ui| {
+                    ui.add(
+                        egui::TextEdit::multiline(&mut self.text)
+                            .code_editor()
+                            .desired_rows(10)
+                            .desired_width(f32::INFINITY),
+                    );
                 });
                 if let Some(error) = &self.error {
-                    ui.colored_label(egui::Color32::LIGHT_RED, error);
+                    ui.colored_label(crate::theme::BAD, error);
                 }
                 return;
             };
@@ -127,35 +138,88 @@ impl CompositeCurves {
                 ui.horizontal_wrapped(|ui| {
                     if let Some(sensor) = &sensor {
                         if ui.button("Add graph (current curve)").clicked() {
-                            set.nodes.insert(next_name(&set), CurveNode::Graph { sensor: sensor.clone(), curve: curve.clone() });
+                            set.nodes.insert(
+                                next_name(&set),
+                                CurveNode::Graph {
+                                    sensor: sensor.clone(),
+                                    curve: curve.clone(),
+                                },
+                            );
                             changed = true;
                         }
                         if ui.button("Add linear").clicked() {
-                            set.nodes.insert(next_name(&set), CurveNode::Linear { sensor: sensor.clone(), min_c: 35.0, max_c: 75.0, min_percent: 40.0, max_percent: 100.0, critical_c: 85.0 });
+                            set.nodes.insert(
+                                next_name(&set),
+                                CurveNode::Linear {
+                                    sensor: sensor.clone(),
+                                    min_c: 35.0,
+                                    max_c: 75.0,
+                                    min_percent: 40.0,
+                                    max_percent: 100.0,
+                                    critical_c: 85.0,
+                                },
+                            );
                             changed = true;
                         }
                         if ui.button("Add adaptive").clicked() {
-                            set.nodes.insert(next_name(&set), CurveNode::Equilibrium { sensor: sensor.clone(), target_c: 65.0, critical_c: 85.0, min_percent: 40.0, max_percent: 100.0, gain_percent_per_c: 1.0, max_change_percent_per_s: 2.0, trend_s: 10.0 });
+                            set.nodes.insert(
+                                next_name(&set),
+                                CurveNode::Equilibrium {
+                                    sensor: sensor.clone(),
+                                    target_c: 65.0,
+                                    critical_c: 85.0,
+                                    min_percent: 40.0,
+                                    max_percent: 100.0,
+                                    gain_percent_per_c: 1.0,
+                                    max_change_percent_per_s: 2.0,
+                                    trend_s: 10.0,
+                                },
+                            );
                             changed = true;
                         }
                         if ui.button("Add trigger").clicked() {
-                            set.nodes.insert(next_name(&set), CurveNode::Trigger { sensor: sensor.clone(), idle_c: 50.0, load_c: 65.0, idle_percent: 40.0, load_percent: 80.0, critical_c: 85.0, hold_ms: 5000 });
+                            set.nodes.insert(
+                                next_name(&set),
+                                CurveNode::Trigger {
+                                    sensor: sensor.clone(),
+                                    idle_c: 50.0,
+                                    load_c: 65.0,
+                                    idle_percent: 40.0,
+                                    load_percent: 80.0,
+                                    critical_c: 85.0,
+                                    hold_ms: 5000,
+                                },
+                            );
                             changed = true;
                         }
                     } else {
                         ui.label("No temperature source available for sensor nodes.");
                     }
                     if ui.button("Add constant").clicked() {
-                        set.nodes.insert(next_name(&set), CurveNode::Constant { percent: 60.0 });
+                        set.nodes
+                            .insert(next_name(&set), CurveNode::Constant { percent: 60.0 });
                         changed = true;
                     }
                     if let Some(first) = names.first() {
                         if ui.button("Add mix").clicked() {
-                            set.nodes.insert(next_name(&set), CurveNode::Mix { sources: vec![first.clone()], function: CurveMixFunction::Maximum });
+                            set.nodes.insert(
+                                next_name(&set),
+                                CurveNode::Mix {
+                                    sources: vec![first.clone()],
+                                    function: CurveMixFunction::Maximum,
+                                },
+                            );
                             changed = true;
                         }
                         if ui.button("Add follow").clicked() {
-                            set.nodes.insert(next_name(&set), CurveNode::Follow { source: first.clone(), scale: 1.0, offset_percent: 0.0 });
+                            set.nodes.insert(
+                                next_name(&set),
+                                CurveNode::Follow {
+                                    source: first.clone(),
+                                    scale: 1.0,
+                                    offset_percent: 0.0,
+                                },
+                            );
                             changed = true;
                         }
                     }
@@ -165,12 +229,12 @@ impl CompositeCurves {
             let mut remove = None;
             for (name, node) in &mut set.nodes {
                 ui.push_id(name, |ui| {
-                    ui.group(|ui| {
+                    crate::theme::card().show(ui, |ui| {
                         ui.horizontal(|ui| {
                             ui.strong(name);
                             match self.outputs.get(name) {
                                 Some((p, false)) => { ui.label(format!("{p:.0} %")); }
-                                Some((p, true)) => { ui.colored_label(egui::Color32::LIGHT_RED, format!("{p:.0} % (fail-safe)")); }
+                                Some((p, true)) => { ui.colored_label(crate::theme::BAD, format!("{p:.0} % (fail-safe)")); }
                                 None => { ui.weak("not evaluated"); }
                             }
                             if ui.small_button("Remove").clicked() {
@@ -224,12 +288,24 @@ impl CompositeCurves {
                     });
                 });
             }
-            if let Some(name) = remove { set.nodes.remove(&name); changed = true; }
-            if changed { self.text = serde_json::to_string_pretty(&set).unwrap_or_default(); }
-            ui.collapsing("Advanced JSON", |ui| {
-                ui.add(egui::TextEdit::multiline(&mut self.text).code_editor().desired_rows(10).desired_width(f32::INFINITY));
+            if let Some(name) = remove {
+                set.nodes.remove(&name);
+                changed = true;
+            }
+            if changed {
+                self.text = serde_json::to_string_pretty(&set).unwrap_or_default();
+            }
+            crate::theme::collapsing(ui, "Advanced JSON", |ui| {
+                ui.add(
+                    egui::TextEdit::multiline(&mut self.text)
+                        .code_editor()
+                        .desired_rows(10)
+                        .desired_width(f32::INFINITY),
+                );
             });
-            if let Some(error) = &self.error { ui.colored_label(egui::Color32::LIGHT_RED, error); }
+            if let Some(error) = &self.error {
+                ui.colored_label(crate::theme::BAD, error);
+            }
         });
     }
 }

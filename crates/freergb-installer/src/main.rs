@@ -11,6 +11,8 @@
 mod payload;
 mod platform;
 mod policy;
+#[allow(dead_code)]
+#[path = "../../freergb-gui/src/theme.rs"]
 mod theme;
 mod update_check;
 
@@ -359,8 +361,8 @@ impl eframe::App for Setup {
             .resizable(false)
             .frame(
                 egui::Frame::none()
-                    .fill(ctx.style().visuals.extreme_bg_color)
-                    .inner_margin(16.0_f32),
+                    .fill(theme::BG)
+                    .inner_margin(egui::Margin::symmetric(16.0, 20.0)),
             )
             .show(ctx, |ui| {
                 ui.horizontal(|ui| {
@@ -371,7 +373,11 @@ impl eframe::App for Setup {
                         9.0_f32,
                         egui::Stroke::new(3.0_f32, theme::ACCENT),
                     );
-                    ui.label(egui::RichText::new("freeRGB").size(20.0).strong());
+                    ui.label(
+                        egui::RichText::new("freeRGB")
+                            .font(theme::semibold(18.0))
+                            .color(theme::TEXT),
+                    );
                 });
                 ui.label(
                     egui::RichText::new(format!("Version {}", platform::VERSION))
@@ -394,24 +400,46 @@ impl eframe::App for Setup {
                     } else {
                         ("○", ui.visuals().weak_text_color())
                     };
-                    ui.horizontal(|ui| {
-                        ui.colored_label(color, dot);
-                        let text = egui::RichText::new(*name);
-                        ui.label(if i == idx {
-                            text.strong().color(egui::Color32::WHITE)
+                    // Sidebar item like the app's navigation (`h-9 rounded-control`).
+                    let (rect, _) = ui.allocate_exact_size(
+                        egui::vec2(ui.available_width(), 36.0),
+                        egui::Sense::hover(),
+                    );
+                    if i == idx {
+                        ui.painter().rect_filled(
+                            rect,
+                            egui::Rounding::same(theme::RADIUS_CONTROL),
+                            theme::SURFACE_RAISED,
+                        );
+                    }
+                    ui.painter().text(
+                        rect.left_center() + egui::vec2(12.0, 0.0),
+                        egui::Align2::LEFT_CENTER,
+                        dot,
+                        egui::FontId::proportional(13.0),
+                        color,
+                    );
+                    ui.painter().text(
+                        rect.left_center() + egui::vec2(32.0, 0.0),
+                        egui::Align2::LEFT_CENTER,
+                        *name,
+                        egui::FontId::proportional(14.0),
+                        if i == idx {
+                            theme::TEXT
                         } else {
-                            text.weak()
-                        });
-                    });
-                    ui.add_space(6.0);
+                            theme::TEXT_MUTED
+                        },
+                    );
+                    ui.add_space(2.0);
                 }
             });
 
         egui::TopBottomPanel::bottom("buttons")
             .frame(
                 egui::Frame::none()
-                    .fill(ctx.style().visuals.panel_fill)
-                    .inner_margin(14.0_f32),
+                    .fill(theme::SURFACE)
+                    .stroke(egui::Stroke::new(1.0_f32, theme::BORDER))
+                    .inner_margin(egui::Margin::symmetric(24.0, 14.0)),
             )
             .show(ctx, |ui| {
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
@@ -422,32 +450,26 @@ impl eframe::App for Setup {
         egui::CentralPanel::default()
             .frame(
                 egui::Frame::none()
-                    .fill(ctx.style().visuals.panel_fill)
-                    .inner_margin(24.0_f32),
+                    .fill(theme::SURFACE)
+                    .rounding(egui::Rounding {
+                        nw: 20.0,
+                        ..Default::default()
+                    })
+                    .inner_margin(egui::Margin::same(28.0)),
             )
             .show(ctx, |ui| self.body(ui, ctx));
     }
 }
 
 fn primary(ui: &mut egui::Ui, text: &str, enabled: bool) -> bool {
-    let button = egui::Button::new(
-        egui::RichText::new(text)
-            .strong()
-            .color(egui::Color32::WHITE),
-    )
-    .fill(if enabled {
-        theme::ACCENT
-    } else {
-        theme::ACCENT.gamma_multiply(0.35)
-    })
-    .min_size(egui::vec2(110.0, 32.0));
+    let button = theme::primary(text).min_size(egui::vec2(110.0, 36.0));
     ui.add_enabled(enabled, button).clicked()
 }
 
 fn secondary(ui: &mut egui::Ui, text: &str, enabled: bool) -> bool {
     ui.add_enabled(
         enabled,
-        egui::Button::new(text).min_size(egui::vec2(90.0, 32.0)),
+        egui::Button::new(text).min_size(egui::vec2(90.0, 36.0)),
     )
     .clicked()
 }
@@ -455,21 +477,21 @@ fn secondary(ui: &mut egui::Ui, text: &str, enabled: bool) -> bool {
 fn heading(ui: &mut egui::Ui, title: &str, sub: &str) {
     ui.label(
         egui::RichText::new(title)
-            .size(22.0)
-            .strong()
-            .color(egui::Color32::WHITE),
+            .font(theme::semibold(28.0))
+            .color(theme::TEXT),
     );
     ui.add_space(4.0);
-    ui.label(egui::RichText::new(sub).weak());
+    ui.label(egui::RichText::new(sub).color(theme::TEXT_MUTED));
     ui.add_space(16.0);
 }
 
 fn dark_box(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui)) {
-    egui::Frame::none()
-        .fill(ui.visuals().extreme_bg_color)
-        .rounding(6.0_f32)
-        .inner_margin(10.0_f32)
-        .show(ui, add);
+    theme::card()
+        .inner_margin(egui::Margin::same(14.0))
+        .show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            add(ui)
+        });
 }
 
 impl Setup {
@@ -495,7 +517,7 @@ impl Setup {
             }
             State::Current => {}
             State::Available(update) => {
-                egui::Frame::group(ui.style()).show(ui, |ui| {
+                theme::card().show(ui, |ui| {
                     ui.colored_label(
                         theme::ACCENT,
                         format!(

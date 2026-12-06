@@ -77,11 +77,11 @@ impl KeyboardPanel {
             state["status"]["state"].as_str().unwrap_or("unavailable")
         ));
         if let Some(error) = state["status"]["error"].as_str() {
-            ui.colored_label(egui::Color32::YELLOW, error);
+            ui.colored_label(crate::theme::WARN, error);
         }
         let validation = config.validate();
         if let Err(error) = &validation {
-            ui.colored_label(egui::Color32::YELLOW, error);
+            ui.colored_label(crate::theme::WARN, error);
         }
         ui.horizontal_wrapped(|ui| {
             if ui
@@ -97,7 +97,7 @@ impl KeyboardPanel {
             if ui
                 .add_enabled(
                     snapshot.connected && validation.is_ok(),
-                    egui::Button::new("Apply keyboard settings"),
+                    crate::theme::primary("Apply keyboard settings"),
                 )
                 .clicked()
             {

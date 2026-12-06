@@ -58,29 +58,92 @@ impl CustomSensors {
         snapshot: &Snapshot,
         _curve: &FanCurve,
     ) {
-        ui.collapsing("Custom temperature sources",|ui| {
+        crate::theme::collapsing(ui, "Custom temperature sources", |ui| {
             ui.label("Edit daemon-evaluated Celsius sources. Displayed values use the saved graph. Missing/stale inputs stay unavailable. No fan or pump commands are sent.");
             ui.horizontal(|ui| {
-                if ui.button("Reload saved sources").clicked(){self.reload(snapshot);}
-                if ui.add_enabled(snapshot.connected&&self.error.is_none(),egui::Button::new("Save source graph")).clicked(){
-                    if let Ok(graph)=serde_json::from_str::<SensorGraph>(&self.text){let _=tx.send(Command{method:"cooling.sensors.save",params:json!({"graph":graph})});}
+                if ui.button("Reload saved sources").clicked() {
+                    self.reload(snapshot);
+                }
+                if ui
+                    .add_enabled(
+                        snapshot.connected && self.error.is_none(),
+                        crate::theme::primary("Save source graph"),
+                    )
+                    .clicked()
+                {
+                    if let Ok(graph) = serde_json::from_str::<SensorGraph>(&self.text) {
+                        let _ = tx.send(Command {
+                            method: "cooling.sensors.save",
+                            params: json!({"graph":graph}),
+                        });
+                    }
                 }
             });
-            if let Ok(mut graph)=serde_json::from_str::<SensorGraph>(&self.text) {
-                let mut changed=false;
-                let names:Vec<_>=graph.nodes.keys().cloned().collect();
-                let next_name=|graph:&SensorGraph| (1..=129).map(|i|format!("sensor_{i}")).find(|n|!graph.nodes.contains_key(n)).unwrap();
-                ui.add_enabled_ui(graph.nodes.len()<128,|ui| {
-                    ui.collapsing("Add a cached input",|ui| {for (key,label) in &self.labels {if ui.button(label).clicked(){graph.nodes.insert(next_name(&graph),SensorNode::Input{source:key.clone()});changed=true;}} if self.labels.is_empty(){ui.label("No fresh cached temperature source available.");}});
-                    if let Some(first)=names.first(){ui.horizontal(|ui| {
-                        if ui.button("Add offset").clicked(){graph.nodes.insert(next_name(&graph),SensorNode::Offset{source:first.clone(),amount:0.0,proportional:false});changed=true;}
-                        if ui.button("Add mix").clicked(){graph.nodes.insert(next_name(&graph),SensorNode::Mix{sources:vec![first.clone()],function:MixFunction::Maximum});changed=true;}
-                        if ui.button("Add time average").clicked(){graph.nodes.insert(next_name(&graph),SensorNode::TimeAverage{source:first.clone(),window_ms:10_000});changed=true;}
-                    });}
+            if let Ok(mut graph) = serde_json::from_str::<SensorGraph>(&self.text) {
+                let mut changed = false;
+                let names: Vec<_> = graph.nodes.keys().cloned().collect();
+                let next_name = |graph: &SensorGraph| {
+                    (1..=129)
+                        .map(|i| format!("sensor_{i}"))
+                        .find(|n| !graph.nodes.contains_key(n))
+                        .unwrap()
+                };
+                ui.add_enabled_ui(graph.nodes.len() < 128, |ui| {
+                    crate::theme::collapsing(ui, "Add a cached input", |ui| {
+                        for (key, label) in &self.labels {
+                            if ui.button(label).clicked() {
+                                graph.nodes.insert(
+                                    next_name(&graph),
+                                    SensorNode::Input {
+                                        source: key.clone(),
+                                    },
+                                );
+                                changed = true;
+                            }
+                        }
+                        if self.labels.is_empty() {
+                            ui.label("No fresh cached temperature source available.");
+                        }
+                    });
+                    if let Some(first) = names.first() {
+                        ui.horizontal(|ui| {
+                            if ui.button("Add offset").clicked() {
+                                graph.nodes.insert(
+                                    next_name(&graph),
+                                    SensorNode::Offset {
+                                        source: first.clone(),
+                                        amount: 0.0,
+                                        proportional: false,
+                                    },
+                                );
+                                changed = true;
+                            }
+                            if ui.button("Add mix").clicked() {
+                                graph.nodes.insert(
+                                    next_name(&graph),
+                                    SensorNode::Mix {
+                                        sources: vec![first.clone()],
+                                        function: MixFunction::Maximum,
+                                    },
+                                );
+                                changed = true;
+                            }
+                            if ui.button("Add time average").clicked() {
+                                graph.nodes.insert(
+                                    next_name(&graph),
+                                    SensorNode::TimeAverage {
+                                        source: first.clone(),
+                                        window_ms: 10_000,
+                                    },
+                                );
+                                changed = true;
+                            }
+                        });
+                    }
                 });
-                let mut remove=None;
-                for (name,node) in &mut graph.nodes {
-                    ui.push_id(name,|ui|{ui.group(|ui| {
+                let mut remove = None;
+                for (name, node) in &mut graph.nodes {
+                    ui.push_id(name,|ui|{crate::theme::card().show(ui, |ui| {
                         ui.horizontal(|ui|{ui.strong(name);if ui.small_button("Remove").clicked(){remove=Some(name.clone());}});
                         let pick=|ui:&mut egui::Ui,source:&mut String| {let mut edited=false;egui::ComboBox::from_id_salt("source").selected_text(source.as_str()).show_ui(ui,|ui|{for candidate in names.iter().filter(|n|*n!=name){edited|=ui.selectable_value(source,candidate.clone(),candidate).changed();}});edited};
                         match node {
@@ -93,15 +156,28 @@ impl CustomSensors {
                                 ui.small("Subtract uses the displayed source order; edit JSON to reorder.");ui.label(sources.join(" → "));
                             }
                         }
-                        if let Some(reading)=self.readings.get(name){match reading.value {Some(value)=>{ui.label(format!("{value:.1} °C"));},None=>{ui.colored_label(egui::Color32::LIGHT_RED,reading.error.as_deref().unwrap_or("Unavailable"));}}}
+                        if let Some(reading)=self.readings.get(name){match reading.value {Some(value)=>{ui.label(format!("{value:.1} °C"));},None=>{ui.colored_label(crate::theme::BAD,reading.error.as_deref().unwrap_or("Unavailable"));}}}
                     });});
                 }
-                if let Some(name)=remove{graph.nodes.remove(&name);changed=true;}
-                if changed {self.text=serde_json::to_string_pretty(&graph).unwrap_or_default();}
-
+                if let Some(name) = remove {
+                    graph.nodes.remove(&name);
+                    changed = true;
+                }
+                if changed {
+                    self.text = serde_json::to_string_pretty(&graph).unwrap_or_default();
+                }
             }
-            ui.collapsing("Advanced source JSON",|ui|{ui.add(egui::TextEdit::multiline(&mut self.text).code_editor().desired_rows(10).desired_width(f32::INFINITY));});
-            if let Some(error)=&self.error{ui.colored_label(egui::Color32::LIGHT_RED,error);}
+            crate::theme::collapsing(ui, "Advanced source JSON", |ui| {
+                ui.add(
+                    egui::TextEdit::multiline(&mut self.text)
+                        .code_editor()
+                        .desired_rows(10)
+                        .desired_width(f32::INFINITY),
+                );
+            });
+            if let Some(error) = &self.error {
+                ui.colored_label(crate::theme::BAD, error);
+            }
         });
     }
 }

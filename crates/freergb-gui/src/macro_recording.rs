@@ -128,7 +128,7 @@ impl Recording {
         }
     }
     pub fn ui(&mut self, ui: &mut egui::Ui, tx: &Sender<Command>) {
-        ui.group(|ui| {
+        crate::theme::card().show(ui, |ui| {
             ui.label("Focused-pad recording, 30 s maximum. Focus loss discards the buffer. Save explicitly after reviewing.");
             if self.session.is_none() {
                 ui.checkbox(&mut self.text_mode,"Record text as one step when stopped");
@@ -140,7 +140,7 @@ impl Recording {
                 }
             }
             if self.session.is_some() {
-                ui.colored_label(egui::Color32::LIGHT_RED,"● RECORDING (unsaved)");
+                ui.colored_label(crate::theme::BAD,"● RECORDING (unsaved)");
                 if self.text_mode {
                     ui.add(egui::TextEdit::multiline(&mut self.text).id(Self::id()));
                 } else {

@@ -29,13 +29,13 @@ impl BindingsPanel {
         ui.label("Name motherboard outputs and choose their RPM sensor explicitly.");
         ui.small("Assignments and reported PWM/DC modes are user annotations. They do not change hardware settings or establish that wiring has been verified. RGB/ARGB uses a separate connection.");
         if let Some(error) = state["error"].as_str() {
-            ui.colored_label(egui::Color32::YELLOW, error);
+            ui.colored_label(crate::theme::WARN, error);
         }
         let channels = snapshot.control["cooling_channels"].as_array();
         let mut remove = None;
         for (index, binding) in config.bindings.iter_mut().enumerate() {
             ui.push_id(index, |ui| {
-                ui.group(|ui| {
+                crate::theme::card().show(ui, |ui| {
                     ui.label(&binding.device_id);
                     ui.small(format!("Control: {}", binding.control_id));
                     ui.horizontal(|ui| {
@@ -172,13 +172,13 @@ impl BindingsPanel {
         }
         let validation = config.validate();
         if let Err(error) = &validation {
-            ui.colored_label(egui::Color32::YELLOW, error);
+            ui.colored_label(crate::theme::WARN, error);
         }
         ui.horizontal(|ui| {
             if ui
                 .add_enabled(
                     snapshot.connected && self.dirty && validation.is_ok(),
-                    egui::Button::new("Save channel assignments"),
+                    crate::theme::primary("Save channel assignments"),
                 )
                 .clicked()
             {
