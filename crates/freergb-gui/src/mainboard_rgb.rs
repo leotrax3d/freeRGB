@@ -224,12 +224,12 @@ impl MainboardRgbPanel {
         {
             let names: Vec<&str> = vendors.iter().filter_map(Value::as_str).collect();
             ui.colored_label(
-                egui::Color32::YELLOW,
+                crate::theme::WARN,
                 format!("{} is running and controls the motherboard lighting; freeRGB leaves it alone until it is closed.", names.join(", ")),
             );
         }
         if let Some(error) = state["error"].as_str() {
-            ui.colored_label(egui::Color32::LIGHT_RED, error);
+            ui.colored_label(crate::theme::BAD, error);
         }
         if enabled {
             let saved = draft["controllers"]
@@ -241,7 +241,7 @@ impl MainboardRgbPanel {
                 ui.label("No supported motherboard RGB controller was found (ASUS Aura USB, Gigabyte RGB Fusion 2 USB, ASRock Polychrome USB, MSI Mystic Light).");
             }
             for (key, label, headers, detected) in list {
-                ui.group(|ui| {
+                crate::theme::card().show(ui, |ui| {
                     ui.label(format!(
                         "{label} · {key}{}",
                         if detected { "" } else { " · not detected" }
@@ -462,7 +462,7 @@ impl MainboardRgbPanel {
         }
         ui.horizontal(|ui| {
             if ui
-                .add_enabled(self.dirty, egui::Button::new("Save"))
+                .add_enabled(self.dirty, crate::theme::primary("Save"))
                 .clicked()
             {
                 let _ = tx.send(Command {

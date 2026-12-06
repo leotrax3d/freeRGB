@@ -277,7 +277,7 @@ impl Hotkeys {
                 if enabled { if let Err(error)=self.enable(ui.ctx(),snapshot) { self.error=Some(error); } } else { self.disable(); }
             }
             if !cfg!(windows) { ui.label("Global shortcuts are currently Windows-only."); }
-            if self.enabled { ui.colored_label(egui::Color32::LIGHT_GREEN,"GLOBAL SHORTCUTS ACTIVE"); }
+            if self.enabled { ui.colored_label(crate::theme::GOOD,"GLOBAL SHORTCUTS ACTIVE"); }
             ui.add_enabled_ui(!self.enabled,|ui| {
                 let mut remove=None;
                 for (index,binding) in self.bindings.iter_mut().enumerate() {
@@ -303,7 +303,7 @@ impl Hotkeys {
                     });self.error=result.err();
                 }
             });
-            if let Some(error)=&self.error {ui.colored_label(egui::Color32::LIGHT_RED,error);}
+            if let Some(error)=&self.error {ui.colored_label(crate::theme::BAD,error);}
         });
     }
 }

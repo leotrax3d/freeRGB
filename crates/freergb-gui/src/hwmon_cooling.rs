@@ -202,7 +202,7 @@ impl HwmonPanel {
                                 .map_or(String::new(), |m| format!(": {m}"))
                         );
                         if s["state"] == "faulted" {
-                            ui.colored_label(egui::Color32::LIGHT_RED, text);
+                            ui.colored_label(crate::theme::BAD, text);
                         } else {
                             ui.small(text);
                         }

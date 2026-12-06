@@ -276,53 +276,131 @@ impl AppProfiles {
         sent
     }
     pub fn ui(&mut self, ui: &mut egui::Ui, profiles: Option<&[String]>, cooling: &[String]) {
-        ui.collapsing("Profiles by foreground application", |ui| {
+        crate::theme::collapsing(ui, "Profiles by foreground application", |ui| {
             ui.label("Windows only; off at each launch. Matches executable filenames after 2 seconds. Unmatched applications keep the current lighting and cooling. A cooling profile passes the same safety policy as a manual switch. No activity history is saved.");
             let mut enabled = self.enabled;
-            if ui.add_enabled(cfg!(windows) && profiles.is_some(), egui::Checkbox::new(&mut enabled,"Enable application profiles for this session")).changed() {
-                if !enabled { self.disable(); }
-                else if self.rules.is_empty() { self.error = Some("Add an application rule first".into()); }
-                else if let Err(error) = validate(&self.rules) { self.error = Some(error); }
-                else if self.rules.iter().any(|r| (!r.profile.is_empty() && !profiles.unwrap_or_default().contains(&r.profile)) || r.cooling_profile.as_ref().is_some_and(|c| !cooling.contains(c))) { self.error = Some("Choose existing saved profiles".into()); }
-                else {
-                    self.ticket = SESSION.fetch_add(1,Ordering::SeqCst) + 1;
-                    self.enabled = true; self.error = None; self.planner = Planner::default();
-                    if self.worker.is_none() { self.worker = Some(ForegroundWorker::new()); }
+            if ui
+                .add_enabled(
+                    cfg!(windows) && profiles.is_some(),
+                    egui::Checkbox::new(
+                        &mut enabled,
+                        "Enable application profiles for this session",
+                    ),
+                )
+                .changed()
+            {
+                if !enabled {
+                    self.disable();
+                } else if self.rules.is_empty() {
+                    self.error = Some("Add an application rule first".into());
+                } else if let Err(error) = validate(&self.rules) {
+                    self.error = Some(error);
+                } else if self.rules.iter().any(|r| {
+                    (!r.profile.is_empty() && !profiles.unwrap_or_default().contains(&r.profile))
+                        || r.cooling_profile
+                            .as_ref()
+                            .is_some_and(|c| !cooling.contains(c))
+                }) {
+                    self.error = Some("Choose existing saved profiles".into());
+                } else {
+                    self.ticket = SESSION.fetch_add(1, Ordering::SeqCst) + 1;
+                    self.enabled = true;
+                    self.error = None;
+                    self.planner = Planner::default();
+                    if self.worker.is_none() {
+                        self.worker = Some(ForegroundWorker::new());
+                    }
                 }
             }
             if self.enabled {
-                ui.label(format!("Foreground: {}",self.current.as_deref().unwrap_or("unavailable / waiting")));
+                ui.label(format!(
+                    "Foreground: {}",
+                    self.current.as_deref().unwrap_or("unavailable / waiting")
+                ));
             }
             ui.add_enabled_ui(!self.enabled, |ui| {
                 let mut remove = None;
                 for (index, rule) in self.rules.iter_mut().enumerate() {
-                    ui.push_id(index, |ui| { ui.horizontal(|ui| {
-                        ui.add(egui::TextEdit::singleline(&mut rule.executable).hint_text("game.exe").desired_width(160.0));
-                        egui::ComboBox::from_id_salt("profile").selected_text(&rule.profile).show_ui(ui, |ui| {
-                            ui.selectable_value(&mut rule.profile,String::new(),"(no lighting change)");
-                            for name in profiles.unwrap_or_default() { ui.selectable_value(&mut rule.profile,name.clone(),name); }
+                    ui.push_id(index, |ui| {
+                        ui.horizontal(|ui| {
+                            ui.add(
+                                egui::TextEdit::singleline(&mut rule.executable)
+                                    .hint_text("game.exe")
+                                    .desired_width(160.0),
+                            );
+                            egui::ComboBox::from_id_salt("profile")
+                                .selected_text(&rule.profile)
+                                .show_ui(ui, |ui| {
+                                    ui.selectable_value(
+                                        &mut rule.profile,
+                                        String::new(),
+                                        "(no lighting change)",
+                                    );
+                                    for name in profiles.unwrap_or_default() {
+                                        ui.selectable_value(&mut rule.profile, name.clone(), name);
+                                    }
+                                });
+                            egui::ComboBox::from_id_salt("cooling")
+                                .selected_text(
+                                    rule.cooling_profile
+                                        .as_deref()
+                                        .unwrap_or("(no cooling change)"),
+                                )
+                                .show_ui(ui, |ui| {
+                                    ui.selectable_value(
+                                        &mut rule.cooling_profile,
+                                        None,
+                                        "(no cooling change)",
+                                    );
+                                    for name in cooling {
+                                        ui.selectable_value(
+                                            &mut rule.cooling_profile,
+                                            Some(name.clone()),
+                                            name,
+                                        );
+                                    }
+                                });
+                            if ui.small_button("Remove").clicked() {
+                                remove = Some(index);
+                            }
                         });
-                        egui::ComboBox::from_id_salt("cooling").selected_text(rule.cooling_profile.as_deref().unwrap_or("(no cooling change)")).show_ui(ui, |ui| {
-                            ui.selectable_value(&mut rule.cooling_profile,None,"(no cooling change)");
-                            for name in cooling { ui.selectable_value(&mut rule.cooling_profile,Some(name.clone()),name); }
-                        });
-                        if ui.small_button("Remove").clicked() { remove = Some(index); }
-                    }); });
+                    });
                 }
-                if let Some(index) = remove { self.rules.remove(index); }
-                if ui.add_enabled(self.rules.len()<64,egui::Button::new("Add application")).clicked() { self.rules.push(Rule { executable: String::new(), profile: String::new(), cooling_profile: None }); }
+                if let Some(index) = remove {
+                    self.rules.remove(index);
+                }
+                if ui
+                    .add_enabled(self.rules.len() < 64, egui::Button::new("Add application"))
+                    .clicked()
+                {
+                    self.rules.push(Rule {
+                        executable: String::new(),
+                        profile: String::new(),
+                        cooling_profile: None,
+                    });
+                }
                 if ui.button("Save application profile rules").clicked() {
-                    self.error = (|| -> Result<(),String> {
+                    self.error = (|| -> Result<(), String> {
                         validate(&self.rules)?;
-                        let path = super::pages::config_root().ok_or("Configuration directory unavailable")?.join("application-profiles.json");
-                        std::fs::create_dir_all(path.parent().unwrap()).map_err(|e|e.to_string())?;
+                        let path = super::pages::config_root()
+                            .ok_or("Configuration directory unavailable")?
+                            .join("application-profiles.json");
+                        std::fs::create_dir_all(path.parent().unwrap())
+                            .map_err(|e| e.to_string())?;
                         let temporary = path.with_extension("json.tmp");
-                        std::fs::write(&temporary,serde_json::to_vec_pretty(&self.rules).map_err(|e|e.to_string())?).map_err(|e|e.to_string())?;
-                        std::fs::rename(temporary,path).map_err(|e|e.to_string())
-                    })().err();
+                        std::fs::write(
+                            &temporary,
+                            serde_json::to_vec_pretty(&self.rules).map_err(|e| e.to_string())?,
+                        )
+                        .map_err(|e| e.to_string())?;
+                        std::fs::rename(temporary, path).map_err(|e| e.to_string())
+                    })()
+                    .err();
                 }
             });
-            if let Some(error) = &self.error { ui.colored_label(egui::Color32::LIGHT_RED,error); }
+            if let Some(error) = &self.error {
+                ui.colored_label(crate::theme::BAD, error);
+            }
         });
     }
 }

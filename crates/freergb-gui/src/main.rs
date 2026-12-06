@@ -628,7 +628,7 @@ fn device_row(
     } else {
         egui::Color32::from_rgb(230, 160, 60)
     };
-    ui.group(|ui| {
+    crate::theme::card().show(ui, |ui| {
         ui.horizontal(|ui| {
             ui.colored_label(color, "●");
             ui.strong(s(&info, "name"));
@@ -1005,7 +1005,7 @@ impl eframe::App for App {
                         }
                         if !plugins.is_empty() {
                             ui.separator();
-                            ui.heading("Plugins");
+                            crate::theme::section_title(ui, "Plugins");
                             for plugin in &plugins {
                                 let id = plugin["id"].as_str().unwrap_or_default();
                                 ui.push_id(id, |ui| {
@@ -1036,7 +1036,7 @@ impl eframe::App for App {
                                         ui.small("Hardware disabled for this daemon.");
                                     }
                                     if let Some(error) = plugin["last_error"].as_str() {
-                                        ui.colored_label(egui::Color32::LIGHT_RED, error);
+                                        ui.colored_label(crate::theme::BAD, error);
                                     }
                                 });
                             }
@@ -1066,7 +1066,7 @@ impl eframe::App for App {
                 let page = self.panels.page;
                 if page == 0 {
                 page_header(ui, "nav.lighting");
-                ui.heading("Effect");
+                crate::theme::section_title(ui, "Effect");
                 ui.small(
                     "Live preview, rendered locally with the effect engine (audio and screen effects stay static).",
                 );
@@ -1095,7 +1095,7 @@ impl eframe::App for App {
                 }
 
                 if let Some(list) = &custom_effects {
-                    ui.collapsing("My effects", |ui| {
+                    crate::theme::collapsing(ui, "My effects", |ui| {
                         ui.horizontal(|ui| {
                             egui::ComboBox::from_id_salt("custom-effects")
                                 .selected_text(self.selected_custom.as_deref().unwrap_or("(choose)"))
@@ -1105,12 +1105,12 @@ impl eframe::App for App {
                                     }
                                 });
                             let sel = self.selected_custom.clone();
-                            if ui.add_enabled(sel.is_some(), egui::Button::new("Apply")).clicked() {
+                            if ui.add_enabled(sel.is_some(), crate::theme::primary("Apply")).clicked() {
                                 self.send("gui.apply_custom_effect", json!({"name": sel}));
                                 self.sync_after_generation = Some(generation);
                                 self.toasts.success("Custom effect applied");
                             }
-                            if ui.add_enabled(sel.is_some(), egui::Button::new("Delete")).clicked() {
+                            if ui.add_enabled(sel.is_some(), crate::theme::destructive("Delete")).clicked() {
                                 self.send("custom_effects.delete", json!({"name": sel}));
                                 self.selected_custom = None;
                                 self.toasts.success("Custom effect deleted");
@@ -1123,7 +1123,7 @@ impl eframe::App for App {
                                     .desired_width(180.0),
                             );
                             let name = self.custom_name.trim().to_owned();
-                            if ui.add_enabled(!name.is_empty(), egui::Button::new("Save")).clicked() {
+                            if ui.add_enabled(!name.is_empty(), crate::theme::primary("Save")).clicked() {
                                 if let Ok(v) = serde_json::to_value(&self.spec) {
                                     self.send("custom_effects.save", json!({"name": name, "effect": v}));
                                     self.selected_custom = Some(name);
@@ -1137,12 +1137,12 @@ impl eframe::App for App {
                 }
 
                 ui.separator();
-                ui.collapsing("Keyboard reactions", |ui| {
+                crate::theme::collapsing(ui, "Keyboard reactions", |ui| {
                     let snapshot = self.state.lock().unwrap_or_else(|e|e.into_inner());
                     self.keyboard_panel.show(ui, &snapshot, &self.tx)
                 });
                 ui.separator();
-                ui.heading("Brightness");
+                crate::theme::section_title(ui, "Brightness");
                 let r =
                     ui.add(egui::Slider::new(&mut self.brightness, 0.0..=1.0).show_value(false));
                 ui.label(format!("{:.0} %", self.brightness * 100.0));
@@ -1206,7 +1206,7 @@ impl eframe::App for App {
                                 });
                             let sel = self.selected_profile.clone();
                             if ui
-                                .add_enabled(sel.is_some(), egui::Button::new("Load"))
+                                .add_enabled(sel.is_some(), crate::theme::primary("Load"))
                                 .clicked()
                             {
                                 self.send("profiles.load", json!({"name": sel}));
@@ -1215,7 +1215,7 @@ impl eframe::App for App {
                                 self.toasts.success("Profile loaded");
                             }
                             if ui
-                                .add_enabled(sel.is_some(), egui::Button::new("Delete"))
+                                .add_enabled(sel.is_some(), crate::theme::destructive("Delete"))
                                 .clicked()
                             {
                                 self.send("profiles.delete", json!({"name": sel}));
@@ -1230,7 +1230,7 @@ impl eframe::App for App {
                             );
                             let name = self.profile_name.trim().to_owned();
                             if ui
-                                .add_enabled(!name.is_empty(), egui::Button::new("Save current"))
+                                .add_enabled(!name.is_empty(), crate::theme::primary("Save current"))
                                 .clicked()
                             {
                                 self.send("profiles.save", json!({"name": name}));
@@ -1268,6 +1268,16 @@ fn page_header(ui: &mut egui::Ui, key: &str) {
     );
     ui.label(egui::RichText::new(description).color(theme::TEXT_MUTED));
     ui.add_space(16.0);
+}
+
+/// Page title for panels drawn outside `page_header` (`text-page`).
+pub(crate) fn page_title(ui: &mut egui::Ui, title: &str) {
+    ui.label(
+        egui::RichText::new(title)
+            .font(theme::semibold(28.0))
+            .color(theme::TEXT),
+    );
+    ui.add_space(12.0);
 }
 
 /// Small status dot (painted, so it does not depend on font glyphs).

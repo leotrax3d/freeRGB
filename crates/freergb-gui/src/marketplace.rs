@@ -142,7 +142,7 @@ impl Marketplace {
         let community = &p["community"];
         let mut online = community["online"].as_bool().unwrap_or(false);
         let mut count = community["count_downloads"].as_bool().unwrap_or(false);
-        ui.collapsing(t("market.privacy.title"), |ui| {
+        crate::theme::collapsing(ui, t("market.privacy.title"), |ui| {
             ui.label(
                 egui::RichText::new(t("market.privacy.body"))
                     .size(12.0)

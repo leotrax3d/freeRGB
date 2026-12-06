@@ -203,7 +203,7 @@ impl Alerts {
         }
     }
     pub fn ui(&mut self, ui: &mut egui::Ui) {
-        ui.collapsing("Sensor warnings", |ui| {
+        crate::theme::collapsing(ui, "Sensor warnings", |ui| {
             ui.label("Local warnings while this GUI is open. No hardware protection or fan control. Changes must be saved; identify the sensor before choosing limits.");
             ui.label("Conditions and recovery must persist for 3 seconds. Missing, stale, disconnected or changed-unit readings raise a warning.");
             let mut remove = None;
@@ -212,33 +212,67 @@ impl Alerts {
                     ui.label(format!("{} / {} ({})", rule.device, rule.sensor, rule.unit));
                     let mut changed = false;
                     ui.horizontal(|ui| {
-                        ui.label("Min"); changed |= ui.add(egui::DragValue::new(&mut rule.minimum)).changed();
-                        ui.label("Max"); changed |= ui.add(egui::DragValue::new(&mut rule.maximum)).changed();
-                        ui.label("Hysteresis"); changed |= ui.add(egui::DragValue::new(&mut rule.hysteresis)).changed();
-                        if ui.small_button("Remove").clicked() { remove = Some(index); }
+                        ui.label("Min");
+                        changed |= ui.add(egui::DragValue::new(&mut rule.minimum)).changed();
+                        ui.label("Max");
+                        changed |= ui.add(egui::DragValue::new(&mut rule.maximum)).changed();
+                        ui.label("Hysteresis");
+                        changed |= ui.add(egui::DragValue::new(&mut rule.hysteresis)).changed();
+                        if ui.small_button("Remove").clicked() {
+                            remove = Some(index);
+                        }
                     });
                     let key = (rule.device.clone(), rule.sensor.clone());
-                    if changed { self.states.remove(&key); }
+                    if changed {
+                        self.states.remove(&key);
+                    }
                     if let Some(state) = self.states.get_mut(&key) {
                         if let Some(condition) = state.active {
-                            ui.label(format!("{}{}", condition.label(), if state.acknowledged { " (acknowledged)" } else { "" }));
-                            if condition != Condition::Healthy && !state.acknowledged && ui.small_button("Acknowledge").clicked() { state.acknowledged = true; }
-                        } else { ui.label("Waiting for stable readings"); }
+                            ui.label(format!(
+                                "{}{}",
+                                condition.label(),
+                                if state.acknowledged {
+                                    " (acknowledged)"
+                                } else {
+                                    ""
+                                }
+                            ));
+                            if condition != Condition::Healthy
+                                && !state.acknowledged
+                                && ui.small_button("Acknowledge").clicked()
+                            {
+                                state.acknowledged = true;
+                            }
+                        } else {
+                            ui.label("Waiting for stable readings");
+                        }
                     }
                 });
             }
-            if let Some(index) = remove { let r = self.rules.remove(index); self.states.remove(&(r.device, r.sensor)); }
+            if let Some(index) = remove {
+                let r = self.rules.remove(index);
+                self.states.remove(&(r.device, r.sensor));
+            }
             if ui.button("Save sensor warning rules").clicked() {
                 self.error = (|| -> Result<(), String> {
                     validate(&self.rules)?;
-                    let path = super::pages::config_root().ok_or("Configuration directory unavailable")?.join("sensor-alerts.json");
+                    let path = super::pages::config_root()
+                        .ok_or("Configuration directory unavailable")?
+                        .join("sensor-alerts.json");
                     std::fs::create_dir_all(path.parent().unwrap()).map_err(|e| e.to_string())?;
                     let temporary = path.with_extension("json.tmp");
-                    std::fs::write(&temporary, serde_json::to_vec_pretty(&self.rules).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
+                    std::fs::write(
+                        &temporary,
+                        serde_json::to_vec_pretty(&self.rules).map_err(|e| e.to_string())?,
+                    )
+                    .map_err(|e| e.to_string())?;
                     std::fs::rename(temporary, path).map_err(|e| e.to_string())
-                })().err();
+                })()
+                .err();
             }
-            if let Some(error) = &self.error { ui.colored_label(egui::Color32::LIGHT_RED, error); }
+            if let Some(error) = &self.error {
+                ui.colored_label(crate::theme::BAD, error);
+            }
         });
     }
 }
