@@ -1,5 +1,7 @@
 # Beta readiness audit — final RC, 2026-10-24
 
+> **Historisch / Historical (Stand 0.1.0-beta.8):** Der Tauri/React-Client wurde entfernt. Die einzige GUI ist die native Rust/egui-App (`crates/freergb-gui`, shadcn-Design). Verweise auf Tauri/Electron/`apps/desktop` unten beschreiben nur den damaligen Stand.
+
 ## Latest Windows result: unsigned trial installer ready
 
 [Package run 40104663126](https://github.com/leotrax3d/freeRGB/actions/runs/40104663126)
