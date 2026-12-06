@@ -58,8 +58,14 @@ jobs:
         with:
           name: freeRGB-windows-installer
           path: dist
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: freeRGB-linux-packages
+          path: linux-dist
       - name: Verify exact artifacts against this commit
-        run: python3 scripts/check-release.py --tag "$TAG" --artifacts dist
+        run: |
+          python3 scripts/check-release.py --tag "$TAG" --artifacts dist
+          cd linux-dist && sha256sum -c *.sha256
       - name: Tag, upload and publish prerelease
         shell: bash
         run: |
@@ -73,16 +79,16 @@ jobs:
           fi
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release edit "$TAG" --title "freeRGB ${TAG#v}" --notes-file "$notes" --prerelease
-            gh release upload "$TAG" dist/* --clobber
+            gh release upload "$TAG" dist/* linux-dist/* --clobber
             gh release edit "$TAG" --draft=false
           else
-            gh release create "$TAG" dist/* --title "freeRGB ${TAG#v}" --notes-file "$notes" --prerelease --verify-tag
+            gh release create "$TAG" dist/* linux-dist/* --title "freeRGB ${TAG#v}" --notes-file "$notes" --prerelease --verify-tag
           fi
           gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" > rel.json
           python3 - <<'PY'
           import hashlib, json
           from pathlib import Path
-          local = {p.name: p for p in Path('dist').iterdir()}
+          local = {p.name: p for d in ('dist', 'linux-dist') for p in Path(d).iterdir()}
           assets = json.load(open('rel.json'))['assets']
           assert {a['name'] for a in assets} == set(local), 'Unexpected release assets'
           for a in assets:

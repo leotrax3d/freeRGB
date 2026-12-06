@@ -95,9 +95,53 @@ jobs:
           name: freeRGB-installer-acceptance-logs
           path: target/installer-acceptance/*
           if-no-files-found: warn
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Linux system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libudev-dev libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev \
+            libx11-dev libxcursor-dev libxrandr-dev libxi-dev libgl1-mesa-dev \
+            libpipewire-0.3-dev libspa-0.2-dev libclang-dev libasound2-dev libgbm-dev libglib2.0-dev \
+            dpkg-dev libfuse2 file
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable action, pinned toolchain below
+        with:
+          toolchain: 1.99.1
+      - uses: Swatinem/rust-cache@e9d7b9f1e587218970671bac74e5511ed9506e6a # v2
+        with:
+          shared-key: linux-package
+      - name: Build .deb
+        run: bash packaging/linux/build.sh deb
+      - name: Build AppImage
+        shell: bash
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: '1'
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/bin"
+          curl -fsSL -o "$RUNNER_TEMP/bin/linuxdeploy" \
+            https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
+          chmod +x "$RUNNER_TEMP/bin/linuxdeploy"
+          PATH="$RUNNER_TEMP/bin:$PATH" bash packaging/linux/package.sh appimage
+      - name: Checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p target/linux-dist
+          cp target/linux-packages/*.deb target/linux-packages/*.AppImage target/linux-dist/
+          cd target/linux-dist
+          for f in *; do sha256sum "$f" > "$f.sha256"; done
+          ls -l
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: freeRGB-linux-packages
+          path: target/linux-dist/*
+          if-no-files-found: error
   draft-release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: windows
+    needs: [windows, linux]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -107,9 +151,13 @@ jobs:
         with:
           name: freeRGB-windows-installer
           path: dist
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: freeRGB-linux-packages
+          path: linux-dist
       - name: Reverify exact artifacts before draft creation
         run: python scripts/check-release.py --tag "$GITHUB_REF_NAME" --artifacts dist
       - name: Create draft release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --draft --notes-file "docs/RELEASE_NOTES_${GITHUB_REF_NAME#v}.md" $(case "$GITHUB_REF_NAME" in *-*) echo --prerelease;; esac)
+        run: gh release create "$GITHUB_REF_NAME" dist/* linux-dist/* --repo "$GITHUB_REPOSITORY" --draft --notes-file "docs/RELEASE_NOTES_${GITHUB_REF_NAME#v}.md" $(case "$GITHUB_REF_NAME" in *-*) echo --prerelease;; esac)
