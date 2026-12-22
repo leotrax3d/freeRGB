@@ -903,6 +903,7 @@ pub fn uninstall(
     }
     let _ = fs::remove_file(dir.join(MANIFEST));
     let _ = fs::remove_file(dir.join(UNINSTALLER).with_extension("frgb-old"));
+    remove_empty_dirs(dir, &lines);
     #[cfg(windows)]
     {
         // Files written later by the service, its installer and this setup.
@@ -939,7 +940,7 @@ pub fn uninstall(
     #[cfg(not(windows))]
     {
         let _ = fs::remove_file(dir.join(UNINSTALLER));
-        remove_empty_dirs(dir);
+        let _ = fs::remove_dir(dir);
     }
     report(1.0, t("step.done"));
     Ok(notices)
@@ -1120,16 +1121,20 @@ fn stop_for_uninstall(
     Ok(())
 }
 
-#[cfg(not(windows))]
-fn remove_empty_dirs(dir: &Path) {
-    if let Ok(items) = fs::read_dir(dir) {
-        for item in items.flatten() {
-            if item.path().is_dir() {
-                remove_empty_dirs(&item.path());
-            }
-        }
+/// Removes the subfolders setup created, deepest first. A folder that still
+/// holds anything stays, and so does every folder setup did not create.
+fn remove_empty_dirs(dir: &Path, installed: &[&str]) {
+    let mut folders: Vec<&Path> = installed
+        .iter()
+        .filter(|line| !line.starts_with('@'))
+        .flat_map(|line| Path::new(line).ancestors().skip(1))
+        .filter(|folder| !folder.as_os_str().is_empty())
+        .collect();
+    folders.sort_by_key(|folder| (std::cmp::Reverse(folder.components().count()), *folder));
+    folders.dedup();
+    for folder in folders {
+        let _ = fs::remove_dir(dir.join(folder));
     }
-    let _ = fs::remove_dir(dir);
 }
 
 /// Opens the app as the signed-in user. Setup runs as administrator, and a
@@ -1248,4 +1253,28 @@ pub fn uninstall_competitor(c: &Competitor) -> Result<String, String> {
 #[cfg(not(windows))]
 pub fn uninstall_competitor(_c: &Competitor) -> Result<String, String> {
     Err(t("others.user_entry"))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_empty_folders_from_the_manifest_are_removed() {
+        let root = std::env::temp_dir().join(format!("frgb-folders-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        for folder in ["licenses/deep", "kept", "foreign"] {
+            fs::create_dir_all(root.join(folder)).unwrap();
+        }
+        fs::write(root.join("kept/user.txt"), "mine").unwrap();
+        remove_empty_dirs(
+            &root,
+            &["freergb.exe", "licenses/a", "licenses/deep/b", "kept/c"],
+        );
+        assert!(!root.join("licenses").exists());
+        assert!(root.join("kept/user.txt").exists());
+        assert!(root.join("foreign").exists());
+        assert!(root.exists());
+        fs::remove_dir_all(&root).unwrap();
+    }
 }
