@@ -87,3 +87,11 @@
     automatically persistent modes are refused. No selection persistence or
     reconnect replay. Original fixture and virtual-device tests only, no family
     ports or hardware acceptance. See HARDWARE_MODULES.md, hardware effect modes.
+20. **Effects per device and zone (2026-12-22).** One main effect stays the
+    default. Assignments are exceptions on top of it (zone, then device, then
+    main effect), stored in the state and in profiles as an optional field, so
+    old profiles load unchanged. Zones are LED groups chosen by the user or
+    suggested from LED names, because drivers report no zones. An own effect
+    fills its device or zone unless it is told to follow the canvas. Equal
+    effects share one instance, and only the pixels that LEDs look at are
+    computed, so many effects cost little more than one.
