@@ -7,7 +7,7 @@
 //! handle connecting and retrying with a fixed back-off.
 
 use crate::state;
-use freergb_core::{Canvas, ColorCorrection, Frame, LedLayout, Region};
+use freergb_core::{Canvas, ColorCorrection, Frame, LedLayout, Orientation, Region};
 use freergb_device_api::{DeviceId, DeviceInfo, DeviceStatus, RgbDevice};
 use freergb_effects::{Effect, EffectSpec};
 use freergb_plugins::{Access, Manifest, ProcessDevice};
@@ -64,6 +64,7 @@ struct Worker {
     stop: Arc<AtomicBool>,
     handle: Option<JoinHandle<()>>,
     region: Region,
+    orientation: Orientation,
     correction: ColorCorrection,
 }
 
@@ -76,6 +77,8 @@ pub struct DeviceSummary {
     pub brightness: f32,
     /// Where the device sits on the effect canvas (normalised).
     pub region: Region,
+    /// Rotation and mirroring inside that region.
+    pub orientation: Orientation,
     pub leds: usize,
     pub frames: u64,
     /// Frames replaced before the device could take them (device slower than the engine).
@@ -155,6 +158,7 @@ pub struct Engine {
     plugins: std::collections::BTreeMap<String, PluginEntry>,
     /// Hardware module setup service (absent with --no-modules).
     pub modules: Option<Arc<freergb_modules::setup::Manager>>,
+    pub openrgb: crate::openrgb::OpenRgb,
     light_test: Option<(std::collections::BTreeSet<String>, Instant)>,
     workers: Vec<Worker>,
     spec: EffectSpec,
@@ -171,6 +175,8 @@ pub struct Engine {
     device_brightness: std::collections::BTreeMap<String, f32>,
     /// Per-device canvas regions by device id (persisted).
     device_regions: std::collections::BTreeMap<String, Region>,
+    /// Per-device rotation/mirroring by device id (persisted).
+    device_orientations: std::collections::BTreeMap<String, Orientation>,
     profiles_dir: Option<PathBuf>,
     retry_interval: Duration,
     conflicts: Vec<&'static str>,
@@ -181,6 +187,8 @@ pub struct Engine {
     /// Screen capture, running only while a screen effect is active.
     screen: Option<freergb_screen::ScreenInput>,
     screen_error: Option<String>,
+    screen_settings: freergb_screen::CaptureSettings,
+    screen_settings_path: Option<PathBuf>,
 }
 
 struct PluginEntry {
@@ -372,6 +380,7 @@ impl Engine {
             cooling_service: Default::default(),
             onboarding: Default::default(),
             mainboard_rgb: Default::default(),
+            openrgb: Default::default(),
             cooling_assignments: Default::default(),
             recorded_test_job: None,
             sensor_refresh_at: None,
@@ -391,6 +400,7 @@ impl Engine {
             state_path: None,
             device_brightness: Default::default(),
             device_regions: Default::default(),
+            device_orientations: Default::default(),
             profiles_dir: None,
             retry_interval: RETRY_INTERVAL,
             conflicts: Vec::new(),
@@ -399,6 +409,8 @@ impl Engine {
             audio_error: None,
             screen: None,
             screen_error: None,
+            screen_settings: freergb_screen::CaptureSettings::default(),
+            screen_settings_path: None,
         };
         if engine.spec.needs_audio() || engine.spec.needs_screen() {
             // Starts the capture the effect needs.
@@ -427,7 +439,7 @@ impl Engine {
         self.lighting_paused = paused;
         self.persist();
         if paused {
-            let released = self.release_hardware();
+            let released = self.release_hardware() + self.remove_devices(crate::openrgb::is_device);
             let mut conflicts = self.conflicts.clone();
             if !conflicts.contains(&PAUSED_BY_USER) {
                 conflicts.push(PAUSED_BY_USER);
@@ -717,6 +729,11 @@ impl Engine {
                 .get(&id_str)
                 .copied()
                 .unwrap_or(Region::FULL),
+            orientation: self
+                .device_orientations
+                .get(&id_str)
+                .copied()
+                .unwrap_or_default(),
             correction: ColorCorrection {
                 brightness: self.device_brightness.get(&id_str).copied().unwrap_or(1.0),
                 ..ColorCorrection::default()
@@ -728,6 +745,17 @@ impl Engine {
     /// there.
     pub fn with_state_file(mut self, path: PathBuf) -> Self {
         if let Some(parent) = path.parent() {
+            let file = parent.join("screen-capture.json");
+            if let Some(settings) = std::fs::read_to_string(&file)
+                .ok()
+                .and_then(|text| {
+                    serde_json::from_str::<freergb_screen::CaptureSettings>(&text).ok()
+                })
+                .filter(|settings| settings.validate().is_ok())
+            {
+                self.screen_settings = settings;
+            }
+            self.screen_settings_path = Some(file);
             self.controls =
                 crate::control::Controls::default().with_file(parent.join("control.json"));
             self.device_macros = std::mem::take(&mut self.device_macros)
@@ -750,6 +778,7 @@ impl Engine {
                 .with_file(parent.join("cooling-assignments.json"));
             self.mainboard_rgb = std::mem::take(&mut self.mainboard_rgb)
                 .with_file(parent.join("mainboard-rgb.json"));
+            self.openrgb = std::mem::take(&mut self.openrgb).with_file(parent.join("openrgb.json"));
             self.automation =
                 std::mem::take(&mut self.automation).with_directory(parent.to_path_buf());
         }
@@ -758,6 +787,7 @@ impl Engine {
         self.brightness = s.brightness.clamp(0.0, 1.0);
         self.device_brightness = s.device_brightness;
         self.device_regions = s.device_regions;
+        self.device_orientations = s.device_orientations;
         self.lighting_paused = s.lighting_paused;
         self.profiles_dir = crate::profiles::dir_for_state(&path);
         self.state_path = Some(path);
@@ -767,6 +797,14 @@ impl Engine {
     /// Directory for named profiles; `None` when state persistence is off.
     pub fn profiles_dir(&self) -> Option<&std::path::Path> {
         self.profiles_dir.as_deref()
+    }
+
+    /// Directory for named layouts (`layouts/` next to profiles).
+    pub fn layouts_dir(&self) -> Option<PathBuf> {
+        self.profiles_dir
+            .as_deref()
+            .and_then(std::path::Path::parent)
+            .map(|d| d.join("layouts"))
     }
 
     /// Directory of the effect editor's library (`effects/` next to profiles).
@@ -789,6 +827,7 @@ impl Engine {
             brightness: self.brightness,
             device_brightness: self.device_brightness.clone(),
             device_regions: self.device_regions.clone(),
+            device_orientations: self.device_orientations.clone(),
             lighting_paused: self.lighting_paused,
         }
     }
@@ -797,16 +836,56 @@ impl Engine {
     pub fn apply_state(&mut self, s: state::State) {
         self.brightness = s.brightness.clamp(0.0, 1.0);
         self.device_brightness = s.device_brightness;
-        self.device_regions = s.device_regions;
         for w in &mut self.workers {
             w.correction.brightness = self.device_brightness.get(&w.id.0).copied().unwrap_or(1.0);
-            w.region = self
-                .device_regions
-                .get(&w.id.0)
-                .copied()
-                .unwrap_or(Region::FULL);
         }
+        self.apply_placement(s.device_regions, s.device_orientations);
         self.set_effect(s.effect);
+    }
+
+    /// The current placement of every device, as stored in a named layout.
+    pub fn current_placement(&self) -> crate::layouts::Placement {
+        crate::layouts::Placement {
+            regions: self.device_regions.clone(),
+            orientations: self.device_orientations.clone(),
+        }
+    }
+
+    /// Replaces all placements; devices not listed cover the whole canvas,
+    /// unrotated. The caller validates the regions and persists.
+    fn apply_placement(
+        &mut self,
+        regions: std::collections::BTreeMap<String, Region>,
+        orientations: std::collections::BTreeMap<String, Orientation>,
+    ) {
+        for w in &mut self.workers {
+            w.region = regions.get(&w.id.0).copied().unwrap_or(Region::FULL);
+            w.orientation = orientations.get(&w.id.0).copied().unwrap_or_default();
+        }
+        self.device_regions = regions;
+        self.device_orientations = orientations;
+    }
+
+    /// Switches to a named layout and persists it.
+    pub fn load_placement(&mut self, p: crate::layouts::Placement) {
+        self.apply_placement(p.regions, p.orientations);
+        self.persist();
+    }
+
+    /// Turns/mirrors one device inside its region. Returns `false` if no such
+    /// device.
+    pub fn set_device_orientation(&mut self, id: &str, orientation: Orientation) -> bool {
+        let Some(w) = self.workers.iter_mut().find(|w| w.id.0 == id) else {
+            return false;
+        };
+        w.orientation = orientation;
+        if orientation == Orientation::default() {
+            self.device_orientations.remove(id);
+        } else {
+            self.device_orientations.insert(id.to_owned(), orientation);
+        }
+        self.persist();
+        true
     }
 
     fn persist(&self) {
@@ -860,7 +939,7 @@ impl Engine {
             return None;
         }
         if self.screen.is_none() {
-            match freergb_screen::ScreenInput::start_primary(30) {
+            match freergb_screen::ScreenInput::start(&self.screen_settings) {
                 Ok(s) => {
                     tracing::info!(monitor = %s.monitor_name(), "screen capture started for screen effect");
                     self.screen = Some(s);
@@ -875,6 +954,34 @@ impl Engine {
         self.screen
             .as_ref()
             .map(freergb_screen::ScreenInput::shared)
+    }
+
+    pub fn screen_settings(&self) -> &freergb_screen::CaptureSettings {
+        &self.screen_settings
+    }
+
+    /// Saves what to capture and restarts a running capture with it.
+    pub fn set_screen_settings(
+        &mut self,
+        settings: freergb_screen::CaptureSettings,
+    ) -> Result<(), String> {
+        settings.validate()?;
+        if let Some(path) = &self.screen_settings_path {
+            let text = serde_json::to_string_pretty(&settings).map_err(|e| e.to_string())?;
+            std::fs::write(path, text).map_err(|e| format!("cannot save settings ({e})"))?;
+        }
+        if self.screen_settings == settings {
+            return Ok(());
+        }
+        self.screen_settings = settings;
+        self.screen = None;
+        self.screen_error = None;
+        if self.spec.needs_screen() {
+            let spec = self.spec.clone();
+            let context = self.audio_context(&spec);
+            self.effect = spec.build_with(&context);
+        }
+        Ok(())
     }
 
     pub fn runtime_error_code(&self) -> Option<&'static str> {
@@ -1161,7 +1268,9 @@ impl Engine {
             if layout.is_empty() {
                 continue;
             }
-            let mut frame = self.canvas.sample_layout(&layout, w.region);
+            let mut frame = self
+                .canvas
+                .sample_layout_oriented(&layout, w.region, w.orientation);
             self.keyboard.apply(&w.id.0, &key_map, &mut frame);
             if let Some((ids, color)) = &test_color {
                 if ids.contains(&w.id.0) {
@@ -1231,6 +1340,7 @@ impl Engine {
                     status: v.status.clone(),
                     brightness: w.correction.brightness,
                     region: w.region,
+                    orientation: w.orientation,
                     leds: v.layout.len(),
                     frames: v.frames,
                     dropped: v.dropped,
@@ -1842,6 +1952,8 @@ impl Engine {
                 let _ = h.join();
             }
         }
+        // Last: the workers above still restore modes over this connection.
+        self.openrgb.shutdown();
     }
 }
 
