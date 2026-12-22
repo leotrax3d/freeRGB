@@ -64,7 +64,7 @@ hardware-verified: 2, implemented: 759, blocked: 1, not-implemented: 1380.
 | `CorsairHydroPlatinumController` | USB HID | 13 | 0 | 13 | 0 | 0 | module:corsair-hydro-platinum |
 | `CorsairICueLinkController` | USB HID | 1 | 1 | 0 | 0 | 0 | native:icue-link |
 | `CorsairLightingNodeController` | USB HID | 7 | 0 | 7 | 0 | 0 | module:corsair-lighting-node |
-| `CorsairPeripheralController` | USB HID | 39 | 0 | 29 | 0 | 10 | module:corsair-peripheral, module:corsair-k55-pro-xt, module:corsair-k65-mini |
+| `CorsairPeripheralController` | USB HID | 39 | 0 | 18 | 0 | 21 | module:corsair-peripheral, module:corsair-k55-pro-xt, module:corsair-k65-mini |
 | `CorsairPeripheralV2Controller` | USB HID | 38 | 1 | 0 | 0 | 37 | native:bragi |
 | `CorsairVengeanceController` | SMBus DRAM | 1 | 0 | 0 | 0 | 1 | — |
 | `CougarController` | USB HID | 2 | 0 | 0 | 0 | 2 | — |
@@ -120,8 +120,8 @@ hardware-verified: 2, implemented: 759, blocked: 1, not-implemented: 1380.
 | `HPOmen30LController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:hp-omen-30l |
 | `HPOmenLaptopController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
 | `HyperXDRAMController` | SMBus DRAM | 1 | 0 | 0 | 0 | 1 | — |
-| `HyperXKeyboardController` | USB HID | 13 | 0 | 2 | 0 | 11 | module:hyperx-keyboard |
-| `HyperXMicrophoneController` | USB HID | 8 | 0 | 0 | 0 | 8 | — |
+| `HyperXKeyboardController` | USB HID | 13 | 0 | 4 | 0 | 9 | module:hyperx-keyboard, module:hyperx-alloy-origins-core |
+| `HyperXMicrophoneController` | USB HID | 8 | 0 | 8 | 0 | 0 | module:hyperx-microphone |
 | `HyperXMicrophoneV2Controller` | USB HID | 1 | 0 | 1 | 0 | 0 | module:hyperx-microphone-v2 |
 | `HyperXMouseController` | USB HID | 12 | 0 | 12 | 0 | 0 | module:hyperx-mouse |
 | `HyperXMousematController` | USB HID | 3 | 0 | 0 | 0 | 3 | — |
@@ -191,7 +191,7 @@ hardware-verified: 2, implemented: 759, blocked: 1, not-implemented: 1380.
 | `RedragonController` | USB HID | 11 | 0 | 11 | 0 | 0 | module:redragon-mouse |
 | `RedSquareKeyroxController` | USB HID | 2 | 0 | 0 | 0 | 2 | — |
 | `RobobloqLightStripController` | USB HID | 1 | 0 | 0 | 0 | 1 | — |
-| `RoccatController` | USB HID | 28 | 0 | 12 | 0 | 16 | module:roccat-burst-core, module:roccat-burst-pro-air, module:roccat-elo, module:roccat-horde-aimo, module:roccat-kone-aimo, module:roccat-kone-pro, module:roccat-kone-pro-air, module:roccat-kone-xp, module:roccat-sense-aimo |
+| `RoccatController` | USB HID | 28 | 0 | 13 | 0 | 15 | module:roccat-burst-core, module:roccat-burst-pro-air, module:roccat-elo, module:roccat-horde-aimo, module:roccat-kone-aimo, module:roccat-kone-pro, module:roccat-kone-pro-air, module:roccat-kone-xp, module:roccat-sense-aimo |
 | `RoyuanKeyboardController` | USB HID | 5 | 0 | 0 | 0 | 5 | — |
 | `SapphireGPUController` | I2C/PCI (GPU) | 33 | 0 | 0 | 0 | 33 | — |
 | `SayoDeviceController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:sayo-device |
@@ -609,24 +609,24 @@ hardware-verified: 2, implemented: 759, blocked: 1, not-implemented: 1380.
 | Corsair Ironclaw RGB | `CorsairPeripheralController` | USB HID | 1b1c:1b5d | module:corsair-peripheral | direct colour | implemented |
 | Corsair K55 RGB | `CorsairPeripheralController` | USB HID | 1b1c:1b3d | — | — | not-implemented |
 | Corsair K55 RGB PRO XT | `CorsairPeripheralController` | USB HID | 1b1c:1ba1 | module:corsair-k55-pro-xt | direct colour | implemented |
-| Corsair K65 LUX RGB | `CorsairPeripheralController` | USB HID | 1b1c:1b37 | module:corsair-peripheral | direct colour | implemented |
+| Corsair K65 LUX RGB | `CorsairPeripheralController` | USB HID | 1b1c:1b37 | — | — | not-implemented |
 | Corsair K65 Mini | `CorsairPeripheralController` | USB HID | 1b1c:1baf | module:corsair-k65-mini | direct colour | implemented |
-| Corsair K65 RGB | `CorsairPeripheralController` | USB HID | 1b1c:1b17 | module:corsair-peripheral | direct colour | implemented |
-| Corsair K65 RGB RAPIDFIRE | `CorsairPeripheralController` | USB HID | 1b1c:1b39 | module:corsair-peripheral | direct colour | implemented |
-| Corsair K68 RED | `CorsairPeripheralController` | USB HID | 1b1c:1b3f | module:corsair-peripheral | direct colour | implemented |
-| Corsair K68 RED SHADOW | `CorsairPeripheralController` | USB HID | 1b1c:1ba5 | module:corsair-peripheral | direct colour | implemented |
+| Corsair K65 RGB | `CorsairPeripheralController` | USB HID | 1b1c:1b17 | — | — | not-implemented |
+| Corsair K65 RGB RAPIDFIRE | `CorsairPeripheralController` | USB HID | 1b1c:1b39 | — | — | not-implemented |
+| Corsair K68 RED | `CorsairPeripheralController` | USB HID | 1b1c:1b3f | — | — | not-implemented |
+| Corsair K68 RED SHADOW | `CorsairPeripheralController` | USB HID | 1b1c:1ba5 | — | — | not-implemented |
 | Corsair K68 RGB | `CorsairPeripheralController` | USB HID | 1b1c:1b4f | — | — | not-implemented |
-| Corsair K70 LUX | `CorsairPeripheralController` | USB HID | 1b1c:1b36 | module:corsair-peripheral | direct colour | implemented |
+| Corsair K70 LUX | `CorsairPeripheralController` | USB HID | 1b1c:1b36 | — | — | not-implemented |
 | Corsair K70 LUX RGB | `CorsairPeripheralController` | USB HID | 1b1c:1b33 | — | — | not-implemented |
-| Corsair K70 RGB | `CorsairPeripheralController` | USB HID | 1b1c:1b13 | module:corsair-peripheral | direct colour | implemented |
+| Corsair K70 RGB | `CorsairPeripheralController` | USB HID | 1b1c:1b13 | — | — | not-implemented |
 | Corsair K70 RGB MK.2 | `CorsairPeripheralController` | USB HID | 1b1c:1b49 | — | — | not-implemented |
 | Corsair K70 RGB MK.2 Low Profile | `CorsairPeripheralController` | USB HID | 1b1c:1b55 | — | — | not-implemented |
 | Corsair K70 RGB MK.2 SE | `CorsairPeripheralController` | USB HID | 1b1c:1b6b | — | — | not-implemented |
-| Corsair K70 RGB PRO Optomechanical | `CorsairPeripheralController` | USB HID | 1b1c:1bc6 | module:corsair-peripheral | direct colour | implemented |
+| Corsair K70 RGB PRO Optomechanical | `CorsairPeripheralController` | USB HID | 1b1c:1bc6 | — | — | not-implemented |
 | Corsair K70 RGB RAPIDFIRE | `CorsairPeripheralController` | USB HID | 1b1c:1b38 | — | — | not-implemented |
 | Corsair K95 RGB | `CorsairPeripheralController` | USB HID | 1b1c:1b11 | — | — | not-implemented |
 | Corsair K95 RGB PLATINUM | `CorsairPeripheralController` | USB HID | 1b1c:1b2d | — | — | not-implemented |
-| Corsair K95 RGB PLATINUM SE | `CorsairPeripheralController` | USB HID | 1b1c:1b82 | module:corsair-peripheral | direct colour | implemented |
+| Corsair K95 RGB PLATINUM SE | `CorsairPeripheralController` | USB HID | 1b1c:1b82 | — | — | not-implemented |
 | Corsair M65 | `CorsairPeripheralController` | USB HID | 1b1c:1b12 | module:corsair-peripheral | direct colour | implemented |
 | Corsair M65 PRO | `CorsairPeripheralController` | USB HID | 1b1c:1b2e | module:corsair-peripheral | direct colour | implemented |
 | Corsair M65 RGB Elite | `CorsairPeripheralController` | USB HID | 1b1c:1b5a | module:corsair-peripheral | direct colour | implemented |
@@ -638,9 +638,9 @@ hardware-verified: 2, implemented: 759, blocked: 1, not-implemented: 1380.
 | Corsair Scimitar PRO RGB | `CorsairPeripheralController` | USB HID | 1b1c:1b3e | module:corsair-peripheral | direct colour | implemented |
 | Corsair Scimitar RGB | `CorsairPeripheralController` | USB HID | 1b1c:1b1e | module:corsair-peripheral | direct colour | implemented |
 | Corsair ST100 RGB | `CorsairPeripheralController` | USB HID | 1b1c:0a34 | module:corsair-peripheral | direct colour | implemented |
-| Corsair Strafe | `CorsairPeripheralController` | USB HID | 1b1c:1b20 | module:corsair-peripheral | direct colour | implemented |
+| Corsair Strafe | `CorsairPeripheralController` | USB HID | 1b1c:1b20 | — | — | not-implemented |
 | Corsair Strafe MK.2 | `CorsairPeripheralController` | USB HID | 1b1c:1b48 | — | — | not-implemented |
-| Corsair Strafe Red | `CorsairPeripheralController` | USB HID | 1b1c:1b44 | module:corsair-peripheral | direct colour | implemented |
+| Corsair Strafe Red | `CorsairPeripheralController` | USB HID | 1b1c:1b44 | — | — | not-implemented |
 | Corsair Dark Core RGB Pro SE (Wired) | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1b7e | — | — | not-implemented |
 | Corsair Dark Core RGB SE (Wired) | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1b4b | — | — | not-implemented |
 | Corsair Harpoon Wireless (Wired) | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1b5e | — | — | not-implemented |
@@ -1316,18 +1316,18 @@ hardware-verified: 2, implemented: 759, blocked: 1, not-implemented: 1380.
 | HyperX Alloy Origins 60 | `HyperXKeyboardController` | USB HID | 0951:1734 | — | — | not-implemented |
 | HyperX Alloy Origins 60 (HP) | `HyperXKeyboardController` | USB HID | 03f0:0c8e | — | — | not-implemented |
 | HyperX Alloy Origins 65 (HP) | `HyperXKeyboardController` | USB HID | 03f0:038f | — | — | not-implemented |
-| HyperX Alloy Origins Core | `HyperXKeyboardController` | USB HID | 0951:16e6 | — | — | not-implemented |
-| HyperX Alloy Origins Core (HP) | `HyperXKeyboardController` | USB HID | 03f0:098f | — | — | not-implemented |
+| HyperX Alloy Origins Core | `HyperXKeyboardController` | USB HID | 0951:16e6 | module:hyperx-alloy-origins-core | direct colour | implemented |
+| HyperX Alloy Origins Core (HP) | `HyperXKeyboardController` | USB HID | 03f0:098f | module:hyperx-alloy-origins-core | direct colour | implemented |
 | HyperX Eve 1800 (HP) | `HyperXKeyboardController` | USB HID | 03f0:08c2 | — | — | not-implemented |
 | HyperX Origins 2 65 (HP) | `HyperXKeyboardController` | USB HID | 03f0:0cc2 | — | — | not-implemented |
-| HyperX DuoCast | `HyperXMicrophoneController` | USB HID | 03f0:098c | — | — | not-implemented |
-| HyperX Quadcast S | `HyperXMicrophoneController` | USB HID | 0951:171f | — | — | not-implemented |
-| HyperX Quadcast S | `HyperXMicrophoneController` | USB HID | 03f0:0f8b | — | — | not-implemented |
-| HyperX Quadcast S | `HyperXMicrophoneController` | USB HID | 03f0:068c | — | — | not-implemented |
-| HyperX Quadcast S | `HyperXMicrophoneController` | USB HID | 03f0:0294 | — | — | not-implemented |
-| HyperX Quadcast S | `HyperXMicrophoneController` | USB HID | 03f0:028c | — | — | not-implemented |
-| HyperX Quadcast S | `HyperXMicrophoneController` | USB HID | 03f0:048c | — | — | not-implemented |
-| HyperX Quadcast S | `HyperXMicrophoneController` | USB HID | 03f0:0d8b | — | — | not-implemented |
+| HyperX DuoCast | `HyperXMicrophoneController` | USB HID | 03f0:098c | module:hyperx-microphone | direct colour | implemented |
+| HyperX Quadcast S | `HyperXMicrophoneController` | USB HID | 0951:171f | module:hyperx-microphone | direct colour | implemented |
+| HyperX Quadcast S | `HyperXMicrophoneController` | USB HID | 03f0:0f8b | module:hyperx-microphone | direct colour | implemented |
+| HyperX Quadcast S | `HyperXMicrophoneController` | USB HID | 03f0:068c | module:hyperx-microphone | direct colour | implemented |
+| HyperX Quadcast S | `HyperXMicrophoneController` | USB HID | 03f0:0294 | module:hyperx-microphone | direct colour | implemented |
+| HyperX Quadcast S | `HyperXMicrophoneController` | USB HID | 03f0:028c | module:hyperx-microphone | direct colour | implemented |
+| HyperX Quadcast S | `HyperXMicrophoneController` | USB HID | 03f0:048c | module:hyperx-microphone | direct colour | implemented |
+| HyperX Quadcast S | `HyperXMicrophoneController` | USB HID | 03f0:0d8b | module:hyperx-microphone | direct colour | implemented |
 | HyperX QuadCast 2 S | `HyperXMicrophoneV2Controller` | USB HID | 03f0:02b5 | module:hyperx-microphone-v2 | direct colour | implemented |
 | HyperX Pulsefire Core | `HyperXMouseController` | USB HID | 0951:16de | module:hyperx-mouse | direct colour | implemented |
 | HyperX Pulsefire Core (HP) | `HyperXMouseController` | USB HID | 03f0:0d8f | module:hyperx-mouse | direct colour | implemented |
@@ -2099,7 +2099,7 @@ hardware-verified: 2, implemented: 759, blocked: 1, not-implemented: 1380.
 | Red Square Keyrox TKL V2 | `RedSquareKeyroxController` | USB HID | 1a2c:2511 | — | — | not-implemented |
 | Robobloq Monitor Light Strip | `RobobloqLightStripController` | USB HID | 1a86:fe07 | — | — | not-implemented |
 | Roccat Burst Core | `RoccatController` | USB HID | 1e7d:2de6 | module:roccat-burst-core | direct colour | implemented |
-| Roccat Burst Pro | `RoccatController` | USB HID | 1e7d:2de1 | — | — | not-implemented |
+| Roccat Burst Pro | `RoccatController` | USB HID | 1e7d:2de1 | module:roccat-burst-core | direct colour | implemented |
 | Roccat Burst Pro Air | `RoccatController` | USB HID | 1e7d:2ca6 | module:roccat-burst-pro-air | direct colour | implemented |
 | Roccat Elo 7.1 | `RoccatController` | USB HID | 1e7d:3a34 | module:roccat-elo | direct colour | implemented |
 | Roccat Horde Aimo | `RoccatController` | USB HID | 1e7d:303e | module:roccat-horde-aimo | direct colour | implemented |

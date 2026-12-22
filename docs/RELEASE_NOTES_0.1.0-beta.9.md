@@ -28,6 +28,18 @@ version therefore limits what freeRGB does at startup:
 
 ## Highlights since beta.8
 
+- **New user interface,** light and dark, now the default. It covers lighting, devices,
+  profiles, cooling, monitoring, macros, the marketplace and settings. The previous one
+  is still included and starts with `freergb-gui --legacy`.
+- **Fan curves** can be rounded, and the background service follows the same curve.
+- **GPU temperatures** are read directly from the NVIDIA driver and, on Windows, the AMD
+  driver, so curves and manual GPU fan speeds can use them.
+- **Devices:** rotate and mirror them and save named layouts. Devices that were never
+  tried on real hardware are marked as such.
+- **OpenRGB, off by default:** freeRGB can drive devices through a running OpenRGB,
+  including graphics cards and RAM. Programs written for OpenRGB can control freeRGB's
+  devices; this has no switch in the window yet, and it has no password, so any program
+  on the computer can change the lights while it is on.
 - **Signed releases.** A release now goes public only after the updater's own check
   has accepted the installer signature.
 - **Linux packages:** `.deb` and AppImage, for Ubuntu 24.04, Debian 13 or newer.
@@ -43,19 +55,20 @@ version therefore limits what freeRGB does at startup:
 - **Screen lighting:** choose the monitor and region, ignore black bars, and use less
   processor time while the picture stands still.
 - **Hardware modules:** many modules that never answered or looked for the wrong
-  device were fixed, and Razer keyboards and older ASUS Aura mice were added. The
+  device or sent wrong data were fixed, and Razer keyboards, older ASUS Aura mice and
+  several HyperX and Roccat devices were added. The
   compatibility list now counts only devices the modules really accept.
-- **For programs that use the local API,** without a switch in the window yet: rotate
-  and mirror devices, save named layouts, and drive devices through a running OpenRGB,
-  including graphics cards and RAM. OpenRGB support is off by default.
 
 ## Known gaps
 
+- The new interface was not tried on a real PC with real devices. Its translations are
+  machine-made.
+- Reading GPU temperatures was tested in simulation only.
 - The protection against freezes was not tested on real hardware. Freezes later than
   a few minutes after the start are not detected.
 - Hardware modules cannot be downloaded in the app yet; their signed catalog is not
   published.
-- OpenRGB support was tested against a simulated server only, and the new Windows
+- Driving devices through OpenRGB was tested against a simulated server only, and the new Windows
   screen capture has not been run on a real desktop.
 - The fan guard was tested with simulated fans on Linux only, not with real fans, a
   BIOS or a GPU driver, and not on Windows. It does not cover Windows motherboard
