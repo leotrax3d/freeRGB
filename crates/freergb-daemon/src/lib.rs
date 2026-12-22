@@ -4,6 +4,7 @@
 //! so they can be tested without hardware or sockets.
 
 pub mod api;
+pub mod automation;
 pub mod background;
 pub mod bus_simulation;
 pub mod channel_bindings;
@@ -23,6 +24,7 @@ pub mod engine;
 pub mod events;
 pub mod external;
 pub mod fan_coverage;
+pub mod fan_guard;
 pub mod fan_support;
 pub mod gpu_cooling;
 pub mod hardware;

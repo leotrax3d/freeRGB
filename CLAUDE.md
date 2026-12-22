@@ -21,7 +21,7 @@ cargo test -p freergb-control --locked
 cargo test -p freergb-daemon --locked engine::tests
 
 # Process tests that the workspace run does not include
-cargo test -p freergb-daemon --features cooling-fixture --test cooling_guard_process --locked
+cargo test -p freergb-daemon --features cooling-fixture --test cooling_guard_process --test fan_guard_process --locked
 cargo test -p freergb-daemon --features bus-fixture --test bus_process --locked
 cargo build -p freergb-cooling-virtual --locked && cargo test -p freergb-modules --test cooling_e2e --locked -- --ignored
 ```
@@ -50,6 +50,8 @@ for the website.
   built-in vendor protocols.
 - `crates/freergb-daemon`: render engine, device workers, cooling runtime and the
   JSON-RPC API (`api.rs`, documented in `docs/LOCAL_API.md`).
+- `crates/freergb-desktop`: foreground application and global shortcuts (Windows, X11)
+  for the daemon's `automation.*` methods.
 - `crates/freergb-gui`: the shipped GUI and the launcher. It holds no device logic;
   every action is an RPC call through `freergb-client`.
 - `crates/freergb-gui-win32`: a second, Win32-only GUI that is not packaged. UI work
