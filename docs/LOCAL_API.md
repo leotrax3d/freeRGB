@@ -65,8 +65,12 @@ CLI client: `freergb ctl <method> [params-json]`.
 | `modules.setup.dismiss` / `modules.forget` | `{"keys":[...]}` | `true`; dismiss hides new devices, forget removes a device from the configuration |
 | `modules.rollback` | `{"id":"razer-chroma"}` | `{"version":"0.1.0"}`; returns to the last working or previous version |
 | `modules.light_test` | `{"devices":[engine ids]}` | `true`; one soft 2.4 s white pulse, then the running effect continues |
+| `openrgb.get` | – | `{settings:{version,enabled,port}, available, state:"off"\|"waiting"\|"connected", error, protocol_version, controllers:[{id,name,vendor,leds,unsupported,usb,usb_unknown,duplicate_of}], own_devices_paused}`; see [OPENRGB_CLIENT.md](OPENRGB_CLIENT.md) |
+| `openrgb.set` | `{enabled,port?}` | the same view; saved. Off by default, loopback only |
 | `diagnostics.get` | – | `{uptime_s, ticks, target_fps, measured_fps, effect, brightness, devices, conflicts, audio, screen}` – `conflicts` lists other RGB software that is running (hardware is released meanwhile) |
 | `diagnostics.export` | – | Offline report version 1 with anonymous device/plugin indexes and fault flags; omits IDs/serials, paths, names, raw errors and user macro/profile contents. See `DIAGNOSTICS.md`. |
+| `screen.monitors` | – | `[{id, label, primary, x, y, width, height}]`, the monitors `screen_ambience` can capture |
+| `screen.get` / `screen.set` | `{monitor?, region?, ignore_black_bars?, fps?}` | capture settings; `set` replaces all of them (missing fields take the defaults: primary monitor, `{x:0,y:0,w:1,h:1}`, `true`, `30`), is saved and restarts a running capture. An unplugged monitor falls back to the primary one. Under Wayland the portal dialog may decide the monitor. |
 | `effects.list` | – | effect names: `solid`, `rainbow_wave`, `breathing`, `gradient`, `color_cycle`, `radial_rainbow`, `scanner`, `twinkle`, `audio_pulse`, `audio_spectrum`, `screen_ambience`, `layers` (audio/screen effects start the respective capture only while active) |
 | `effects.default` | `{"name": "scanner"}` | default `EffectSpec` for that effect (use it as a template for `effects.set`) |
 | `effects.set` with `{"type":"layers","layers":[…]}` | each layer: `{"effect": EffectSpec, "blend": "normal|add|multiply|screen|max", "opacity": 0..1, "region": {x,y,w,h}?}`, 1–8 layers, no nesting | custom effect from the editor (validated, `-32602` on errors) |
@@ -79,6 +83,9 @@ CLI client: `freergb ctl <method> [params-json]`.
 | `color.set` | `{"color":"#rrggbb"}` | `true` (sets a solid effect) |
 | `brightness.set` | `{"value": 0.0..=1.0}` | `true` |
 | `devices.set_region` | `{"id": "…", "x": 0.0, "y": 0.0, "w": 0.5, "h": 1.0}` | `true`; places the device on the effect canvas (normalised, persisted) |
+| `devices.set_orientation` | `{"id": "…", "rotation": 90, "flip_x": false, "flip_y": false}` | `true`; turns (0, 90, 180, 270 degrees clockwise) or mirrors the device inside its region, mirroring first. Omitted fields mean no rotation/mirroring (persisted) |
+| `layouts.list` | none | names of saved layouts |
+| `layouts.save` / `layouts.load` / `layouts.delete` | `{"name": "…"}` | `true`; a layout is the region and orientation of every device, without effect or brightness. Loading replaces all placements |
 | `devices.set_brightness` | `{"id": "hid:1b1c:1bfd:…", "value": 0.0..=1.0}` | `true`; per-device brightness, multiplied with the global one, persisted |
 | `automation.get` | – | `{app_rules:{supported,reason,enabled,active,rules,foreground,error}, hotkeys:{supported,reason,enabled,active,bindings,error}, profile_revision}`; `profile_revision` rises when the service loads a lighting profile |
 | `automation.app_rules.save` | `{rules:[{executable,profile,cooling_profile?}]}` | `true`; see `APPLICATION_PROFILES.md` |
