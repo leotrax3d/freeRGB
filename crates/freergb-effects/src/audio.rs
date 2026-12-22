@@ -47,6 +47,10 @@ impl Effect for AudioPulse {
         "Audio Pulse"
     }
 
+    fn connect(&mut self, ctx: &EffectContext) {
+        self.ctx = ctx.clone();
+    }
+
     fn render(&mut self, _t: Duration, canvas: &mut Canvas) {
         let level = self.ctx.audio().level.clamp(0.0, 1.0);
         let k = level.powf(1.0 / self.sensitivity.clamp(0.2, 5.0));
@@ -66,6 +70,10 @@ pub struct AudioSpectrum {
 impl Effect for AudioSpectrum {
     fn name(&self) -> &str {
         "Audio Spectrum"
+    }
+
+    fn connect(&mut self, ctx: &EffectContext) {
+        self.ctx = ctx.clone();
     }
 
     fn render(&mut self, _t: Duration, canvas: &mut Canvas) {
@@ -107,7 +115,7 @@ mod tests {
         p.render(Duration::ZERO, &mut c);
         assert_eq!(c.get(0, 0), Some(Rgb::BLACK), "no audio handle = silence");
 
-        p.ctx = ctx(1.0, [0.0; BANDS]);
+        p.connect(&ctx(1.0, [0.0; BANDS]));
         p.render(Duration::ZERO, &mut c);
         assert_eq!(c.get(3, 3), Some(Rgb::WHITE));
 

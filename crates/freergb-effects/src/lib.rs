@@ -18,8 +18,8 @@ pub trait Effect: Send {
     fn name(&self) -> &str;
     /// Renders the state at time `t` since the effect started.
     fn render(&mut self, t: Duration, canvas: &mut Canvas);
-    /// Hands over the inputs of an effect that was loaded before its captures
-    /// started. Built-in effects get theirs from [`EffectSpec::build_with`].
+    /// Replaces the inputs of a running effect, for example after its capture
+    /// started. Effects without inputs ignore it.
     fn connect(&mut self, _ctx: &EffectContext) {}
 }
 
@@ -459,6 +459,24 @@ mod tests {
         let mut later = Canvas::new(16, 1);
         spec.build().render(Duration::from_millis(500), &mut later);
         assert_ne!(a, later);
+    }
+
+    #[test]
+    fn sparse_rendering_matches_full_rendering() {
+        let points = [(0.1, 0.2), (0.5, 0.5), (0.51, 0.5), (0.93, 0.8)];
+        for name in EffectSpec::NAMES {
+            let spec = EffectSpec::default_for(name).unwrap();
+            let (mut full, mut sparse) = (Canvas::new(64, 40), Canvas::new(64, 40));
+            sparse.set_sparse(Some(points.to_vec()));
+            let (mut a, mut b) = (spec.build(), spec.build());
+            for t in [0, 700, 1900].map(Duration::from_millis) {
+                a.render(t, &mut full);
+                b.render(t, &mut sparse);
+                for (x, y) in points {
+                    assert_eq!(full.sample(x, y), sparse.sample(x, y), "{name} at {t:?}");
+                }
+            }
+        }
     }
 
     #[test]

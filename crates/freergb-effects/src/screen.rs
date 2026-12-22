@@ -17,6 +17,10 @@ impl Effect for ScreenAmbience {
         "Screen Ambience"
     }
 
+    fn connect(&mut self, ctx: &EffectContext) {
+        self.ctx = ctx.clone();
+    }
+
     fn render(&mut self, _t: Duration, canvas: &mut Canvas) {
         let frame: ScreenFrame = self
             .ctx

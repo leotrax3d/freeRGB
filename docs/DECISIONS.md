@@ -93,3 +93,19 @@
     rest only when the list is stable and every entry is identified. Modes that save
     automatically are never streamed. Protocol 5; version 6 follows later. Simulated
     server tests only, no hardware acceptance. See OPENRGB_CLIENT.md.
+21. **Effects per device and zone (2026-12-22).** One main effect stays the
+    default. Assignments are exceptions on top of it (zone, then device, then
+    main effect), stored in the state and in profiles as an optional field, so
+    old profiles load unchanged. Zones are LED groups chosen by the user or
+    suggested from LED names, because drivers report no zones. An own effect
+    fills its device or zone unless it is told to follow the canvas. Equal
+    effects share one instance, and only the pixels that LEDs look at are
+    computed, so many effects cost little more than one.
+22. **Inputs for downloadable effects (2026-12-22).** Effect API 2 adds sound,
+    screen and temperature snapshots without host functions: the guest exports one
+    buffer per permission and the host fills it before each frame, so the rule "no
+    imports" stays. Package metadata and exports must name the same inputs. The
+    daemon refuses an installation until the client repeats the permissions, and a
+    live reload cannot add any. Guests get band energies, a 64 x 36 picture and the
+    hottest value per kind of hardware, never recordings, full screenshots or device
+    names. API 1 packages are unchanged. See EFFECT_PLUGINS.md.
