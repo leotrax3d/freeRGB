@@ -676,7 +676,7 @@
   "lighting.f.saturation": "Saturation",
   "lighting.note.audioPulse": "Reacts to the sound your PC plays. Audio capture runs only while this effect is active.",
   "lighting.note.audioSpectrum": "Eight frequency bands across the canvas, bass on the left.",
-  "lighting.note.screen": "Mirrors the primary monitor. Place devices in Layout to match where they sit around the screen.",
+  "lighting.note.screen": "يعكس شاشتك. ضع الأجهزة في التخطيط لتطابق أماكنها حول الشاشة.",
   "lighting.layer.up": "Move layer up",
   "lighting.layer.down": "Move layer down",
   "lighting.layer.remove": "Remove layer",
@@ -1282,8 +1282,6 @@
   "error.daemon.unknownMethod": "الخدمة الخلفية لا تعرف هذا الطلب (عدم تطابق الإصدار؟).",
   "error.daemon.invalidParams": "طلب غير صالح",
   "error.daemon.unreachable": "تعذّر الوصول إلى freergbd. هل يعمل؟",
-  "startup.held": "توقف الكمبيوتر عن الاستجابة مرتين متتاليتين بعد بدء freeRGB مباشرة. لذلك لا يستخدم freeRGB أي جهاز حاليًا.",
-  "startup.allow": "السماح باستخدام الأجهزة من البدء التالي",
   "settings.appearance": "المظهر",
   "settings.theme": "السمة",
   "settings.theme.system": "النظام",
@@ -1395,5 +1393,13 @@
   "settings.openrgb.paused": "يترك freeRGB أجهزته دون تغيير: {reason}",
   "settings.openrgb.unsupported": "لا يمكن استخدامه: {reason}",
   "devices.untested": "لم يُختبر بعد على عتاد حقيقي",
-  "devices.report": "الإبلاغ عن عطل"
+  "devices.report": "الإبلاغ عن عطل",
+  "screen.monitor": "الشاشة",
+  "screen.primary": "الشاشة الرئيسية",
+  "screen.bars": "تجاهل الأشرطة السوداء",
+  "startup.held": "توقف الكمبيوتر عن الاستجابة مرتين متتاليتين بعد بدء freeRGB مباشرة. لذلك لا يستخدم freeRGB أي جهاز حاليًا.",
+  "startup.allow": "السماح باستخدام الأجهزة من البدء التالي",
+  "settings.server": "اسمح للبرامج المصمّمة لـ OpenRGB بالتحكم في freeRGB",
+  "settings.server.hint": "عند تشغيل هذا الخيار، يمكن لأي برنامج على هذا الكمبيوتر تغيير الإضاءة. تبقى ألوانه حتى تختار تأثيرًا.",
+  "settings.server.clients": "متصل: {names}"
 }

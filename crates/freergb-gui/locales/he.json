@@ -676,7 +676,7 @@
   "lighting.f.saturation": "רוויה",
   "lighting.note.audioPulse": "מגיב לצליל שה-PC מנגן. לכידת שמע פועלת רק בזמן שאפקט זה פעיל.",
   "lighting.note.audioSpectrum": "שמונה פסי תדר על הבד, בס בצד שמאל.",
-  "lighting.note.screen": "משקף את המסך הראשי. מקם את המכשירים בפריסה כדי שיתאימו למיקומם סביב המסך.",
+  "lighting.note.screen": "משקף את המסך שלך. מקם את המכשירים בפריסה כדי שיתאימו למיקומם סביב המסך.",
   "lighting.layer.up": "הזז שכבת מעלה",
   "lighting.layer.down": "הזז שכבת מטה",
   "lighting.layer.remove": "הסר שכבת",
@@ -1267,8 +1267,6 @@
   "error.daemon.unknownMethod": "freergbd іс не מכיר בקשה זו (version mismatch?).",
   "error.daemon.invalidParams": "בקשה не תקינה.",
   "error.daemon.unreachable": "לא ניתן достичь freergbd. האם הוא пovel?",
-  "startup.held": "המחשב הפסיק להגיב פעמיים ברציפות מיד אחרי ש-freeRGB הופעל. לכן freeRGB לא משתמש כרגע בשום חומרה.",
-  "startup.allow": "שימוש חוזר בחומרה מההפעלה הבאה",
   "settings.appearance": "מראה",
   "settings.theme": "ערכת נושא",
   "settings.theme.system": "מערכת",
@@ -1380,5 +1378,13 @@
   "settings.openrgb.paused": "freeRGB לא נוגע במכשירים שלו: {reason}",
   "settings.openrgb.unsupported": "לא ניתן להשתמש: {reason}",
   "devices.untested": "טרם נבדק על חומרה אמיתית",
-  "devices.report": "דיווח על תקלה"
+  "devices.report": "דיווח על תקלה",
+  "screen.monitor": "מסך",
+  "screen.primary": "מסך ראשי",
+  "screen.bars": "התעלמות מפסים שחורים",
+  "startup.held": "המחשב הפסיק להגיב פעמיים ברציפות מיד אחרי ש-freeRGB הופעל. לכן freeRGB לא משתמש כרגע בשום חומרה.",
+  "startup.allow": "שימוש חוזר בחומרה מההפעלה הבאה",
+  "settings.server": "לאפשר לתוכנות שנועדו ל-OpenRGB לשלוט ב-freeRGB",
+  "settings.server.hint": "כשהאפשרות פעילה, כל תוכנה במחשב הזה יכולה לשנות את התאורה. הצבעים שלה נשארים עד שתבחר אפקט.",
+  "settings.server.clients": "מחוברים: {names}"
 }

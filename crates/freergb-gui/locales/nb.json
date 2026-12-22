@@ -676,7 +676,7 @@
   "lighting.f.saturation": "Metning",
   "lighting.note.audioPulse": "Reagerer på lyden PC-en spiller av. Lydopptak kjører kun mens denne effekten er aktiv.",
   "lighting.note.audioSpectrum": "Åtte frekvensbånd over lerretet, bass til venstre.",
-  "lighting.note.screen": "Speiler hovedskjermen. Plasser enheter i Layout for å matche hvor de befinner seg rundt skjermen.",
+  "lighting.note.screen": "Speiler skjermen din. Plasser enheter i Layout for å matche hvor de befinner seg rundt skjermen.",
   "lighting.layer.up": "Flytt lag opp",
   "lighting.layer.down": "Flytt lag ned",
   "lighting.layer.remove": "Fjern lag",
@@ -1262,8 +1262,6 @@
   "error.daemon.unknownMethod": "Daemonen kjenner ikke denne forespørselen (versjonsmismatch?).",
   "error.daemon.invalidParams": "Ugyldig forespørsel.",
   "error.daemon.unreachable": "Kan ikke nå freergbd. Kjører den?",
-  "startup.held": "Datamaskinen sluttet å svare to ganger på rad rett etter at freeRGB startet. Derfor bruker freeRGB ingen maskinvare nå.",
-  "startup.allow": "Bruk maskinvare igjen fra neste start",
   "settings.appearance": "Utseende",
   "settings.theme": "Tema",
   "settings.theme.system": "System",
@@ -1375,5 +1373,13 @@
   "settings.openrgb.paused": "freeRGB lar sine egne enheter være: {reason}",
   "settings.openrgb.unsupported": "Kan ikke brukes: {reason}",
   "devices.untested": "Ennå ikke testet på ekte maskinvare",
-  "devices.report": "Rapporter en feil"
+  "devices.report": "Rapporter en feil",
+  "screen.monitor": "Skjerm",
+  "screen.primary": "Hovedskjerm",
+  "screen.bars": "Ignorer svarte felt",
+  "startup.held": "Datamaskinen sluttet å svare to ganger på rad rett etter at freeRGB startet. Derfor bruker freeRGB ingen maskinvare nå.",
+  "startup.allow": "Bruk maskinvare igjen fra neste start",
+  "settings.server": "La programmer laget for OpenRGB styre freeRGB",
+  "settings.server.hint": "Når dette er på, kan alle programmer på denne datamaskinen endre lysene. Fargene blir værende til du velger en effekt.",
+  "settings.server.clients": "Tilkoblet: {names}"
 }

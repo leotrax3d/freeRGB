@@ -676,7 +676,7 @@
   "lighting.f.saturation": "ความอิ่มตัว",
   "lighting.note.audioPulse": "ตอบสนองต่อเสียงที่ PC เล่น การจับเสียงทำงานเมื่อเอฟเฟ็กต์นี้ทำงานเท่านั้น",
   "lighting.note.audioSpectrum": "แปดย่านความถี่ข้ามผ้าใบ เบสอยู่ซ้าย",
-  "lighting.note.screen": "สะท้อนหน้าจอหลัก วางอุปกรณ์ใน Layout เพื่อให้ตรงตำแหน่งรอบหน้าจอ",
+  "lighting.note.screen": "สะท้อนหน้าจอของคุณ วางอุปกรณ์ใน Layout เพื่อให้ตรงตำแหน่งรอบหน้าจอ",
   "lighting.layer.up": "เลื่อนเลเยอร์ขึ้น",
   "lighting.layer.down": "เลื่อนเลเยอร์ลง",
   "lighting.layer.remove": "ลบเลเยอร์",
@@ -1262,8 +1262,6 @@
   "error.daemon.unknownMethod": "เดมอนไม่รู้จักคำขอนี้ (เวอร์ชันไม่ตรงกัน?)",
   "error.daemon.invalidParams": "คำขอไม่ถูกต้อง",
   "error.daemon.unreachable": "ไม่สามารถเข้าถึง freergbd ได้ กำลังทำงานอยู่หรือไม่?",
-  "startup.held": "คอมพิวเตอร์หยุดตอบสนองสองครั้งติดต่อกันทันทีหลังจาก freeRGB เริ่มทำงาน ดังนั้นตอนนี้ freeRGB จึงไม่ใช้ฮาร์ดแวร์ใดๆ",
-  "startup.allow": "ใช้ฮาร์ดแวร์อีกครั้งตั้งแต่การเริ่มครั้งถัดไป",
   "settings.appearance": "รูปลักษณ์",
   "settings.theme": "ธีม",
   "settings.theme.system": "ตามระบบ",
@@ -1375,5 +1373,13 @@
   "settings.openrgb.paused": "freeRGB ไม่แตะต้องอุปกรณ์ของตัวเอง: {reason}",
   "settings.openrgb.unsupported": "ใช้งานไม่ได้: {reason}",
   "devices.untested": "ยังไม่ได้ทดสอบบนฮาร์ดแวร์จริง",
-  "devices.report": "รายงานข้อผิดพลาด"
+  "devices.report": "รายงานข้อผิดพลาด",
+  "screen.monitor": "จอภาพ",
+  "screen.primary": "จอภาพหลัก",
+  "screen.bars": "ละเว้นแถบสีดำ",
+  "startup.held": "คอมพิวเตอร์หยุดตอบสนองสองครั้งติดต่อกันทันทีหลังจาก freeRGB เริ่มทำงาน ดังนั้นตอนนี้ freeRGB จึงไม่ใช้ฮาร์ดแวร์ใดๆ",
+  "startup.allow": "ใช้ฮาร์ดแวร์อีกครั้งตั้งแต่การเริ่มครั้งถัดไป",
+  "settings.server": "อนุญาตให้โปรแกรมที่สร้างสำหรับ OpenRGB ควบคุม freeRGB",
+  "settings.server.hint": "ขณะที่เปิดตัวเลือกนี้ โปรแกรมใดก็ได้ในคอมพิวเตอร์เครื่องนี้สามารถเปลี่ยนไฟได้ สีของโปรแกรมจะคงอยู่จนกว่าคุณจะเลือกเอฟเฟ็กต์",
+  "settings.server.clients": "เชื่อมต่อแล้ว: {names}"
 }

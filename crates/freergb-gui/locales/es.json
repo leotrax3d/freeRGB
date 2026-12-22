@@ -679,7 +679,7 @@
   "lighting.f.saturation": "Saturación",
   "lighting.note.audioPulse": "Reacciona al sonido que reproduce tu PC. La captura de audio se ejecuta solo mientras este efecto está activo.",
   "lighting.note.audioSpectrum": "Ocho bandas de frecuencia a lo largo del lienzo, graves a la izquierda.",
-  "lighting.note.screen": "Refleja el monitor principal. Coloca los dispositivos en Diseño para que coincidan con su posición alrededor de la pantalla.",
+  "lighting.note.screen": "Refleja tu monitor. Coloca los dispositivos en Diseño para que coincidan con su posición alrededor de la pantalla.",
   "lighting.layer.up": "Mover capa arriba",
   "lighting.layer.down": "Mover capa abajo",
   "lighting.layer.remove": "Eliminar capa",
@@ -1267,8 +1267,6 @@
   "error.daemon.unknownMethod": "El daemon no reconoce esta solicitud (¿desajuste de versión?).",
   "error.daemon.invalidParams": "Solicitud inválida.",
   "error.daemon.unreachable": "No se puede conectar con freergbd. ¿Está en ejecución?",
-  "startup.held": "El equipo dejó de responder dos veces seguidas justo después de iniciar freeRGB. Por eso freeRGB no usa ningún hardware por ahora.",
-  "startup.allow": "Volver a usar el hardware desde el próximo inicio",
   "settings.appearance": "Apariencia",
   "settings.theme": "Tema",
   "settings.theme.system": "Sistema",
@@ -1380,5 +1378,13 @@
   "settings.openrgb.paused": "freeRGB no toca sus propios dispositivos: {reason}",
   "settings.openrgb.unsupported": "No se puede usar: {reason}",
   "devices.untested": "Aún no se ha probado en hardware real",
-  "devices.report": "Informar de un fallo"
+  "devices.report": "Informar de un fallo",
+  "screen.monitor": "Monitor",
+  "screen.primary": "Monitor principal",
+  "screen.bars": "Ignorar las barras negras",
+  "startup.held": "El equipo dejó de responder dos veces seguidas justo después de iniciar freeRGB. Por eso freeRGB no usa ningún hardware por ahora.",
+  "startup.allow": "Volver a usar el hardware desde el próximo inicio",
+  "settings.server": "Permitir que los programas hechos para OpenRGB controlen freeRGB",
+  "settings.server.hint": "Mientras esta opción esté activada, cualquier programa de este equipo puede cambiar las luces. Sus colores se mantienen hasta que elijas un efecto.",
+  "settings.server.clients": "Conectados: {names}"
 }

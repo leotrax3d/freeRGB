@@ -676,7 +676,7 @@
   "lighting.f.saturation": "Mætning",
   "lighting.note.audioPulse": "Reagerer på lyden, din pc afspiller. Lydoptagelse kører kun, mens denne effekt er aktiv.",
   "lighting.note.audioSpectrum": "Otte frekvensbånd på tværs af lærredet, bas til venstre.",
-  "lighting.note.screen": "Spejler den primære skærm. Placér enheder i Layout, så de matcher, hvor de sidder omkring skærmen.",
+  "lighting.note.screen": "Spejler din skærm. Placér enheder i Layout, så de matcher, hvor de sidder omkring skærmen.",
   "lighting.layer.up": "Flyt lag op",
   "lighting.layer.down": "Flyt lag ned",
   "lighting.layer.remove": "Fjern lag",
@@ -1262,8 +1262,6 @@
   "error.daemon.unknownMethod": "Dæmonen kender ikke denne anmodning (versionsmismatch?).",
   "error.daemon.invalidParams": "Ugyldig anmodning",
   "error.daemon.unreachable": "Kan ikke nå freergbd. Kører den?",
-  "startup.held": "Computeren holdt op med at svare to gange i træk lige efter, at freeRGB startede. Derfor bruger freeRGB ingen hardware lige nu.",
-  "startup.allow": "Brug hardware igen fra næste start",
   "settings.appearance": "Udseende",
   "settings.theme": "Tema",
   "settings.theme.system": "System",
@@ -1375,5 +1373,13 @@
   "settings.openrgb.paused": "freeRGB lader sine egne enheder være: {reason}",
   "settings.openrgb.unsupported": "Kan ikke bruges: {reason}",
   "devices.untested": "Endnu ikke testet på rigtig hardware",
-  "devices.report": "Rapportér en fejl"
+  "devices.report": "Rapportér en fejl",
+  "screen.monitor": "Skærm",
+  "screen.primary": "Primær skærm",
+  "screen.bars": "Ignorer sorte bjælker",
+  "startup.held": "Computeren holdt op med at svare to gange i træk lige efter, at freeRGB startede. Derfor bruger freeRGB ingen hardware lige nu.",
+  "startup.allow": "Brug hardware igen fra næste start",
+  "settings.server": "Lad programmer lavet til OpenRGB styre freeRGB",
+  "settings.server.hint": "Når dette er slået til, kan ethvert program på denne computer ændre lyset. Programmets farver bliver, indtil du vælger en effekt.",
+  "settings.server.clients": "Forbundet: {names}"
 }

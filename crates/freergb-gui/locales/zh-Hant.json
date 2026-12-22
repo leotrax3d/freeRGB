@@ -676,7 +676,7 @@
   "lighting.f.saturation": "飽和度",
   "lighting.note.audioPulse": "對 PC 播放的聲音作出反應。僅當此效果啟用時才擷取音訊。",
   "lighting.note.audioSpectrum": "畫布上的八個頻段，低音在左側。",
-  "lighting.note.screen": "鏡映主要監視器。在「版面配置」放置裝置，以對齊螢幕周圍位置。",
+  "lighting.note.screen": "鏡映您的監視器。在「版面配置」放置裝置，以對齊螢幕周圍位置。",
   "lighting.layer.up": "向上移動圖層",
   "lighting.layer.down": "向下移動圖層",
   "lighting.layer.remove": "移除圖層",
@@ -1262,8 +1262,6 @@
   "error.daemon.unknownMethod": "守護程式不認識此請求（版本不相符？）。",
   "error.daemon.invalidParams": "無效的請求",
   "error.daemon.unreachable": "無法連線到 freergbd。它正在執行嗎？",
-  "startup.held": "freeRGB 啟動後，電腦連續兩次立即停止回應。因此 freeRGB 目前不使用任何硬體。",
-  "startup.allow": "從下次啟動起重新使用硬體",
   "settings.appearance": "外觀",
   "settings.theme": "主題",
   "settings.theme.system": "跟隨系統",
@@ -1375,5 +1373,13 @@
   "settings.openrgb.paused": "freeRGB 不會變更自己的裝置：{reason}",
   "settings.openrgb.unsupported": "無法使用：{reason}",
   "devices.untested": "尚未在實體硬體上測試",
-  "devices.report": "回報故障"
+  "devices.report": "回報故障",
+  "screen.monitor": "監視器",
+  "screen.primary": "主要監視器",
+  "screen.bars": "忽略黑邊",
+  "startup.held": "freeRGB 啟動後，電腦連續兩次立即停止回應。因此 freeRGB 目前不使用任何硬體。",
+  "startup.allow": "從下次啟動起重新使用硬體",
+  "settings.server": "允許為 OpenRGB 製作的程式控制 freeRGB",
+  "settings.server.hint": "開啟時，這部電腦上的任何程式都可以變更燈光。其顏色會保留，直到你選擇效果為止。",
+  "settings.server.clients": "已連線：{names}"
 }

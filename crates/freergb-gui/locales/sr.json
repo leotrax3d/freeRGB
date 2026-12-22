@@ -676,7 +676,7 @@
   "lighting.f.saturation": "Засићење",
   "lighting.note.audioPulse": "Реагује на звук који рачунар репродукује. Снимање звука ради само док је овај ефекат активан.",
   "lighting.note.audioSpectrum": "Осам фреквенцијских опсега преко платна, бас са леве стране.",
-  "lighting.note.screen": "Огледа примарни монитор. Распоредите уређаје у Распоред да би одговарали њиховом положају око екрана.",
+  "lighting.note.screen": "Ogleda vaš monitor. Rasporedite uređaje u Raspored da bi odgovarali njihovom položaju oko ekrana.",
   "lighting.layer.up": "Помери слој нагоре",
   "lighting.layer.down": "Помери слој надоле",
   "lighting.layer.remove": "Уклони слој",
@@ -1267,8 +1267,6 @@
   "error.daemon.unknownMethod": "Demon ne prepoznaje ovaj zahtev (neusklađenost verzija?).",
   "error.daemon.invalidParams": "Neispravan zahtev.",
   "error.daemon.unreachable": "Nije moguće pristupiti freergbd. Da li je pokrenut?",
-  "startup.held": "Рачунар је двапут заредом престао да реагује одмах након покретања freeRGB-а. Зато freeRGB сада не користи никакав хардвер.",
-  "startup.allow": "Поново користи хардвер од следећег покретања",
   "settings.appearance": "Izgled",
   "settings.theme": "Tema",
   "settings.theme.system": "Sistemska",
@@ -1380,5 +1378,13 @@
   "settings.openrgb.paused": "freeRGB ne dira sopstvene uređaje: {reason}",
   "settings.openrgb.unsupported": "Ne može da se koristi: {reason}",
   "devices.untested": "Još nije testirano na pravom hardveru",
-  "devices.report": "Prijavi kvar"
+  "devices.report": "Prijavi kvar",
+  "screen.monitor": "Monitor",
+  "screen.primary": "Primarni monitor",
+  "screen.bars": "Zanemari crne trake",
+  "startup.held": "Рачунар је двапут заредом престао да реагује одмах након покретања freeRGB-а. Зато freeRGB сада не користи никакав хардвер.",
+  "startup.allow": "Поново користи хардвер од следећег покретања",
+  "settings.server": "Dozvoli programima napravljenim za OpenRGB da upravljaju aplikacijom freeRGB",
+  "settings.server.hint": "Dok je ovo uključeno, svaki program na ovom računaru može da menja svetla. Njegove boje ostaju dok ne izaberete efekat.",
+  "settings.server.clients": "Povezano: {names}"
 }

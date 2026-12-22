@@ -678,7 +678,7 @@
   "lighting.f.saturation": "Sättigung",
   "lighting.note.audioPulse": "Reagiert auf den Ton, den dein PC wiedergibt. Die Audioerfassung läuft nur, solange dieser Effekt aktiv ist.",
   "lighting.note.audioSpectrum": "Acht Frequenzbänder über die Fläche, Bass links.",
-  "lighting.note.screen": "Spiegelt den Hauptmonitor. Ordne Geräte unter „Anordnung“ so an, wie sie um den Bildschirm stehen.",
+  "lighting.note.screen": "Spiegelt deinen Monitor. Ordne die Geräte unter „Anordnung“ so an, wie sie um den Bildschirm stehen.",
   "lighting.layer.up": "Ebene nach oben",
   "lighting.layer.down": "Ebene nach unten",
   "lighting.layer.remove": "Ebene entfernen",
@@ -1326,8 +1326,6 @@
   "monitoring.alerts.saved": "Warnungen gespeichert",
   "monitoring.alerts.invalid": "Prüfe die Grenzen: Das Minimum muss unter dem Maximum liegen und die Hysterese höchstens die halbe Spanne betragen.",
   "monitoring.alerts.tooMany": "Höchstens 64 Sensorwarnungen sind möglich.",
-  "startup.held": "Der Computer ist zweimal hintereinander direkt nach dem Start von freeRGB eingefroren. Deshalb greift freeRGB jetzt auf keine Hardware zu.",
-  "startup.allow": "Hardware ab dem nächsten Start wieder verwenden",
   "automation.save": "Speichern",
   "automation.saved": "Gespeichert",
   "automation.noChange": "Keine Änderung",
@@ -1375,5 +1373,13 @@
   "settings.openrgb.paused": "freeRGB steuert die eigenen Geräte gerade nicht: {reason}",
   "settings.openrgb.unsupported": "Nicht nutzbar: {reason}",
   "devices.untested": "Noch nicht mit echter Hardware getestet",
-  "devices.report": "Fehler melden"
+  "devices.report": "Fehler melden",
+  "screen.monitor": "Monitor",
+  "screen.primary": "Hauptmonitor",
+  "screen.bars": "Schwarze Balken ignorieren",
+  "startup.held": "Der Computer ist zweimal hintereinander direkt nach dem Start von freeRGB eingefroren. Deshalb greift freeRGB jetzt auf keine Hardware zu.",
+  "startup.allow": "Hardware ab dem nächsten Start wieder verwenden",
+  "settings.server": "Programme für OpenRGB dürfen freeRGB steuern",
+  "settings.server.hint": "Solange das an ist, kann jedes Programm auf diesem Computer das Licht ändern. Die Farben bleiben, bis du einen Effekt wählst.",
+  "settings.server.clients": "Verbunden: {names}"
 }

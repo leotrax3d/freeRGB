@@ -39,6 +39,7 @@ pub const OPTIONAL: &[(&str, &str)] = &[
     ("keyboard_reactive", "keyboard.reactive.get"),
     ("layouts", "layouts.list"),
     ("openrgb", "openrgb.get"),
+    ("openrgb_server", "openrgb.server.get"),
     ("profiles", "profiles.list"),
     ("custom_effects", "custom_effects.list"),
     ("plugins", "plugins.list"),

@@ -676,7 +676,7 @@
   "lighting.f.saturation": "Saturació",
   "lighting.note.audioPulse": "Reacciona al so que reprodueix el PC. La captura d'àudio s'executa només mentre aquest efecte està actiu.",
   "lighting.note.audioSpectrum": "Vuit bandes de freqüència al llarg del llenç, baixos a l'esquerra.",
-  "lighting.note.screen": "Reflecteix el monitor principal. Col·loca els dispositius a Disposició per ajustar on se situen al voltant de la pantalla.",
+  "lighting.note.screen": "Reflecteix el teu monitor. Col·loca els dispositius a Disposició per ajustar on se situen al voltant de la pantalla.",
   "lighting.layer.up": "Mou la capa amunt",
   "lighting.layer.down": "Mou la capa avall",
   "lighting.layer.remove": "Elimina la capa",
@@ -1267,8 +1267,6 @@
   "error.daemon.unknownMethod": "El dimoni no reconeix aquesta sol·licitud (desajust de versió?).",
   "error.daemon.invalidParams": "Sol·licitud no vàlida",
   "error.daemon.unreachable": "No es pot contactar amb freergbd. S'està executant?",
-  "startup.held": "L'ordinador ha deixat de respondre dues vegades seguides just després d'iniciar freeRGB. Per això freeRGB ara no utilitza cap maquinari.",
-  "startup.allow": "Torna a utilitzar el maquinari a partir del pròxim inici",
   "settings.appearance": "Aparença",
   "settings.theme": "Tema",
   "settings.theme.system": "Sistema",
@@ -1380,5 +1378,13 @@
   "settings.openrgb.paused": "freeRGB no toca els seus propis dispositius: {reason}",
   "settings.openrgb.unsupported": "No es pot utilitzar: {reason}",
   "devices.untested": "Encara no s'ha provat en maquinari real",
-  "devices.report": "Informa d'un error"
+  "devices.report": "Informa d'un error",
+  "screen.monitor": "Monitor",
+  "screen.primary": "Monitor principal",
+  "screen.bars": "Ignora les barres negres",
+  "startup.held": "L'ordinador ha deixat de respondre dues vegades seguides just després d'iniciar freeRGB. Per això freeRGB ara no utilitza cap maquinari.",
+  "startup.allow": "Torna a utilitzar el maquinari a partir del pròxim inici",
+  "settings.server": "Permet que els programes fets per a OpenRGB controlin freeRGB",
+  "settings.server.hint": "Mentre això estigui activat, qualsevol programa d'aquest ordinador pot canviar els llums. Els seus colors es mantenen fins que triïs un efecte.",
+  "settings.server.clients": "Connectats: {names}"
 }

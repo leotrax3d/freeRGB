@@ -173,6 +173,7 @@ pub struct Engine {
     /// Hardware module setup service (absent with --no-modules).
     pub modules: Option<Arc<freergb_modules::setup::Manager>>,
     pub openrgb: crate::openrgb::OpenRgb,
+    pub openrgb_server: crate::openrgb_server::OpenRgbServer,
     light_test: Option<(std::collections::BTreeSet<String>, Instant)>,
     workers: Vec<Worker>,
     spec: EffectSpec,
@@ -396,6 +397,7 @@ impl Engine {
             startup: Default::default(),
             mainboard_rgb: Default::default(),
             openrgb: Default::default(),
+            openrgb_server: Default::default(),
             cooling_assignments: Default::default(),
             recorded_test_job: None,
             sensor_refresh_at: None,
@@ -794,6 +796,8 @@ impl Engine {
             self.mainboard_rgb = std::mem::take(&mut self.mainboard_rgb)
                 .with_file(parent.join("mainboard-rgb.json"));
             self.openrgb = std::mem::take(&mut self.openrgb).with_file(parent.join("openrgb.json"));
+            self.openrgb_server = std::mem::take(&mut self.openrgb_server)
+                .with_file(parent.join("openrgb-server.json"));
             self.automation =
                 std::mem::take(&mut self.automation).with_directory(parent.to_path_buf());
         }
@@ -1069,6 +1073,8 @@ impl Engine {
         self.activation_error = None;
         self.spec = spec;
         self.effect_start = Instant::now();
+        // Choosing an effect takes back what OpenRGB programs had coloured.
+        self.openrgb_server.release();
         Ok(())
     }
 
@@ -1163,6 +1169,7 @@ impl Engine {
                 .into_iter()
                 .chain(self.hwmon.sensors())
                 .chain(self.storage_temps.sensors())
+                .chain(self.gpu.temps.sensors())
                 .chain(self.cooling_plugins.sensors())
             {
                 devices.as_array_mut().unwrap().push(serde_json::json!({
@@ -1292,6 +1299,16 @@ impl Engine {
                     frame = Frame::solid(layout.len(), *color);
                 }
             }
+            // Colours from an OpenRGB program replace the effect; brightness
+            // and header settings still apply.
+            if test_color
+                .as_ref()
+                .is_none_or(|(ids, _)| !ids.contains(&w.id.0))
+            {
+                if let Some(colors) = self.openrgb_server.colors(&w.id.0, layout.len()) {
+                    frame = Frame::from_colors(colors.to_vec());
+                }
+            }
             if let Some(key) = crate::mainboard_rgb::device_key(&w.id.0) {
                 self.mainboard_rgb
                     .apply(&key, &layout, &self.canvas, &mut frame);
@@ -1328,6 +1345,30 @@ impl Engine {
         }
         view["fixed_headers"] = json!(fixed);
         view
+    }
+
+    /// Connected devices with LEDs, as the OpenRGB server offers them.
+    pub(crate) fn lit_devices(&self) -> Vec<(DeviceInfo, LedLayout)> {
+        self.workers
+            .iter()
+            .filter_map(|w| {
+                let v = guard(&w.view);
+                (v.status == DeviceStatus::Connected && !v.layout.is_empty())
+                    .then(|| (v.info.clone(), v.layout.clone()))
+            })
+            .collect()
+    }
+
+    /// What the running effect shows on a device, before any correction.
+    pub(crate) fn effect_colors(&self, id: &str) -> Option<Vec<freergb_core::Rgb>> {
+        let w = self.workers.iter().find(|w| w.id.0 == id)?;
+        let layout = guard(&w.view).layout.clone();
+        Some(
+            self.canvas
+                .sample_layout_oriented(&layout, w.region, w.orientation)
+                .colors()
+                .to_vec(),
+        )
     }
 
     pub fn devices(&self) -> Vec<DeviceSummary> {
@@ -1889,6 +1930,7 @@ impl Engine {
         let mut entries = self.mainboard.sensors();
         entries.extend(self.hwmon.sensors());
         entries.extend(self.storage_temps.sensors());
+        entries.extend(self.gpu.temps.sensors());
         entries.extend(self.cooling_plugins.sensors());
         for device in self.devices() {
             for mut sensor in device.sensors {
@@ -1951,6 +1993,7 @@ impl Engine {
     /// Stops every worker; each releases its device back to hardware mode.
     /// Waits until all workers have finished.
     pub fn shutdown(&mut self) {
+        self.openrgb_server.stop();
         let _ = self
             .controls
             .call("macros.cancel", &serde_json::Value::Null);
@@ -1996,6 +2039,22 @@ mod tests {
             std::thread::sleep(Duration::from_millis(5));
         }
         false
+    }
+
+    #[test]
+    fn driver_gpu_temperatures_are_curve_sources() {
+        let mut engine = Engine::new(EffectSpec::Solid { color: Rgb::BLACK }, 30);
+        let now = Instant::now();
+        engine.gpu.temps.set_for_test("nvml:GPU-1", now, Some(57.0));
+        engine.tick(now);
+        let catalog = engine
+            .controls
+            .call("cooling.sensors.catalog", &serde_json::Value::Null)
+            .unwrap();
+        assert_eq!(catalog[0]["id"], r#"["nvml:GPU-1","temperature/core"]"#);
+        assert_eq!(catalog[0]["category"], "gpu");
+        assert_eq!(catalog[0]["value"], 57.0);
+        assert_eq!(engine.monitoring_sensors()[0].provider, "gpu.driver");
     }
 
     #[test]

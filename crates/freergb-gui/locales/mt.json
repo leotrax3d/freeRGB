@@ -682,7 +682,7 @@
   "lighting.f.saturation": "Saturazzjoni",
   "lighting.note.audioPulse": "Jirrispondi għal äħħan li PC jitxellef. Audio capture jaħdem biss meta effett attiv.",
   "lighting.note.audioSpectrum": "Tmien frekwenzi minn canvas, bass fuq xellug.",
-  "lighting.note.screen": "Jirrifletti monitor primarju. Poġġi apparati f'Layout biex jaqblu fejn joqgħodu madwar skrin.",
+  "lighting.note.screen": "Jirrifletti l-monitor tiegħek. Poġġi apparati f'Layout biex jaqblu fejn joqgħodu madwar skrin.",
   "lighting.layer.up": "Iċċaqlaq saff 'il fuq",
   "lighting.layer.down": "Iċċaqlaq saff 'l isfel",
   "lighting.layer.remove": "Neħħi saff",
@@ -1277,8 +1277,6 @@
   "error.daemon.unknownMethod": "Id-daemon ma jafx din it-talba (nuqqas ta' qbil fil-verżjoni?).",
   "error.daemon.invalidParams": "Talba mhux valida",
   "error.daemon.unreachable": "Ma jistax jintlaħaq freergbd. Qed jaħdem?",
-  "startup.held": "Il-kompjuter waqaf jirrispondi darbtejn wara xulxin eżatt wara li beda freeRGB. Għalhekk freeRGB bħalissa ma juża l-ebda ħardwer.",
-  "startup.allow": "Erġa' uża l-ħardwer mill-bidu li jmiss",
   "settings.appearance": "Dehra",
   "settings.theme": "Tema",
   "settings.theme.system": "Sistema",
@@ -1390,5 +1388,13 @@
   "settings.openrgb.paused": "freeRGB qed iħalli l-apparati tiegħu kif inhuma: {reason}",
   "settings.openrgb.unsupported": "Ma jistax jintuża: {reason}",
   "devices.untested": "Għadu mhux ittestjat fuq ħardwer reali",
-  "devices.report": "Irrapporta ħsara"
+  "devices.report": "Irrapporta ħsara",
+  "screen.monitor": "Monitor",
+  "screen.primary": "Monitor primarju",
+  "screen.bars": "Injora l-istrixxi suwed",
+  "startup.held": "Il-kompjuter waqaf jirrispondi darbtejn wara xulxin eżatt wara li beda freeRGB. Għalhekk freeRGB bħalissa ma juża l-ebda ħardwer.",
+  "startup.allow": "Erġa' uża l-ħardwer mill-bidu li jmiss",
+  "settings.server": "Ħalli programmi magħmula għal OpenRGB jikkontrollaw freeRGB",
+  "settings.server.hint": "Sakemm din tkun mixgħula, kull programm fuq dan il-kompjuter jista' jbiddel id-dwal. Il-kuluri tiegħu jibqgħu sakemm tagħżel effett.",
+  "settings.server.clients": "Konnessi: {names}"
 }

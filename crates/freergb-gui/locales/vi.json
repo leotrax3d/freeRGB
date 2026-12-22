@@ -676,7 +676,7 @@
   "lighting.f.saturation": "Bão hoà",
   "lighting.note.audioPulse": "Phản ứng âm thanh PC phát. Chụp âm thanh chỉ khi hiệu ứng này hoạt động.",
   "lighting.note.audioSpectrum": "Tám dải tần số qua canvas, trầm bên trái.",
-  "lighting.note.screen": "Phản chiếu màn hình chính. Đặt thiết bị trong Bố cục để khớp vị trí quanh màn hình.",
+  "lighting.note.screen": "Phản chiếu màn hình của bạn. Đặt thiết bị trong Bố cục để khớp vị trí quanh màn hình.",
   "lighting.layer.up": "Di chuyển lớp lên",
   "lighting.layer.down": "Di chuyển lớp xuống",
   "lighting.layer.remove": "Xóa lớp",
@@ -1262,8 +1262,6 @@
   "error.daemon.unknownMethod": "Trình nền không hỗ trợ yêu cầu này (không khớp phiên bản?).",
   "error.daemon.invalidParams": "Yêu cầu không hợp lệ",
   "error.daemon.unreachable": "Không thể kết nối freergbd. Nó có đang chạy không?",
-  "startup.held": "Máy tính ngừng phản hồi hai lần liên tiếp ngay sau khi freeRGB khởi động. Vì vậy freeRGB hiện không dùng phần cứng nào.",
-  "startup.allow": "Dùng lại phần cứng từ lần khởi động tiếp theo",
   "settings.appearance": "Giao diện",
   "settings.theme": "Chủ đề",
   "settings.theme.system": "Hệ thống",
@@ -1375,5 +1373,13 @@
   "settings.openrgb.paused": "freeRGB đang không đụng đến thiết bị của chính nó: {reason}",
   "settings.openrgb.unsupported": "Không thể sử dụng: {reason}",
   "devices.untested": "Chưa được thử nghiệm trên phần cứng thật",
-  "devices.report": "Báo lỗi"
+  "devices.report": "Báo lỗi",
+  "screen.monitor": "Màn hình",
+  "screen.primary": "Màn hình chính",
+  "screen.bars": "Bỏ qua viền đen",
+  "startup.held": "Máy tính ngừng phản hồi hai lần liên tiếp ngay sau khi freeRGB khởi động. Vì vậy freeRGB hiện không dùng phần cứng nào.",
+  "startup.allow": "Dùng lại phần cứng từ lần khởi động tiếp theo",
+  "settings.server": "Cho phép các chương trình viết cho OpenRGB điều khiển freeRGB",
+  "settings.server.hint": "Khi tùy chọn này đang bật, mọi chương trình trên máy tính này đều có thể thay đổi đèn. Màu của chương trình đó được giữ cho đến khi bạn chọn một hiệu ứng.",
+  "settings.server.clients": "Đã kết nối: {names}"
 }

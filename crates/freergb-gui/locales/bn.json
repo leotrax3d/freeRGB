@@ -676,7 +676,7 @@
   "lighting.f.saturation": "স্যাচুরেশন",
   "lighting.note.audioPulse": "PC যা বাজাচ্ছে তাতে প্রতিক্রিয়া করে। এই ইফেক্ট সক্রিয় থাকলেই শুধু অডিও ক্যাপচার চলে।",
   "lighting.note.audioSpectrum": "ক্যানভাসে আটটি ফ্রিকোয়েন্সি ব্যান্ড, বামে বাস।",
-  "lighting.note.screen": "প্রধান মনিটর মিরর করে। ডিভাইসগুলো স্ক্রিনের চারপাশে যেখানে আছে সে অনুযায়ী লেআউটে সজ্জিত করুন।",
+  "lighting.note.screen": "আপনার মনিটর মিরর করে। ডিভাইসগুলো স্ক্রিনের চারপাশে যেখানে আছে সে অনুযায়ী লেআউটে সজ্জিত করুন।",
   "lighting.layer.up": "স্তর উপরে",
   "lighting.layer.down": "স্তর নিচে",
   "lighting.layer.remove": "স্তর সরান",
@@ -1262,8 +1262,6 @@
   "error.daemon.unknownMethod": "ডেমন এই অনুরোধ চিনতে পারে না (সংস্করণ অমিল?)।",
   "error.daemon.invalidParams": "অবৈধ অনুরোধ।",
   "error.daemon.unreachable": "freergbd-এ পৌঁছানো যাচ্ছে না। এটি চলছে কি?",
-  "startup.held": "freeRGB চালু হওয়ার ঠিক পরে কম্পিউটার পরপর দুইবার সাড়া দেওয়া বন্ধ করেছে। তাই freeRGB এখন কোনো হার্ডওয়্যার ব্যবহার করছে না।",
-  "startup.allow": "পরের বার চালু হলে হার্ডওয়্যার ব্যবহার করুন",
   "settings.appearance": "চেহারা",
   "settings.theme": "থিম",
   "settings.theme.system": "সিস্টেম",
@@ -1375,5 +1373,13 @@
   "settings.openrgb.paused": "freeRGB নিজের ডিভাইসগুলোতে হাত দিচ্ছে না: {reason}",
   "settings.openrgb.unsupported": "ব্যবহার করা যাচ্ছে না: {reason}",
   "devices.untested": "আসল হার্ডওয়্যারে এখনও পরীক্ষা করা হয়নি",
-  "devices.report": "ত্রুটি জানান"
+  "devices.report": "ত্রুটি জানান",
+  "screen.monitor": "মনিটর",
+  "screen.primary": "প্রধান মনিটর",
+  "screen.bars": "কালো বার উপেক্ষা করুন",
+  "startup.held": "freeRGB চালু হওয়ার ঠিক পরে কম্পিউটার পরপর দুইবার সাড়া দেওয়া বন্ধ করেছে। তাই freeRGB এখন কোনো হার্ডওয়্যার ব্যবহার করছে না।",
+  "startup.allow": "পরের বার চালু হলে হার্ডওয়্যার ব্যবহার করুন",
+  "settings.server": "OpenRGB-এর জন্য তৈরি প্রোগ্রামগুলোকে freeRGB নিয়ন্ত্রণ করতে দিন",
+  "settings.server.hint": "এটি চালু থাকলে এই কম্পিউটারের যেকোনো প্রোগ্রাম আলো বদলাতে পারে। আপনি কোনো ইফেক্ট বেছে না নেওয়া পর্যন্ত সেটির রং থেকে যায়।",
+  "settings.server.clients": "সংযুক্ত: {names}"
 }

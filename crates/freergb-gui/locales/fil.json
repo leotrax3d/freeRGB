@@ -567,7 +567,7 @@
   "lighting.f.saturation": "Saturasyon",
   "lighting.note.audioPulse": "Tumutugon sa tunog na pinapatugtog ng PC. Tumatakbo ang pagkuha ng audio habang aktibo lamang ang epektong ito.",
   "lighting.note.audioSpectrum": "Walong banda ng frequency sa buong canvas, nasa kaliwa ang bass.",
-  "lighting.note.screen": "Kinokopya ang pangunahing monitor. Ilagay ang mga device sa Layout para tumugma sa kinalalagyan nila sa paligid ng screen.",
+  "lighting.note.screen": "Kinokopya ang iyong monitor. Ilagay ang mga device sa Layout para tumugma sa kinalalagyan nila sa paligid ng screen.",
   "lighting.custom.empty": "Ayusin ang epekto at gamitin ang “I-save bilang custom effect” sa settings panel para manatili ito rito.",
   "lighting.custom.delete": "Burahin ang {name}",
   "lighting.custom.deleted": "Binura ang {name}",
@@ -1262,8 +1262,6 @@
   "error.daemon.unknownMethod": "Hindi alam ng daemon ang kahilingang ito (hindi tugma ang bersyon?).",
   "error.daemon.invalidParams": "Hindi wastong kahilingan.",
   "error.daemon.unreachable": "Hindi maaabot ang freergbd. Tumatakbo ba ito?",
-  "startup.held": "Dalawang beses na sunod na huminto ang computer pagkatapos magsimula ng freeRGB. Kaya hindi muna gumagamit ang freeRGB ng anumang hardware.",
-  "startup.allow": "Gamitin muli ang hardware sa susunod na pagsisimula",
   "settings.appearance": "Hitsura",
   "settings.theme": "Tema",
   "settings.theme.system": "Sistema",
@@ -1375,5 +1373,13 @@
   "settings.openrgb.paused": "Hindi ginagalaw ng freeRGB ang sarili nitong mga device: {reason}",
   "settings.openrgb.unsupported": "Hindi magagamit: {reason}",
   "devices.untested": "Hindi pa nasusubukan sa totoong hardware",
-  "devices.report": "Mag-ulat ng sira"
+  "devices.report": "Mag-ulat ng sira",
+  "screen.monitor": "Monitor",
+  "screen.primary": "Pangunahing monitor",
+  "screen.bars": "Balewalain ang mga itim na bar",
+  "startup.held": "Dalawang beses na sunod na huminto ang computer pagkatapos magsimula ng freeRGB. Kaya hindi muna gumagamit ang freeRGB ng anumang hardware.",
+  "startup.allow": "Gamitin muli ang hardware sa susunod na pagsisimula",
+  "settings.server": "Hayaang kontrolin ng mga program na ginawa para sa OpenRGB ang freeRGB",
+  "settings.server.hint": "Habang naka-on ito, maaaring baguhin ng anumang program sa computer na ito ang mga ilaw. Mananatili ang mga kulay nito hanggang pumili ka ng effect.",
+  "settings.server.clients": "Nakakonekta: {names}"
 }

@@ -682,7 +682,7 @@
   "lighting.f.saturation": "Sodrumas",
   "lighting.note.audioPulse": "Reaguoja į garsą, kurį groja jūsų kompiuteris. Garso fiksavimas vyksta tik kol šis efektas aktyvus.",
   "lighting.note.audioSpectrum": "Aštuoni dažnių diapazonai per drobę, žemi kairėje.",
-  "lighting.note.screen": "Atspindi pagrindinį monitorių. Išdėstykite įrenginius Išdėstyme, kad sutaptų, kur jie stovi aplink ekraną.",
+  "lighting.note.screen": "Atspindi jūsų monitorių. Išdėstykite įrenginius Išdėstyme, kad sutaptų, kur jie stovi aplink ekraną.",
   "lighting.layer.up": "Perkelti sluoksnį aukštyn",
   "lighting.layer.down": "Perkelti sluoksnį žemyn",
   "lighting.layer.remove": "Pašalinti sluoksnį",
@@ -1272,8 +1272,6 @@
   "error.daemon.unknownMethod": "Demonas neatpažįsta šios užklausos (nesutampa versijos?).",
   "error.daemon.invalidParams": "Neteisinga užklausa",
   "error.daemon.unreachable": "Nepavyksta pasiekti freergbd. Ar jis veikia?",
-  "startup.held": "Kompiuteris du kartus iš eilės nustojo reaguoti iškart paleidus freeRGB. Todėl freeRGB dabar nenaudoja jokios aparatinės įrangos.",
-  "startup.allow": "Vėl naudoti aparatinę įrangą nuo kito paleidimo",
   "settings.appearance": "Išvaizda",
   "settings.theme": "Tema",
   "settings.theme.system": "Sistemos",
@@ -1385,5 +1383,13 @@
   "settings.openrgb.paused": "freeRGB neliečia savo įrenginių: {reason}",
   "settings.openrgb.unsupported": "Negalima naudoti: {reason}",
   "devices.untested": "Dar neišbandyta su tikra aparatine įranga",
-  "devices.report": "Pranešti apie triktį"
+  "devices.report": "Pranešti apie triktį",
+  "screen.monitor": "Monitorius",
+  "screen.primary": "Pagrindinis monitorius",
+  "screen.bars": "Nepaisyti juodų juostų",
+  "startup.held": "Kompiuteris du kartus iš eilės nustojo reaguoti iškart paleidus freeRGB. Todėl freeRGB dabar nenaudoja jokios aparatinės įrangos.",
+  "startup.allow": "Vėl naudoti aparatinę įrangą nuo kito paleidimo",
+  "settings.server": "Leisti OpenRGB skirtoms programoms valdyti freeRGB",
+  "settings.server.hint": "Kol tai įjungta, bet kuri šio kompiuterio programa gali keisti apšvietimą. Jos spalvos išlieka, kol pasirinksite efektą.",
+  "settings.server.clients": "Prisijungę: {names}"
 }

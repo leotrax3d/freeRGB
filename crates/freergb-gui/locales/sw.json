@@ -676,7 +676,7 @@
   "lighting.f.saturation": "Mättnad",
   "lighting.note.audioPulse": "Reagerar på ljudet din dator spelar. Ljudinspelning körs bara medan den här effekten är aktiv.",
   "lighting.note.audioSpectrum": "Åtta frekvensband över duken, bas till vänster.",
-  "lighting.note.screen": "Speglar den primära bildskärmen. Placera enheter i Layout för att matcha var de sitter runt skärmen.",
+  "lighting.note.screen": "Huakisi kifuatilizi chako. Weka vifaa katika Mpangilio ili vilingane na mahali vilipo kuzunguka skrini.",
   "lighting.layer.up": "Flytta lager upp",
   "lighting.layer.down": "Flytta lager ner",
   "lighting.layer.remove": "Ta bort lager",
@@ -1262,8 +1262,6 @@
   "error.daemon.unknownMethod": "Deemoni haijui ombi hili (toleo halilingani?).",
   "error.daemon.invalidParams": "Ombi batili.",
   "error.daemon.unreachable": "Haiwezi kufikia freergbd. Inaendeshwa?",
-  "startup.held": "Kompyuta iliacha kujibu mara mbili mfululizo mara tu baada ya freeRGB kuanza. Kwa hiyo freeRGB haitumii maunzi yoyote kwa sasa.",
-  "startup.allow": "Tumia maunzi tena kuanzia mwanzo ujao",
   "settings.appearance": "Mwonekano",
   "settings.theme": "Mandhari",
   "settings.theme.system": "Mfumo",
@@ -1375,5 +1373,13 @@
   "settings.openrgb.paused": "freeRGB haigusi vifaa vyake yenyewe: {reason}",
   "settings.openrgb.unsupported": "Haiwezi kutumika: {reason}",
   "devices.untested": "Bado haijajaribiwa kwenye maunzi halisi",
-  "devices.report": "Ripoti hitilafu"
+  "devices.report": "Ripoti hitilafu",
+  "screen.monitor": "Kifuatilizi",
+  "screen.primary": "Kifuatilizi kikuu",
+  "screen.bars": "Puuza pau nyeusi",
+  "startup.held": "Kompyuta iliacha kujibu mara mbili mfululizo mara tu baada ya freeRGB kuanza. Kwa hiyo freeRGB haitumii maunzi yoyote kwa sasa.",
+  "startup.allow": "Tumia maunzi tena kuanzia mwanzo ujao",
+  "settings.server": "Ruhusu programu zilizotengenezwa kwa OpenRGB kudhibiti freeRGB",
+  "settings.server.hint": "Hili likiwa limewashwa, programu yoyote kwenye kompyuta hii inaweza kubadilisha taa. Rangi zake hubaki hadi uchague athari.",
+  "settings.server.clients": "Zilizounganishwa: {names}"
 }

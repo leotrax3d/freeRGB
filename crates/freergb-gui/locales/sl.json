@@ -682,7 +682,7 @@
   "lighting.f.saturation": "Nasičenost",
   "lighting.note.audioPulse": "Reagira na zvok, ki ga predvaja PC. zajem zvoka teče le, ko je ta učinek aktiven.",
   "lighting.note.audioSpectrum": "Osem frekvenčnih pasov prek platna, bas levo.",
-  "lighting.note.screen": "Zrcali glavni monitor. Postavite naprave v Postavitev, da se ujemajo z njihovo lego okoli zaslona.",
+  "lighting.note.screen": "Zrcali vaš monitor. Postavite naprave v Postavitev, da se ujemajo z njihovo lego okoli zaslona.",
   "lighting.layer.up": "Premakni plast navzgor",
   "lighting.layer.down": "Premakni plast navzdol",
   "lighting.layer.remove": "Odstrani plast",
@@ -1272,8 +1272,6 @@
   "error.daemon.unknownMethod": "Ozadnji program ne pozna te zahteve (neujemanje različic?).",
   "error.daemon.invalidParams": "Neveljavna zahteva.",
   "error.daemon.unreachable": "Ni mogoče doseči freergbd. Ali deluje?",
-  "startup.held": "Računalnik se je dvakrát zapored nehal odzivati takoj po zagonu freeRGB. Zato freeRGB zdaj ne uporablja nobene strojne opreme.",
-  "startup.allow": "Znova uporabi strojno opremo od naslednjega zagona",
   "settings.appearance": "Videz",
   "settings.theme": "Tema",
   "settings.theme.system": "Sistemska",
@@ -1385,5 +1383,13 @@
   "settings.openrgb.paused": "freeRGB pušča svoje naprave pri miru: {reason}",
   "settings.openrgb.unsupported": "Ni mogoče uporabiti: {reason}",
   "devices.untested": "Še ni preizkušeno na pravi strojni opremi",
-  "devices.report": "Prijavi napako"
+  "devices.report": "Prijavi napako",
+  "screen.monitor": "Monitor",
+  "screen.primary": "Glavni monitor",
+  "screen.bars": "Prezri črne pasove",
+  "startup.held": "Računalnik se je dvakrát zapored nehal odzivati takoj po zagonu freeRGB. Zato freeRGB zdaj ne uporablja nobene strojne opreme.",
+  "startup.allow": "Znova uporabi strojno opremo od naslednjega zagona",
+  "settings.server": "Dovoli programom za OpenRGB, da upravljajo freeRGB",
+  "settings.server.hint": "Ko je to vklopljeno, lahko kateri koli program v tem računalniku spreminja luči. Njegove barve ostanejo, dokler ne izberete učinka.",
+  "settings.server.clients": "Povezano: {names}"
 }

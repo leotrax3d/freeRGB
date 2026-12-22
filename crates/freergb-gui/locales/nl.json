@@ -676,7 +676,7 @@
   "lighting.f.saturation": "Verzadiging",
   "lighting.note.audioPulse": "Reageert op het geluid dat je pc afspeelt. Geluidsopname draait alleen terwijl dit effect actief is.",
   "lighting.note.audioSpectrum": "Acht frequentiebanden over het canvas, lage tonen links.",
-  "lighting.note.screen": "Spiegelt de primaire monitor. Plaats apparaten in Indeling zodat ze aansluiten op waar ze rond het scherm zitten.",
+  "lighting.note.screen": "Spiegelt je monitor. Plaats apparaten in Indeling zodat ze aansluiten op waar ze rond het scherm zitten.",
   "lighting.layer.up": "Laag omhoog",
   "lighting.layer.down": "Laag omlaag",
   "lighting.layer.remove": "Laag verwijderen",
@@ -1262,8 +1262,6 @@
   "error.daemon.unknownMethod": "De daemon kent dit verzoek niet (versiegeschil?).",
   "error.daemon.invalidParams": "Ongeldig verzoek",
   "error.daemon.unreachable": "Kan freergbd niet bereiken. Draait het?",
-  "startup.held": "De computer reageerde twee keer achter elkaar niet meer direct nadat freeRGB was gestart. Daarom gebruikt freeRGB nu geen hardware.",
-  "startup.allow": "Hardware weer gebruiken vanaf de volgende start",
   "settings.appearance": "Weergave",
   "settings.theme": "Thema",
   "settings.theme.system": "Systeem",
@@ -1375,5 +1373,13 @@
   "settings.openrgb.paused": "freeRGB laat zijn eigen apparaten met rust: {reason}",
   "settings.openrgb.unsupported": "Kan niet worden gebruikt: {reason}",
   "devices.untested": "Nog niet getest op echte hardware",
-  "devices.report": "Fout melden"
+  "devices.report": "Fout melden",
+  "screen.monitor": "Monitor",
+  "screen.primary": "Primaire monitor",
+  "screen.bars": "Zwarte balken negeren",
+  "startup.held": "De computer reageerde twee keer achter elkaar niet meer direct nadat freeRGB was gestart. Daarom gebruikt freeRGB nu geen hardware.",
+  "startup.allow": "Hardware weer gebruiken vanaf de volgende start",
+  "settings.server": "Programma's voor OpenRGB freeRGB laten bedienen",
+  "settings.server.hint": "Zolang dit aan staat, kan elk programma op deze computer de verlichting wijzigen. De kleuren blijven staan totdat je een effect kiest.",
+  "settings.server.clients": "Verbonden: {names}"
 }

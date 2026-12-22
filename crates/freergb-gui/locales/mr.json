@@ -658,7 +658,7 @@
   "lighting.f.saturation": "संपृक्तता",
   "lighting.note.audioPulse": "PC वाजवत असलेल्या ध्वनीवर प्रतिसाद देते. हा परिणाम सक्रिय असतानाच ऑडिओ कॅप्चर चालते.",
   "lighting.note.audioSpectrum": "कॅनव्हासभर आठ वारंवारता बँड, बास डावीकडे.",
-  "lighting.note.screen": "मुख्य मॉनिटर मिरर करते. डिव्हाइसेस लेआउटमध्ये ठेवा, ती स्क्रीनभोवती कुठे आहेत हे जुळवण्यासाठी.",
+  "lighting.note.screen": "तुमचा मॉनिटर मिरर करते. डिव्हाइसेस लेआउटमध्ये ठेवा, ती स्क्रीनभोवती कुठे आहेत हे जुळवण्यासाठी.",
   "lighting.layer.up": "लेयर वर हलवा",
   "lighting.layer.down": "लेयर खाली हलवा",
   "lighting.layer.remove": "लेयर काढा",
@@ -1262,8 +1262,6 @@
   "error.daemon.unknownMethod": "डीमनला ही विनंती माहीत नाही (आवृत्ती जुळत नाही?).",
   "error.daemon.invalidParams": "अवैध विनंती",
   "error.daemon.unreachable": "freergbd शी संपर्क होत नाही. ते चालू आहे का?",
-  "startup.held": "freeRGB सुरू झाल्यानंतर लगेच संगणकाने सलग दोनदा प्रतिसाद देणे थांबवले. म्हणून freeRGB सध्या कोणतेही हार्डवेअर वापरत नाही.",
-  "startup.allow": "पुढील सुरुवातीपासून हार्डवेअर पुन्हा वापरा",
   "settings.appearance": "स्वरूप",
   "settings.theme": "थीम",
   "settings.theme.system": "सिस्टम",
@@ -1375,5 +1373,13 @@
   "settings.openrgb.paused": "freeRGB स्वतःच्या डिव्हाइसना हात लावत नाही: {reason}",
   "settings.openrgb.unsupported": "वापरता येत नाही: {reason}",
   "devices.untested": "खऱ्या हार्डवेअरवर अद्याप चाचणी केलेली नाही",
-  "devices.report": "बिघाड कळवा"
+  "devices.report": "बिघाड कळवा",
+  "screen.monitor": "मॉनिटर",
+  "screen.primary": "मुख्य मॉनिटर",
+  "screen.bars": "काळ्या पट्ट्यांकडे दुर्लक्ष करा",
+  "startup.held": "freeRGB सुरू झाल्यानंतर लगेच संगणकाने सलग दोनदा प्रतिसाद देणे थांबवले. म्हणून freeRGB सध्या कोणतेही हार्डवेअर वापरत नाही.",
+  "startup.allow": "पुढील सुरुवातीपासून हार्डवेअर पुन्हा वापरा",
+  "settings.server": "OpenRGB साठी बनवलेल्या प्रोग्रामना freeRGB नियंत्रित करू द्या",
+  "settings.server.hint": "हे चालू असताना, या संगणकावरील कोणताही प्रोग्राम दिवे बदलू शकतो. तुम्ही इफेक्ट निवडेपर्यंत त्याचे रंग तसेच राहतात.",
+  "settings.server.clients": "कनेक्ट केलेले: {names}"
 }

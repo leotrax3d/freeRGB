@@ -33,8 +33,8 @@ const AUTOSTART_DELAY: std::time::Duration = std::time::Duration::from_secs(45);
 struct Options {
     demo: bool,
     daemon_only: bool,
-    autostart: bool,
     legacy: bool,
+    autostart: bool,
     mainboard_library: Option<std::ffi::OsString>,
     asus_aura: bool,
     asus_argb_leds: Option<std::ffi::OsString>,
@@ -50,12 +50,12 @@ fn options(args: impl Iterator<Item = std::ffi::OsString>) -> Result<Options, &'
         if arg == "--daemon-only" {
             options.daemon_only = true;
         }
-        if arg == "--autostart" {
-            options.autostart = true;
-        }
         // `--classic` is what old shortcuts to the egui client pass.
         if arg == "--legacy" || arg == "--classic" {
             options.legacy = true;
+        }
+        if arg == "--autostart" {
+            options.autostart = true;
         }
         if arg == "--mainboard-library" {
             options.mainboard_library = Some(
@@ -152,13 +152,13 @@ mod tests {
     fn launch_modes_are_explicit() {
         let parse = |args: &[&str]| options(args.iter().map(std::ffi::OsString::from)).unwrap();
         assert!(!parse(&[]).daemon_only);
+        assert!(!parse(&[]).legacy);
+        assert!(parse(&["--classic"]).legacy && parse(&["--legacy"]).legacy);
         assert!(!parse(&["--classic"]).daemon_only);
         let manual = parse(&["--daemon-only"]);
         assert!(manual.daemon_only && !manual.autostart);
         let boot = parse(&["--daemon-only", "--autostart"]);
         assert!(boot.daemon_only && boot.autostart);
-        assert!(!parse(&[]).legacy);
-        assert!(parse(&["--classic"]).legacy && parse(&["--legacy"]).legacy);
     }
     #[test]
     fn installed_provider_requires_version_consent_fixed_path_and_runtime() {

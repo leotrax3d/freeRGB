@@ -676,7 +676,7 @@
   "lighting.f.saturation": "Telítettség",
   "lighting.note.audioPulse": "A PC által lejátszott hangra reagál. A hangrögzítés csak ennek az effektusnak az aktív állapotában fut.",
   "lighting.note.audioSpectrum": "Nyolc frekvenciasáv a vászonon, basszus bal oldalon.",
-  "lighting.note.screen": "Az elsődleges monitort tükrözi. Helyezd el az eszközöket az Elrendezésben, hogy illeszkedjen a képernyő körüli elhelyezéshez.",
+  "lighting.note.screen": "A monitorodat tükrözi. Helyezd el az eszközöket az Elrendezésben, hogy illeszkedjen a képernyő körüli elhelyezéshez.",
   "lighting.layer.up": "Réteg felfelé",
   "lighting.layer.down": "Réteg lefelé",
   "lighting.layer.remove": "Réteg eltávolítása",
@@ -1262,8 +1262,6 @@
   "error.daemon.unknownMethod": "A démon nem ismeri ezt a kérést (verzióeltérés?).",
   "error.daemon.invalidParams": "Érvénytelen kérés",
   "error.daemon.unreachable": "A freergbd nem érhető el. Fut?",
-  "startup.held": "A számítógép kétszer egymás után lefagyott közvetlenül a freeRGB indulása után. Ezért a freeRGB most semmilyen hardvert nem használ.",
-  "startup.allow": "Hardver használata újra a következő indítástól",
   "settings.appearance": "Megjelenés",
   "settings.theme": "Téma",
   "settings.theme.system": "Rendszer",
@@ -1375,5 +1373,13 @@
   "settings.openrgb.paused": "A freeRGB nem nyúl a saját eszközeihez: {reason}",
   "settings.openrgb.unsupported": "Nem használható: {reason}",
   "devices.untested": "Valódi hardveren még nem tesztelték",
-  "devices.report": "Hiba bejelentése"
+  "devices.report": "Hiba bejelentése",
+  "screen.monitor": "Monitor",
+  "screen.primary": "Elsődleges monitor",
+  "screen.bars": "Fekete sávok figyelmen kívül hagyása",
+  "startup.held": "A számítógép kétszer egymás után lefagyott közvetlenül a freeRGB indulása után. Ezért a freeRGB most semmilyen hardvert nem használ.",
+  "startup.allow": "Hardver használata újra a következő indítástól",
+  "settings.server": "Az OpenRGB-hez készült programok vezérelhetik a freeRGB-t",
+  "settings.server.hint": "Amíg ez be van kapcsolva, a számítógép bármely programja módosíthatja a világítást. A színei megmaradnak, amíg nem választasz effektust.",
+  "settings.server.clients": "Csatlakoztatva: {names}"
 }

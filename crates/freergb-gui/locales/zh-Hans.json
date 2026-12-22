@@ -676,7 +676,7 @@
   "lighting.f.saturation": "饱和度",
   "lighting.note.audioPulse": "对 PC 播放的声音作出反应。仅当效果激活时捕获音频。",
   "lighting.note.audioSpectrum": "画布上八个频段，低音在左侧。",
-  "lighting.note.screen": "镜像主显示器。在布局中放置设备以匹配其在屏幕周围的位置。",
+  "lighting.note.screen": "镜像你的显示器。在布局中放置设备以匹配其在屏幕周围的位置。",
   "lighting.layer.up": "上移图层",
   "lighting.layer.down": "下移图层",
   "lighting.layer.remove": "移除图层",
@@ -1262,8 +1262,6 @@
   "error.daemon.unknownMethod": "守护进程不识别此请求（版本不匹配？）。",
   "error.daemon.invalidParams": "无效请求。",
   "error.daemon.unreachable": "无法连接到 freergbd。它正在运行吗？",
-  "startup.held": "freeRGB 启动后，计算机连续两次立即停止响应。因此 freeRGB 目前不使用任何硬件。",
-  "startup.allow": "从下次启动起重新使用硬件",
   "settings.appearance": "外观",
   "settings.theme": "主题",
   "settings.theme.system": "跟随系统",
@@ -1375,5 +1373,13 @@
   "settings.openrgb.paused": "freeRGB 不会改动自己的设备：{reason}",
   "settings.openrgb.unsupported": "无法使用：{reason}",
   "devices.untested": "尚未在真实硬件上测试",
-  "devices.report": "报告故障"
+  "devices.report": "报告故障",
+  "screen.monitor": "显示器",
+  "screen.primary": "主显示器",
+  "screen.bars": "忽略黑边",
+  "startup.held": "freeRGB 启动后，计算机连续两次立即停止响应。因此 freeRGB 目前不使用任何硬件。",
+  "startup.allow": "从下次启动起重新使用硬件",
+  "settings.server": "允许为 OpenRGB 编写的程序控制 freeRGB",
+  "settings.server.hint": "开启后，这台电脑上的任何程序都可以更改灯光。其颜色会一直保留，直到你选择一个效果。",
+  "settings.server.clients": "已连接：{names}"
 }

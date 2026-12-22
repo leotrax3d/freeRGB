@@ -751,6 +751,7 @@ fn show_spec(ctx: &Ctx, state: &Shared) {
         }
         .into(),
     );
+    g.set_mirrors_screen(name == "screen_ambience");
     let note = match name {
         "audio_pulse" => "lighting.note.audioPulse",
         "audio_spectrum" => "lighting.note.audioSpectrum",

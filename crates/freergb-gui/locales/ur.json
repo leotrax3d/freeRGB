@@ -676,7 +676,7 @@
   "lighting.f.saturation": "Saturation",
   "lighting.note.audioPulse": "Reacts to the sound your PC plays. Audio capture runs only while this effect is active.",
   "lighting.note.audioSpectrum": "Eight frequency bands across the canvas, bass on the left.",
-  "lighting.note.screen": "Mirrors the primary monitor. Place devices in Layout to match where they sit around the screen.",
+  "lighting.note.screen": "آپ کے مانیٹر کی عکاسی کرتا ہے۔ اسکرین کے گرد آلات کی جگہ کے مطابق انہیں لے آؤٹ میں رکھیں۔",
   "lighting.layer.up": "Move layer up",
   "lighting.layer.down": "Move layer down",
   "lighting.layer.remove": "Remove layer",
@@ -1262,8 +1262,6 @@
   "error.daemon.unknownMethod": "ڈیمن اس درخواست کو نہیں جانتا (ورژن کی عدم مماثلت؟)۔",
   "error.daemon.invalidParams": "غلط درخواست",
   "error.daemon.unreachable": "freergbd تک رسائی نہیں ہو سکی۔ کیا یہ چل رہا ہے؟",
-  "startup.held": "freeRGB شروع ہونے کے فوراً بعد کمپیوٹر نے لگاتار دو بار جواب دینا بند کر دیا۔ اس لیے freeRGB ابھی کوئی ہارڈویئر استعمال نہیں کرتا۔",
-  "startup.allow": "اگلے آغاز سے ہارڈویئر دوبارہ استعمال کریں",
   "settings.appearance": "ظاہری شکل",
   "settings.theme": "تھیم",
   "settings.theme.system": "سسٹم",
@@ -1375,5 +1373,13 @@
   "settings.openrgb.paused": "freeRGB اپنی ڈیوائسز کو نہیں چھیڑ رہا: {reason}",
   "settings.openrgb.unsupported": "استعمال نہیں کیا جا سکتا: {reason}",
   "devices.untested": "ابھی اصل ہارڈویئر پر آزمایا نہیں گیا",
-  "devices.report": "خرابی کی اطلاع دیں"
+  "devices.report": "خرابی کی اطلاع دیں",
+  "screen.monitor": "مانیٹر",
+  "screen.primary": "بنیادی مانیٹر",
+  "screen.bars": "سیاہ پٹیوں کو نظرانداز کریں",
+  "startup.held": "freeRGB شروع ہونے کے فوراً بعد کمپیوٹر نے لگاتار دو بار جواب دینا بند کر دیا۔ اس لیے freeRGB ابھی کوئی ہارڈویئر استعمال نہیں کرتا۔",
+  "startup.allow": "اگلے آغاز سے ہارڈویئر دوبارہ استعمال کریں",
+  "settings.server": "OpenRGB کے لیے بنے پروگراموں کو freeRGB کنٹرول کرنے دیں",
+  "settings.server.hint": "جب تک یہ آن ہے، اس کمپیوٹر کا کوئی بھی پروگرام لائٹس بدل سکتا ہے۔ اس کے رنگ تب تک برقرار رہتے ہیں جب تک آپ کوئی ایفیکٹ منتخب نہ کریں۔",
+  "settings.server.clients": "منسلک: {names}"
 }

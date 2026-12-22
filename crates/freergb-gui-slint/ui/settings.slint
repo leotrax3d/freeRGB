@@ -29,6 +29,11 @@ export global Settings {
     in property <string> openrgb-problem;
     in property <[OpenRgbRow]> openrgb-devices;
     callback set-openrgb(bool);
+    in-out property <bool> server-on;
+    in property <bool> server-available;
+    // Connected programs or the error; empty while nobody is connected.
+    in property <string> server-state;
+    callback set-server(bool);
     callback set-language(int);
     callback set-theme(int);
     callback check-updates();
@@ -104,11 +109,14 @@ export component SettingsPage inherits VerticalLayout {
                 if Onboarding.acknowledged: VerticalLayout { alignment: center; Button { variant: destructive; text: Tr.t("settings.setup.withdraw"); clicked => { Onboarding.revoke(); } } }
             }
         }
-        if Settings.openrgb-available: Section {
-            SwitchRow { title: Tr.t("settings.openrgb"); description: Tr.t("settings.openrgb.hint"); checked <=> Settings.openrgb-on; toggled(v) => { Settings.set-openrgb(v); } }
+        if Settings.openrgb-available || Settings.server-available: Section {
+            if Settings.openrgb-available: SwitchRow { title: Tr.t("settings.openrgb"); description: Tr.t("settings.openrgb.hint"); checked <=> Settings.openrgb-on; toggled(v) => { Settings.set-openrgb(v); } }
             if Settings.openrgb-on: HorizontalLayout { alignment: start; Badge { text: Settings.openrgb-state; tone: Settings.openrgb-tone; } }
             if Settings.openrgb-on && Settings.openrgb-problem != "": Muted { text: Settings.openrgb-problem; wrap: word-wrap; }
             for device in Settings.openrgb-on ? Settings.openrgb-devices : []: Row { title: device.name; description: device.detail; }
+            if Settings.openrgb-available && Settings.server-available: Separator { }
+            if Settings.server-available: SwitchRow { title: Tr.t("settings.server"); description: Tr.t("settings.server.hint"); checked <=> Settings.server-on; toggled(v) => { Settings.set-server(v); } }
+            if Settings.server-on && Settings.server-state != "": Muted { text: Settings.server-state; wrap: word-wrap; }
         }
         Section {
             title: Tr.t("settings.plugins");

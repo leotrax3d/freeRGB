@@ -682,7 +682,7 @@
   "lighting.f.saturation": "Nasycenie",
   "lighting.note.audioPulse": "Reaguje na dźwięk, który odtwarza PC. Przechwytywanie audio działa tylko, gdy ten efekt jest aktywny.",
   "lighting.note.audioSpectrum": "Osiem pasm częstotliwości po płótnie, bas po lewej.",
-  "lighting.note.screen": "Odzwierciedla monitor główny. Umieść urządzenia w Układzie, aby pasowały do ich położenia wokół ekranu.",
+  "lighting.note.screen": "Odzwierciedla Twój monitor. Umieść urządzenia w Układzie, aby pasowały do ich położenia wokół ekranu.",
   "lighting.layer.up": "Przesuń warstwę w górę",
   "lighting.layer.down": "Przesuń warstwę w dół",
   "lighting.layer.remove": "Usuń warstwę",
@@ -1272,8 +1272,6 @@
   "error.daemon.unknownMethod": "Demon nie obsługuje tego żądania (niezgodność wersji?).",
   "error.daemon.invalidParams": "Nieprawidłowe żądanie",
   "error.daemon.unreachable": "Nie można połączyć się z freergbd. Czy jest uruchomiony?",
-  "startup.held": "Komputer dwa razy z rzędu przestał odpowiadać zaraz po uruchomieniu freeRGB. Dlatego freeRGB nie używa teraz żadnego sprzętu.",
-  "startup.allow": "Używaj sprzętu ponownie od następnego uruchomienia",
   "settings.appearance": "Wygląd",
   "settings.theme": "Motyw",
   "settings.theme.system": "Systemowy",
@@ -1385,5 +1383,13 @@
   "settings.openrgb.paused": "freeRGB nie rusza własnych urządzeń: {reason}",
   "settings.openrgb.unsupported": "Nie można użyć: {reason}",
   "devices.untested": "Jeszcze nie przetestowano na prawdziwym sprzęcie",
-  "devices.report": "Zgłoś usterkę"
+  "devices.report": "Zgłoś usterkę",
+  "screen.monitor": "Monitor",
+  "screen.primary": "Monitor główny",
+  "screen.bars": "Ignoruj czarne pasy",
+  "startup.held": "Komputer dwa razy z rzędu przestał odpowiadać zaraz po uruchomieniu freeRGB. Dlatego freeRGB nie używa teraz żadnego sprzętu.",
+  "startup.allow": "Używaj sprzętu ponownie od następnego uruchomienia",
+  "settings.server": "Pozwól programom stworzonym dla OpenRGB sterować freeRGB",
+  "settings.server.hint": "Gdy ta opcja jest włączona, każdy program na tym komputerze może zmieniać oświetlenie. Jego kolory pozostają, dopóki nie wybierzesz efektu.",
+  "settings.server.clients": "Połączono: {names}"
 }

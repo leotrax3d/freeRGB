@@ -676,7 +676,7 @@
   "lighting.f.saturation": "اشباع",
   "lighting.note.audioPulse": "به صدای پخش‌شده توسط رایانه واکنش نشان می‌دهد. ضبط صدا فقط هنگام فعال بودن این جلوه اجرا می‌شود.",
   "lighting.note.audioSpectrum": "هشت باند فرکانسی در سراسر بوم، بیس در سمت چپ.",
-  "lighting.note.screen": "مانیتور اصلی را بازتاب می‌دهد. برای تطبیق با جایگاهشان در اطراف صفحه، دستگاه‌ها را در طرح‌بندی قرار دهید.",
+  "lighting.note.screen": "مانیتور شما را بازتاب می‌دهد. برای تطبیق با جایگاهشان در اطراف صفحه، دستگاه‌ها را در طرح‌بندی قرار دهید.",
   "lighting.layer.up": "انتقال لایه به بالا",
   "lighting.layer.down": "انتقال لایه به پایین",
   "lighting.layer.remove": "حذف لایه",
@@ -1262,8 +1262,6 @@
   "error.daemon.unknownMethod": "دیمن این درخواست را نمی‌شناسد (عدم تطابق نسخه؟).",
   "error.daemon.invalidParams": "درخواست نامعتبر.",
   "error.daemon.unreachable": "نمی‌توان به freergbd دسترسی پیدا کرد. آیا در حال اجراست؟",
-  "startup.held": "رایانه دو بار پیاپی درست پس از شروع freeRGB از کار ایستاد. به همین دلیل freeRGB فعلاً از هیچ سخت‌افزاری استفاده نمی‌کند.",
-  "startup.allow": "استفاده دوباره از سخت‌افزار از شروع بعدی",
   "settings.appearance": "ظاهر",
   "settings.theme": "پوسته",
   "settings.theme.system": "سیستم",
@@ -1375,5 +1373,13 @@
   "settings.openrgb.paused": "freeRGB به دستگاه‌های خودش دست نمی‌زند: {reason}",
   "settings.openrgb.unsupported": "قابل استفاده نیست: {reason}",
   "devices.untested": "هنوز روی سخت‌افزار واقعی آزمایش نشده است",
-  "devices.report": "گزارش خطا"
+  "devices.report": "گزارش خطا",
+  "screen.monitor": "مانیتور",
+  "screen.primary": "مانیتور اصلی",
+  "screen.bars": "نادیده گرفتن نوارهای سیاه",
+  "startup.held": "رایانه دو بار پیاپی درست پس از شروع freeRGB از کار ایستاد. به همین دلیل freeRGB فعلاً از هیچ سخت‌افزاری استفاده نمی‌کند.",
+  "startup.allow": "استفاده دوباره از سخت‌افزار از شروع بعدی",
+  "settings.server": "به برنامه‌های ساخته‌شده برای OpenRGB اجازه دهید freeRGB را کنترل کنند",
+  "settings.server.hint": "تا وقتی این گزینه روشن است، هر برنامه‌ای در این رایانه می‌تواند نورها را تغییر دهد. رنگ‌های آن باقی می‌مانند تا زمانی که افکتی انتخاب کنید.",
+  "settings.server.clients": "متصل: {names}"
 }
