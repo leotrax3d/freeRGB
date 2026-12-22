@@ -2,10 +2,10 @@
 
 Windows setup is built from `packaging/windows/freergb.iss` using
 `build-installer.ps1`. The GitHub Package workflow produces an installer, SHA-256
-sidecar and build manifest. A matching `v<workspace version>` tag can create a
-**draft** release; manual runs upload artifacts. Nothing automatically publishes a
-release. The current `0.1.0-beta.5` candidate is unpublished; the existing beta.1
-Package run failed before packaging and its tag must not be reused.
+sidecar and build manifest. Pushing a new workspace version to `main` starts the
+Release workflow (it can also be started by hand). It builds and tests that commit,
+uploads the packages to a **draft** and publishes it only after the installer
+signature passes the updater's own check against its pinned key.
 
 Setup installs machine-wide under Program Files and requests UAC elevation.
 Shortcuts launch the modern GUI, Classic fallback or virtual demo; login startup
@@ -51,10 +51,19 @@ Since `0.1.0-beta.5` the updater pins the freeRGB release public key
 `23469f6bec07ca5df93240261eaf3015b2ca8dbe37226e201499d1a8c1823c4a` (the same key as
 `crates/freergb-modules/keys/release-keys.txt` that signs the module catalog).
 Installers and updates are signed with the matching private key, held only by the
-project owner; it never enters the repository or CI logs. Release tooling produces
-the `.sig` asset with `freergb-module-tool sign-installer --key <private key file>
---installer <setup.exe> --version <version>`. Any other key, a missing or altered
+project owner and, for automatic releases, as the repository secret
+`FREERGB_MODULE_SIGNING_KEY`. It never enters the repository or CI logs. Any other key, a missing or altered
 signature fails closed. Tests also generate fixture keys.
+
+### Signing a release
+
+With the secret set, the Release workflow signs the installer itself. Without it,
+the publish job fails and leaves an unsigned draft. Then either set the secret and
+re-run the failed job, or sign offline: download the installer from the draft, run
+`freergb-module-tool sign-installer --key <private key file> --installer <setup.exe>
+--version <version>`, add the resulting `.sig` to the draft and re-run the failed
+job. Do not publish the draft by hand: installed versions stop at the newest
+release and report an error when it has no valid signature.
 
 HTTPS downloads are bounded to 256 MiB and use exclusively created staging files.
 The installer is hashed before staging and again before launch. On Windows the
