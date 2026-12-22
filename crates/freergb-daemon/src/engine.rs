@@ -2780,6 +2780,7 @@ mod tests {
         e.running.push(Running::new(
             ambience.clone(),
             ambience.build(),
+            e.needs_of(&ambience),
             freergb_effect_host::runtime::WasmEffect::fault(),
             Canvas::new(1, 1),
         ));
@@ -2788,7 +2789,8 @@ mod tests {
             ..e.screen_settings().clone()
         };
         e.set_screen_settings(settings).unwrap();
-        assert!(e.running.is_empty(), "nothing keeps the old capture");
+        assert!(e.running[0].connected(), "handed the new capture");
+        assert!(e.screen.is_some() || e.screen_error.is_some(), "restarted");
     }
 
     #[test]
