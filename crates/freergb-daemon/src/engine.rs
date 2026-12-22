@@ -154,6 +154,7 @@ pub struct Engine {
     plugins: std::collections::BTreeMap<String, PluginEntry>,
     /// Hardware module setup service (absent with --no-modules).
     pub modules: Option<Arc<freergb_modules::setup::Manager>>,
+    pub openrgb: crate::openrgb::OpenRgb,
     light_test: Option<(std::collections::BTreeSet<String>, Instant)>,
     workers: Vec<Worker>,
     spec: EffectSpec,
@@ -370,6 +371,7 @@ impl Engine {
             cooling_service: Default::default(),
             onboarding: Default::default(),
             mainboard_rgb: Default::default(),
+            openrgb: Default::default(),
             cooling_assignments: Default::default(),
             recorded_test_job: None,
             sensor_refresh_at: None,
@@ -425,7 +427,7 @@ impl Engine {
         self.lighting_paused = paused;
         self.persist();
         if paused {
-            let released = self.release_hardware();
+            let released = self.release_hardware() + self.remove_devices(crate::openrgb::is_device);
             let mut conflicts = self.conflicts.clone();
             if !conflicts.contains(&PAUSED_BY_USER) {
                 conflicts.push(PAUSED_BY_USER);
@@ -748,6 +750,7 @@ impl Engine {
                 .with_file(parent.join("cooling-assignments.json"));
             self.mainboard_rgb = std::mem::take(&mut self.mainboard_rgb)
                 .with_file(parent.join("mainboard-rgb.json"));
+            self.openrgb = std::mem::take(&mut self.openrgb).with_file(parent.join("openrgb.json"));
         }
         let s = state::load(&path);
         self.set_effect(s.effect);
@@ -1835,6 +1838,8 @@ impl Engine {
                 let _ = h.join();
             }
         }
+        // Last: the workers above still restore modes over this connection.
+        self.openrgb.shutdown();
     }
 }
 
