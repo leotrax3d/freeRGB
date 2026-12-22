@@ -682,7 +682,7 @@
   "lighting.f.saturation": "Sodrumas",
   "lighting.note.audioPulse": "Reaguoja į garsą, kurį groja jūsų kompiuteris. Garso fiksavimas vyksta tik kol šis efektas aktyvus.",
   "lighting.note.audioSpectrum": "Aštuoni dažnių diapazonai per drobę, žemi kairėje.",
-  "lighting.note.screen": "Atspindi pagrindinį monitorių. Išdėstykite įrenginius Išdėstyme, kad sutaptų, kur jie stovi aplink ekraną.",
+  "lighting.note.screen": "Atspindi jūsų monitorių. Išdėstykite įrenginius Išdėstyme, kad sutaptų, kur jie stovi aplink ekraną.",
   "lighting.layer.up": "Perkelti sluoksnį aukštyn",
   "lighting.layer.down": "Perkelti sluoksnį žemyn",
   "lighting.layer.remove": "Pašalinti sluoksnį",
@@ -1383,5 +1383,8 @@
   "settings.openrgb.paused": "freeRGB neliečia savo įrenginių: {reason}",
   "settings.openrgb.unsupported": "Negalima naudoti: {reason}",
   "devices.untested": "Dar neišbandyta su tikra aparatine įranga",
-  "devices.report": "Pranešti apie triktį"
+  "devices.report": "Pranešti apie triktį",
+  "screen.monitor": "Monitorius",
+  "screen.primary": "Pagrindinis monitorius",
+  "screen.bars": "Nepaisyti juodų juostų"
 }

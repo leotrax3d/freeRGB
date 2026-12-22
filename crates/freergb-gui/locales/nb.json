@@ -676,7 +676,7 @@
   "lighting.f.saturation": "Metning",
   "lighting.note.audioPulse": "Reagerer på lyden PC-en spiller av. Lydopptak kjører kun mens denne effekten er aktiv.",
   "lighting.note.audioSpectrum": "Åtte frekvensbånd over lerretet, bass til venstre.",
-  "lighting.note.screen": "Speiler hovedskjermen. Plasser enheter i Layout for å matche hvor de befinner seg rundt skjermen.",
+  "lighting.note.screen": "Speiler skjermen din. Plasser enheter i Layout for å matche hvor de befinner seg rundt skjermen.",
   "lighting.layer.up": "Flytt lag opp",
   "lighting.layer.down": "Flytt lag ned",
   "lighting.layer.remove": "Fjern lag",
@@ -1373,5 +1373,8 @@
   "settings.openrgb.paused": "freeRGB lar sine egne enheter være: {reason}",
   "settings.openrgb.unsupported": "Kan ikke brukes: {reason}",
   "devices.untested": "Ennå ikke testet på ekte maskinvare",
-  "devices.report": "Rapporter en feil"
+  "devices.report": "Rapporter en feil",
+  "screen.monitor": "Skjerm",
+  "screen.primary": "Hovedskjerm",
+  "screen.bars": "Ignorer svarte felt"
 }

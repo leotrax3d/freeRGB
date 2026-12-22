@@ -676,7 +676,7 @@
   "lighting.f.saturation": "彩度",
   "lighting.note.audioPulse": "PCで再生される音に反応します。音声キャプチャはこのエフェクトが有効な間だけ実行されます。",
   "lighting.note.audioSpectrum": "キャンバスに8つの周波数帯、左に低音。",
-  "lighting.note.screen": "プライマリモニターをミラーリングします。Layout でデバイス配置を画面周囲に合わせてください。",
+  "lighting.note.screen": "お使いのモニターをミラーリングします。Layout でデバイス配置を画面周囲に合わせてください。",
   "lighting.layer.up": "レイヤーを上へ",
   "lighting.layer.down": "レイヤーを下へ",
   "lighting.layer.remove": "レイヤーを削除",
@@ -1373,5 +1373,8 @@
   "settings.openrgb.paused": "freeRGB は自身のデバイスを操作していません: {reason}",
   "settings.openrgb.unsupported": "使用できません: {reason}",
   "devices.untested": "実機ではまだテストされていません",
-  "devices.report": "不具合を報告"
+  "devices.report": "不具合を報告",
+  "screen.monitor": "モニター",
+  "screen.primary": "プライマリモニター",
+  "screen.bars": "黒帯を無視"
 }

@@ -676,7 +676,7 @@
   "lighting.f.saturation": "স্যাচুরেশন",
   "lighting.note.audioPulse": "PC যা বাজাচ্ছে তাতে প্রতিক্রিয়া করে। এই ইফেক্ট সক্রিয় থাকলেই শুধু অডিও ক্যাপচার চলে।",
   "lighting.note.audioSpectrum": "ক্যানভাসে আটটি ফ্রিকোয়েন্সি ব্যান্ড, বামে বাস।",
-  "lighting.note.screen": "প্রধান মনিটর মিরর করে। ডিভাইসগুলো স্ক্রিনের চারপাশে যেখানে আছে সে অনুযায়ী লেআউটে সজ্জিত করুন।",
+  "lighting.note.screen": "আপনার মনিটর মিরর করে। ডিভাইসগুলো স্ক্রিনের চারপাশে যেখানে আছে সে অনুযায়ী লেআউটে সজ্জিত করুন।",
   "lighting.layer.up": "স্তর উপরে",
   "lighting.layer.down": "স্তর নিচে",
   "lighting.layer.remove": "স্তর সরান",
@@ -1373,5 +1373,8 @@
   "settings.openrgb.paused": "freeRGB নিজের ডিভাইসগুলোতে হাত দিচ্ছে না: {reason}",
   "settings.openrgb.unsupported": "ব্যবহার করা যাচ্ছে না: {reason}",
   "devices.untested": "আসল হার্ডওয়্যারে এখনও পরীক্ষা করা হয়নি",
-  "devices.report": "ত্রুটি জানান"
+  "devices.report": "ত্রুটি জানান",
+  "screen.monitor": "মনিটর",
+  "screen.primary": "প্রধান মনিটর",
+  "screen.bars": "কালো বার উপেক্ষা করুন"
 }

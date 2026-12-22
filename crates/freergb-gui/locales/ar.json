@@ -676,7 +676,7 @@
   "lighting.f.saturation": "Saturation",
   "lighting.note.audioPulse": "Reacts to the sound your PC plays. Audio capture runs only while this effect is active.",
   "lighting.note.audioSpectrum": "Eight frequency bands across the canvas, bass on the left.",
-  "lighting.note.screen": "Mirrors the primary monitor. Place devices in Layout to match where they sit around the screen.",
+  "lighting.note.screen": "يعكس شاشتك. ضع الأجهزة في التخطيط لتطابق أماكنها حول الشاشة.",
   "lighting.layer.up": "Move layer up",
   "lighting.layer.down": "Move layer down",
   "lighting.layer.remove": "Remove layer",
@@ -1393,5 +1393,8 @@
   "settings.openrgb.paused": "يترك freeRGB أجهزته دون تغيير: {reason}",
   "settings.openrgb.unsupported": "لا يمكن استخدامه: {reason}",
   "devices.untested": "لم يُختبر بعد على عتاد حقيقي",
-  "devices.report": "الإبلاغ عن عطل"
+  "devices.report": "الإبلاغ عن عطل",
+  "screen.monitor": "الشاشة",
+  "screen.primary": "الشاشة الرئيسية",
+  "screen.bars": "تجاهل الأشرطة السوداء"
 }

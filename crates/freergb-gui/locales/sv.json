@@ -676,7 +676,7 @@
   "lighting.f.saturation": "Mättnad",
   "lighting.note.audioPulse": "Reagerar på ljudet din dator spelar. Ljudinspelning körs bara medan denna effekt är aktiv.",
   "lighting.note.audioSpectrum": "Åtta frekvensband över arbetsytan, bas till vänster.",
-  "lighting.note.screen": "Speglar den primära bildskärmen. Placera enheter i Layout för att matcha var de sitter runt skärmen.",
+  "lighting.note.screen": "Speglar din bildskärm. Placera enheter i Layout för att matcha var de sitter runt skärmen.",
   "lighting.layer.up": "Flytta lager upp",
   "lighting.layer.down": "Flytta lager ner",
   "lighting.layer.remove": "Ta bort lager",
@@ -1373,5 +1373,8 @@
   "settings.openrgb.paused": "freeRGB lämnar sina egna enheter i fred: {reason}",
   "settings.openrgb.unsupported": "Kan inte användas: {reason}",
   "devices.untested": "Ännu inte testad på riktig maskinvara",
-  "devices.report": "Rapportera ett fel"
+  "devices.report": "Rapportera ett fel",
+  "screen.monitor": "Bildskärm",
+  "screen.primary": "Primär bildskärm",
+  "screen.bars": "Ignorera svarta fält"
 }

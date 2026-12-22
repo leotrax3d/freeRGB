@@ -676,7 +676,7 @@
   "lighting.f.saturation": "Насиченість",
   "lighting.note.audioPulse": "Реагує на звук, який відтворює ваш ПК. Захоплення звуку працює лише під час активності цього ефекту.",
   "lighting.note.audioSpectrum": "Вісім частотних смуг по полотну, бас зліва.",
-  "lighting.note.screen": "Відображає основний монітор. Розмістіть пристрої в Layout відповідно до їхнього розташування навколо екрана.",
+  "lighting.note.screen": "Відображає ваш монітор. Розмістіть пристрої в Layout відповідно до їхнього розташування навколо екрана.",
   "lighting.layer.up": "Перемістити шар вгору",
   "lighting.layer.down": "Перемістити шар вниз",
   "lighting.layer.remove": "Видалити шар",
@@ -1383,5 +1383,8 @@
   "settings.openrgb.paused": "freeRGB не чіпає власні пристрої: {reason}",
   "settings.openrgb.unsupported": "Неможливо використати: {reason}",
   "devices.untested": "Ще не перевірено на реальному обладнанні",
-  "devices.report": "Повідомити про несправність"
+  "devices.report": "Повідомити про несправність",
+  "screen.monitor": "Монітор",
+  "screen.primary": "Основний монітор",
+  "screen.bars": "Ігнорувати чорні смуги"
 }

@@ -678,7 +678,7 @@
   "lighting.f.saturation": "Saturation",
   "lighting.note.audioPulse": "Reacts to the sound your PC plays. Audio capture runs only while this effect is active.",
   "lighting.note.audioSpectrum": "Eight frequency bands across the canvas, bass on the left.",
-  "lighting.note.screen": "Mirrors the primary monitor. Place devices in Layout to match where they sit around the screen.",
+  "lighting.note.screen": "Mirrors your monitor. Place devices in Layout to match where they sit around the screen.",
   "lighting.layer.up": "Move layer up",
   "lighting.layer.down": "Move layer down",
   "lighting.layer.remove": "Remove layer",
@@ -1373,5 +1373,8 @@
   "settings.openrgb.paused": "freeRGB is leaving its own devices alone: {reason}",
   "settings.openrgb.unsupported": "Cannot be used: {reason}",
   "devices.untested": "Not yet tested on real hardware",
-  "devices.report": "Report a fault"
+  "devices.report": "Report a fault",
+  "screen.monitor": "Monitor",
+  "screen.primary": "Primary monitor",
+  "screen.bars": "Ignore black bars"
 }

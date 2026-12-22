@@ -676,7 +676,7 @@
   "lighting.f.saturation": "Saturație",
   "lighting.note.audioPulse": "Reacționează la sunetul pe care îl redă PC-ul. Capturarea audio rulează doar cât timp acest efect este activ.",
   "lighting.note.audioSpectrum": "Opt benzi de frecvență pe toată pânza, bass-ul în stânga.",
-  "lighting.note.screen": "Oglindă a monitorului principal. Așează dispozitivele în Aspect, ca să corespundă poziției lor în jurul ecranului.",
+  "lighting.note.screen": "Oglindă a monitorului tău. Așează dispozitivele în Aspect, ca să corespundă poziției lor în jurul ecranului.",
   "lighting.layer.up": "Mută stratul în sus",
   "lighting.layer.down": "Mută stratul în jos",
   "lighting.layer.remove": "Elimină stratul",
@@ -1378,5 +1378,8 @@
   "settings.openrgb.paused": "freeRGB nu se atinge de propriile dispozitive: {reason}",
   "settings.openrgb.unsupported": "Nu poate fi folosit: {reason}",
   "devices.untested": "Încă netestat pe hardware real",
-  "devices.report": "Raportează o defecțiune"
+  "devices.report": "Raportează o defecțiune",
+  "screen.monitor": "Monitor",
+  "screen.primary": "Monitor principal",
+  "screen.bars": "Ignoră barele negre"
 }

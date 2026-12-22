@@ -19,6 +19,7 @@ mod onboarding;
 mod prefs;
 mod profiles;
 mod scene;
+mod screen;
 mod sensors;
 mod settings;
 mod startup;
@@ -51,6 +52,7 @@ fn open(software: bool) -> Result<(), slint::PlatformError> {
     headers::init(&ctx);
     keyboard::init(&ctx);
     onboarding::init(&ctx);
+    screen::init(&ctx);
     macros::init(&ctx);
     automation::init(&ctx);
     marketplace::init(&ctx);

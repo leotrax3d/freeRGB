@@ -31,6 +31,7 @@ export global Lighting {
     in property <[string]> saved;
     in property <string> current-label;
     in property <string> note;
+    in property <bool> mirrors-screen;
     in property <[Field]> fields;
     in-out property <float> brightness: 1;
     in-out property <bool> on: true;
@@ -254,6 +255,28 @@ component LayerEditor inherits VerticalLayout {
     if Lighting.layer-limited: Fields { fields: Lighting.layer-area; }
 }
 
+export global Screen {
+    in property <[string]> monitors;
+    in-out property <int> picked;
+    in-out property <bool> bars;
+    in property <bool> ready;
+    callback load();
+    callback pick(int);
+    callback ignore-bars(bool);
+}
+
+component ScreenSource inherits VerticalLayout {
+    spacing: 12px;
+    init => { Screen.load(); }
+    // The first entry is "primary monitor", so one real monitor needs no choice.
+    if Screen.ready && Screen.monitors.length > 2: VerticalLayout {
+        spacing: 6px;
+        Txt { text: Tr.t("screen.monitor"); font-size: Theme.text-sm; }
+        Select { label: Tr.t("screen.monitor"); options: Screen.monitors; selected <=> Screen.picked; picked(i) => { Screen.pick(i); } }
+    }
+    if Screen.ready: SwitchRow { title: Tr.t("screen.bars"); checked <=> Screen.bars; toggled(v) => { Screen.ignore-bars(v); } }
+}
+
 export component LightingPage inherits VerticalLayout {
     PageHeader {
         title: Tr.t("lighting.title");
@@ -319,6 +342,7 @@ export component LightingPage inherits VerticalLayout {
                     description: Lighting.note;
                     gap: 16px;
                     if Lighting.layered: LayerEditor { }
+                    if Lighting.mirrors-screen: ScreenSource { }
                     Fields { fields: Lighting.fields; }
                     Separator { }
                     HorizontalLayout {

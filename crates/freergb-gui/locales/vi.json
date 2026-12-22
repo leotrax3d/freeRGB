@@ -676,7 +676,7 @@
   "lighting.f.saturation": "Bão hoà",
   "lighting.note.audioPulse": "Phản ứng âm thanh PC phát. Chụp âm thanh chỉ khi hiệu ứng này hoạt động.",
   "lighting.note.audioSpectrum": "Tám dải tần số qua canvas, trầm bên trái.",
-  "lighting.note.screen": "Phản chiếu màn hình chính. Đặt thiết bị trong Bố cục để khớp vị trí quanh màn hình.",
+  "lighting.note.screen": "Phản chiếu màn hình của bạn. Đặt thiết bị trong Bố cục để khớp vị trí quanh màn hình.",
   "lighting.layer.up": "Di chuyển lớp lên",
   "lighting.layer.down": "Di chuyển lớp xuống",
   "lighting.layer.remove": "Xóa lớp",
@@ -1373,5 +1373,8 @@
   "settings.openrgb.paused": "freeRGB đang không đụng đến thiết bị của chính nó: {reason}",
   "settings.openrgb.unsupported": "Không thể sử dụng: {reason}",
   "devices.untested": "Chưa được thử nghiệm trên phần cứng thật",
-  "devices.report": "Báo lỗi"
+  "devices.report": "Báo lỗi",
+  "screen.monitor": "Màn hình",
+  "screen.primary": "Màn hình chính",
+  "screen.bars": "Bỏ qua viền đen"
 }

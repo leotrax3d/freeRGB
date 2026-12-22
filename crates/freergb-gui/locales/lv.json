@@ -678,7 +678,7 @@
   "lighting.f.saturation": "Piesātinājums",
   "lighting.note.audioPulse": "Reaģē uz skaņu, ko atskaņo jūsu dators. Audio uztveršana darbojas tikai tad, kad šis efekts ir aktīvs.",
   "lighting.note.audioSpectrum": "Astoņi frekvences joslu audeklā, zemais pa kreisi.",
-  "lighting.note.screen": "Atspoguļo galveno monitoru. Izvietojiet ierīces Izkārtojumā, lai sakristu ar to novietojumu ap ekrānu.",
+  "lighting.note.screen": "Atspoguļo jūsu monitoru. Izvietojiet ierīces Izkārtojumā, lai sakristu ar to novietojumu ap ekrānu.",
   "lighting.layer.up": "Pārvietot kārtu augšup",
   "lighting.layer.down": "Pārvietot kārtu lejup",
   "lighting.layer.remove": "Noņemt kārtu",
@@ -1378,5 +1378,8 @@
   "settings.openrgb.paused": "freeRGB neaiztiek savas ierīces: {reason}",
   "settings.openrgb.unsupported": "Nevar izmantot: {reason}",
   "devices.untested": "Vēl nav pārbaudīts ar īstu aparatūru",
-  "devices.report": "Ziņot par kļūmi"
+  "devices.report": "Ziņot par kļūmi",
+  "screen.monitor": "Monitors",
+  "screen.primary": "Galvenais monitors",
+  "screen.bars": "Ignorēt melnās joslas"
 }

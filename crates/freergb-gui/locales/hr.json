@@ -676,7 +676,7 @@
   "lighting.f.saturation": "Zasićenje",
   "lighting.note.audioPulse": "Reagira na zvuk koji se reproducira na računalu. Audio snimanje radi samo dok je ovaj efekt aktivan.",
   "lighting.note.audioSpectrum": "Osam frekvencijskih pojasa preko platna, bass lijevo.",
-  "lighting.note.screen": "Zrcali glavni monitor. Postavi uređaje u Raspored da odgovaraju njihovom položaju oko zaslona.",
+  "lighting.note.screen": "Zrcali vaš monitor. Postavi uređaje u Raspored da odgovaraju njihovom položaju oko zaslona.",
   "lighting.layer.up": "Pomakni sloj gore",
   "lighting.layer.down": "Pomakni sloj dolje",
   "lighting.layer.remove": "Ukloni sloj",
@@ -1378,5 +1378,8 @@
   "settings.openrgb.paused": "freeRGB ne dira vlastite uređaje: {reason}",
   "settings.openrgb.unsupported": "Ne može se koristiti: {reason}",
   "devices.untested": "Još nije testirano na stvarnom hardveru",
-  "devices.report": "Prijavi kvar"
+  "devices.report": "Prijavi kvar",
+  "screen.monitor": "Monitor",
+  "screen.primary": "Glavni monitor",
+  "screen.bars": "Zanemari crne trake"
 }

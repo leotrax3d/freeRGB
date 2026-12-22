@@ -682,7 +682,7 @@
   "lighting.f.saturation": "Nasičenost",
   "lighting.note.audioPulse": "Reagira na zvok, ki ga predvaja PC. zajem zvoka teče le, ko je ta učinek aktiven.",
   "lighting.note.audioSpectrum": "Osem frekvenčnih pasov prek platna, bas levo.",
-  "lighting.note.screen": "Zrcali glavni monitor. Postavite naprave v Postavitev, da se ujemajo z njihovo lego okoli zaslona.",
+  "lighting.note.screen": "Zrcali vaš monitor. Postavite naprave v Postavitev, da se ujemajo z njihovo lego okoli zaslona.",
   "lighting.layer.up": "Premakni plast navzgor",
   "lighting.layer.down": "Premakni plast navzdol",
   "lighting.layer.remove": "Odstrani plast",
@@ -1383,5 +1383,8 @@
   "settings.openrgb.paused": "freeRGB pušča svoje naprave pri miru: {reason}",
   "settings.openrgb.unsupported": "Ni mogoče uporabiti: {reason}",
   "devices.untested": "Še ni preizkušeno na pravi strojni opremi",
-  "devices.report": "Prijavi napako"
+  "devices.report": "Prijavi napako",
+  "screen.monitor": "Monitor",
+  "screen.primary": "Glavni monitor",
+  "screen.bars": "Prezri črne pasove"
 }

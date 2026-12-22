@@ -685,7 +685,7 @@
   "lighting.f.saturation": "Sáithiú",
   "lighting.note.audioPulse": "Freagraíonn don fhuaim a sheinneann do ríomhaire. Ritheann gabháil fuaime amháin fad is atá an mhaisíocht seo gníomhach.",
   "lighting.note.audioSpectrum": "Ocht mbanna minicíochta ar fud an phlat-chruith, dord ar chlé.",
-  "lighting.note.screen": "Déanann scáthán ar an bpríomhscáileán. Cuir gléasanna i Leagan amach chun iad a mheaitseáil le háit a bhfuil siad timpeall an scáileáin.",
+  "lighting.note.screen": "Déanann scáthán ar do scáileán. Cuir gléasanna i Leagan amach chun iad a mheaitseáil le háit a bhfuil siad timpeall an scáileáin.",
   "lighting.layer.up": "Bog sraith suas",
   "lighting.layer.down": "Bog sraith síos",
   "lighting.layer.remove": "Bain sraith",
@@ -1388,5 +1388,8 @@
   "settings.openrgb.paused": "Tá freeRGB ag fágáil a ghléasanna féin mar atá: {reason}",
   "settings.openrgb.unsupported": "Ní féidir é a úsáid: {reason}",
   "devices.untested": "Níor tástáladh ar chrua-earraí fíora fós é",
-  "devices.report": "Tuairiscigh fabht"
+  "devices.report": "Tuairiscigh fabht",
+  "screen.monitor": "Monatóir",
+  "screen.primary": "Príomh-mhonatóir",
+  "screen.bars": "Déan neamhaird de bharraí dubha"
 }

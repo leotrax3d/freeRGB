@@ -676,7 +676,7 @@
   "lighting.f.saturation": "채도",
   "lighting.note.audioPulse": "PC가 재생하는 소리에 반응합니다. 이 이펙트가 활성일 때만 오디오 캡처가 실행됩니다.",
   "lighting.note.audioSpectrum": "캔버스 전체 8개 주파수 대역, 왼쪽에 베이스.",
-  "lighting.note.screen": "주 모니터를 미러합니다. 장치가 화면 주변 어디에 있는지 맞추려면 레이아웃에 배치하세요.",
+  "lighting.note.screen": "내 모니터를 미러합니다. 장치가 화면 주변 어디에 있는지 맞추려면 레이아웃에 배치하세요.",
   "lighting.layer.up": "레이어 위로",
   "lighting.layer.down": "레이어 아래로",
   "lighting.layer.remove": "레이어 제거",
@@ -1373,5 +1373,8 @@
   "settings.openrgb.paused": "freeRGB가 자체 장치를 건드리지 않습니다: {reason}",
   "settings.openrgb.unsupported": "사용할 수 없음: {reason}",
   "devices.untested": "아직 실제 하드웨어에서 테스트되지 않음",
-  "devices.report": "오류 신고"
+  "devices.report": "오류 신고",
+  "screen.monitor": "모니터",
+  "screen.primary": "주 모니터",
+  "screen.bars": "검은 띠 무시"
 }

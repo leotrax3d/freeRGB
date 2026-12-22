@@ -679,7 +679,7 @@
   "lighting.f.saturation": "Saturation",
   "lighting.note.audioPulse": "Réagit au son que votre PC émet. La capture audio ne fonctionne que pendant l'activité de cet effet.",
   "lighting.note.audioSpectrum": "Huit bandes de fréquence sur le canevas, graves à gauche.",
-  "lighting.note.screen": "Reflète l'écran principal. Placez les appareils dans Disposition pour qu'ils correspondent à leur emplacement autour de l'écran.",
+  "lighting.note.screen": "Reflète votre écran. Placez les appareils dans Disposition pour qu'ils correspondent à leur emplacement autour de l'écran.",
   "lighting.layer.up": "Monter la couche",
   "lighting.layer.down": "Descendre la couche",
   "lighting.layer.remove": "Supprimer la couche",
@@ -1378,5 +1378,8 @@
   "settings.openrgb.paused": "freeRGB ne touche pas à ses propres appareils : {reason}",
   "settings.openrgb.unsupported": "Utilisation impossible : {reason}",
   "devices.untested": "Pas encore testé sur du matériel réel",
-  "devices.report": "Signaler un problème"
+  "devices.report": "Signaler un problème",
+  "screen.monitor": "Écran",
+  "screen.primary": "Écran principal",
+  "screen.bars": "Ignorer les bandes noires"
 }

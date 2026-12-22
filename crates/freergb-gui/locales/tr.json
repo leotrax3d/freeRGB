@@ -676,7 +676,7 @@
   "lighting.f.saturation": "Doygunluk",
   "lighting.note.audioPulse": "PC'nizin çaldığı sese tepki verir. Ses yakalama yalnızca bu efekt etkinken çalışır.",
   "lighting.note.audioSpectrum": "Tuval boyunca sekiz frekans bandı, solda bas.",
-  "lighting.note.screen": "Birincil monitörü yansıtır. Aygıtları Ekranın etrafındaki konumlarıyla eşleştirmek için Yerleşim'de yerleştirin.",
+  "lighting.note.screen": "Monitörünüzü yansıtır. Aygıtları Ekranın etrafındaki konumlarıyla eşleştirmek için Yerleşim'de yerleştirin.",
   "lighting.layer.up": "Katmanı yukarı taşı",
   "lighting.layer.down": "Katmanı aşağı taşı",
   "lighting.layer.remove": "Katmanı kaldır",
@@ -1373,5 +1373,8 @@
   "settings.openrgb.paused": "freeRGB kendi cihazlarına dokunmuyor: {reason}",
   "settings.openrgb.unsupported": "Kullanılamıyor: {reason}",
   "devices.untested": "Henüz gerçek donanımda test edilmedi",
-  "devices.report": "Arıza bildir"
+  "devices.report": "Arıza bildir",
+  "screen.monitor": "Monitör",
+  "screen.primary": "Birincil monitör",
+  "screen.bars": "Siyah şeritleri yok say"
 }

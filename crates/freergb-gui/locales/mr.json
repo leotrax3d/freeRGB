@@ -658,7 +658,7 @@
   "lighting.f.saturation": "संपृक्तता",
   "lighting.note.audioPulse": "PC वाजवत असलेल्या ध्वनीवर प्रतिसाद देते. हा परिणाम सक्रिय असतानाच ऑडिओ कॅप्चर चालते.",
   "lighting.note.audioSpectrum": "कॅनव्हासभर आठ वारंवारता बँड, बास डावीकडे.",
-  "lighting.note.screen": "मुख्य मॉनिटर मिरर करते. डिव्हाइसेस लेआउटमध्ये ठेवा, ती स्क्रीनभोवती कुठे आहेत हे जुळवण्यासाठी.",
+  "lighting.note.screen": "तुमचा मॉनिटर मिरर करते. डिव्हाइसेस लेआउटमध्ये ठेवा, ती स्क्रीनभोवती कुठे आहेत हे जुळवण्यासाठी.",
   "lighting.layer.up": "लेयर वर हलवा",
   "lighting.layer.down": "लेयर खाली हलवा",
   "lighting.layer.remove": "लेयर काढा",
@@ -1373,5 +1373,8 @@
   "settings.openrgb.paused": "freeRGB स्वतःच्या डिव्हाइसना हात लावत नाही: {reason}",
   "settings.openrgb.unsupported": "वापरता येत नाही: {reason}",
   "devices.untested": "खऱ्या हार्डवेअरवर अद्याप चाचणी केलेली नाही",
-  "devices.report": "बिघाड कळवा"
+  "devices.report": "बिघाड कळवा",
+  "screen.monitor": "मॉनिटर",
+  "screen.primary": "मुख्य मॉनिटर",
+  "screen.bars": "काळ्या पट्ट्यांकडे दुर्लक्ष करा"
 }

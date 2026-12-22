@@ -682,7 +682,7 @@
   "lighting.f.saturation": "Sytost",
   "lighting.note.audioPulse": "Reaguje na zvuk, který PC přehrává. Záznam zvuku běží jen při aktivním tomto efektu.",
   "lighting.note.audioSpectrum": "Osm frekvenčních pásem napříč plátnem, basy vlevo.",
-  "lighting.note.screen": "Zrcadlí primární monitor. Umístěte zařízení v Rozložení tak, aby odpovídala jejich pozici kolem obrazovky.",
+  "lighting.note.screen": "Zrcadlí váš monitor. Umístěte zařízení v Rozložení tak, aby odpovídala jejich pozici kolem obrazovky.",
   "lighting.layer.up": "Přesunout vrstvu nahoru",
   "lighting.layer.down": "Přesunout vrstvu dolů",
   "lighting.layer.remove": "Odstranit vrstvu",
@@ -1383,5 +1383,8 @@
   "settings.openrgb.paused": "freeRGB nechává svá vlastní zařízení být: {reason}",
   "settings.openrgb.unsupported": "Nelze použít: {reason}",
   "devices.untested": "Zatím neotestováno na skutečném hardwaru",
-  "devices.report": "Nahlásit chybu"
+  "devices.report": "Nahlásit chybu",
+  "screen.monitor": "Monitor",
+  "screen.primary": "Primární monitor",
+  "screen.bars": "Ignorovat černé pruhy"
 }

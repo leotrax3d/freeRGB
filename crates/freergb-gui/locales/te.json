@@ -589,7 +589,7 @@
   "lighting.f.saturation": "సంతృప్తి",
   "lighting.note.audioPulse": "మీ PC ప్లే చేసే ధ్వనికి స్పందిస్తుంది. ఈ ఎఫెక్ట్ క్రియాశీలంగా ఉన్నప్పుడు మాత్రమే ఆడియో క్యాప్చర్ నడుస్తుంది.",
   "lighting.note.audioSpectrum": "కాన్వాస్ అంతటా ఎనిమిది ఫ్రీక్వెన్సీ బ్యాండ్లు, బాస్ ఎడమవైపు.",
-  "lighting.note.screen": "ప్రాథమిక మానిటర్‌ను ప్రతిబింబిస్తుంది. పరికరాలు స్క్రీన్ చుట్టూ ఎక్కడ ఉన్నాయో సరిపోలేలా Layoutలో ఉంచండి.",
+  "lighting.note.screen": "మీ మానిటర్‌ను ప్రతిబింబిస్తుంది. పరికరాలు స్క్రీన్ చుట్టూ ఎక్కడ ఉన్నాయో సరిపోలేలా Layoutలో ఉంచండి.",
   "lighting.layer.up": "లేయర్‌ను పైకి తరలించు",
   "lighting.layer.down": "లేయర్‌ను కిందికి తరలించు",
   "lighting.layer.remove": "లేయర్‌ను తొలగించు",
@@ -1373,5 +1373,8 @@
   "settings.openrgb.paused": "freeRGB తన సొంత పరికరాలను ముట్టుకోవడం లేదు: {reason}",
   "settings.openrgb.unsupported": "ఉపయోగించలేరు: {reason}",
   "devices.untested": "నిజమైన హార్డ్‌వేర్‌పై ఇంకా పరీక్షించలేదు",
-  "devices.report": "లోపాన్ని నివేదించండి"
+  "devices.report": "లోపాన్ని నివేదించండి",
+  "screen.monitor": "మానిటర్",
+  "screen.primary": "ప్రాథమిక మానిటర్",
+  "screen.bars": "నలుపు పట్టీలను విస్మరించు"
 }

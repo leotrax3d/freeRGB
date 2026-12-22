@@ -676,7 +676,7 @@
   "lighting.f.saturation": "Kylläisyys",
   "lighting.note.audioPulse": "Reagoi PC:si toistamaan ääneen. Äänikaappaus toimii vain tämän tehosteen ollessa aktiivinen.",
   "lighting.note.audioSpectrum": "Kahdeksan taajuuskaistaa kankaalla, basso vasemmalla.",
-  "lighting.note.screen": "Peilaa päänäytön. Sijoita laitteet Asetteluun vastaamaan niiden sijaintia näytön ympärillä.",
+  "lighting.note.screen": "Peilaa näyttösi. Sijoita laitteet Asetteluun vastaamaan niiden sijaintia näytön ympärillä.",
   "lighting.layer.up": "Siirrä kerros ylös",
   "lighting.layer.down": "Siirrä kerros alas",
   "lighting.layer.remove": "Poista kerros",
@@ -1373,5 +1373,8 @@
   "settings.openrgb.paused": "freeRGB jättää omat laitteensa rauhaan: {reason}",
   "settings.openrgb.unsupported": "Ei voi käyttää: {reason}",
   "devices.untested": "Ei vielä testattu oikealla laitteistolla",
-  "devices.report": "Ilmoita viasta"
+  "devices.report": "Ilmoita viasta",
+  "screen.monitor": "Näyttö",
+  "screen.primary": "Päänäyttö",
+  "screen.bars": "Ohita mustat palkit"
 }

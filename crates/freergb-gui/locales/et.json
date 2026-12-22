@@ -676,7 +676,7 @@
   "lighting.f.saturation": "Küllassus",
   "lighting.note.audioPulse": "Reageerib arvuti esitatud helile. Helisalvestus töötab ainult siis, kui see efekt on aktiivne.",
   "lighting.note.audioSpectrum": "Kaheksa sagedusriba lõuendi ulatuses, bass vasakul.",
-  "lighting.note.screen": "Peegeldab primaarset monitori. Paiguta seadmed Paigutuses vastavalt ekraani ümber asetsemisele.",
+  "lighting.note.screen": "Peegeldab sinu monitori. Paiguta seadmed Paigutuses vastavalt ekraani ümber asetsemisele.",
   "lighting.layer.up": "Liiguta kiht üles",
   "lighting.layer.down": "Liiguta kiht alla",
   "lighting.layer.remove": "Eemalda kiht",
@@ -1373,5 +1373,8 @@
   "settings.openrgb.paused": "freeRGB jätab oma seadmed puutumata: {reason}",
   "settings.openrgb.unsupported": "Ei saa kasutada: {reason}",
   "devices.untested": "Pole veel päris riistvaral testitud",
-  "devices.report": "Teata veast"
+  "devices.report": "Teata veast",
+  "screen.monitor": "Monitor",
+  "screen.primary": "Primaarne monitor",
+  "screen.bars": "Eira musti ribasid"
 }

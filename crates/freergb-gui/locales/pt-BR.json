@@ -676,7 +676,7 @@
   "lighting.f.saturation": "Saturação",
   "lighting.note.audioPulse": "Reage ao som do seu PC. A captura de áudio funciona apenas enquanto este efeito estiver ativo.",
   "lighting.note.audioSpectrum": "Oito bandas de frequência no canvas, graves à esquerda.",
-  "lighting.note.screen": "Espelha o monitor principal. Posicione os dispositivos em Layout para corresponder ao local onde estão ao redor da tela.",
+  "lighting.note.screen": "Espelha o seu monitor. Posicione os dispositivos em Layout para corresponder ao local onde estão ao redor da tela.",
   "lighting.layer.up": "Mover camada para cima",
   "lighting.layer.down": "Mover camada para baixo",
   "lighting.layer.remove": "Remover camada",
@@ -1378,5 +1378,8 @@
   "settings.openrgb.paused": "O freeRGB não está mexendo nos próprios dispositivos: {reason}",
   "settings.openrgb.unsupported": "Não pode ser usado: {reason}",
   "devices.untested": "Ainda não testado em hardware real",
-  "devices.report": "Relatar uma falha"
+  "devices.report": "Relatar uma falha",
+  "screen.monitor": "Monitor",
+  "screen.primary": "Monitor principal",
+  "screen.bars": "Ignorar barras pretas"
 }

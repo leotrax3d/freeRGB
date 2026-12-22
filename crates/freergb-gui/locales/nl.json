@@ -676,7 +676,7 @@
   "lighting.f.saturation": "Verzadiging",
   "lighting.note.audioPulse": "Reageert op het geluid dat je pc afspeelt. Geluidsopname draait alleen terwijl dit effect actief is.",
   "lighting.note.audioSpectrum": "Acht frequentiebanden over het canvas, lage tonen links.",
-  "lighting.note.screen": "Spiegelt de primaire monitor. Plaats apparaten in Indeling zodat ze aansluiten op waar ze rond het scherm zitten.",
+  "lighting.note.screen": "Spiegelt je monitor. Plaats apparaten in Indeling zodat ze aansluiten op waar ze rond het scherm zitten.",
   "lighting.layer.up": "Laag omhoog",
   "lighting.layer.down": "Laag omlaag",
   "lighting.layer.remove": "Laag verwijderen",
@@ -1373,5 +1373,8 @@
   "settings.openrgb.paused": "freeRGB laat zijn eigen apparaten met rust: {reason}",
   "settings.openrgb.unsupported": "Kan niet worden gebruikt: {reason}",
   "devices.untested": "Nog niet getest op echte hardware",
-  "devices.report": "Fout melden"
+  "devices.report": "Fout melden",
+  "screen.monitor": "Monitor",
+  "screen.primary": "Primaire monitor",
+  "screen.bars": "Zwarte balken negeren"
 }

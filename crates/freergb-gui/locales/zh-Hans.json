@@ -676,7 +676,7 @@
   "lighting.f.saturation": "饱和度",
   "lighting.note.audioPulse": "对 PC 播放的声音作出反应。仅当效果激活时捕获音频。",
   "lighting.note.audioSpectrum": "画布上八个频段，低音在左侧。",
-  "lighting.note.screen": "镜像主显示器。在布局中放置设备以匹配其在屏幕周围的位置。",
+  "lighting.note.screen": "镜像你的显示器。在布局中放置设备以匹配其在屏幕周围的位置。",
   "lighting.layer.up": "上移图层",
   "lighting.layer.down": "下移图层",
   "lighting.layer.remove": "移除图层",
@@ -1373,5 +1373,8 @@
   "settings.openrgb.paused": "freeRGB 不会改动自己的设备：{reason}",
   "settings.openrgb.unsupported": "无法使用：{reason}",
   "devices.untested": "尚未在真实硬件上测试",
-  "devices.report": "报告故障"
+  "devices.report": "报告故障",
+  "screen.monitor": "显示器",
+  "screen.primary": "主显示器",
+  "screen.bars": "忽略黑边"
 }

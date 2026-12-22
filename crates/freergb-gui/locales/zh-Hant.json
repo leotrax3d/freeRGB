@@ -676,7 +676,7 @@
   "lighting.f.saturation": "飽和度",
   "lighting.note.audioPulse": "對 PC 播放的聲音作出反應。僅當此效果啟用時才擷取音訊。",
   "lighting.note.audioSpectrum": "畫布上的八個頻段，低音在左側。",
-  "lighting.note.screen": "鏡映主要監視器。在「版面配置」放置裝置，以對齊螢幕周圍位置。",
+  "lighting.note.screen": "鏡映您的監視器。在「版面配置」放置裝置，以對齊螢幕周圍位置。",
   "lighting.layer.up": "向上移動圖層",
   "lighting.layer.down": "向下移動圖層",
   "lighting.layer.remove": "移除圖層",
@@ -1373,5 +1373,8 @@
   "settings.openrgb.paused": "freeRGB 不會變更自己的裝置：{reason}",
   "settings.openrgb.unsupported": "無法使用：{reason}",
   "devices.untested": "尚未在實體硬體上測試",
-  "devices.report": "回報故障"
+  "devices.report": "回報故障",
+  "screen.monitor": "監視器",
+  "screen.primary": "主要監視器",
+  "screen.bars": "忽略黑邊"
 }

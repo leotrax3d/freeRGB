@@ -676,7 +676,7 @@
   "lighting.f.saturation": "ความอิ่มตัว",
   "lighting.note.audioPulse": "ตอบสนองต่อเสียงที่ PC เล่น การจับเสียงทำงานเมื่อเอฟเฟ็กต์นี้ทำงานเท่านั้น",
   "lighting.note.audioSpectrum": "แปดย่านความถี่ข้ามผ้าใบ เบสอยู่ซ้าย",
-  "lighting.note.screen": "สะท้อนหน้าจอหลัก วางอุปกรณ์ใน Layout เพื่อให้ตรงตำแหน่งรอบหน้าจอ",
+  "lighting.note.screen": "สะท้อนหน้าจอของคุณ วางอุปกรณ์ใน Layout เพื่อให้ตรงตำแหน่งรอบหน้าจอ",
   "lighting.layer.up": "เลื่อนเลเยอร์ขึ้น",
   "lighting.layer.down": "เลื่อนเลเยอร์ลง",
   "lighting.layer.remove": "ลบเลเยอร์",
@@ -1373,5 +1373,8 @@
   "settings.openrgb.paused": "freeRGB ไม่แตะต้องอุปกรณ์ของตัวเอง: {reason}",
   "settings.openrgb.unsupported": "ใช้งานไม่ได้: {reason}",
   "devices.untested": "ยังไม่ได้ทดสอบบนฮาร์ดแวร์จริง",
-  "devices.report": "รายงานข้อผิดพลาด"
+  "devices.report": "รายงานข้อผิดพลาด",
+  "screen.monitor": "จอภาพ",
+  "screen.primary": "จอภาพหลัก",
+  "screen.bars": "ละเว้นแถบสีดำ"
 }

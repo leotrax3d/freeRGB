@@ -678,7 +678,7 @@
   "lighting.f.saturation": "Sättigung",
   "lighting.note.audioPulse": "Reagiert auf den Ton, den dein PC wiedergibt. Die Audioerfassung läuft nur, solange dieser Effekt aktiv ist.",
   "lighting.note.audioSpectrum": "Acht Frequenzbänder über die Fläche, Bass links.",
-  "lighting.note.screen": "Spiegelt den Hauptmonitor. Ordne Geräte unter „Anordnung“ so an, wie sie um den Bildschirm stehen.",
+  "lighting.note.screen": "Spiegelt deinen Monitor. Ordne die Geräte unter „Anordnung“ so an, wie sie um den Bildschirm stehen.",
   "lighting.layer.up": "Ebene nach oben",
   "lighting.layer.down": "Ebene nach unten",
   "lighting.layer.remove": "Ebene entfernen",
@@ -1373,5 +1373,8 @@
   "settings.openrgb.paused": "freeRGB steuert die eigenen Geräte gerade nicht: {reason}",
   "settings.openrgb.unsupported": "Nicht nutzbar: {reason}",
   "devices.untested": "Noch nicht mit echter Hardware getestet",
-  "devices.report": "Fehler melden"
+  "devices.report": "Fehler melden",
+  "screen.monitor": "Monitor",
+  "screen.primary": "Hauptmonitor",
+  "screen.bars": "Schwarze Balken ignorieren"
 }

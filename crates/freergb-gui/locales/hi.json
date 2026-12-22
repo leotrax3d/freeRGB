@@ -676,7 +676,7 @@
   "lighting.f.saturation": "सैचुरेशन",
   "lighting.note.audioPulse": "जो ध्वनि आपका PC चलाता है उस पर प्रतिक्रिया। ऑडियो capture केवल यह इफेक्ट सक्रिय होने पर चलता है।",
   "lighting.note.audioSpectrum": "कैनवस पर आठ फ्रिक्वेंसी बैंड, बाएँ बास।",
-  "lighting.note.screen": "प्राइमरी मॉनिटर मिरर करता है। डिवाइस कहाँ रखे हैं मिलाने के लिए Layout में रखें।",
+  "lighting.note.screen": "आपका मॉनिटर मिरर करता है। डिवाइस कहाँ रखे हैं मिलाने के लिए Layout में रखें।",
   "lighting.layer.up": "लेयर ऊपर ले जाएँ",
   "lighting.layer.down": "लेयर नीचे ले जाएँ",
   "lighting.layer.remove": "लेयर हटाएँ",
@@ -1373,5 +1373,8 @@
   "settings.openrgb.paused": "freeRGB अपने डिवाइस को नहीं छेड़ रहा: {reason}",
   "settings.openrgb.unsupported": "इस्तेमाल नहीं किया जा सकता: {reason}",
   "devices.untested": "अभी तक असली हार्डवेयर पर परीक्षण नहीं किया गया",
-  "devices.report": "खराबी की रिपोर्ट करें"
+  "devices.report": "खराबी की रिपोर्ट करें",
+  "screen.monitor": "मॉनिटर",
+  "screen.primary": "प्राइमरी मॉनिटर",
+  "screen.bars": "काली पट्टियाँ अनदेखी करें"
 }

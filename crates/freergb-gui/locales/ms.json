@@ -676,7 +676,7 @@
   "lighting.f.saturation": "Ketepuan",
   "lighting.note.audioPulse": "Bertindak balas kepada bunyi yang PC anda mainkan. Rakaman audio berjalan hanya semasa kesan ini aktif.",
   "lighting.note.audioSpectrum": "Lapan jalur frekuensi merentas kanvas, bass di sebelah kiri.",
-  "lighting.note.screen": "Cerminkan monitor utama. Letakkan peranti di Susun atur supaya sepadan kedudukan di sekitar skrin.",
+  "lighting.note.screen": "Cerminkan monitor anda. Letakkan peranti di Susun atur supaya sepadan kedudukan di sekitar skrin.",
   "lighting.layer.up": "Gerak lapisan atas",
   "lighting.layer.down": "Gerak lapisan bawah",
   "lighting.layer.remove": "Buang lapisan",
@@ -1373,5 +1373,8 @@
   "settings.openrgb.paused": "freeRGB tidak mengusik perantinya sendiri: {reason}",
   "settings.openrgb.unsupported": "Tidak boleh digunakan: {reason}",
   "devices.untested": "Belum diuji pada perkakasan sebenar",
-  "devices.report": "Laporkan kerosakan"
+  "devices.report": "Laporkan kerosakan",
+  "screen.monitor": "Monitor",
+  "screen.primary": "Monitor utama",
+  "screen.bars": "Abaikan jalur hitam"
 }
