@@ -50,7 +50,7 @@ pub fn on_ui(f: impl FnOnce(&Ctx) + Send + 'static) {
 fn wanted(page: i32) -> &'static [&'static str] {
     match page {
         0 => &["custom_effects", "marketplace"],
-        1 => &["mainboard_rgb", "keyboard_reactive"],
+        1 => &["layouts", "mainboard_rgb", "keyboard_reactive"],
         2 => &["profiles", "automation", "cooling_profiles"],
         3 => &[
             "providers",
@@ -79,7 +79,7 @@ fn wanted(page: i32) -> &'static [&'static str] {
             "cooling_profiles",
         ],
         6 => &["marketplace"],
-        7 => &["plugins"],
+        7 => &["plugins", "openrgb"],
         _ => &[],
     }
 }

@@ -6,6 +6,8 @@ import { Icon, Txt, Muted, Button, ButtonVariant, Card, Section, Select, SwitchR
 
 export struct PluginRow { id: string, name: string, detail: string, state: string, tone: Tone, running: bool, allowed: bool }
 
+export struct OpenRgbRow { name: string, detail: string }
+
 export global Settings {
     in property <[string]> languages;
     in-out property <int> language;
@@ -19,6 +21,14 @@ export global Settings {
     in property <bool> update-ready;
     in-out property <bool> update-automatic;
     in property <[PluginRow]> plugins;
+    in-out property <bool> openrgb-on;
+    in property <bool> openrgb-available;
+    in property <string> openrgb-state;
+    in property <Tone> openrgb-tone;
+    // Why it does not work or what it holds up; empty when all is well.
+    in property <string> openrgb-problem;
+    in property <[OpenRgbRow]> openrgb-devices;
+    callback set-openrgb(bool);
     callback set-language(int);
     callback set-theme(int);
     callback check-updates();
@@ -93,6 +103,12 @@ export component SettingsPage inherits VerticalLayout {
                 Muted { text: Onboarding.acknowledged ? Tr.t("settings.setup.accepted") : Tr.t("settings.setup.locked"); wrap: word-wrap; horizontal-stretch: 1; }
                 if Onboarding.acknowledged: VerticalLayout { alignment: center; Button { variant: destructive; text: Tr.t("settings.setup.withdraw"); clicked => { Onboarding.revoke(); } } }
             }
+        }
+        if Settings.openrgb-available: Section {
+            SwitchRow { title: Tr.t("settings.openrgb"); description: Tr.t("settings.openrgb.hint"); checked <=> Settings.openrgb-on; toggled(v) => { Settings.set-openrgb(v); } }
+            if Settings.openrgb-on: HorizontalLayout { alignment: start; Badge { text: Settings.openrgb-state; tone: Settings.openrgb-tone; } }
+            if Settings.openrgb-on && Settings.openrgb-problem != "": Muted { text: Settings.openrgb-problem; wrap: word-wrap; }
+            for device in Settings.openrgb-on ? Settings.openrgb-devices : []: Row { title: device.name; description: device.detail; }
         }
         Section {
             title: Tr.t("settings.plugins");

@@ -21,6 +21,8 @@ English texts live in its own `locales/`.
   safe mode, setup deletes the service directly (`policy::may_force_removal`).
   Profiles and PawnIO are only removed when chosen. `/REMOVEDATA` deletes
   profiles in silent mode.
+- **Programs**: `freergb-gui` and `freergb-gui-legacy` are installed next to each
+  other; open copies from the installation folder are closed before files change.
 - **Rendering** is software only, so the window needs no graphics driver.
 - `FREERGB_SETUP_PREVIEW=<page>` shows sample pages in debug builds.
 

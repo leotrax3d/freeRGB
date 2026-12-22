@@ -3,10 +3,10 @@
 
 use crate::ctx::Ctx;
 use crate::i18n::{t, tf};
-use crate::ui::{DeviceRow, Devices, SensorRow, SetupRow, Tone};
-use freergb_core::Region;
+use crate::ui::{DeviceRow, Devices, SensorRow, SetupRow, Tone, Turn};
+use freergb_core::{Orientation, Region};
 use serde_json::{json, Value};
-use slint::{ComponentHandle, Model, ModelRc, VecModel};
+use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 use std::cell::Cell;
 use std::rc::Rc;
 use std::time::{Duration, Instant};
@@ -59,6 +59,42 @@ pub fn init(ctx: &Ctx) {
         }
     });
 
+    let (c, model, at) = (ctx.clone(), rows.clone(), edited.clone());
+    g.on_turn(move |index, turn| {
+        let Some(mut row) = model.row_data(index as usize) else {
+            return;
+        };
+        at.set(Some(Instant::now()));
+        turned(&mut row, turn);
+        c.act(
+            "devices.set_orientation",
+            json!({
+                "id": row.id.as_str(), "rotation": row.rotation,
+                "flip_x": row.flip_x, "flip_y": row.flip_y,
+            }),
+            "",
+        );
+        model.set_row_data(index as usize, row);
+    });
+
+    let c = ctx.clone();
+    g.on_save_layout(move |name| {
+        let name = name.trim();
+        if !name.is_empty() {
+            let done = tf("layout.savedAs", &[("name", name)]);
+            c.act("layouts.save", json!({ "name": name }), done);
+        }
+    });
+    let (c, at) = (ctx.clone(), edited.clone());
+    g.on_load_layout(move |name| {
+        // The loaded placement replaces what was just dragged.
+        at.set(None);
+        let done = tf("layout.loaded", &[("name", &name)]);
+        c.act("layouts.load", json!({ "name": name.as_str() }), done);
+    });
+    let c = ctx.clone();
+    g.on_delete_layout(move |name| c.act("layouts.delete", json!({ "name": name.as_str() }), ""));
+
     let c = ctx.clone();
     g.on_light_test(move |id| {
         c.act(
@@ -80,6 +116,19 @@ pub fn init(ctx: &Ctx) {
             let busy = edited.get().is_some_and(|at| at.elapsed() < EDIT_GRACE);
             show(ctx, &rows, value, busy);
         }
+        "layouts" => {
+            let names: Vec<SharedString> = value
+                .as_array()
+                .into_iter()
+                .flatten()
+                .filter_map(|n| Some(n.as_str()?.into()))
+                .collect();
+            let ui = ctx.ui();
+            let g = ui.global::<Devices>();
+            // Null without storage (`--no-state`).
+            g.set_can_save_layouts(value.is_array());
+            g.set_layouts(ModelRc::new(VecModel::from(names)));
+        }
         "modules_setup" => show_setup(ctx, value),
         _ => {}
     });
@@ -96,6 +145,45 @@ fn fit(x: f32, y: f32, w: f32, h: f32) -> Region {
     }
 }
 
+/// Turns or mirrors a device as seen on the canvas. The service mirrors before
+/// it rotates, so on a device lying on its side the two directions swap.
+fn turned(row: &mut DeviceRow, turn: Turn) {
+    let sideways = row.rotation % 180 != 0;
+    match turn {
+        Turn::Clockwise => row.rotation = (row.rotation + 90) % 360,
+        Turn::MirrorX if !sideways => row.flip_x = !row.flip_x,
+        Turn::MirrorY if sideways => row.flip_x = !row.flip_x,
+        Turn::MirrorX | Turn::MirrorY => row.flip_y = !row.flip_y,
+    }
+}
+
+/// Opens a prefilled issue; the user sends it. No serial number or device id.
+fn report_url(name: &str, usb: Option<(u64, u64)>) -> String {
+    let usb = usb.map_or_else(String::new, |(vid, pid)| {
+        format!("USB: {vid:04x}:{pid:04x}\n")
+    });
+    let body = format!(
+        "Device: {name}\n{usb}freeRGB: {} ({})\n\nWhat happens:\n",
+        env!("CARGO_PKG_VERSION"),
+        std::env::consts::OS,
+    );
+    let encode = |text: &str| -> String {
+        text.bytes()
+            .map(|b| match b {
+                b'a'..=b'z' | b'A'..=b'Z' | b'0'..=b'9' | b'-' | b'.' | b'_' | b'~' => {
+                    char::from(b).to_string()
+                }
+                _ => format!("%{b:02X}"),
+            })
+            .collect()
+    };
+    format!(
+        "https://github.com/leotrax3d/freeRGB/issues/new?labels=hardware-report&title={}&body={}",
+        encode(&format!("Hardware report: {name}")),
+        encode(&body),
+    )
+}
+
 fn row(device: &Value) -> DeviceRow {
     let info = &device["info"];
     let kind = info["kind"].as_str().unwrap_or("Other");
@@ -109,6 +197,8 @@ fn row(device: &Value) -> DeviceRow {
         _ => ("devices.status.disconnected", Tone::Neutral, None),
     };
     let region: Region = serde_json::from_value(device["region"].clone()).unwrap_or(Region::FULL);
+    let orientation: Orientation =
+        serde_json::from_value(device["orientation"].clone()).unwrap_or_default();
     let sensors: Vec<SensorRow> = device["sensors"]
         .as_array()
         .into_iter()
@@ -149,6 +239,15 @@ fn row(device: &Value) -> DeviceRow {
         y: region.y,
         w: region.w,
         h: region.h,
+        rotation: device["orientation"]["rotation"].as_i64().unwrap_or(0) as i32,
+        flip_x: orientation.flip_x,
+        flip_y: orientation.flip_y,
+        report: if device["hardware_verified"] == false {
+            let ids = info["usb_vid"].as_u64().zip(info["usb_pid"].as_u64());
+            report_url(info["name"].as_str().unwrap_or_default(), ids).into()
+        } else {
+            SharedString::default()
+        },
     }
 }
 
@@ -185,6 +284,7 @@ fn show(ctx: &Ctx, model: &VecModel<DeviceRow>, devices: &Value, busy: bool) {
             // Do not pull a slider or rectangle back while the user moves it.
             new.brightness = old.brightness;
             (new.x, new.y, new.w, new.h) = (old.x, old.y, old.w, old.h);
+            (new.rotation, new.flip_x, new.flip_y) = (old.rotation, old.flip_x, old.flip_y);
         }
         if (
             &new.name,
@@ -206,11 +306,19 @@ fn show(ctx: &Ctx, model: &VecModel<DeviceRow>, devices: &Value, busy: bool) {
             old.y,
             old.w,
             old.h,
-        ) || !new.sensors.iter().eq(old.sensors.iter())
+        ) || (new.rotation, new.flip_x, new.flip_y) != (old.rotation, old.flip_x, old.flip_y)
+            || !new.sensors.iter().eq(old.sensors.iter())
         {
             model.set_row_data(i, new.clone());
         }
     }
+}
+
+/// The ids in a setup key such as `usb:1532:00a3:if0:0001:0002`.
+fn usb_ids(key: &str) -> Option<(u64, u64)> {
+    let mut parts = key.strip_prefix("usb:")?.split(':');
+    let mut next = || u64::from_str_radix(parts.next()?, 16).ok();
+    Some((next()?, next()?))
 }
 
 fn setup_row(card: &Value) -> Option<SetupRow> {
@@ -268,6 +376,11 @@ fn setup_row(card: &Value) -> Option<SetupRow> {
         can_start: supported && phase == "detected",
         can_retry: supported && phase == "failed",
         can_forget: is("configured"),
+        report: if supported && card["hardware_verified"] == false {
+            report_url(text("name"), usb_ids(text("key"))).into()
+        } else {
+            SharedString::default()
+        },
     })
 }
 
@@ -298,6 +411,57 @@ mod tests {
             assert!(r.is_valid(), "{r:?}");
             assert!(r.x + r.w <= 1.0001 && r.y + r.h <= 1.0001, "{r:?}");
         }
+    }
+
+    #[test]
+    fn turns_match_what_the_canvas_shows() {
+        let place = |row: &DeviceRow, x, y| {
+            let o: Orientation = serde_json::from_value(json!({
+                "rotation": row.rotation, "flip_x": row.flip_x, "flip_y": row.flip_y,
+            }))
+            .unwrap();
+            o.apply(x, y)
+        };
+        let near = |a: (f32, f32), b: (f32, f32)| {
+            assert!((a.0 - b.0).abs() + (a.1 - b.1).abs() < 1e-5, "{a:?} {b:?}");
+        };
+        let (px, py) = (0.2, 0.3);
+        for start in 0..16 {
+            let row = DeviceRow {
+                rotation: start / 4 * 90,
+                flip_x: start & 1 != 0,
+                flip_y: start & 2 != 0,
+                ..DeviceRow::default()
+            };
+            let (x, y) = place(&row, px, py);
+            for (turn, expected) in [
+                (Turn::Clockwise, (1.0 - y, x)),
+                (Turn::MirrorX, (1.0 - x, y)),
+                (Turn::MirrorY, (x, 1.0 - y)),
+            ] {
+                let mut next = row.clone();
+                turned(&mut next, turn);
+                near(place(&next, px, py), expected);
+            }
+        }
+    }
+
+    #[test]
+    fn only_untested_devices_offer_a_report_without_the_serial_number() {
+        let device = |verified: Value| {
+            row(&json!({
+                "info": {"id": "hid:1532:00a3:SERIAL", "name": "Cobra & Co", "serial": "SERIAL",
+                    "usb_vid": 0x1532, "usb_pid": 0xa3},
+                "hardware_verified": verified,
+            }))
+            .report
+        };
+        assert_eq!(device(json!(true)), "");
+        assert_eq!(device(Value::Null), "");
+        let url = device(json!(false));
+        assert!(url.contains("Cobra%20%26%20Co") && url.contains("1532%3A00a3"));
+        assert!(!url.contains("SERIAL"));
+        assert_eq!(usb_ids("usb:1532:00a3:if0:0001:0002"), Some((0x1532, 0xa3)));
     }
 
     #[test]

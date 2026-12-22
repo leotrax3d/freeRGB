@@ -508,16 +508,28 @@ fn prepare(opts: &Options, exe: &Path, entries: &[payload::Entry], tmp: &Path) -
 }
 
 #[cfg(not(windows))]
+fn stop_programs(dir: &Path) {
+    for name in ["freergb-gui", "freergb-tray", "freergbd"] {
+        quiet(Command::new("pkill").args(["-x", name]));
+    }
+    // Linux keeps only 15 characters of a process name, so `-x` cannot match.
+    let legacy = dir.join("bin/freergb-gui-legacy");
+    quiet(
+        Command::new("pkill")
+            .args(["-f", "--"])
+            .arg(format!("^{}", legacy.display())),
+    );
+}
+
+#[cfg(not(windows))]
 fn prepare(
-    _opts: &Options,
+    opts: &Options,
     _exe: &Path,
     _entries: &[payload::Entry],
     _tmp: &Path,
 ) -> io::Result<()> {
     quiet(Command::new("systemctl").args(["--user", "stop", "freergbd.service"]));
-    for name in ["freergb-gui", "freergb-tray", "freergbd"] {
-        quiet(Command::new("pkill").args(["-x", name]));
-    }
+    stop_programs(&opts.dir);
     Ok(())
 }
 
@@ -873,6 +885,9 @@ pub fn uninstall(
         } else {
             let _ = fs::remove_file(&path);
         }
+        if !line.starts_with('@') {
+            let _ = fs::remove_file(format!("{}.frgb-old", path.display()));
+        }
         if path.symlink_metadata().is_ok() {
             left.push(line.trim_start_matches('@').to_string());
         }
@@ -1095,15 +1110,13 @@ fn remove_driver() -> bool {
 
 #[cfg(not(windows))]
 fn stop_for_uninstall(
-    _dir: &Path,
+    dir: &Path,
     _removal: Removal,
     report: &dyn Fn(f32, String),
 ) -> io::Result<()> {
     report(0.1, t("step.stop"));
     quiet(Command::new("systemctl").args(["--user", "disable", "--now", "freergbd.service"]));
-    for name in ["freergb-gui", "freergb-tray", "freergbd"] {
-        quiet(Command::new("pkill").args(["-x", name]));
-    }
+    stop_programs(dir);
     Ok(())
 }
 
