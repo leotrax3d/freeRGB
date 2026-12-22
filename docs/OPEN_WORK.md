@@ -19,7 +19,6 @@ Reported bugs are tracked in the [GitHub issues](https://github.com/leotrax3d/fr
 | Item | Notes |
 |---|---|
 | OpenRGB coverage | Goal is 100 % ([PARITY_EXPANSION_PLAN.md](PARITY_EXPANSION_PLAN.md)); current gaps in [OPENRGB_BACKLOG.md](OPENRGB_BACKLOG.md) |
-| OpenRGB drift check | The weekly workflow has failed since 7 December 2026 because the committed matrix is outdated |
 | Module provenance (FR-010 / D3) | Rewrite or remove files with unclear origin, see [MODULE_PROVENANCE_GAPS.md](legal/MODULE_PROVENANCE_GAPS.md) |
 | Translated user guide | Stopped by the owner on 2026-11-08; no files were produced |
 | Human review of translations | All catalogs except English contain unreviewed machine translation |
