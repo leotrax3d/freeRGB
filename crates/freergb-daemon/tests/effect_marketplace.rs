@@ -302,7 +302,11 @@ fn development_collection_installs_and_configures_through_lighting_api() {
     wait_for_marketplace(&manager);
     assert!(!manager.view().ratings.configured);
     for package in manager.view().catalog.into_iter().skip(3) {
-        success(&engine, "marketplace.install", json!({"id": package.id, "permissions": package.permissions}));
+        success(
+            &engine,
+            "marketplace.install",
+            json!({"id": package.id, "permissions": package.permissions}),
+        );
         wait_for_marketplace(&manager);
         for maximum in [false, true] {
             let parameters: serde_json::Map<String, Value> = package
