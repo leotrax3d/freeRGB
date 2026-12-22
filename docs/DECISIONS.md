@@ -87,7 +87,13 @@
     automatically persistent modes are refused. No selection persistence or
     reconnect replay. Original fixture and virtual-device tests only, no family
     ports or hardware acceptance. See HARDWARE_MODULES.md, hardware effect modes.
-20. **No motherboard access on portable computers, guarded starts elsewhere
+20. **OpenRGB as a device source (2026-12-22).** Optional client for the OpenRGB SDK,
+    off by default and loopback only, written from the protocol description so the
+    core stays MIT/Apache. OpenRGB owns every USB device it lists; freeRGB opens the
+    rest only when the list is stable and every entry is identified. Modes that save
+    automatically are never streamed. Protocol 5; version 6 follows later. Simulated
+    server tests only, no hardware acceptance. See OPENRGB_CLIENT.md.
+21. **No motherboard access on portable computers, guarded starts elsewhere
     (2026-12-22).** After a report of a laptop freezing on start, the protected
     service refuses laptops and unknown computer types, waits after boot and
     stops for good after one start that Windows did not survive; the daemon does

@@ -2259,6 +2259,7 @@ dependencies = [
  "freergb-hid",
  "freergb-module-api",
  "freergb-modules",
+ "freergb-openrgb",
  "freergb-plugins",
  "freergb-protocols",
  "freergb-screen",
@@ -3312,6 +3313,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "freergb-openrgb"
+version = "0.1.0-beta.8"
+dependencies = [
+ "freergb-core",
+ "freergb-device-api",
+ "thiserror 1.0.69",
+ "tracing",
+]
+
+[[package]]
 name = "freergb-plugins"
 version = "0.1.0-beta.8"
 dependencies = [
@@ -3341,8 +3352,11 @@ version = "0.1.0-beta.8"
 dependencies = [
  "freergb-core",
  "glib",
+ "serde",
+ "serde_json",
  "thiserror 1.0.69",
  "tracing",
+ "windows-capture",
  "xcap",
 ]
 
@@ -9551,6 +9565,19 @@ dependencies = [
  "windows-core 0.62.2",
  "windows-future 0.3.2",
  "windows-numerics 0.3.1",
+]
+
+[[package]]
+name = "windows-capture"
+version = "2.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "09046acbe9b6d039cde50e8c8178d95bb0f9b33ed7feccc4465dadc5404b31b4"
+dependencies = [
+ "parking_lot",
+ "rayon",
+ "thiserror 2.0.21",
+ "windows 0.62.2",
+ "windows-future 0.3.2",
 ]
 
 [[package]]
