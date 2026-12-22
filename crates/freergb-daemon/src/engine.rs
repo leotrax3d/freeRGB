@@ -102,6 +102,8 @@ pub struct Diagnostics {
     pub screen: Option<String>,
     /// Other RGB software currently running; hardware is left alone meanwhile.
     pub conflicts: Vec<&'static str>,
+    /// Hardware stays closed because the computer froze on earlier starts.
+    pub hardware_held: bool,
     pub uptime_s: f64,
     pub ticks: u64,
     pub target_fps: u32,
@@ -187,6 +189,7 @@ pub struct Engine {
     /// Profile channels waiting for their previous job to return.
     profile_pending: Vec<(crate::cooling_sessions::StartRequest, Instant)>,
     pub onboarding: crate::onboarding::Onboarding,
+    pub startup: crate::startup_guard::StartupGuard,
     pub mainboard_rgb: crate::mainboard_rgb::MainboardRgb,
     recorded_test_job: Option<u64>,
     pub channel_bindings: crate::channel_bindings::Bindings,
@@ -435,6 +438,7 @@ impl Engine {
             profile_pending: Vec::new(),
             cooling_service: Default::default(),
             onboarding: Default::default(),
+            startup: Default::default(),
             mainboard_rgb: Default::default(),
             openrgb: Default::default(),
             cooling_assignments: Default::default(),
@@ -2210,6 +2214,7 @@ impl Engine {
                 _ => None,
             },
             conflicts: self.conflicts.clone(),
+            hardware_held: self.startup.held(),
             uptime_s: self.started.elapsed().as_secs_f64(),
             ticks: self.ticks,
             target_fps: self.target_fps,
