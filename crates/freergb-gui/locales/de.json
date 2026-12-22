@@ -1274,5 +1274,14 @@
   "onboarding.devices.none": "Noch keine Geräte gefunden. Du kannst Hardware auch später ergänzen; freeRGB sucht weiter.",
   "mainboardRgb.advanced": "Erweitert",
   "mainboardRgb.header": "Anschluss {n}",
-  "settings.kbd.preview": "A-Taste testen"
+  "settings.kbd.preview": "A-Taste testen",
+  "macros.deleteNamed": "{name} löschen",
+  "macros.stepCount": "Schritte: {n}",
+  "macros.nameTaken": "Ein Makro mit diesem Namen gibt es bereits.",
+  "macros.recordedKeys": "Gedrückte Tasten: {n}",
+  "macros.deviceKeysPanel.noDevices": "Keine angeschlossene Tastatur meldet belegbare Makrotasten.",
+  "market.all": "Alle",
+  "market.activate": "Aktivieren",
+  "market.disabled": "Deaktiviert",
+  "market.unavailable": "Der Effekt-Marktplatz ist in diesem Dienst nicht verfügbar."
 }

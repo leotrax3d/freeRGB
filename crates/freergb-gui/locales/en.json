@@ -1274,5 +1274,14 @@
   "onboarding.devices.none": "No devices found yet. You can add hardware later; freeRGB keeps looking.",
   "mainboardRgb.advanced": "Advanced",
   "mainboardRgb.header": "Header {n}",
-  "settings.kbd.preview": "Preview A key"
+  "settings.kbd.preview": "Preview A key",
+  "macros.deleteNamed": "Delete {name}",
+  "macros.stepCount": "Steps: {n}",
+  "macros.nameTaken": "A macro with this name already exists.",
+  "macros.recordedKeys": "Keys pressed: {n}",
+  "macros.deviceKeysPanel.noDevices": "No connected keyboard reports assignable macro keys.",
+  "market.all": "All",
+  "market.activate": "Activate",
+  "market.disabled": "Disabled",
+  "market.unavailable": "The effect marketplace is not available in this service."
 }
