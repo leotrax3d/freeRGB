@@ -72,6 +72,8 @@ Corrected in this check: `amd-wraith-prism`, `cherry`, `coolermaster-mm712`, `co
 
 On the allowlist: 72 modules (46 of group A and 26 checked later), plus `razer-chroma`, which was listed before this review and was not re-checked here.
 
+`razer-keyboard` and the Static-mode mice added to `asus-aura-mouse` arrived after the review; both were checked the same way and are on the list.
+
 Held back:
 
 - `corsair-commander-core`: like upstream, it switches the Commander Core into software mode on start. The unit then no longer runs its own hardware fan curve while the module is connected. It needs a cooling review (`docs/COOLING_SAFETY.md`).

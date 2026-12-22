@@ -57,6 +57,7 @@ nzxt-hue2
 nzxt-mouse
 patriot-viper-mouse
 razer-chroma
+razer-keyboard
 redragon-mouse
 roccat-burst-core
 roccat-burst-pro-air
