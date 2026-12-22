@@ -27,9 +27,6 @@ impl Sensor {
     pub fn is_temperature(&self) -> bool {
         matches!(self.unit.as_str(), "°C" | "C")
     }
-    pub fn is_speed(&self) -> bool {
-        self.unit.eq_ignore_ascii_case("rpm")
-    }
     pub fn key(&self) -> String {
         format!("{}\n{}", self.device_id, self.id)
     }
@@ -114,7 +111,7 @@ mod tests {
         assert_eq!(all.len(), 4);
         assert_eq!(all[0].fresh_value(), Some(40.0));
         assert_eq!(all[1].fresh_value(), None);
-        assert!(all[1].stale() && all[1].is_speed());
+        assert!(all[1].stale() && all[1].unit == "RPM");
         assert_eq!(all[2].fresh_value(), None, "lost devices are never fresh");
         assert!(!all[3].from_device && all[3].is_temperature());
     }

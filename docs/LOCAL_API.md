@@ -540,8 +540,10 @@ keeps lease, tier floor, critical-temperature override and fail-safe return.
   runs a FanControl linear curve as a validated two-point graph (`mode:"curve"`
   rules and floors). Remembered like curves.
 * Curves (`curve`, background channels, composite `graph` nodes) accept 2..64
-  points and `interpolation:"linear"|"step"` (omitted = linear; `step` holds the
-  lower point's duty up to the next point).
+  points and `interpolation:"linear"|"step"|"smooth"` (omitted = linear; `step` holds the
+  lower point's duty up to the next point; `smooth` is a monotone cubic that never
+  leaves the range between two points). Background channels run a smooth curve as
+  up to 16 straight pieces.
 * `mode:"rpm"` with `closed_loop:true` (optional `pi:{kp,ki,max_correction_percent}`,
   defaults 0.01 / 0.02 / 20): PI correction on top of the measured duty/RPM map.
   The integral is bounded and does not wind up against 0/100 %. Missing, stale

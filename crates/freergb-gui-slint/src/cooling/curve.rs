@@ -2,13 +2,13 @@
 //! for moving and inserting points live on `FanCurve` and are shared with the
 //! egui client.
 
-use super::{ask, connected, Ask, Shared, State};
+use super::{ask, connected, fans, locked, Ask, Shared, State};
 use crate::ctx::Ctx;
 use crate::i18n::{t, tf};
-use crate::models::set_model;
+use crate::models::{index_of, keep_list, set_model};
 use crate::sensors::Sensor;
 use crate::ui::{Cooling, CurvePointRow, SavedCurve};
-use freergb_control::{CurveInterpolation, FanCurve, MAX_CURVE_POINTS};
+use freergb_control::{CurveInterpolation, FanCurve};
 use serde_json::{json, Value};
 use slint::ComponentHandle;
 
@@ -64,8 +64,20 @@ fn path(curve: &FanCurve, plot: Plot, closed: bool) -> String {
     let mut nodes = vec![(0.0, plot.y(first.duty_percent))];
     for pair in curve.points.windows(2) {
         nodes.push((plot.x(pair[0].temperature_c), plot.y(pair[0].duty_percent)));
-        if curve.interpolation == CurveInterpolation::Step {
-            nodes.push((plot.x(pair[1].temperature_c), plot.y(pair[0].duty_percent)));
+        match curve.interpolation {
+            CurveInterpolation::Step => {
+                nodes.push((plot.x(pair[1].temperature_c), plot.y(pair[0].duty_percent)));
+            }
+            // Drawn from the same calculation the service runs.
+            CurveInterpolation::Smooth => {
+                let (from, to) = (pair[0].temperature_c, pair[1].temperature_c);
+                let steps = ((plot.x(to) - plot.x(from)) / 3.0).ceil().max(1.0) as usize;
+                nodes.extend((1..steps).map(|i| {
+                    let t = from + (to - from) * i as f32 / steps as f32;
+                    (plot.x(t), plot.y(curve.duty(Some(t), 0)))
+                }));
+            }
+            CurveInterpolation::Linear => {}
         }
     }
     let critical = plot.x(curve.critical_c);
@@ -118,18 +130,6 @@ fn insert(curve: &mut FanCurve, temperature: f32, duty: f32) -> Option<usize> {
     }
     *curve = next;
     Some(index)
-}
-
-/// Middle of the widest gap, the first place where another point helps.
-fn widest_gap(curve: &FanCurve) -> Option<(f32, f32)> {
-    let pair = curve.points.windows(2).max_by(|a, b| {
-        let gap = |p: &[freergb_control::CurvePoint]| p[1].temperature_c - p[0].temperature_c;
-        gap(a).total_cmp(&gap(b))
-    })?;
-    Some((
-        (pair[0].temperature_c + pair[1].temperature_c) / 2.0,
-        (pair[0].duty_percent + pair[1].duty_percent) / 2.0,
-    ))
 }
 
 fn remove(curve: &mut FanCurve, index: usize) -> bool {
@@ -201,32 +201,54 @@ fn valid_name(name: &str) -> bool {
     !name.is_empty() && name.len() <= 64 && !name.chars().any(char::is_control)
 }
 
-/// Marker temperature: simulated, or the live reading of the chosen sensor.
+/// Live reading of the chosen sensor and what the curve makes of it.
 fn marker(state: &State, sensors: &[Sensor]) -> (Option<f32>, String) {
-    if state.source.is_empty() {
-        let duty = state.curve.duty(Some(state.simulated), 0);
-        return (
-            Some(state.simulated),
-            format!(
-                "{} °C → {} % {}",
-                short(state.simulated),
-                short(duty),
-                t("cooling.curvesSection.simulated")
-            ),
-        );
-    }
-    let value = sensors
-        .iter()
-        .find(|s| s.key() == state.source)
-        .and_then(Sensor::fresh_value)
-        .map(|v| v as f32);
+    let Some(sensor) = sensors.iter().find(|s| s.key() == state.source) else {
+        return (None, String::new());
+    };
+    let value = sensor.fresh_value().map(|v| v as f32);
     // Missing and stale readings request full speed, exactly like the daemon.
-    let duty = short(state.curve.duty(value, 0));
+    let duty = state.curve.duty(value, 0).round();
     let text = match value {
-        Some(v) => format!("{v:.1} °C → {duty} %"),
+        Some(v) => format!("{v:.0} °C → {duty} %"),
         None => format!("{} → {duty} %", t("monitoring.unavailable")),
     };
     (value, text)
+}
+
+/// Hysteresis and step limits (up, down; 0 = none) behind the simple choice of
+/// how fans follow the curve. The emergency temperature ignores all of them.
+const RESPONSES: [(f32, f32, f32); 3] = [(5.0, 10.0, 5.0), (2.0, 0.0, 0.0), (0.0, 0.0, 0.0)];
+
+fn response(curve: &FanCurve) -> Option<usize> {
+    let now = (
+        curve.hysteresis_c,
+        curve.max_rise_percent_per_s.unwrap_or(0.0),
+        curve.max_fall_percent_per_s.unwrap_or(0.0),
+    );
+    RESPONSES.iter().position(|r| *r == now)
+}
+
+fn set_response(curve: &mut FanCurve, index: usize) {
+    if let Some(&(hysteresis, rise, fall)) = RESPONSES.get(index) {
+        curve.hysteresis_c = hysteresis;
+        curve.max_rise_percent_per_s = (rise > 0.0).then_some(rise);
+        curve.max_fall_percent_per_s = (fall > 0.0).then_some(fall);
+    }
+}
+
+/// Temperature of a new point when the pointer is on the line, away from the
+/// existing points.
+fn free_spot(curve: &FanCurve, plot: Plot, x: f32, y: f32) -> Option<f32> {
+    if !(0.0..=plot.w).contains(&x) || plot.pick(curve, x, y).is_some() {
+        return None;
+    }
+    let (temperature, _) = plot.at(x, y);
+    let duty = curve.duty(Some(temperature), 0);
+    if temperature >= curve.critical_c || (plot.y(duty) - y).abs() > PICK_RADIUS {
+        return None;
+    }
+    insert(&mut curve.clone(), temperature, duty.round()).map(|_| temperature)
 }
 
 pub fn show(ctx: &Ctx, state: &mut State) {
@@ -281,20 +303,11 @@ pub fn show(ctx: &Ctx, state: &mut State) {
     g.set_rise(curve.max_rise_percent_per_s.unwrap_or(0.0));
     g.set_fall(curve.max_fall_percent_per_s.unwrap_or(0.0));
     let picked = state.selected.and_then(|i| curve.points.get(i));
-    g.set_point_temperature(
-        picked
-            .map_or(String::new(), |p| short(p.temperature_c))
-            .into(),
-    );
-    g.set_point_duty(
-        picked
-            .map_or(String::new(), |p| short(p.duty_percent))
-            .into(),
-    );
     g.set_can_remove(picked.is_some() && curve.points.len() > 2);
-    g.set_can_add(curve.points.len() < MAX_CURVE_POINTS);
+    g.set_response(response(curve).map_or(-1, |i| i as i32));
 
     let unnamed = state.name.is_none();
+    g.set_curve_ok(connected(ctx) && ctx.slice("curves").is_object() && curve.validate().is_ok());
     let problem = curve.validate().err().map(|e| explain(&e)).or_else(|| {
         unnamed
             .then(|| name_problem(&state.new_name, &curves))
@@ -338,39 +351,65 @@ pub fn show(ctx: &Ctx, state: &mut State) {
         })
         .collect();
     set_model(&g.get_saved(), rows, |m| g.set_saved(m));
+    let names: Vec<String> = curves.iter().map(|(name, _)| name.clone()).collect();
+    g.set_saved_index(state.name.as_ref().map_or(-1, |n| index_of(&names, n)));
+    g.set_saved_names(keep_list(Some(g.get_saved_names()), names));
 
     let temperatures: Vec<_> = state
         .sensors
         .iter()
         .filter(|s| s.is_temperature())
         .collect();
-    let mut names = vec![t("cooling.curvesSection.previewTemperature").into()];
-    names.extend(temperatures.iter().map(|s| {
-        slint::SharedString::from(if s.device.is_empty() {
-            s.name.clone()
-        } else {
-            format!("{} · {}", s.name, s.device)
+    let names = temperatures
+        .iter()
+        .map(|s| {
+            if s.device.is_empty() {
+                s.name.clone()
+            } else {
+                format!("{} · {}", s.name, s.device)
+            }
         })
-    }));
-    if !state.source.is_empty() && !temperatures.iter().any(|s| s.key() == state.source) {
-        state.source.clear();
-    }
-    let source = temperatures.iter().position(|s| s.key() == state.source);
-    set_model(&g.get_sources(), names, |m| g.set_sources(m));
-    g.set_source(source.map_or(0, |i| i as i32 + 1));
+        .collect();
+    let position = |key: &str| temperatures.iter().position(|s| s.key() == key);
+    // Until the user picks a sensor (or when it is gone): the processor.
+    let source = position(&state.source)
+        .or_else(|| {
+            temperatures
+                .iter()
+                .position(|s| s.name.to_lowercase().contains("cpu"))
+        })
+        .or((!temperatures.is_empty()).then_some(0));
+    state.source = source.map_or(String::new(), |i| temperatures[i].key());
+    g.set_sources(keep_list(Some(g.get_sources()), names));
+    g.set_source(source.map_or(-1, |i| i as i32));
     let (temperature, text) = marker(state, &state.sensors);
-    g.set_simulated(state.simulated);
     g.set_marker_known(temperature.is_some());
     g.set_marker_temperature(temperature.unwrap_or_default());
     g.set_marker_duty(state.curve.duty(temperature, 0));
     g.set_marker_text(text.into());
 }
 
+/// New curves are rounded.
+pub fn new_curve() -> FanCurve {
+    FanCurve {
+        interpolation: CurveInterpolation::Smooth,
+        ..FanCurve::default()
+    }
+}
+
+/// Older curves have straight lines. They keep running that way until the user
+/// moves a point; then the picture turns round, and saving applies it.
+fn round_off(curve: &mut FanCurve) {
+    if curve.interpolation == CurveInterpolation::Linear {
+        curve.interpolation = CurveInterpolation::Smooth;
+    }
+}
+
 /// Loads a saved curve, or the default one as a new curve.
 pub fn open(ctx: &Ctx, state: &mut State, name: Option<String>) {
     let curves = saved(&ctx.slice("curves"));
     let found = name.and_then(|n| curves.into_iter().find(|(name, _)| *name == n));
-    let (name, curve) = found.map_or((None, FanCurve::default()), |(n, c)| (Some(n), c));
+    let (name, curve) = found.map_or((None, new_curve()), |(n, c)| (Some(n), c));
     state.name = name;
     state.new_name.clear();
     state.base = curve.clone();
@@ -380,13 +419,13 @@ pub fn open(ctx: &Ctx, state: &mut State, name: Option<String>) {
 }
 
 fn save(ctx: &Ctx, shared: &Shared) {
-    let (name, curve) = {
+    let (name, curve, before) = {
         let s = shared.borrow();
         let name = s
             .name
             .clone()
             .unwrap_or_else(|| s.new_name.trim().to_owned());
-        (name, s.curve.clone())
+        (name, s.curve.clone(), s.base.clone())
     };
     if !valid_name(&name) || curve.validate().is_err() {
         return;
@@ -397,6 +436,7 @@ fn save(ctx: &Ctx, shared: &Shared) {
         json!({ "name": name, "curve": curve }),
         move |ctx, reply| match reply {
             Ok(_) => {
+                ctx.ui().global::<Cooling>().set_naming(false);
                 ctx.toast(&tf(
                     "cooling.curvesSection.curveValueSaved",
                     &[("p0", &name)],
@@ -404,8 +444,25 @@ fn save(ctx: &Ctx, shared: &Shared) {
                 let mut s = shared.borrow_mut();
                 // Show it as saved now, not only after the next poll.
                 if s.curve == curve {
-                    s.base = curve;
+                    s.base = curve.clone();
                     s.saving = Some(name);
+                }
+                let view = ctx.slice("hwmon");
+                let ids = if curve == before || locked(ctx) {
+                    Vec::new()
+                } else {
+                    fans::followers(&view, &before)
+                };
+                if !ids.is_empty() {
+                    let names: Vec<_> = ids.iter().map(|id| fans::header_name(&view, id)).collect();
+                    ask(
+                        ctx,
+                        &mut s,
+                        Ask::Follow(ids, curve),
+                        t("cooling.curve.followTitle"),
+                        tf("cooling.curve.followText", &[("fans", &names.join(", "))]),
+                        t("cooling.hwmonSection.apply"),
+                    );
                 }
             }
             Err(error) => ctx.fail(&error),
@@ -429,6 +486,15 @@ pub fn init(ctx: &Ctx, shared: &Shared) {
         path(&s.curve, Plot { t_min, w, h }, true).into()
     });
 
+    let s = shared.clone();
+    g.on_free_spot(move |x, y, w, h, _| {
+        let s = s.borrow();
+        let t_min = t_min(&s.curve);
+        free_spot(&s.curve, Plot { t_min, w, h }, x, y).unwrap_or(-1000.0)
+    });
+    let s = shared.clone();
+    g.on_duty_at(move |t, _| s.borrow().curve.duty(Some(t), 0));
+
     // Every edit: change the draft, then show it.
     let edit = |change: Box<dyn Fn(&mut State)>| {
         let (c, s) = (ctx.clone(), shared.clone());
@@ -448,7 +514,14 @@ pub fn init(ctx: &Ctx, shared: &Shared) {
         }
     };
     g.on_pointer_down(pointer(|s, plot, x, y| {
-        s.drag = plot.pick(&s.curve, x, y);
+        s.drag = plot.pick(&s.curve, x, y).or_else(|| {
+            // On the line: a new point that can be dragged right away.
+            let temperature = free_spot(&s.curve, plot, x, y)?;
+            let duty = s.curve.duty(Some(temperature), 0).round();
+            let index = insert(&mut s.curve, temperature, duty)?;
+            round_off(&mut s.curve);
+            Some(index)
+        });
         s.selected = s.drag;
         s.drag_t_min = Some(plot.t_min);
         s.focus_tick += 1;
@@ -456,13 +529,16 @@ pub fn init(ctx: &Ctx, shared: &Shared) {
     g.on_pointer_move(pointer(|s, plot, x, y| {
         if let Some(index) = s.drag {
             let (temperature, duty) = plot.at(x, y);
-            s.curve.clamp_moved_point(index, temperature, duty);
+            if s.curve.clamp_moved_point(index, temperature, duty) {
+                round_off(&mut s.curve);
+            }
         }
     }));
     g.on_add_at(pointer(|s, plot, x, y| {
         if plot.pick(&s.curve, x, y).is_none() {
             let (temperature, duty) = plot.at(x, y);
             if let Some(index) = insert(&mut s.curve, temperature, duty) {
+                round_off(&mut s.curve);
                 s.selected = Some(index);
                 s.focus_tick += 1;
             }
@@ -481,13 +557,6 @@ pub fn init(ctx: &Ctx, shared: &Shared) {
         s.drag = None;
         s.drag_t_min = None;
     })));
-    g.on_add_point(edit(Box::new(|s| {
-        if let Some((temperature, duty)) = widest_gap(&s.curve) {
-            if let Some(index) = insert(&mut s.curve, temperature.round(), duty.round()) {
-                s.selected = Some(index);
-            }
-        }
-    })));
     g.on_remove_point(edit(Box::new(|s| {
         if s.selected.is_some_and(|i| remove(&mut s.curve, i)) {
             s.selected = None;
@@ -505,23 +574,10 @@ pub fn init(ctx: &Ctx, shared: &Shared) {
         let index = index as usize;
         s.selected = Some(index);
         if let Some(p) = s.curve.points.get(index).cloned() {
-            s.curve
-                .clamp_moved_point(index, p.temperature_c + dt, p.duty_percent + dd);
-        }
-        show(&c, &mut s);
-    });
-    let (c, s) = (ctx.clone(), shared.clone());
-    g.on_set_point(move |temperature, duty| {
-        let mut s = s.borrow_mut();
-        let point = s
-            .selected
-            .and_then(|i| Some((i, s.curve.points.get(i)?.clone())));
-        if let Some((index, p)) = point {
-            s.curve.clamp_moved_point(
-                index,
-                parse_number(&temperature).unwrap_or(p.temperature_c),
-                parse_number(&duty).unwrap_or(p.duty_percent),
-            );
+            let (temperature, duty) = (p.temperature_c + dt, p.duty_percent + dd);
+            if s.curve.clamp_moved_point(index, temperature, duty) {
+                round_off(&mut s.curve);
+            }
         }
         show(&c, &mut s);
     });
@@ -549,18 +605,21 @@ pub fn init(ctx: &Ctx, shared: &Shared) {
             .sensors
             .iter()
             .filter(|x| x.is_temperature())
-            .nth((index - 1).max(0) as usize)
-            .filter(|_| index > 0)
+            .nth(index.max(0) as usize)
             .map(Sensor::key)
             .unwrap_or_default();
         show(&c, &mut s);
     });
     let (c, s) = (ctx.clone(), shared.clone());
-    g.on_set_simulated(move |v| {
+    g.on_set_response(move |index| {
         let mut s = s.borrow_mut();
-        s.simulated = v;
+        set_response(&mut s.curve, index as usize);
         show(&c, &mut s);
     });
+    g.on_revert_curve(edit(Box::new(|s| {
+        s.curve = s.base.clone();
+        s.selected = None;
+    })));
     let (c, s) = (ctx.clone(), shared.clone());
     g.on_set_name(move |name| {
         let mut s = s.borrow_mut();
@@ -629,6 +688,18 @@ mod tests {
         curve.validate().unwrap();
     }
 
+    /// Middle of the widest gap, the first place where another point helps.
+    fn widest_gap(curve: &FanCurve) -> Option<(f32, f32)> {
+        let pair = curve.points.windows(2).max_by(|a, b| {
+            let gap = |p: &[freergb_control::CurvePoint]| p[1].temperature_c - p[0].temperature_c;
+            gap(a).total_cmp(&gap(b))
+        })?;
+        Some((
+            (pair[0].temperature_c + pair[1].temperature_c) / 2.0,
+            (pair[0].duty_percent + pair[1].duty_percent) / 2.0,
+        ))
+    }
+
     #[test]
     fn inserting_and_removing_never_breaks_a_curve() {
         let mut curve = FanCurve::default();
@@ -664,6 +735,23 @@ mod tests {
     }
 
     #[test]
+    fn the_drawn_line_is_what_the_service_runs() {
+        let curve = new_curve();
+        for node in path(&curve, PLOT, false)
+            .split_whitespace()
+            .collect::<Vec<_>>()
+            .chunks(2)
+        {
+            let x: f32 = node[0][1..].parse().unwrap();
+            let y: f32 = node[1].parse().unwrap();
+            if x < 850.0 {
+                let duty = curve.duty(Some(x / 10.0), 0);
+                assert!((PLOT.y(duty) - y).abs() < 0.3, "{x} {y} {duty}");
+            }
+        }
+    }
+
+    #[test]
     fn numbers_accept_a_comma_and_a_unit() {
         assert_eq!(parse_number(" 45,5 °C"), Some(45.5));
         assert_eq!(parse_number("−5"), Some(-5.0));
@@ -687,15 +775,40 @@ mod tests {
     }
 
     #[test]
-    fn a_missing_live_reading_shows_full_speed() {
-        let mut state = State {
-            source: "a\nt".into(),
+    fn a_stale_live_reading_shows_full_speed() {
+        let devices = json!([{"info": {"id": "a", "name": "Hub"}, "status": "Connected", "sensors": [
+            {"id": "t", "name": "CPU", "unit": "°C", "value": 40.0, "age_ms": 9000}]}]);
+        let sensors = crate::sensors::collect(&devices, &Value::Null);
+        let state = State {
+            source: sensors[0].key(),
             ..State::default()
         };
-        let (value, text) = marker(&state, &[]);
+        let (value, text) = marker(&state, &sensors);
         assert_eq!(value, None);
         assert!(text.contains("100 %"), "{text}");
-        state.source.clear();
-        assert_eq!(marker(&state, &[]).0, Some(state.simulated));
+        assert_eq!(marker(&state, &[]), (None, String::new()));
+    }
+
+    #[test]
+    fn a_click_on_the_line_adds_a_point_but_not_elsewhere() {
+        let curve = FanCurve::default();
+        // 40 °C is 45 % on the default curve.
+        assert_eq!(free_spot(&curve, PLOT, 400.0, 110.0), Some(40.0));
+        assert_eq!(free_spot(&curve, PLOT, 400.0, 20.0), None, "off the line");
+        assert_eq!(free_spot(&curve, PLOT, 500.0, 90.0), None, "on a point");
+        assert_eq!(free_spot(&curve, PLOT, 1000.0, 0.0), None, "emergency zone");
+    }
+
+    #[test]
+    fn response_choices_are_valid_and_recognised() {
+        let mut curve = FanCurve::default();
+        assert_eq!(response(&curve), Some(1));
+        for i in 0..RESPONSES.len() {
+            set_response(&mut curve, i);
+            curve.validate().unwrap();
+            assert_eq!(response(&curve), Some(i));
+        }
+        curve.hysteresis_c = 7.0;
+        assert_eq!(response(&curve), None);
     }
 }

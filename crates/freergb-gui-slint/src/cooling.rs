@@ -9,18 +9,15 @@ mod safety;
 
 use crate::ctx::Ctx;
 use crate::i18n::t;
-use crate::models::{set_model, strings};
+use crate::models::strings;
 use crate::sensors::{self, Sensor};
-use crate::ui::{Cooling, LiveTile, SafetyText};
+use crate::ui::{Cooling, SafetyText};
 use freergb_control::FanCurve;
 use serde_json::{json, Value};
 use slint::{ComponentHandle, ModelRc, VecModel};
 use std::cell::RefCell;
 use std::collections::BTreeMap;
 use std::rc::Rc;
-
-/// Tiles above the curve; the monitoring page lists every sensor.
-const MAX_TILES: usize = 12;
 
 type Shared = Rc<RefCell<State>>;
 
@@ -37,6 +34,8 @@ enum Ask {
     DeleteProfile(String),
     Unrestricted,
     Withdraw,
+    /// Hand the changed curve to the headers that ran the old one.
+    Follow(Vec<String>, FanCurve),
 }
 
 struct State {
@@ -48,14 +47,15 @@ struct State {
     new_name: String,
     /// Name just stored, until the daemon's list contains it.
     saving: Option<String>,
+    /// A saved curve was offered once; from then on the user chooses.
+    opened: bool,
     selected: Option<usize>,
     drag: Option<usize>,
     drag_t_min: Option<f32>,
     focus_tick: i32,
     revision: i32,
-    /// Key of the live sensor for the marker, empty for the simulation.
+    /// Key of the live sensor for the marker, empty without sensors.
     source: String,
-    simulated: f32,
     sensors: Vec<Sensor>,
     // Live control
     headers: BTreeMap<String, fans::Draft>,
@@ -75,18 +75,18 @@ struct State {
 impl Default for State {
     fn default() -> Self {
         Self {
-            curve: FanCurve::default(),
-            base: FanCurve::default(),
+            curve: curve::new_curve(),
+            base: curve::new_curve(),
             name: None,
             new_name: String::new(),
             saving: None,
+            opened: false,
             selected: None,
             drag: None,
             drag_t_min: None,
             focus_tick: 0,
             revision: 0,
             source: String::new(),
-            simulated: 45.0,
             sensors: Vec::new(),
             headers: BTreeMap::new(),
             applied: BTreeMap::new(),
@@ -166,37 +166,15 @@ fn answer(ctx: &Ctx, shared: &Shared, yes: bool) {
             "",
         ),
         Ask::Unrestricted => {}
+        Ask::Follow(ids, curve) => fans::follow(ctx, &ids, &curve),
         Ask::Withdraw => ctx.act("safety.revoke", Value::Null, ""),
     }
-}
-
-fn tiles(sensors: &[Sensor]) -> Vec<LiveTile> {
-    let tile = |s: &Sensor| LiveTile {
-        name: s.name.as_str().into(),
-        detail: s.device.as_str().into(),
-        value: s
-            .value
-            .map_or_else(|| "–".to_owned(), |v| sensors::number(v, &s.unit))
-            .into(),
-        unit: s.unit.as_str().into(),
-        fan: s.is_speed(),
-        stale: s.stale(),
-    };
-    let temperatures = sensors.iter().filter(|s| s.is_temperature());
-    // A fan header without a tachometer never reports a speed.
-    let speeds = sensors.iter().filter(|s| s.is_speed() && s.value.is_some());
-    temperatures
-        .chain(speeds)
-        .map(tile)
-        .take(MAX_TILES)
-        .collect()
 }
 
 fn refresh(ctx: &Ctx, state: &mut State) {
     state.sensors = sensors::collect(&ctx.slice("devices"), &ctx.slice("monitoring_sensors"));
     let ui = ctx.ui();
     let g = ui.global::<Cooling>();
-    set_model(&g.get_live(), tiles(&state.sensors), |m| g.set_live(m));
     g.set_locked(locked(ctx));
     curve::show(ctx, state);
     fans::show(ctx, state);
@@ -301,6 +279,14 @@ pub fn init(ctx: &Ctx) {
                     s.name = Some(name);
                     s.new_name.clear();
                 }
+                // Start with a saved curve instead of an unnamed one.
+                let first = value.as_object().and_then(|c| c.keys().next().cloned());
+                if let (false, Some(name)) = (s.opened, first) {
+                    s.opened = true;
+                    if s.name.is_none() && s.curve == s.base {
+                        curve::open(ctx, &mut s, Some(name));
+                    }
+                }
             }
             "hwmon" => fans::settle(&mut s),
             _ => {}
@@ -329,20 +315,3 @@ const WATCHED: &[&str] = &[
     "curve_set",
     "curve_set_values",
 ];
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn stale_readings_are_marked_and_missing_fans_left_out() {
-        let devices = json!([{"info": {"id": "a", "name": "Hub"}, "status": "Connected", "sensors": [
-            {"id": "f0", "name": "Empty", "unit": "RPM", "value": null, "age_ms": 0},
-            {"id": "f1", "name": "Fan", "unit": "RPM", "value": 900.4, "age_ms": 0},
-            {"id": "t", "name": "CPU", "unit": "°C", "value": 40.0, "age_ms": 9000}]}]);
-        let tiles = tiles(&sensors::collect(&devices, &Value::Null));
-        assert_eq!(tiles.len(), 2);
-        assert!(tiles[0].stale && !tiles[0].fan);
-        assert_eq!(tiles[1].value, "900");
-    }
-}

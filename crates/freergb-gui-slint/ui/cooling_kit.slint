@@ -1,9 +1,9 @@
 // Controls shared by the cooling and monitoring pages. `source` is always the
 // value the Rust side holds: after every edit the control shows it again, so
 // a refused edit can never look accepted.
-import { Theme, Tr } from "theme.slint";
-import { Icons } from "icons.slint";
-import { Icon, Txt, Muted, Button, ButtonVariant, Card, Select, Slider, FocusRing, Badge, Tone } from "kit.slint";
+import { Theme, Tr } from "@freergb/theme.slint";
+import { Icons } from "@freergb/icons.slint";
+import { Icon, Txt, Muted, Button, ButtonVariant, Card, Select, Slider, FocusRing, Badge, Tone } from "@freergb/kit.slint";
 
 export component SyncSlider inherits VerticalLayout {
     in property <string> label;
@@ -68,6 +68,7 @@ export component Entry inherits Rectangle {
     in property <string> unit;
     callback edited(string);
     callback accepted(string);
+    public function focus-input() { edit.focus(); }
     function commit() {
         if (root.on-commit && edit.text != root.source) {
             root.edited(edit.text);
@@ -280,11 +281,13 @@ export component JsonEdit inherits Rectangle {
 export component Modal inherits Rectangle {
     in property <string> title;
     in property <length> dialog-width: 480px;
+    // Off when a field of the dialog takes the focus itself.
+    in property <bool> take-focus: true;
     callback dismissed();
     background: #00000099;
     accessible-role: groupbox;
     accessible-label: title;
-    init => { keys.focus(); }
+    init => { if (root.take-focus) { keys.focus(); } }
     TouchArea { scroll-event(e) => { accept } }
     keys := FocusScope {
         key-pressed(event) => {

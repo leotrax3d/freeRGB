@@ -3,6 +3,7 @@
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod automation;
 mod cooling;
 mod ctx;
 mod devices;
@@ -46,6 +47,7 @@ fn main() -> Result<(), slint::PlatformError> {
     keyboard::init(&ctx);
     onboarding::init(&ctx);
     macros::init(&ctx);
+    automation::init(&ctx);
     marketplace::init(&ctx);
     cooling::init(&ctx);
     monitoring::init(&ctx);

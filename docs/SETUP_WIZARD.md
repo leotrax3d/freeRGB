@@ -5,7 +5,7 @@
 ## Setup since December 2026
 
 `crates/freergb-installer` is one window for installing, updating, repairing and
-removing freeRGB, in Slint with the design kit of `freergb-gui-slint`. German and
+removing freeRGB, in Slint with the shared design kit `crates/freergb-ui`. German and
 English texts live in its own `locales/`.
 
 - **Action**: chosen from the version registered in Windows. An existing

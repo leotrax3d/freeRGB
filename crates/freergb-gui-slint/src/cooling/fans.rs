@@ -181,7 +181,54 @@ fn header_request(
     }
 }
 
-fn header_name(view: &Value, id: &str) -> String {
+/// What controls the header now, in a few words.
+fn summary(view: &Value, id: &str, curves: &[(String, FanCurve)]) -> String {
+    let now = current(view, id, curves);
+    match now.mode {
+        FIRMWARE => "BIOS".into(),
+        _ if now.role == Role::Pump => format!("{} · 100 %", t("cooling.hwmonSection.pump")),
+        FIXED => tf(
+            "cooling.fanModel.valueFixed",
+            &[("p0", &short(now.percent))],
+        ),
+        _ if now.curve.is_empty() => t("cooling.fanModel.customCurve"),
+        _ => tf("cooling.fanModel.curveValue", &[("p0", &now.curve)]),
+    }
+}
+
+/// Headers that still run `curve` in the version from before an edit.
+pub fn followers(view: &Value, curve: &FanCurve) -> Vec<String> {
+    items(&view["assignments"])
+        .filter(|a| a["mode"] == "curve" && a["pump"] != true)
+        .filter(|a| {
+            serde_json::from_value::<FanCurve>(a["curve"].clone()).is_ok_and(|c| c == *curve)
+        })
+        .filter_map(|a| a["channel_id"].as_str().map(str::to_owned))
+        .collect()
+}
+
+/// Sends the edited curve to these headers; sensor and role stay.
+pub fn follow(ctx: &Ctx, ids: &[String], curve: &FanCurve) {
+    let view = ctx.slice("hwmon");
+    if locked(ctx) || curve.validate().is_err() {
+        return;
+    }
+    for id in ids {
+        // Only what is still a curve-driven fan by now.
+        let Some(a) = assignment(&view, id).filter(|a| a["mode"] == "curve" && a["pump"] != true)
+        else {
+            continue;
+        };
+        ctx.act(
+            "cooling.hwmon.set",
+            json!({ "channel_id": id, "mode": "curve", "curve": curve,
+                "sensor_id": a["sensor_id"], "pump": false }),
+            "",
+        );
+    }
+}
+
+pub fn header_name(view: &Value, id: &str) -> String {
     items(&view["chips"])
         .flat_map(|c| items(&c["pwms"]))
         .find(|p| p["channel_id"] == id)
@@ -205,15 +252,15 @@ fn header_row(
     old: Option<HeaderRow>,
 ) -> HeaderRow {
     let id = text(pwm, "channel_id");
-    let mut detail = text(chip, "name").to_owned();
-    if let Some(percent) = pwm["percent"].as_f64() {
-        detail += &format!(" · {percent:.0} %");
-    }
+    let mut detail = Vec::new();
     let rpm = items(&chip["fans"])
         .find(|f| !f["index"].is_null() && f["index"] == pwm["paired_fan"])
         .and_then(|f| f["rpm"].as_f64());
     if let Some(rpm) = rpm {
-        detail += &format!(" · {rpm:.0} RPM");
+        detail.push(format!("{rpm:.0} RPM"));
+    }
+    if let Some(percent) = pwm["percent"].as_f64() {
+        detail.push(format!("{percent:.0} %"));
     }
     let status = items(&view["status"]).find(|s| s["channel_id"] == id);
     let state = status.map_or("", |s| text(s, "state"));
@@ -278,7 +325,8 @@ fn header_row(
     HeaderRow {
         id: id.into(),
         name: text(pwm, "label").into(),
-        detail: detail.into(),
+        detail: detail.join(" · ").into(),
+        summary: summary(view, id, curves).into(),
         state: if state.is_empty() {
             "".into()
         } else {
@@ -327,23 +375,6 @@ fn show_hwmon(ctx: &Ctx, state: &mut State) {
         return;
     }
     let curves = saved(&ctx.slice("curves"));
-    let board = &view["board"];
-    let mut note = String::new();
-    if board.is_object() {
-        note = format!(
-            "{} {} · BIOS {} · ",
-            text(board, "manufacturer"),
-            text(board, "product"),
-            text(board, "bios_version")
-        );
-    }
-    note += &format!(
-        "{} {} {}",
-        t("cooling.hwmonSection.usesTheKernelSMotherboardSensorDrivers"),
-        short(floor(&view)),
-        t("cooling.hwmonSection.minimumUnlessUnrestrictedControlAllowsFanStop").trim_start()
-    );
-    g.set_hwmon_note(note.into());
     g.set_hwmon_paused(view["paused"] == true);
     g.set_assigned(items(&view["assignments"]).next().is_some());
     let allowed = (connected(ctx), locked(ctx));
@@ -1167,7 +1198,7 @@ mod tests {
         assert!(row(&fan, false).can_apply);
         assert!(!row(&fan, true).can_apply);
         assert!(!row(&current(&view, "c/pwm1", &[]), false).can_apply);
-        assert_eq!(row(&fan, false).detail, "nct · 50 % · 900 RPM");
+        assert_eq!(row(&fan, false).detail, "900 RPM · 50 %");
     }
 
     struct Fixture {
@@ -1287,5 +1318,16 @@ mod tests {
         assert_eq!(rows.len(), 1);
         assert!(rows[0].can_stop && !rows[0].bad);
         assert_eq!(rows[0].name, "CPU");
+    }
+
+    #[test]
+    fn only_fans_running_the_old_curve_are_offered_the_new_one() {
+        let (old, mut other) = (FanCurve::default(), FanCurve::default());
+        other.critical_c = 80.0;
+        let row = |id: &str, mode: &str, curve: &FanCurve, pump: bool| json!({ "channel_id": id, "mode": mode, "curve": curve, "pump": pump });
+        let view = json!({ "assignments": [
+            row("a", "curve", &old, false), row("b", "curve", &other, false),
+            row("c", "manual", &old, false), row("d", "curve", &old, true)] });
+        assert_eq!(followers(&view, &old), ["a"]);
     }
 }

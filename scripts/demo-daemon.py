@@ -9,7 +9,7 @@ replaces only device and sensor lists, so nothing here can touch hardware.
   XDG_RUNTIME_DIR=/tmp/demo  freergb-gui-slint
 
 DEMO_HEADERS=1 also simulates a motherboard RGB controller and a keyboard with
-reaction support. For the setup wizard, start freergbd with --no-state.
+reaction support, DEMO_FANS=1 motherboard fan headers. For the setup wizard, start freergbd with --no-state.
 """
 import json, math, os, socket, sys, threading, time
 
@@ -33,6 +33,7 @@ DEVICES = [
 ]
 BY_ID = {d["info"]["id"]: d for d in DEVICES}
 HEADERS = os.environ.get("DEMO_HEADERS") == "1"
+FANS = os.environ.get("DEMO_FANS") == "1"
 if HEADERS:
     BY_ID["demo:strip"]["info"].update(usb_vid=0x0B05, usb_pid=0x19AF)
 MAINBOARD = {"settings": {"enabled": True, "controllers": {"0b05:19af": [{"leds": 42, "name": "Case strip"}]}},
@@ -50,6 +51,28 @@ def sensors():
             ("liquid", "Liquid", "°C", wave(31, 1.5, 40)), ("fan1", "Fan 1", "RPM", round(wave(920, 90, 11))),
             ("fan2", "Fan 2", "RPM", round(wave(940, 80, 11))), ("pump", "Pump", "RPM", round(wave(2310, 25, 7)))]
     return [{"id": i, "name": n, "unit": u, "value": v, "age_ms": 200} for i, n, u, v in rows]
+
+
+def hwmon():
+    """Motherboard fan headers; changes are refused because nothing is there."""
+    pwms = [(1, "CPU fan", 46, 920), (2, "Case front", 38, 710), (3, "Case rear", 41, 760), (4, "Pump", 100, 2310)]
+    curve = forward_call("cooling.curves.list").get("Quiet")
+    assignments = [{"channel_id": "nct6799/pwm4", "mode": "manual", "percent": 100.0, "pump": True}]
+    if curve:
+        assignments += [{"channel_id": f"nct6799/pwm{i}", "mode": "curve", "curve": curve, "sensor_id": "nct6799/temp1",
+                         "pump": False} for i in (1, 2)]
+    return {"started": True, "paused": False, "floor_percent": 25.0, "board": None, "assignments": assignments,
+            "status": [{"channel_id": a["channel_id"], "state": "running", "message": ""} for a in assignments],
+            "chips": [{"id": "nct6799", "name": "nct6799",
+                       "temps": [{"index": 1, "label": "CPU", "celsius": wave(52, 9, 11)}],
+                       "fans": [{"index": i, "rpm": round(wave(rpm, rpm / 15, 11))} for i, _, _, rpm in pwms],
+                       "pwms": [{"channel_id": f"nct6799/pwm{i}", "label": n, "percent": p, "writable": True,
+                                 "paired_fan": i} for i, n, p, _ in pwms]}]}
+
+
+def forward_call(method):
+    reply = forward(json.dumps({"jsonrpc": "2.0", "id": 1, "method": method}).encode() + b"\n")
+    return json.loads(reply).get("result") or {}
 
 
 def forward(line):
@@ -76,6 +99,10 @@ def handle(conn):
         elif method == "devices.set_region" and params["id"] in BY_ID:
             BY_ID[params["id"]]["region"] = {k: params[k] for k in "xywh"}
             result = True
+        elif FANS and method == "cooling.hwmon.get":
+            result = hwmon()
+        elif FANS and method == "onboarding.get":
+            result = forward_call(method) | {"safety_acknowledged": True}
         elif HEADERS and method == "mainboard_rgb.get":
             result = MAINBOARD
         elif HEADERS and method == "mainboard_rgb.save":
