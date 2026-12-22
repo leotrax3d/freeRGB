@@ -93,3 +93,6 @@
     rest only when the list is stable and every entry is identified. Modes that save
     automatically are never streamed. Protocol 5; version 6 follows later. Simulated
     server tests only, no hardware acceptance. See OPENRGB_CLIENT.md.
+21. **Network LED strips (2026-12-22).** E1.31, DDP and WLED are built in, written from
+    the protocol descriptions. Only local unicast IP addresses the user entered; no
+    discovery or multicast. Local test receivers only, no hardware acceptance.

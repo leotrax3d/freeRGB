@@ -230,3 +230,12 @@ Source: SignalRGB plugin `Asus/Motherboard Controllers/Asus_Motherboard_Controll
 * Packets used: 0, 1, 40, 50, 100, 1050, 1100, 1101. No packet that saves to a device.
 * Tests: hand-written byte fixtures and a simulated server. No real OpenRGB, no hardware.
 * Details and limits: [OPENRGB_CLIENT.md](OPENRGB_CLIENT.md).
+
+## E1.31, DDP and WLED (network LED strips)
+
+* DDP: <http://www.3waylabs.com/ddp/> (header, flags, data type, port 4048).
+* E1.31: ANSI E1.31 data packet (root, framing and DMP layers, port 5568, unicast). The
+  offsets were checked against a public transcription of the packet layout; the standard
+  itself (<https://tsp.esta.org>) could not be opened while writing this.
+* WLED: <https://kno.wled.ge/interfaces/json-api/> (`/json/info`).
+* Tests: hand-written byte fixtures and loopback receivers. No controller, no hardware.
