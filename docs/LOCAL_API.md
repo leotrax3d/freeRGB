@@ -78,6 +78,10 @@ CLI client: `freergb ctl <method> [params-json]`.
 | `layouts.list` | none | names of saved layouts |
 | `layouts.save` / `layouts.load` / `layouts.delete` | `{"name": "…"}` | `true`; a layout is the region and orientation of every device, without effect or brightness. Loading replaces all placements |
 | `devices.set_brightness` | `{"id": "hid:1b1c:1bfd:…", "value": 0.0..=1.0}` | `true`; per-device brightness, multiplied with the global one, persisted |
+| `automation.get` | – | `{app_rules:{supported,reason,enabled,active,rules,foreground,error}, hotkeys:{supported,reason,enabled,active,bindings,error}, profile_revision}`; `profile_revision` rises when the service loads a lighting profile |
+| `automation.app_rules.save` | `{rules:[{executable,profile,cooling_profile?}]}` | `true`; see `APPLICATION_PROFILES.md` |
+| `automation.hotkeys.save` | `{bindings:[{function_key,alt,shift,macro_name,cooling_profile?}]}` | `true`; Ctrl plus Alt and/or Shift with F6–F10 |
+| `automation.app_rules.enable` / `automation.hotkeys.enable` | `{enabled}` | `true`; consent is persisted; enabling fails if unsupported or a referenced profile/macro is missing |
 | `profiles.list` | – | sorted profile names |
 | `profiles.save` | `{"name": "…"}` | `true`; saves current effect + brightness |
 | `profiles.load` | `{"name": "…"}` | `true`; applies and persists the profile |
