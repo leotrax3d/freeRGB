@@ -1376,5 +1376,7 @@
   "devices.report": "Fout melden",
   "screen.monitor": "Monitor",
   "screen.primary": "Primaire monitor",
-  "screen.bars": "Zwarte balken negeren"
+  "screen.bars": "Zwarte balken negeren",
+  "startup.held": "De computer reageerde twee keer achter elkaar niet meer direct nadat freeRGB was gestart. Daarom gebruikt freeRGB nu geen hardware.",
+  "startup.allow": "Hardware weer gebruiken vanaf de volgende start"
 }

@@ -1381,5 +1381,7 @@
   "devices.report": "Signaler un problème",
   "screen.monitor": "Écran",
   "screen.primary": "Écran principal",
-  "screen.bars": "Ignorer les bandes noires"
+  "screen.bars": "Ignorer les bandes noires",
+  "startup.held": "L'ordinateur a cessé de répondre deux fois de suite juste après le démarrage de freeRGB. freeRGB n'utilise donc aucun matériel pour le moment.",
+  "startup.allow": "Réutiliser le matériel dès le prochain démarrage"
 }

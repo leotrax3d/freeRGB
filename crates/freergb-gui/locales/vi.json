@@ -1376,5 +1376,7 @@
   "devices.report": "Báo lỗi",
   "screen.monitor": "Màn hình",
   "screen.primary": "Màn hình chính",
-  "screen.bars": "Bỏ qua viền đen"
+  "screen.bars": "Bỏ qua viền đen",
+  "startup.held": "Máy tính ngừng phản hồi hai lần liên tiếp ngay sau khi freeRGB khởi động. Vì vậy freeRGB hiện không dùng phần cứng nào.",
+  "startup.allow": "Dùng lại phần cứng từ lần khởi động tiếp theo"
 }

@@ -101,6 +101,8 @@ def handle(conn):
         elif method == "devices.set_region" and params["id"] in BY_ID:
             BY_ID[params["id"]]["region"] = {k: params[k] for k in "xywh"}
             result = True
+        elif os.environ.get("DEMO_HELD") == "1" and method == "diagnostics.get":
+            result = forward_call(method) | {"hardware_held": True}
         elif method == "screen.monitors":
             result = [{"id": str(i), "label": n, "primary": i == 0, "x": 0, "y": 0, "width": w, "height": h}
                       for i, (n, w, h) in enumerate([("DELL U2723QE", 3840, 2160), ("LG 24GN600", 1920, 1080)])]

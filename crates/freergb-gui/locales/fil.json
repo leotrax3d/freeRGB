@@ -1376,5 +1376,7 @@
   "devices.report": "Mag-ulat ng sira",
   "screen.monitor": "Monitor",
   "screen.primary": "Pangunahing monitor",
-  "screen.bars": "Balewalain ang mga itim na bar"
+  "screen.bars": "Balewalain ang mga itim na bar",
+  "startup.held": "Dalawang beses na sunod na huminto ang computer pagkatapos magsimula ng freeRGB. Kaya hindi muna gumagamit ang freeRGB ng anumang hardware.",
+  "startup.allow": "Gamitin muli ang hardware sa susunod na pagsisimula"
 }

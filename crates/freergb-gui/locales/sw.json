@@ -1376,5 +1376,7 @@
   "devices.report": "Ripoti hitilafu",
   "screen.monitor": "Kifuatilizi",
   "screen.primary": "Kifuatilizi kikuu",
-  "screen.bars": "Puuza pau nyeusi"
+  "screen.bars": "Puuza pau nyeusi",
+  "startup.held": "Kompyuta iliacha kujibu mara mbili mfululizo mara tu baada ya freeRGB kuanza. Kwa hiyo freeRGB haitumii maunzi yoyote kwa sasa.",
+  "startup.allow": "Tumia maunzi tena kuanzia mwanzo ujao"
 }

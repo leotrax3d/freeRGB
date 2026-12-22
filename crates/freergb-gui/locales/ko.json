@@ -1376,5 +1376,7 @@
   "devices.report": "오류 신고",
   "screen.monitor": "모니터",
   "screen.primary": "주 모니터",
-  "screen.bars": "검은 띠 무시"
+  "screen.bars": "검은 띠 무시",
+  "startup.held": "freeRGB가 시작된 직후 컴퓨터가 두 번 연속 응답을 멈췄습니다. 그래서 freeRGB는 지금 어떤 하드웨어도 사용하지 않습니다.",
+  "startup.allow": "다음 시작부터 하드웨어 다시 사용"
 }

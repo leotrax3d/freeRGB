@@ -1376,5 +1376,7 @@
   "devices.report": "Arıza bildir",
   "screen.monitor": "Monitör",
   "screen.primary": "Birincil monitör",
-  "screen.bars": "Siyah şeritleri yok say"
+  "screen.bars": "Siyah şeritleri yok say",
+  "startup.held": "Bilgisayar, freeRGB başladıktan hemen sonra art arda iki kez yanıt vermeyi durdurdu. Bu yüzden freeRGB şu anda hiçbir donanımı kullanmıyor.",
+  "startup.allow": "Sonraki başlatmadan itibaren donanımı yeniden kullan"
 }

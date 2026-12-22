@@ -1386,5 +1386,7 @@
   "devices.report": "Nahlásit chybu",
   "screen.monitor": "Monitor",
   "screen.primary": "Primární monitor",
-  "screen.bars": "Ignorovat černé pruhy"
+  "screen.bars": "Ignorovat černé pruhy",
+  "startup.held": "Počítač dvakrát po sobě přestal reagovat hned po spuštění freeRGB. freeRGB proto teď nepoužívá žádný hardware.",
+  "startup.allow": "Znovu používat hardware od příštího spuštění"
 }

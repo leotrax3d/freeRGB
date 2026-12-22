@@ -1376,5 +1376,7 @@
   "devices.report": "不具合を報告",
   "screen.monitor": "モニター",
   "screen.primary": "プライマリモニター",
-  "screen.bars": "黒帯を無視"
+  "screen.bars": "黒帯を無視",
+  "startup.held": "freeRGB の起動直後に、コンピューターが 2 回続けて応答しなくなりました。そのため、freeRGB は現在どのハードウェアも使用しません。",
+  "startup.allow": "次回の起動からハードウェアを再び使用する"
 }

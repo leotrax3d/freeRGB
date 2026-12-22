@@ -1376,5 +1376,7 @@
   "devices.report": "Report a fault",
   "screen.monitor": "Monitor",
   "screen.primary": "Primary monitor",
-  "screen.bars": "Ignore black bars"
+  "screen.bars": "Ignore black bars",
+  "startup.held": "The computer stopped responding twice in a row right after freeRGB started. freeRGB therefore leaves all hardware alone for now.",
+  "startup.allow": "Use hardware again from the next start"
 }

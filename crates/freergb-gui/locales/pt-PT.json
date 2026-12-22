@@ -1381,5 +1381,7 @@
   "devices.report": "Comunicar uma falha",
   "screen.monitor": "Monitor",
   "screen.primary": "Monitor primário",
-  "screen.bars": "Ignorar barras pretas"
+  "screen.bars": "Ignorar barras pretas",
+  "startup.held": "O computador deixou de responder duas vezes seguidas logo após o arranque do freeRGB. Por isso, o freeRGB não utiliza agora nenhum hardware.",
+  "startup.allow": "Voltar a utilizar o hardware no próximo arranque"
 }

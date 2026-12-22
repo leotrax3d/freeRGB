@@ -1381,5 +1381,7 @@
   "devices.report": "Prijavi kvar",
   "screen.monitor": "Monitor",
   "screen.primary": "Glavni monitor",
-  "screen.bars": "Zanemari crne trake"
+  "screen.bars": "Zanemari crne trake",
+  "startup.held": "Računalo je dvaput zaredom prestalo reagirati odmah nakon pokretanja freeRGB-a. Zato freeRGB sada ne koristi nikakav hardver.",
+  "startup.allow": "Ponovno koristi hardver od sljedećeg pokretanja"
 }

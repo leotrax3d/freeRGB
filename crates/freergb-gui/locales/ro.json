@@ -1381,5 +1381,7 @@
   "devices.report": "Raportează o defecțiune",
   "screen.monitor": "Monitor",
   "screen.primary": "Monitor principal",
-  "screen.bars": "Ignoră barele negre"
+  "screen.bars": "Ignoră barele negre",
+  "startup.held": "Computerul a încetat să răspundă de două ori la rând imediat după pornirea freeRGB. De aceea freeRGB nu folosește acum niciun hardware.",
+  "startup.allow": "Folosește din nou hardware-ul de la următoarea pornire"
 }

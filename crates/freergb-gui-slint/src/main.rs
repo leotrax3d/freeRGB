@@ -61,6 +61,8 @@ fn open(software: bool) -> Result<(), slint::PlatformError> {
     ctx.on_slice(shell_state);
 
     let shell = ui.global::<Shell>();
+    let c = ctx.clone();
+    shell.on_allow_hardware(move || c.act("startup.allow_hardware", serde_json::Value::Null, ""));
     let pages = ctx.clone();
     shell.on_page_changed(move |page| pages.set_page(page));
     // `--page N` opens a page directly (used for screenshots and shortcuts).
@@ -83,7 +85,14 @@ fn shell_state(ctx: &ctx::Ctx, slice: &str, _: &Value) {
     let connected = ctx.slice("connection")["connected"] == true;
     let diagnostics = ctx.slice("diagnostics");
     if !connected {
+        shell.set_hardware_held(false);
         shell.set_banner(t("shell.offline.title").into());
+        return;
+    }
+    let held = diagnostics["hardware_held"] == true;
+    shell.set_hardware_held(held);
+    if held {
+        shell.set_banner(t("startup.held").into());
         return;
     }
     let conflicts: Vec<_> = diagnostics["conflicts"]

@@ -1376,5 +1376,7 @@
   "devices.report": "Hiba bejelentése",
   "screen.monitor": "Monitor",
   "screen.primary": "Elsődleges monitor",
-  "screen.bars": "Fekete sávok figyelmen kívül hagyása"
+  "screen.bars": "Fekete sávok figyelmen kívül hagyása",
+  "startup.held": "A számítógép kétszer egymás után lefagyott közvetlenül a freeRGB indulása után. Ezért a freeRGB most semmilyen hardvert nem használ.",
+  "startup.allow": "Hardver használata újra a következő indítástól"
 }

@@ -59,6 +59,7 @@ pub const ALLOWED: &[&str] = &[
     "devices.set_region",
     "devices.set_brightness",
     "devices.set_orientation",
+    "startup.allow_hardware",
     "screen.monitors",
     "screen.get",
     "screen.set",

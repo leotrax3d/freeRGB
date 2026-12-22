@@ -1381,5 +1381,7 @@
   "devices.report": "Informa d'un error",
   "screen.monitor": "Monitor",
   "screen.primary": "Monitor principal",
-  "screen.bars": "Ignora les barres negres"
+  "screen.bars": "Ignora les barres negres",
+  "startup.held": "L'ordinador ha deixat de respondre dues vegades seguides just després d'iniciar freeRGB. Per això freeRGB ara no utilitza cap maquinari.",
+  "startup.allow": "Torna a utilitzar el maquinari a partir del pròxim inici"
 }

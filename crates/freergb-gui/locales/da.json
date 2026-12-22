@@ -1376,5 +1376,7 @@
   "devices.report": "Rapportér en fejl",
   "screen.monitor": "Skærm",
   "screen.primary": "Primær skærm",
-  "screen.bars": "Ignorer sorte bjælker"
+  "screen.bars": "Ignorer sorte bjælker",
+  "startup.held": "Computeren holdt op med at svare to gange i træk lige efter, at freeRGB startede. Derfor bruger freeRGB ingen hardware lige nu.",
+  "startup.allow": "Brug hardware igen fra næste start"
 }

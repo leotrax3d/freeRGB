@@ -1391,5 +1391,7 @@
   "devices.report": "Tuairiscigh fabht",
   "screen.monitor": "Monatóir",
   "screen.primary": "Príomh-mhonatóir",
-  "screen.bars": "Déan neamhaird de bharraí dubha"
+  "screen.bars": "Déan neamhaird de bharraí dubha",
+  "startup.held": "Stop an ríomhaire ag freagairt faoi dhó as a chéile díreach tar éis do freeRGB tosú. Mar sin níl freeRGB ag úsáid aon chrua-earraí faoi láthair.",
+  "startup.allow": "Úsáid crua-earraí arís ón gcéad tosú eile"
 }

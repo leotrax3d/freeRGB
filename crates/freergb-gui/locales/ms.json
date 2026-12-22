@@ -1376,5 +1376,7 @@
   "devices.report": "Laporkan kerosakan",
   "screen.monitor": "Monitor",
   "screen.primary": "Monitor utama",
-  "screen.bars": "Abaikan jalur hitam"
+  "screen.bars": "Abaikan jalur hitam",
+  "startup.held": "Komputer berhenti bertindak balas dua kali berturut-turut sebaik sahaja freeRGB bermula. Oleh itu freeRGB tidak menggunakan sebarang perkakasan buat masa ini.",
+  "startup.allow": "Guna perkakasan semula dari permulaan seterusnya"
 }

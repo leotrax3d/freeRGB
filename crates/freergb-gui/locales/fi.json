@@ -1376,5 +1376,7 @@
   "devices.report": "Ilmoita viasta",
   "screen.monitor": "Näyttö",
   "screen.primary": "Päänäyttö",
-  "screen.bars": "Ohita mustat palkit"
+  "screen.bars": "Ohita mustat palkit",
+  "startup.held": "Tietokone lakkasi vastaamasta kahdesti peräkkäin heti freeRGB:n käynnistyttyä. Siksi freeRGB ei nyt käytä mitään laitteita.",
+  "startup.allow": "Käytä laitteita taas seuraavasta käynnistyksestä alkaen"
 }

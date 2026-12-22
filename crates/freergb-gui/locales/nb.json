@@ -1376,5 +1376,7 @@
   "devices.report": "Rapporter en feil",
   "screen.monitor": "Skjerm",
   "screen.primary": "Hovedskjerm",
-  "screen.bars": "Ignorer svarte felt"
+  "screen.bars": "Ignorer svarte felt",
+  "startup.held": "Datamaskinen sluttet å svare to ganger på rad rett etter at freeRGB startet. Derfor bruker freeRGB ingen maskinvare nå.",
+  "startup.allow": "Bruk maskinvare igjen fra neste start"
 }

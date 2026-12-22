@@ -1381,5 +1381,7 @@
   "devices.report": "Ziņot par kļūmi",
   "screen.monitor": "Monitors",
   "screen.primary": "Galvenais monitors",
-  "screen.bars": "Ignorēt melnās joslas"
+  "screen.bars": "Ignorēt melnās joslas",
+  "startup.held": "Dators divas reizes pēc kārtas pārstāja reaģēt uzreiz pēc freeRGB palaišanas. Tāpēc freeRGB pašlaik neizmanto nekādu aparatūru.",
+  "startup.allow": "Atkal izmantot aparatūru no nākamās palaišanas"
 }

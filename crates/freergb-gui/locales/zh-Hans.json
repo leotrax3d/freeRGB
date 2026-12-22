@@ -1376,5 +1376,7 @@
   "devices.report": "报告故障",
   "screen.monitor": "显示器",
   "screen.primary": "主显示器",
-  "screen.bars": "忽略黑边"
+  "screen.bars": "忽略黑边",
+  "startup.held": "freeRGB 启动后，计算机连续两次立即停止响应。因此 freeRGB 目前不使用任何硬件。",
+  "startup.allow": "从下次启动起重新使用硬件"
 }

@@ -1381,5 +1381,7 @@
   "devices.report": "Segnala un problema",
   "screen.monitor": "Monitor",
   "screen.primary": "Monitor principale",
-  "screen.bars": "Ignora le barre nere"
+  "screen.bars": "Ignora le barre nere",
+  "startup.held": "Il computer ha smesso di rispondere due volte di seguito subito dopo l'avvio di freeRGB. Per questo freeRGB ora non usa alcun hardware.",
+  "startup.allow": "Usa di nuovo l'hardware dal prossimo avvio"
 }

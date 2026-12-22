@@ -1376,5 +1376,7 @@
   "devices.report": "Laporkan gangguan",
   "screen.monitor": "Monitor",
   "screen.primary": "Monitor utama",
-  "screen.bars": "Abaikan bilah hitam"
+  "screen.bars": "Abaikan bilah hitam",
+  "startup.held": "Komputer berhenti merespons dua kali berturut-turut tepat setelah freeRGB dimulai. Karena itu freeRGB saat ini tidak memakai perangkat keras apa pun.",
+  "startup.allow": "Pakai perangkat keras lagi mulai start berikutnya"
 }

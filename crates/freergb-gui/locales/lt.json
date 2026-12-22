@@ -1386,5 +1386,7 @@
   "devices.report": "Pranešti apie triktį",
   "screen.monitor": "Monitorius",
   "screen.primary": "Pagrindinis monitorius",
-  "screen.bars": "Nepaisyti juodų juostų"
+  "screen.bars": "Nepaisyti juodų juostų",
+  "startup.held": "Kompiuteris du kartus iš eilės nustojo reaguoti iškart paleidus freeRGB. Todėl freeRGB dabar nenaudoja jokios aparatinės įrangos.",
+  "startup.allow": "Vėl naudoti aparatinę įrangą nuo kito paleidimo"
 }

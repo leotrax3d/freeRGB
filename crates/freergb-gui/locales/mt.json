@@ -1391,5 +1391,7 @@
   "devices.report": "Irrapporta ħsara",
   "screen.monitor": "Monitor",
   "screen.primary": "Monitor primarju",
-  "screen.bars": "Injora l-istrixxi suwed"
+  "screen.bars": "Injora l-istrixxi suwed",
+  "startup.held": "Il-kompjuter waqaf jirrispondi darbtejn wara xulxin eżatt wara li beda freeRGB. Għalhekk freeRGB bħalissa ma juża l-ebda ħardwer.",
+  "startup.allow": "Erġa' uża l-ħardwer mill-bidu li jmiss"
 }

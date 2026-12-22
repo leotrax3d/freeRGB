@@ -1381,5 +1381,7 @@
   "devices.report": "דיווח על תקלה",
   "screen.monitor": "מסך",
   "screen.primary": "מסך ראשי",
-  "screen.bars": "התעלמות מפסים שחורים"
+  "screen.bars": "התעלמות מפסים שחורים",
+  "startup.held": "המחשב הפסיק להגיב פעמיים ברציפות מיד אחרי ש-freeRGB הופעל. לכן freeRGB לא משתמש כרגע בשום חומרה.",
+  "startup.allow": "שימוש חוזר בחומרה מההפעלה הבאה"
 }

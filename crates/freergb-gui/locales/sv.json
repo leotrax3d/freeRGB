@@ -1376,5 +1376,7 @@
   "devices.report": "Rapportera ett fel",
   "screen.monitor": "Bildskärm",
   "screen.primary": "Primär bildskärm",
-  "screen.bars": "Ignorera svarta fält"
+  "screen.bars": "Ignorera svarta fält",
+  "startup.held": "Datorn slutade svara två gånger i rad direkt efter att freeRGB startade. Därför använder freeRGB ingen maskinvara just nu.",
+  "startup.allow": "Använd maskinvaran igen från nästa start"
 }

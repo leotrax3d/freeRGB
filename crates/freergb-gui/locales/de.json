@@ -1376,5 +1376,7 @@
   "devices.report": "Fehler melden",
   "screen.monitor": "Monitor",
   "screen.primary": "Hauptmonitor",
-  "screen.bars": "Schwarze Balken ignorieren"
+  "screen.bars": "Schwarze Balken ignorieren",
+  "startup.held": "Der Computer ist zweimal hintereinander direkt nach dem Start von freeRGB eingefroren. Deshalb greift freeRGB jetzt auf keine Hardware zu.",
+  "startup.allow": "Hardware ab dem nächsten Start wieder verwenden"
 }
