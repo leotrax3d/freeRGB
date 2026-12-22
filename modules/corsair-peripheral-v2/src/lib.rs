@@ -7,6 +7,7 @@
 //! the audited branch version sent fabricated packets. Nothing is claimed as
 //! supported.
 pub mod devices_table;
+pub mod protocol;
 pub mod table;
 use freergb_module_api::sdk::Hid;
 use freergb_module_api::{
