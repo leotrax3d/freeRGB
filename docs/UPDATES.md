@@ -47,13 +47,20 @@ required before staging and again before launch, alongside hashing the actual
 installer. The signature is retained in serialized update state. GitHub metadata
 alone cannot authorize installation, even when its size and hash match a payload.
 
-Since `0.1.0-beta.5` the updater pins the freeRGB release public key
-`23469f6bec07ca5df93240261eaf3015b2ca8dbe37226e201499d1a8c1823c4a` (the same key as
+Since `0.1.0-beta.9` the updater pins the freeRGB release public key
+`35b989d78efd8873cb74b8d5f7ca419a94fcbec23593d1fc6c7f288e2bd3fb78` (the same key as
 `crates/freergb-modules/keys/release-keys.txt` that signs the module catalog).
 Installers and updates are signed with the matching private key, held only by the
 project owner and, for automatic releases, as the repository secret
-`FREERGB_MODULE_SIGNING_KEY`. It never enters the repository or CI logs. Any other key, a missing or altered
-signature fails closed. Tests also generate fixture keys.
+`FREERGB_MODULE_SIGNING_KEY`. It never enters the repository or CI logs. Any
+other key, a missing or altered signature fails closed. Tests also generate fixture
+keys. The **Release key check** workflow derives the public key from the secret and
+fails unless every pinned copy matches and the updater accepts a test signature.
+
+`0.1.0-beta.5` to `0.1.0-beta.8` pin the previous key (`23469f6b…`), whose private
+part was lost. They reject every later release, so those installations need one
+manual installation of `0.1.0-beta.9` or newer. Automatic updates work again from
+there.
 
 ### Signing a release
 
