@@ -92,5 +92,10 @@
   "others.user_entry": "Please remove it under Windows Settings > Apps.",
   "others.finished": "The uninstaller has finished.",
   "others.restart": "Removed. Please restart the PC later.",
-  "others.cancelled": "Not removed or cancelled."
+  "others.cancelled": "Not removed or cancelled.",
+  "setup.mainboard.checking": "Checking the type of PC …",
+  "setup.mainboard.laptop": "Not available on laptops and unknown PC types: looking for fan chips can freeze Windows there.",
+  "notice.service_removed_laptop": "The motherboard service was removed because it can freeze Windows on laptops.",
+  "notice.service_disabled": "The motherboard service is turned off and no longer starts with Windows. Its files stay until you remove freeRGB.",
+  "notice.service_stuck": "The motherboard service could not be turned off. Please remove freeRGB."
 }

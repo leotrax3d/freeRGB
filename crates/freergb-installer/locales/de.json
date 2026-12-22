@@ -92,5 +92,10 @@
   "others.user_entry": "Bitte unter Windows-Einstellungen > Apps entfernen.",
   "others.finished": "Der Deinstaller ist fertig.",
   "others.restart": "Entfernt. Bitte starte den PC später neu.",
-  "others.cancelled": "Nicht entfernt oder abgebrochen."
+  "others.cancelled": "Nicht entfernt oder abgebrochen.",
+  "setup.mainboard.checking": "Der PC-Typ wird geprüft …",
+  "setup.mainboard.laptop": "Gibt es nicht für Laptops und unbekannte PC-Typen: Die Suche nach Lüfterchips kann Windows dort einfrieren.",
+  "notice.service_removed_laptop": "Der Mainboard-Dienst wurde entfernt, weil er auf Laptops Windows einfrieren kann.",
+  "notice.service_disabled": "Der Mainboard-Dienst ist abgeschaltet und startet nicht mehr mit Windows. Seine Dateien bleiben, bis du freeRGB entfernst.",
+  "notice.service_stuck": "Der Mainboard-Dienst ließ sich nicht abschalten. Bitte entferne freeRGB."
 }

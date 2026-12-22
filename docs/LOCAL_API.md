@@ -60,7 +60,8 @@ CLI client: `freergb ctl <method> [params-json]`.
 | `modules.setup.dismiss` / `modules.forget` | `{"keys":[...]}` | `true`; dismiss hides new devices, forget removes a device from the configuration |
 | `modules.rollback` | `{"id":"razer-chroma"}` | `{"version":"0.1.0"}`; returns to the last working or previous version |
 | `modules.light_test` | `{"devices":[engine ids]}` | `true`; one soft 2.4 s white pulse, then the running effect continues |
-| `diagnostics.get` | – | `{uptime_s, ticks, target_fps, measured_fps, effect, brightness, devices, conflicts, audio, screen}` – `conflicts` lists other RGB software that is running (hardware is released meanwhile) |
+| `diagnostics.get` | – | `{uptime_s, ticks, target_fps, measured_fps, effect, brightness, devices, conflicts, hardware_held, audio, screen}` – `conflicts` lists other RGB software that is running (hardware is released meanwhile); `hardware_held` is true while hardware stays closed because the computer went down right after the last two starts |
+| `startup.allow_hardware` | – | `true`; ends `hardware_held`, hardware is opened again from the next daemon start |
 | `diagnostics.export` | – | Offline report version 1 with anonymous device/plugin indexes and fault flags; omits IDs/serials, paths, names, raw errors and user macro/profile contents. See `DIAGNOSTICS.md`. |
 | `effects.list` | – | effect names: `solid`, `rainbow_wave`, `breathing`, `gradient`, `color_cycle`, `radial_rainbow`, `scanner`, `twinkle`, `audio_pulse`, `audio_spectrum`, `screen_ambience`, `layers` (audio/screen effects start the respective capture only while active) |
 | `effects.default` | `{"name": "scanner"}` | default `EffectSpec` for that effect (use it as a template for `effects.set`) |

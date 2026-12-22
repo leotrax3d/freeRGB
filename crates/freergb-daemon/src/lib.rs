@@ -38,6 +38,7 @@ pub mod native_session;
 pub mod onboarding;
 pub mod profiles;
 pub mod report;
+pub mod startup_guard;
 pub mod state;
 pub mod storage_temps;
 

@@ -1327,5 +1327,7 @@
   "monitoring.alerts.save": "Save warnings",
   "monitoring.alerts.saved": "Warnings saved",
   "monitoring.alerts.invalid": "Check the limits: the minimum must be below the maximum and the hysteresis at most half the range.",
-  "monitoring.alerts.tooMany": "At most 64 sensor warnings are possible."
+  "monitoring.alerts.tooMany": "At most 64 sensor warnings are possible.",
+  "startup.held": "The computer stopped responding twice in a row right after freeRGB started. freeRGB therefore leaves all hardware alone for now.",
+  "startup.allow": "Use hardware again from the next start"
 }

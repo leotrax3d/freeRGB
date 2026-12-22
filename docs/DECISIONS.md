@@ -87,3 +87,10 @@
     automatically persistent modes are refused. No selection persistence or
     reconnect replay. Original fixture and virtual-device tests only, no family
     ports or hardware acceptance. See HARDWARE_MODULES.md, hardware effect modes.
+20. **No motherboard access on portable computers, guarded starts elsewhere
+    (2026-12-22).** After a report of a laptop freezing on start, the protected
+    service refuses laptops and unknown computer types, waits after boot and
+    stops for good after one start that Windows did not survive; the daemon does
+    so after two. Motherboard support is no longer preselected in Setup, because
+    it installs a kernel driver. There is no override for laptops. See
+    COOLING_SAFETY.md, "Never freeze the computer on every start".

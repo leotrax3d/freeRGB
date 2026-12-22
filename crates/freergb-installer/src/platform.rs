@@ -8,6 +8,7 @@
 
 use crate::i18n::{t, tf};
 use crate::payload;
+#[cfg(windows)]
 use crate::policy;
 use std::fs;
 use std::io;
@@ -55,8 +56,10 @@ pub struct Options {
     pub start_menu: bool,
     pub desktop: bool,
     /// Linux only; Windows always registers the daemon autostart.
+    #[cfg_attr(windows, allow(dead_code))]
     pub autostart: bool,
-    /// Windows: install motherboard fan/sensor prerequisites.
+    /// Windows: install motherboard fan/sensor prerequisites. Never on laptops;
+    /// an already installed service is updated even when this is off.
     pub mainboard: bool,
     #[cfg_attr(not(windows), allow(dead_code))]
     pub silent: bool,
@@ -74,6 +77,7 @@ pub struct Existing {
 
 /// What to remove besides the program itself.
 #[derive(Clone, Copy, Default)]
+#[cfg_attr(not(windows), allow(dead_code))]
 pub struct Removal {
     pub silent: bool,
     pub data: bool,
@@ -245,7 +249,7 @@ pub fn existing() -> Option<Existing> {
         version: reg_read(UNINSTALL_KEY, "DisplayVersion").unwrap_or_default(),
         start_menu: start_menu_group().is_some_and(|g| g.join("freeRGB.lnk").exists()),
         desktop: desktop_link().is_some_and(|d| d.exists()),
-        mainboard: reg_exists(SERVICE_KEY, None),
+        mainboard: mainboard_service_installed(),
         dir,
     })
 }
@@ -283,6 +287,55 @@ pub fn driver(dir: &Path) -> Option<bool> {
         let _ = dir;
         None
     }
+}
+
+/// The protected motherboard service of an earlier installation exists.
+pub fn mainboard_service_installed() -> bool {
+    #[cfg(windows)]
+    return reg_exists(SERVICE_KEY, None);
+    #[cfg(not(windows))]
+    false
+}
+
+/// Laptop, tablet or unknown type: looking for fan chips there can freeze
+/// Windows. Same rule as `Test-PortableChassis` in `mainboard-prerequisites.psm1`,
+/// which is not on disk yet; a failed check counts as portable.
+#[cfg(windows)]
+pub fn is_portable() -> bool {
+    const SCRIPT: &str = "$c=@();$r=0;\
+        try{$c=@(Get-CimInstance Win32_SystemEnclosure|ForEach-Object{$_.ChassisTypes})}catch{};\
+        try{$r=[int](Get-CimInstance Win32_ComputerSystem).PCSystemTypeEx}catch{};\
+        if($r -in 2,8){exit 1};\
+        foreach($t in $c){if($t -in 8,9,10,11,14,30,31,32){exit 1}};\
+        if($r -eq 0 -and @($c|Where-Object{$_ -gt 2}).Count -eq 0){exit 1};exit 0";
+    static PORTABLE: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *PORTABLE.get_or_init(|| {
+        quiet(Command::new(powershell()).args(["-NoProfile", "-Command", SCRIPT])) != Some(0)
+    })
+}
+#[cfg(not(windows))]
+pub fn is_portable() -> bool {
+    false
+}
+
+/// Removes the motherboard service: on laptops always, elsewhere when the user
+/// switched it off. If that fails it is at least kept from starting.
+#[cfg(windows)]
+fn retire_mainboard(opts: &Options) -> Notices {
+    let _ = fs::remove_file(opts.dir.join("mainboard-provider.json"));
+    let disabled =
+        quiet(Command::new(system_tool("sc.exe")).args(["config", SERVICE, "start=", "disabled"]))
+            == Some(0);
+    match (remove_service(&opts.dir, opts.silent), disabled) {
+        (Ok(()), _) if is_portable() => vec![t("notice.service_removed_laptop")],
+        (Ok(()), _) => Vec::new(),
+        (Err(_), true) => vec![t("notice.service_disabled")],
+        (Err(_), false) => vec![t("notice.service_stuck")],
+    }
+}
+#[cfg(not(windows))]
+fn retire_mainboard(_opts: &Options) -> Notices {
+    Vec::new()
 }
 
 fn temp_dir() -> io::Result<PathBuf> {
@@ -364,6 +417,9 @@ fn install_inner(
     manifest.push_str(UNINSTALLER);
     manifest.push('\n');
 
+    // Written before the integration too: if that fails, removal still works.
+    fs::write(opts.dir.join(MANIFEST), &manifest)?;
+
     report(0.72, t("step.integrate"));
     for path in integrate(opts)? {
         manifest.push('@');
@@ -372,7 +428,12 @@ fn install_inner(
     }
     fs::write(opts.dir.join(MANIFEST), manifest)?;
 
-    let mut notices = if opts.mainboard {
+    // An installed service is always brought up to date, so that no version
+    // without the start guard stays behind, unless the user switched it off.
+    let installed = mainboard_service_installed();
+    let mut notices = if installed && (is_portable() || (!opts.mainboard && !opts.silent)) {
+        retire_mainboard(opts)
+    } else if (opts.mainboard || installed) && !is_portable() {
         mainboard(opts, tmp, report)
     } else {
         Vec::new()
@@ -405,6 +466,7 @@ fn write_stub(exe: &Path, dest: &Path) -> io::Result<()> {
         let _ = fs::rename(dest, &old);
     }
     fs::rename(&tmp, dest)?;
+    let _ = fs::remove_file(dest.with_extension("frgb-old"));
     payload::set_executable(dest)
 }
 
@@ -613,7 +675,7 @@ fn integrate(opts: &Options) -> io::Result<Vec<PathBuf>> {
         ]));
     }
     // The daemon autostart always stays registered (lighting after login).
-    let run = format!("\"{}\" --daemon-only", launcher.display());
+    let run = format!("\"{}\" --daemon-only --autostart", launcher.display());
     if quiet(Command::new(system_tool("reg.exe")).args([
         "add", RUN_KEY, "/v", "freeRGB", "/t", "REG_SZ", "/d", &run, "/f",
     ])) != Some(0)
@@ -732,6 +794,7 @@ fn integrate(opts: &Options) -> io::Result<Vec<PathBuf>> {
     }
     let rules = share.join("60-freergb.rules");
     if root && rules.exists() {
+        fs::create_dir_all("/etc/udev/rules.d")?;
         let dest = PathBuf::from("/etc/udev/rules.d/60-freergb.rules");
         fs::copy(&rules, &dest)?;
         extra.push(dest);
@@ -824,6 +887,7 @@ pub fn uninstall(
         notices.push(tf("notice.leftover", &left.join(", ")));
     }
     let _ = fs::remove_file(dir.join(MANIFEST));
+    let _ = fs::remove_file(dir.join(UNINSTALLER).with_extension("frgb-old"));
     #[cfg(windows)]
     {
         // Files written later by the service, its installer and this setup.
@@ -832,9 +896,10 @@ pub fn uninstall(
             "mainboard-install-result.json",
             "mainboard-maintenance-result.json",
             "mainboard-maintenance.lock",
+            "mainboard-start-pending.json",
+            "mainboard-start-blocked.json",
             DRIVER_MARKER,
             PENDING_REMOVAL,
-            "unins000.frgb-old",
         ] {
             let _ = fs::remove_file(dir.join(name));
         }

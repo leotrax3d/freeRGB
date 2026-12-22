@@ -110,6 +110,7 @@ pub fn run(uninstall: bool) -> Result<(), slint::PlatformError> {
         }
     });
     if !uninstall {
+        mainboard_choice(&window);
         other_apps(&window);
         newer_release(&window);
     }
@@ -142,9 +143,8 @@ fn begin(weak: &Weak<SetupWindow>, remove: bool) {
         start_menu: setup.get_start_menu(),
         desktop: setup.get_desktop(),
         autostart: setup.get_autostart(),
-        mainboard: cfg!(windows)
-            && setup.get_mainboard()
-            && setup.get_mainboard_blocked().is_empty(),
+        // `install` checks for laptops again.
+        mainboard: cfg!(windows) && setup.get_mainboard(),
         silent: false,
     };
     let removal = Removal {
@@ -181,6 +181,30 @@ fn begin(weak: &Weak<SetupWindow>, remove: bool) {
                     setup.set_page(Page::Failed);
                 }
             }
+        });
+    });
+}
+
+/// The driver is never offered on laptops. Asking Windows takes a moment.
+fn mainboard_choice(window: &SetupWindow) {
+    if !cfg!(windows) {
+        return;
+    }
+    window
+        .global::<Setup>()
+        .set_mainboard_blocked(t("setup.mainboard.checking").into());
+    let weak = window.as_weak();
+    std::thread::spawn(move || {
+        let portable = platform::is_portable();
+        let _ = weak.upgrade_in_event_loop(move |w| {
+            let setup = w.global::<Setup>();
+            let reason = if portable {
+                setup.set_mainboard(false);
+                t("setup.mainboard.laptop")
+            } else {
+                String::new()
+            };
+            setup.set_mainboard_blocked(reason.into());
         });
     });
 }
@@ -304,6 +328,10 @@ fn preview(window: &SetupWindow) {
         "options" => setup.set_page(Page::Options),
         "options-mainboard" => {
             setup.set_mainboard(true);
+            setup.set_page(Page::Options);
+        }
+        "options-laptop" => {
+            setup.set_mainboard_blocked(t("setup.mainboard.laptop").into());
             setup.set_page(Page::Options);
         }
         "terms" => setup.set_page(Page::Terms),
