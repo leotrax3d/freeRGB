@@ -1378,5 +1378,8 @@
   "screen.primary": "Primaire monitor",
   "screen.bars": "Zwarte balken negeren",
   "startup.held": "De computer reageerde twee keer achter elkaar niet meer direct nadat freeRGB was gestart. Daarom gebruikt freeRGB nu geen hardware.",
-  "startup.allow": "Hardware weer gebruiken vanaf de volgende start"
+  "startup.allow": "Hardware weer gebruiken vanaf de volgende start",
+  "settings.server": "Programma's voor OpenRGB freeRGB laten bedienen",
+  "settings.server.hint": "Zolang dit aan staat, kan elk programma op deze computer de verlichting wijzigen. De kleuren blijven staan totdat je een effect kiest.",
+  "settings.server.clients": "Verbonden: {names}"
 }

@@ -1378,5 +1378,8 @@
   "screen.primary": "Primary monitor",
   "screen.bars": "Ignore black bars",
   "startup.held": "The computer stopped responding twice in a row right after freeRGB started. freeRGB therefore leaves all hardware alone for now.",
-  "startup.allow": "Use hardware again from the next start"
+  "startup.allow": "Use hardware again from the next start",
+  "settings.server": "Let programs made for OpenRGB control freeRGB",
+  "settings.server.hint": "While this is on, any program on this computer can change the lights. Its colours stay until you choose an effect.",
+  "settings.server.clients": "Connected: {names}"
 }

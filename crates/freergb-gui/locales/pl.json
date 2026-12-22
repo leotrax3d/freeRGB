@@ -1388,5 +1388,8 @@
   "screen.primary": "Monitor główny",
   "screen.bars": "Ignoruj czarne pasy",
   "startup.held": "Komputer dwa razy z rzędu przestał odpowiadać zaraz po uruchomieniu freeRGB. Dlatego freeRGB nie używa teraz żadnego sprzętu.",
-  "startup.allow": "Używaj sprzętu ponownie od następnego uruchomienia"
+  "startup.allow": "Używaj sprzętu ponownie od następnego uruchomienia",
+  "settings.server": "Pozwól programom stworzonym dla OpenRGB sterować freeRGB",
+  "settings.server.hint": "Gdy ta opcja jest włączona, każdy program na tym komputerze może zmieniać oświetlenie. Jego kolory pozostają, dopóki nie wybierzesz efektu.",
+  "settings.server.clients": "Połączono: {names}"
 }

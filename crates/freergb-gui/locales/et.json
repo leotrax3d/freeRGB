@@ -1378,5 +1378,8 @@
   "screen.primary": "Primaarne monitor",
   "screen.bars": "Eira musti ribasid",
   "startup.held": "Arvuti lakkas kaks korda järjest vastamast kohe pärast freeRGB käivitumist. Seetõttu ei kasuta freeRGB praegu ühtegi riistvara.",
-  "startup.allow": "Kasuta riistvara uuesti alates järgmisest käivitusest"
+  "startup.allow": "Kasuta riistvara uuesti alates järgmisest käivitusest",
+  "settings.server": "Luba OpenRGB jaoks tehtud programmidel juhtida freeRGB-d",
+  "settings.server.hint": "Kui see on sisse lülitatud, saab iga selle arvuti programm valgustust muuta. Selle värvid jäävad püsima, kuni valid efekti.",
+  "settings.server.clients": "Ühendatud: {names}"
 }

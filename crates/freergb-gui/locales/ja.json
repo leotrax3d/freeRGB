@@ -1378,5 +1378,8 @@
   "screen.primary": "プライマリモニター",
   "screen.bars": "黒帯を無視",
   "startup.held": "freeRGB の起動直後に、コンピューターが 2 回続けて応答しなくなりました。そのため、freeRGB は現在どのハードウェアも使用しません。",
-  "startup.allow": "次回の起動からハードウェアを再び使用する"
+  "startup.allow": "次回の起動からハードウェアを再び使用する",
+  "settings.server": "OpenRGB 向けのプログラムに freeRGB の操作を許可",
+  "settings.server.hint": "オンの間は、このコンピューター上のどのプログラムでもライトを変更できます。その色はエフェクトを選ぶまで残ります。",
+  "settings.server.clients": "接続中: {names}"
 }

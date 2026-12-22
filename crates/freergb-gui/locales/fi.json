@@ -1378,5 +1378,8 @@
   "screen.primary": "Päänäyttö",
   "screen.bars": "Ohita mustat palkit",
   "startup.held": "Tietokone lakkasi vastaamasta kahdesti peräkkäin heti freeRGB:n käynnistyttyä. Siksi freeRGB ei nyt käytä mitään laitteita.",
-  "startup.allow": "Käytä laitteita taas seuraavasta käynnistyksestä alkaen"
+  "startup.allow": "Käytä laitteita taas seuraavasta käynnistyksestä alkaen",
+  "settings.server": "Salli OpenRGB:lle tehtyjen ohjelmien ohjata freeRGB:tä",
+  "settings.server.hint": "Kun tämä on käytössä, mikä tahansa tämän tietokoneen ohjelma voi muuttaa valoja. Sen värit pysyvät, kunnes valitset tehosteen.",
+  "settings.server.clients": "Yhdistetty: {names}"
 }

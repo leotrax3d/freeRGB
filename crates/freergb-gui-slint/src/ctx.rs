@@ -79,7 +79,7 @@ fn wanted(page: i32) -> &'static [&'static str] {
             "cooling_profiles",
         ],
         6 => &["marketplace"],
-        7 => &["plugins", "openrgb"],
+        7 => &["plugins", "openrgb", "openrgb_server"],
         _ => &[],
     }
 }

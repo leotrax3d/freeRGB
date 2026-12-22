@@ -65,6 +65,8 @@ pub const ALLOWED: &[&str] = &[
     "screen.set",
     "openrgb.get",
     "openrgb.set",
+    "openrgb.server.get",
+    "openrgb.server.set",
     "layouts.list",
     "layouts.save",
     "layouts.load",

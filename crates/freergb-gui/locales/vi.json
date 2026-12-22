@@ -1378,5 +1378,8 @@
   "screen.primary": "Màn hình chính",
   "screen.bars": "Bỏ qua viền đen",
   "startup.held": "Máy tính ngừng phản hồi hai lần liên tiếp ngay sau khi freeRGB khởi động. Vì vậy freeRGB hiện không dùng phần cứng nào.",
-  "startup.allow": "Dùng lại phần cứng từ lần khởi động tiếp theo"
+  "startup.allow": "Dùng lại phần cứng từ lần khởi động tiếp theo",
+  "settings.server": "Cho phép các chương trình viết cho OpenRGB điều khiển freeRGB",
+  "settings.server.hint": "Khi tùy chọn này đang bật, mọi chương trình trên máy tính này đều có thể thay đổi đèn. Màu của chương trình đó được giữ cho đến khi bạn chọn một hiệu ứng.",
+  "settings.server.clients": "Đã kết nối: {names}"
 }

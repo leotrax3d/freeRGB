@@ -1378,5 +1378,8 @@
   "screen.primary": "Monitor utama",
   "screen.bars": "Abaikan bilah hitam",
   "startup.held": "Komputer berhenti merespons dua kali berturut-turut tepat setelah freeRGB dimulai. Karena itu freeRGB saat ini tidak memakai perangkat keras apa pun.",
-  "startup.allow": "Pakai perangkat keras lagi mulai start berikutnya"
+  "startup.allow": "Pakai perangkat keras lagi mulai start berikutnya",
+  "settings.server": "Izinkan program yang dibuat untuk OpenRGB mengontrol freeRGB",
+  "settings.server.hint": "Selama ini aktif, program apa pun di komputer ini dapat mengubah lampu. Warnanya tetap ada sampai Anda memilih efek.",
+  "settings.server.clients": "Terhubung: {names}"
 }

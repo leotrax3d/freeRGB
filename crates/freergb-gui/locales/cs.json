@@ -1388,5 +1388,8 @@
   "screen.primary": "Primární monitor",
   "screen.bars": "Ignorovat černé pruhy",
   "startup.held": "Počítač dvakrát po sobě přestal reagovat hned po spuštění freeRGB. freeRGB proto teď nepoužívá žádný hardware.",
-  "startup.allow": "Znovu používat hardware od příštího spuštění"
+  "startup.allow": "Znovu používat hardware od příštího spuštění",
+  "settings.server": "Umožnit programům vytvořeným pro OpenRGB ovládat freeRGB",
+  "settings.server.hint": "Dokud je tato volba zapnutá, může osvětlení měnit jakýkoli program v tomto počítači. Jeho barvy zůstanou, dokud nevyberete efekt.",
+  "settings.server.clients": "Připojeno: {names}"
 }

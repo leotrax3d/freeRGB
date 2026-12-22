@@ -1378,5 +1378,8 @@
   "screen.primary": "Elsődleges monitor",
   "screen.bars": "Fekete sávok figyelmen kívül hagyása",
   "startup.held": "A számítógép kétszer egymás után lefagyott közvetlenül a freeRGB indulása után. Ezért a freeRGB most semmilyen hardvert nem használ.",
-  "startup.allow": "Hardver használata újra a következő indítástól"
+  "startup.allow": "Hardver használata újra a következő indítástól",
+  "settings.server": "Az OpenRGB-hez készült programok vezérelhetik a freeRGB-t",
+  "settings.server.hint": "Amíg ez be van kapcsolva, a számítógép bármely programja módosíthatja a világítást. A színei megmaradnak, amíg nem választasz effektust.",
+  "settings.server.clients": "Csatlakoztatva: {names}"
 }

@@ -1383,5 +1383,8 @@
   "screen.primary": "Monitor principal",
   "screen.bars": "Ignora les barres negres",
   "startup.held": "L'ordinador ha deixat de respondre dues vegades seguides just després d'iniciar freeRGB. Per això freeRGB ara no utilitza cap maquinari.",
-  "startup.allow": "Torna a utilitzar el maquinari a partir del pròxim inici"
+  "startup.allow": "Torna a utilitzar el maquinari a partir del pròxim inici",
+  "settings.server": "Permet que els programes fets per a OpenRGB controlin freeRGB",
+  "settings.server.hint": "Mentre això estigui activat, qualsevol programa d'aquest ordinador pot canviar els llums. Els seus colors es mantenen fins que triïs un efecte.",
+  "settings.server.clients": "Connectats: {names}"
 }
