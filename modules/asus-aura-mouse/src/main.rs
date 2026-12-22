@@ -13,7 +13,7 @@ fn main() {
                 let id = table::identify(&InterfaceInfo {
                     vid: d.vid,
                     pid: d.pid,
-                    interface: i32::from(d.interface),
+                    interface: d.interface,
                     usage_page: d.usage_page,
                     usage: 0,
                     product: None,

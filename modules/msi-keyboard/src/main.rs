@@ -6,5 +6,5 @@ fn main() {
         println!("[]");
         return;
     }
-    freergb_module_api::sdk::run(freergb_module_msi_keyboard::A::default());
+    freergb_module_api::sdk::run(freergb_module_msi_keyboard::A);
 }
