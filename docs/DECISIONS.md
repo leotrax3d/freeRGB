@@ -93,3 +93,9 @@
     rest only when the list is stable and every entry is identified. Modes that save
     automatically are never streamed. Protocol 5; version 6 follows later. Simulated
     server tests only, no hardware acceptance. See OPENRGB_CLIENT.md.
+21. **OpenRGB-compatible server (2026-12-22).** Programs written for OpenRGB can
+    colour freeRGB's devices over the OpenRGB SDK protocol (version 5). This is the
+    one TCP port besides the local API, which stays pipe or socket only: off by
+    default, bound to 127.0.0.1, lighting only, one Direct mode per device. Colours
+    stay until the user chooses an effect. freeRGB's own client is refused so it
+    cannot loop. See OPENRGB_SERVER.md.

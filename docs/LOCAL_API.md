@@ -62,6 +62,8 @@ CLI client: `freergb ctl <method> [params-json]`.
 | `modules.light_test` | `{"devices":[engine ids]}` | `true`; one soft 2.4 s white pulse, then the running effect continues |
 | `openrgb.get` | – | `{settings:{version,enabled,port}, available, state:"off"\|"waiting"\|"connected", error, protocol_version, controllers:[{id,name,vendor,leds,unsupported,usb,usb_unknown,duplicate_of}], own_devices_paused}`; see [OPENRGB_CLIENT.md](OPENRGB_CLIENT.md) |
 | `openrgb.set` | `{enabled,port?}` | the same view; saved. Off by default, loopback only |
+| `openrgb.server.get` | – | `{settings:{version,enabled,port}, available, listening, error, clients:[name], controlled:[engine ids]}`; see [OPENRGB_SERVER.md](OPENRGB_SERVER.md) |
+| `openrgb.server.set` | `{enabled,port?}` | the same view; saved. Off by default, loopback only |
 | `diagnostics.get` | – | `{uptime_s, ticks, target_fps, measured_fps, effect, brightness, devices, conflicts, audio, screen}` – `conflicts` lists other RGB software that is running (hardware is released meanwhile) |
 | `diagnostics.export` | – | Offline report version 1 with anonymous device/plugin indexes and fault flags; omits IDs/serials, paths, names, raw errors and user macro/profile contents. See `DIAGNOSTICS.md`. |
 | `effects.list` | – | effect names: `solid`, `rainbow_wave`, `breathing`, `gradient`, `color_cycle`, `radial_rainbow`, `scanner`, `twinkle`, `audio_pulse`, `audio_spectrum`, `screen_ambience`, `layers` (audio/screen effects start the respective capture only while active) |
