@@ -1355,5 +1355,6 @@
   "automation.wayland": "お使いのデスクトップは Wayland を使用しているため、この機能は使えません。使用するには X11 セッションでログインしてください。",
   "automation.noDisplay": "バックグラウンドサービスがデスクトップにアクセスできません。デスクトップセッションから再起動してください。",
   "cooling.curve.followTitle": "変更したカーブを今すぐ使用しますか？",
-  "cooling.curve.followText": "以前のバージョンで動作中: {fans}"
+  "cooling.curve.followText": "以前のバージョンで動作中: {fans}",
+  "startup.failed": "freeRGB のウィンドウを開けませんでした（{error}）。代わりに以前のインターフェースを開きますか？"
 }

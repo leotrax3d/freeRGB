@@ -1370,5 +1370,6 @@
   "automation.wayland": "Id-desktop tiegħek juża Wayland, li ma jippermettix dan. Idħol b'sessjoni X11 biex tużah.",
   "automation.noDisplay": "Is-servizz fl-isfond m'għandux aċċess għad-desktop tiegħek. Erġa' ibdieh mis-sessjoni tad-desktop tiegħek.",
   "cooling.curve.followTitle": "Tuża l-kurva mibdula issa?",
-  "cooling.curve.followText": "Għadhom jaħdmu bil-verżjoni ta' qabel: {fans}"
+  "cooling.curve.followText": "Għadhom jaħdmu bil-verżjoni ta' qabel: {fans}",
+  "startup.failed": "It-tieqa ta' freeRGB ma setgħetx tinfetaħ ({error}). Trid tiftaħ l-interfaċċa preċedenti minflokha?"
 }

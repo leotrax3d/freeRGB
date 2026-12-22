@@ -1355,5 +1355,6 @@
   "automation.wayland": "Skrivebordet ditt bruker Wayland, som ikke tillater dette. Logg inn med en X11-økt for å bruke det.",
   "automation.noDisplay": "Bakgrunnstjenesten har ikke tilgang til skrivebordet ditt. Start den på nytt fra skrivebordsøkten din.",
   "cooling.curve.followTitle": "Bruke den endrede kurven nå?",
-  "cooling.curve.followText": "Kjører fortsatt forrige versjon: {fans}"
+  "cooling.curve.followText": "Kjører fortsatt forrige versjon: {fans}",
+  "startup.failed": "Kunne ikke åpne freeRGB-vinduet ({error}). Vil du åpne det forrige grensesnittet i stedet?"
 }

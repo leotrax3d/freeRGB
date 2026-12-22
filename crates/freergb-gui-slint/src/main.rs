@@ -21,6 +21,7 @@ mod profiles;
 mod scene;
 mod sensors;
 mod settings;
+mod startup;
 
 #[allow(unsafe_code, clippy::all)]
 mod ui {
@@ -32,7 +33,11 @@ use serde_json::Value;
 use slint::ComponentHandle;
 use ui::{AppWindow, Shell, Tr};
 
-fn main() -> Result<(), slint::PlatformError> {
+fn main() -> std::process::ExitCode {
+    startup::run(open)
+}
+
+fn open(software: bool) -> Result<(), slint::PlatformError> {
     let ui = AppWindow::new()?;
     let tr = ui.global::<Tr>();
     tr.on_lookup(|key, _| t(&key).into());
@@ -62,6 +67,7 @@ fn main() -> Result<(), slint::PlatformError> {
         shell.set_page(args.next().and_then(|n| n.parse().ok()).unwrap_or(0));
     }
     ctx.set_page(shell.get_page());
+    startup::watch(software);
     ui.run()
 }
 

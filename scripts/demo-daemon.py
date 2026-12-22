@@ -6,7 +6,7 @@ replaces only device and sensor lists, so nothing here can touch hardware.
 
   XDG_RUNTIME_DIR=/tmp/real  freergbd --no-hardware --virtual-device --no-modules
   scripts/demo-daemon.py /tmp/real/freergb.sock /tmp/demo/freergb.sock
-  XDG_RUNTIME_DIR=/tmp/demo  freergb-gui-slint
+  XDG_RUNTIME_DIR=/tmp/demo  freergb-gui
 
 DEMO_HEADERS=1 also simulates a motherboard RGB controller and a keyboard with
 reaction support, DEMO_FANS=1 motherboard fan headers. For the setup wizard, start freergbd with --no-state.

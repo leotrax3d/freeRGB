@@ -1355,5 +1355,6 @@
   "automation.wayland": "Desktop anda menggunakan Wayland, yang tidak membenarkan ini. Log masuk dengan sesi X11 untuk menggunakannya.",
   "automation.noDisplay": "Perkhidmatan latar belakang tiada akses kepada desktop anda. Mulakan semula dari sesi desktop anda.",
   "cooling.curve.followTitle": "Guna lengkung yang diubah sekarang?",
-  "cooling.curve.followText": "Masih menjalankan versi sebelumnya: {fans}"
+  "cooling.curve.followText": "Masih menjalankan versi sebelumnya: {fans}",
+  "startup.failed": "Tetingkap freeRGB tidak dapat dibuka ({error}). Adakah anda mahu membuka antara muka sebelumnya sebagai ganti?"
 }

@@ -1355,5 +1355,6 @@
   "automation.wayland": "你的桌面使用 Wayland，它不允许此功能。请使用 X11 会话登录后再使用。",
   "automation.noDisplay": "后台服务无法访问你的桌面。请从你的桌面会话中重新启动它。",
   "cooling.curve.followTitle": "现在使用更改后的曲线吗？",
-  "cooling.curve.followText": "仍在使用旧版本运行：{fans}"
+  "cooling.curve.followText": "仍在使用旧版本运行：{fans}",
+  "startup.failed": "无法打开 freeRGB 窗口（{error}）。是否改为打开旧版界面？"
 }

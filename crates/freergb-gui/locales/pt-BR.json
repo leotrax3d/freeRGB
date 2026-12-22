@@ -1360,5 +1360,6 @@
   "automation.wayland": "Sua área de trabalho usa Wayland, que não permite isso. Entre em uma sessão X11 para usar.",
   "automation.noDisplay": "O serviço em segundo plano não tem acesso à sua área de trabalho. Reinicie-o a partir da sua sessão da área de trabalho.",
   "cooling.curve.followTitle": "Usar a curva alterada agora?",
-  "cooling.curve.followText": "Ainda com a versão anterior: {fans}"
+  "cooling.curve.followText": "Ainda com a versão anterior: {fans}",
+  "startup.failed": "Não foi possível abrir a janela do freeRGB ({error}). Deseja abrir a interface anterior?"
 }

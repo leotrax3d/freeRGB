@@ -1370,5 +1370,6 @@
   "automation.wayland": "Úsáideann do dheasc Wayland, nach gceadaíonn é seo. Logáil isteach le seisiún X11 chun é a úsáid.",
   "automation.noDisplay": "Níl rochtain ag an tseirbhís chúlra ar do dheasc. Atosaigh í ó do sheisiún deisce.",
   "cooling.curve.followTitle": "Úsáid an cuar athraithe anois?",
-  "cooling.curve.followText": "Fós ag rith an leagain roimhe: {fans}"
+  "cooling.curve.followText": "Fós ag rith an leagain roimhe: {fans}",
+  "startup.failed": "Níorbh fhéidir fuinneog freeRGB a oscailt ({error}). An bhfuil fonn ort an comhéadan roimhe seo a oscailt ina ionad?"
 }

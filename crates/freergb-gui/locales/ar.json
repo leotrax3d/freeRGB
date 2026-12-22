@@ -1375,5 +1375,6 @@
   "automation.wayland": "يستخدم سطح المكتب لديك Wayland، وهو لا يسمح بذلك. سجّل الدخول بجلسة X11 لاستخدامه.",
   "automation.noDisplay": "لا يمكن للخدمة الخلفية الوصول إلى سطح المكتب. أعد تشغيلها من جلسة سطح المكتب.",
   "cooling.curve.followTitle": "هل تريد استخدام المنحنى المعدّل الآن؟",
-  "cooling.curve.followText": "لا تزال تعمل بالإصدار السابق: {fans}"
+  "cooling.curve.followText": "لا تزال تعمل بالإصدار السابق: {fans}",
+  "startup.failed": "تعذّر فتح نافذة freeRGB ‏({error}). هل تريد فتح الواجهة السابقة بدلاً منها؟"
 }

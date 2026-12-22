@@ -31,6 +31,7 @@ fn installed_library(directory: &std::path::Path) -> Option<std::ffi::OsString> 
 struct Options {
     demo: bool,
     daemon_only: bool,
+    legacy: bool,
     mainboard_library: Option<std::ffi::OsString>,
     asus_aura: bool,
     asus_argb_leds: Option<std::ffi::OsString>,
@@ -46,8 +47,10 @@ fn options(args: impl Iterator<Item = std::ffi::OsString>) -> Result<Options, &'
         if arg == "--daemon-only" {
             options.daemon_only = true;
         }
-        // `--classic` used to pick the egui client over the Tauri app; the
-        // native client is now the only GUI, so the flag is accepted and ignored.
+        // `--classic` is what old shortcuts to the egui client pass.
+        if arg == "--legacy" || arg == "--classic" {
+            options.legacy = true;
+        }
         if arg == "--mainboard-library" {
             options.mainboard_library = Some(
                 args.next()
@@ -121,7 +124,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let _ = Command::new(tray).spawn();
     }
     if !options.daemon_only {
-        Command::new(executable("freergb-gui")).spawn()?;
+        let gui = if options.legacy {
+            "freergb-gui-legacy"
+        } else {
+            "freergb-gui"
+        };
+        Command::new(executable(gui)).spawn()?;
     }
     Ok(())
 }
@@ -133,7 +141,8 @@ mod tests {
     fn launch_modes_are_explicit() {
         let parse = |args: &[&str]| options(args.iter().map(std::ffi::OsString::from)).unwrap();
         assert!(!parse(&[]).daemon_only);
-        assert!(!parse(&["--classic"]).daemon_only);
+        assert!(!parse(&[]).legacy);
+        assert!(parse(&["--classic"]).legacy && parse(&["--legacy"]).legacy);
         assert!(parse(&["--daemon-only"]).daemon_only);
     }
     #[test]

@@ -1355,5 +1355,6 @@
   "automation.wayland": "Sinu töölaud kasutab Waylandi, mis seda ei luba. Kasutamiseks logi sisse X11-seansiga.",
   "automation.noDisplay": "Taustateenusel pole sinu töölauale ligipääsu. Taaskäivita see oma töölauaseansist.",
   "cooling.curve.followTitle": "Kas kasutada muudetud kõverat kohe?",
-  "cooling.curve.followText": "Töötavad veel eelmise versiooniga: {fans}"
+  "cooling.curve.followText": "Töötavad veel eelmise versiooniga: {fans}",
+  "startup.failed": "freeRGB akent ei õnnestunud avada ({error}). Kas soovite selle asemel avada eelmise kasutajaliidese?"
 }

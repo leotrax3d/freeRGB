@@ -1355,5 +1355,6 @@
   "automation.wayland": "Your desktop uses Wayland, which does not allow this. Log in with an X11 session to use it.",
   "automation.noDisplay": "The background service has no access to your desktop. Restart it from your desktop session.",
   "cooling.curve.followTitle": "Use the changed curve now?",
-  "cooling.curve.followText": "Still running the previous version: {fans}"
+  "cooling.curve.followText": "Still running the previous version: {fans}",
+  "startup.failed": "The freeRGB window could not be opened ({error}). Do you want to open the previous interface instead?"
 }

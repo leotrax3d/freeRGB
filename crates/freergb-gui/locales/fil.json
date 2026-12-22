@@ -1355,5 +1355,6 @@
   "automation.wayland": "Wayland ang gamit ng desktop mo, at hindi nito ito pinapayagan. Mag-log in gamit ang X11 session para magamit ito.",
   "automation.noDisplay": "Walang access sa desktop mo ang serbisyo sa background. I-restart ito mula sa iyong desktop session.",
   "cooling.curve.followTitle": "Gamitin na ang binagong kurba ngayon?",
-  "cooling.curve.followText": "Gumagamit pa ng dating bersyon: {fans}"
+  "cooling.curve.followText": "Gumagamit pa ng dating bersyon: {fans}",
+  "startup.failed": "Hindi mabuksan ang window ng freeRGB ({error}). Gusto mo bang buksan na lang ang dating interface?"
 }

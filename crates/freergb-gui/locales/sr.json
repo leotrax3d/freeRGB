@@ -1360,5 +1360,6 @@
   "automation.wayland": "Vaše radno okruženje koristi Wayland, koji ovo ne dozvoljava. Prijavite se u X11 sesiju da biste ovo koristili.",
   "automation.noDisplay": "Pozadinski servis nema pristup vašoj radnoj površini. Ponovo ga pokrenite iz sesije radne površine.",
   "cooling.curve.followTitle": "Koristiti izmenjenu krivu sada?",
-  "cooling.curve.followText": "Još rade sa prethodnom verzijom: {fans}"
+  "cooling.curve.followText": "Još rade sa prethodnom verzijom: {fans}",
+  "startup.failed": "Prozor aplikacije freeRGB nije mogao da se otvori ({error}). Da li želite da umesto toga otvorite prethodni interfejs?"
 }

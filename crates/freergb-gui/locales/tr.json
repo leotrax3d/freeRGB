@@ -1355,5 +1355,6 @@
   "automation.wayland": "Masaüstünüz buna izin vermeyen Wayland'ı kullanıyor. Kullanmak için bir X11 oturumuyla giriş yapın.",
   "automation.noDisplay": "Arka plan hizmetinin masaüstünüze erişimi yok. Hizmeti masaüstü oturumunuzdan yeniden başlatın.",
   "cooling.curve.followTitle": "Değiştirilen eğri şimdi kullanılsın mı?",
-  "cooling.curve.followText": "Hâlâ önceki sürümle çalışanlar: {fans}"
+  "cooling.curve.followText": "Hâlâ önceki sürümle çalışanlar: {fans}",
+  "startup.failed": "freeRGB penceresi açılamadı ({error}). Bunun yerine önceki arayüzü açmak ister misiniz?"
 }

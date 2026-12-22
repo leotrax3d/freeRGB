@@ -1365,5 +1365,6 @@
   "automation.wayland": "Tvoje namizje uporablja Wayland, ki tega ne dovoli. Za uporabo se prijavi v sejo X11.",
   "automation.noDisplay": "Storitev v ozadju nima dostopa do tvojega namizja. Znova jo zaženi iz seje namizja.",
   "cooling.curve.followTitle": "Želiš zdaj uporabiti spremenjeno krivuljo?",
-  "cooling.curve.followText": "Še vedno teče prejšnja različica: {fans}"
+  "cooling.curve.followText": "Še vedno teče prejšnja različica: {fans}",
+  "startup.failed": "Okna freeRGB ni bilo mogoče odpreti ({error}). Ali želite namesto tega odpreti prejšnji vmesnik?"
 }

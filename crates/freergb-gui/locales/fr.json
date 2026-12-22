@@ -1360,5 +1360,6 @@
   "automation.wayland": "Votre bureau utilise Wayland, qui ne le permet pas. Ouvrez une session X11 pour l'utiliser.",
   "automation.noDisplay": "Le service d'arrière-plan n'a pas accès à votre bureau. Redémarrez-le depuis votre session de bureau.",
   "cooling.curve.followTitle": "Utiliser la courbe modifiée maintenant ?",
-  "cooling.curve.followText": "Utilisent encore la version précédente : {fans}"
+  "cooling.curve.followText": "Utilisent encore la version précédente : {fans}",
+  "startup.failed": "Impossible d'ouvrir la fenêtre de freeRGB ({error}). Voulez-vous ouvrir l'ancienne interface à la place ?"
 }
