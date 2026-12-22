@@ -51,7 +51,7 @@ fn wanted(page: i32) -> &'static [&'static str] {
     match page {
         0 => &["custom_effects", "marketplace"],
         1 => &["mainboard_rgb", "keyboard_reactive"],
-        2 => &["profiles"],
+        2 => &["profiles", "automation", "cooling_profiles"],
         3 => &[
             "providers",
             "cooling_channels",
@@ -71,7 +71,13 @@ fn wanted(page: i32) -> &'static [&'static str] {
             "hwmon",
         ],
         4 => &["monitoring_sensors", "providers", "sensor_values"],
-        5 => &["macros", "macro_status", "macro_device_keys"],
+        5 => &[
+            "macros",
+            "macro_status",
+            "macro_device_keys",
+            "automation",
+            "cooling_profiles",
+        ],
         6 => &["marketplace"],
         7 => &["plugins"],
         _ => &[],

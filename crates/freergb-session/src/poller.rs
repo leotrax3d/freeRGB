@@ -53,6 +53,7 @@ pub const OPTIONAL: &[(&str, &str)] = &[
     ("mainboard_rgb", "mainboard_rgb.get"),
     ("macro_device_keys", "macros.device_keys.get"),
     ("marketplace", "marketplace.status"),
+    ("automation", "automation.get"),
 ];
 
 #[derive(Clone, Serialize, PartialEq, Debug)]

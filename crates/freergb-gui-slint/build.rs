@@ -33,6 +33,11 @@ fn embed_locales() {
 fn main() {
     resource::main();
     embed_locales();
-    let config = slint_build::CompilerConfiguration::new().with_style("fluent".into());
+    // Theme, controls and icons are shared with the installer (crates/freergb-ui).
+    let shared = std::path::Path::new(&std::env::var("CARGO_MANIFEST_DIR").expect("manifest dir"))
+        .join("../freergb-ui/ui");
+    let config = slint_build::CompilerConfiguration::new()
+        .with_style("fluent".into())
+        .with_library_paths([("freergb".to_owned(), shared)].into());
     slint_build::compile_with_config("ui/app.slint", config).expect("compile ui/app.slint");
 }

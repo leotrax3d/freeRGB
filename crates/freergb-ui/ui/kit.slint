@@ -766,3 +766,55 @@ export component ColorField inherits Rectangle {
         }
     }
 }
+
+export component Banner inherits Rectangle {
+    in property <Tone> tone: neutral;
+    in property <image> icon;
+    in property <string> text;
+    property <color> ink: tone == Tone.danger ? Theme.danger : tone == Tone.warning ? Theme.warning : Theme.foreground;
+    border-radius: Theme.radius;
+    border-width: 1px;
+    border-color: tone == Tone.neutral ? Theme.border : ink.with-alpha(0.35);
+    background: ink.with-alpha(0.06);
+    vertical-stretch: 0;
+    HorizontalLayout {
+        padding: 10px;
+        padding-left: 14px;
+        spacing: 10px;
+        VerticalLayout { alignment: center; Icon { source: root.icon; color: root.ink; } }
+        Txt { text: root.text; font-size: Theme.text-sm; wrap: word-wrap; horizontal-stretch: 1; }
+        @children
+    }
+}
+
+export component Toggle inherits Rectangle {
+    in property <string> text;
+    in property <bool> checked;
+    callback clicked;
+    height: 32px;
+    width: 72px;
+    border-radius: Theme.radius;
+    border-width: 1px;
+    border-color: checked ? Theme.primary : Theme.input;
+    background: checked ? Theme.primary : touch.has-hover ? Theme.accent : transparent;
+    accessible-role: button;
+    accessible-label: text;
+    accessible-checkable: true;
+    accessible-checked: checked;
+    accessible-action-default => { root.clicked(); }
+    Txt {
+        text: root.text;
+        color: root.checked ? Theme.primary-foreground : Theme.foreground;
+        font-size: Theme.text-sm;
+        horizontal-alignment: center;
+    }
+    touch := TouchArea { mouse-cursor: pointer; clicked => { root.clicked(); } }
+    scope := FocusScope {
+        focus-on-click: false;
+        key-pressed(event) => {
+            if (event.text == " " || event.text == Key.Return) { root.clicked(); return accept; }
+            reject
+        }
+    }
+    FocusRing { shown: scope.has-focus; }
+}
