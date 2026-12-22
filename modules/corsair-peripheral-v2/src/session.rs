@@ -67,11 +67,6 @@ pub const MICE: &[MouseSpec] = &[
     }, // logo, scroll, front R, side, front L
 ];
 
-/// Look up a mouse by the PID the device reports.
-pub fn spec_for_pid(pid: u32) -> Option<&'static MouseSpec> {
-    MICE.iter().find(|m| u32::from(m.pid) == pid)
-}
-
 const READ_TIMEOUT_MS: i32 = 50; // CORSAIR_V2_TIMEOUT
 const REPLY_LEN: usize = protocol::WRITE_SIZE;
 
@@ -101,13 +96,33 @@ fn get_address(h: &mut dyn Hid, write_cmd: u8, address: u8) -> Result<Option<u32
     ))
 }
 
-/// Read PID, then the device identity request (0x11). Returns the matching mouse.
-pub fn open(h: &mut dyn Hid) -> Result<&'static MouseSpec, ModuleError> {
+/// Read PID, then the device identity request (0x11). Returns the PID of a
+/// device in the mouse or linear keyboard tables.
+pub fn open(h: &mut dyn Hid) -> Result<u16, ModuleError> {
     let pid = get_address(h, WRITE_WIRED_ID, 0x12)?;
     // The 0x11 request is sent by the upstream constructor; its reply is not used.
     let _ = exchange(h, &protocol::get_address(WRITE_WIRED_ID, 0x11))?;
-    pid.and_then(spec_for_pid)
-        .ok_or_else(|| proto("reported PID is not in the wired mouse table"))
+    pid.filter(|p| leds_for_pid(*p).is_some())
+        .map(|p| p as u16)
+        .ok_or_else(|| proto("reported PID is not in the simulated device tables"))
+}
+
+/// LED count for a PID in either table.
+pub fn leds_for_pid(pid: u32) -> Option<usize> {
+    MICE.iter()
+        .find(|m| u32::from(m.pid) == pid)
+        .map(|m| m.leds)
+        .or_else(|| {
+            LINEAR_KEYBOARDS
+                .iter()
+                .find(|k| u32::from(k.pid) == pid)
+                .map(|k| k.leds)
+        })
+}
+
+/// True for a PID in the linear keyboard table (software colour path).
+pub fn is_keyboard_pid(pid: u16) -> bool {
+    LINEAR_KEYBOARDS.iter().any(|k| k.pid == pid)
 }
 
 /// The light endpoint probe from the upstream constructor: start a transaction on
@@ -208,7 +223,7 @@ mod tests {
             writes: vec![],
             replies: vec![reply(Some(M75_PID_REPLY), 0), reply(None, 0)],
         };
-        assert_eq!(open(&mut s).unwrap().pid, M75_PID);
+        assert_eq!(open(&mut s).unwrap(), M75_PID);
         assert_eq!(s.writes.len(), 2);
         assert_eq!(&s.writes[0][..4], &[0, 8, 0x02, 0x12]);
         assert_eq!(&s.writes[1][..4], &[0, 8, 0x02, 0x11]);
@@ -311,7 +326,7 @@ mod tests {
                 writes: vec![],
                 replies: vec![reply(Some(b), 0), reply(None, 0)],
             };
-            assert_eq!(open(&mut s).unwrap(), m, "{}", m.name);
+            assert_eq!(open(&mut s).unwrap(), m.pid, "{}", m.name);
             let colors = vec![[7u8, 8, 9]; m.leds];
             let mut f = Sim {
                 writes: vec![],
