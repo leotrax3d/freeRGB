@@ -275,8 +275,7 @@ mod tests {
     }
 
     #[test]
-    fn superseded_jobs_are_answered_and_actions_never_merge() {
-        let mut pending = Vec::new();
+    fn device_effect_bursts_merge_per_zone() {
         let (define, _) = job(
             "device_effects.set",
             json!({"id":"a","zone":"z","leds":[1]}),
@@ -284,7 +283,7 @@ mod tests {
         let (slide, slide_rx) = job("device_effects.set", json!({"id":"a","zone":"z"}));
         let (other, _) = job("device_effects.set", json!({"id":"a","zone":"y"}));
         let (slide2, _) = job("device_effects.set", json!({"id":"a","zone":"z"}));
-        let mut pending: Vec<Job> = Vec::new();
+        let mut pending = Vec::new();
         for j in [define, slide, other, slide2] {
             push_job(&mut pending, j);
         }
@@ -294,7 +293,11 @@ mod tests {
             "zones are separate, their LEDs stay defined"
         );
         assert_eq!(slide_rx.recv().unwrap(), Err(CallError::Superseded));
+    }
 
+    #[test]
+    fn superseded_jobs_are_answered_and_actions_never_merge() {
+        let mut pending = Vec::new();
         let (first, first_rx) = job("brightness.set", json!({"value": 0.1}));
         let (second, _) = job("brightness.set", json!({"value": 0.9}));
         let (run1, _) = job("macros.run", json!({"name": "m"}));
