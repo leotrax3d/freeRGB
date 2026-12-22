@@ -10,6 +10,18 @@ Download the installer below and run it over the existing installation; profiles
 kept. The release key had to be replaced because the old one was lost, and those
 versions only trust the old key. Automatic updates work again from beta.9 on.
 
+## Protection against freezes at startup
+
+One laptop froze right after login with an earlier beta that had motherboard support
+installed. The cause is not proven. This version therefore limits what freeRGB does
+at startup:
+
+- **Laptops:** no motherboard access any more. Setup removes an existing motherboard
+  service there.
+- **Other PCs:** motherboard support is no longer preselected in Setup.
+- **After a start that Windows does not survive,** motherboard access stays off. After
+  two such starts, all hardware access stays off.
+
 ## Highlights since beta.8
 
 - **Signed releases.** A release now goes public only after the updater's own check
@@ -29,6 +41,7 @@ versions only trust the old key. Automatic updates work again from beta.9 on.
 
 ## Known gaps
 
+- The protection against freezes was not tested on real hardware.
 - The fan guard was tested with simulated fans on Linux only, not with real fans, a
   BIOS or a GPU driver, and not on Windows. It does not cover Windows motherboard
   channels, cooling plugins or the iCUE LINK hub.
