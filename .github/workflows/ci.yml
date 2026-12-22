@@ -116,7 +116,7 @@ jobs:
         run: cargo test --workspace --locked
 
       - name: Isolated cooling watchdog process tests (synthetic duties only)
-        run: cargo test -p freergb-daemon --features cooling-fixture --test cooling_guard_process --locked
+        run: cargo test -p freergb-daemon --features cooling-fixture --test cooling_guard_process --test fan_guard_process --locked
 
       - name: Signed SMBus module process tests (register model only)
         run: cargo test -p freergb-daemon --features bus-fixture --test bus_process --locked
@@ -169,6 +169,10 @@ jobs:
       - name: Optimized GLib soundness regression
         if: runner.os == 'Linux'
         run: cargo test -p freergb-screen --test glib_variant --release --locked
+
+      - name: Performance limits with 1, 10 and 50 simulated devices
+        if: runner.os == 'Linux'
+        run: python3 scripts/bench-daemon.py target/release/freergbd --check
 
       - name: Supabase rating row-level security
         if: runner.os == 'Linux'
