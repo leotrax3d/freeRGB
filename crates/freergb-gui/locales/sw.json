@@ -1378,5 +1378,8 @@
   "screen.primary": "Kifuatilizi kikuu",
   "screen.bars": "Puuza pau nyeusi",
   "startup.held": "Kompyuta iliacha kujibu mara mbili mfululizo mara tu baada ya freeRGB kuanza. Kwa hiyo freeRGB haitumii maunzi yoyote kwa sasa.",
-  "startup.allow": "Tumia maunzi tena kuanzia mwanzo ujao"
+  "startup.allow": "Tumia maunzi tena kuanzia mwanzo ujao",
+  "settings.server": "Ruhusu programu zilizotengenezwa kwa OpenRGB kudhibiti freeRGB",
+  "settings.server.hint": "Hili likiwa limewashwa, programu yoyote kwenye kompyuta hii inaweza kubadilisha taa. Rangi zake hubaki hadi uchague athari.",
+  "settings.server.clients": "Zilizounganishwa: {names}"
 }

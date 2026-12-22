@@ -1378,5 +1378,8 @@
   "screen.primary": "Primär bildskärm",
   "screen.bars": "Ignorera svarta fält",
   "startup.held": "Datorn slutade svara två gånger i rad direkt efter att freeRGB startade. Därför använder freeRGB ingen maskinvara just nu.",
-  "startup.allow": "Använd maskinvaran igen från nästa start"
+  "startup.allow": "Använd maskinvaran igen från nästa start",
+  "settings.server": "Låt program gjorda för OpenRGB styra freeRGB",
+  "settings.server.hint": "När detta är på kan alla program på den här datorn ändra belysningen. Programmets färger ligger kvar tills du väljer en effekt.",
+  "settings.server.clients": "Anslutna: {names}"
 }

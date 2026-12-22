@@ -1378,5 +1378,8 @@
   "screen.primary": "Birincil monitör",
   "screen.bars": "Siyah şeritleri yok say",
   "startup.held": "Bilgisayar, freeRGB başladıktan hemen sonra art arda iki kez yanıt vermeyi durdurdu. Bu yüzden freeRGB şu anda hiçbir donanımı kullanmıyor.",
-  "startup.allow": "Sonraki başlatmadan itibaren donanımı yeniden kullan"
+  "startup.allow": "Sonraki başlatmadan itibaren donanımı yeniden kullan",
+  "settings.server": "OpenRGB için yapılmış programların freeRGB'yi kontrol etmesine izin ver",
+  "settings.server.hint": "Bu açıkken, bu bilgisayardaki herhangi bir program ışıkları değiştirebilir. Siz bir efekt seçene kadar o programın renkleri kalır.",
+  "settings.server.clients": "Bağlı: {names}"
 }

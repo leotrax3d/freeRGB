@@ -1378,5 +1378,8 @@
   "screen.primary": "Hovedskjerm",
   "screen.bars": "Ignorer svarte felt",
   "startup.held": "Datamaskinen sluttet å svare to ganger på rad rett etter at freeRGB startet. Derfor bruker freeRGB ingen maskinvare nå.",
-  "startup.allow": "Bruk maskinvare igjen fra neste start"
+  "startup.allow": "Bruk maskinvare igjen fra neste start",
+  "settings.server": "La programmer laget for OpenRGB styre freeRGB",
+  "settings.server.hint": "Når dette er på, kan alle programmer på denne datamaskinen endre lysene. Fargene blir værende til du velger en effekt.",
+  "settings.server.clients": "Tilkoblet: {names}"
 }

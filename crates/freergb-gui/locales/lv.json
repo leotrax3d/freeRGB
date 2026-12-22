@@ -1383,5 +1383,8 @@
   "screen.primary": "Galvenais monitors",
   "screen.bars": "Ignorēt melnās joslas",
   "startup.held": "Dators divas reizes pēc kārtas pārstāja reaģēt uzreiz pēc freeRGB palaišanas. Tāpēc freeRGB pašlaik neizmanto nekādu aparatūru.",
-  "startup.allow": "Atkal izmantot aparatūru no nākamās palaišanas"
+  "startup.allow": "Atkal izmantot aparatūru no nākamās palaišanas",
+  "settings.server": "Ļaut OpenRGB paredzētām programmām vadīt freeRGB",
+  "settings.server.hint": "Kamēr tas ir ieslēgts, jebkura programma šajā datorā var mainīt apgaismojumu. Tās krāsas saglabājas, līdz izvēlaties efektu.",
+  "settings.server.clients": "Pieslēgtās programmas: {names}"
 }

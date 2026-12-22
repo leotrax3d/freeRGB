@@ -1383,5 +1383,8 @@
   "screen.primary": "Glavni monitor",
   "screen.bars": "Zanemari crne trake",
   "startup.held": "Računalo je dvaput zaredom prestalo reagirati odmah nakon pokretanja freeRGB-a. Zato freeRGB sada ne koristi nikakav hardver.",
-  "startup.allow": "Ponovno koristi hardver od sljedećeg pokretanja"
+  "startup.allow": "Ponovno koristi hardver od sljedećeg pokretanja",
+  "settings.server": "Dopusti programima izrađenima za OpenRGB da upravljaju aplikacijom freeRGB",
+  "settings.server.hint": "Dok je ovo uključeno, svaki program na ovom računalu može mijenjati svjetla. Njegove boje ostaju dok ne odabereš efekt.",
+  "settings.server.clients": "Povezano: {names}"
 }

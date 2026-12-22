@@ -100,6 +100,8 @@ pub fn init(ctx: &Ctx) {
     });
     let c = ctx.clone();
     g.on_set_openrgb(move |on| c.act("openrgb.set", json!({ "enabled": on }), ""));
+    let c = ctx.clone();
+    g.on_set_server(move |on| c.act("openrgb.server.set", json!({ "enabled": on }), ""));
     ctx.on_slice(|ctx, slice, value| {
         let ui = ctx.ui();
         let g = ui.global::<Settings>();
@@ -111,6 +113,11 @@ pub fn init(ctx: &Ctx) {
                     .into(),
             ),
             "openrgb" => show_openrgb(&g, value),
+            "openrgb_server" => {
+                g.set_server_available(value["available"] == true);
+                g.set_server_on(value["settings"]["enabled"] == true);
+                g.set_server_state(server_state(value).into());
+            }
             "plugins" => {
                 let rows: Vec<_> = value
                     .as_array()
@@ -166,6 +173,22 @@ fn show_openrgb(g: &Settings, view: &Value) {
         .map(openrgb_row)
         .collect();
     g.set_openrgb_devices(ModelRc::new(VecModel::from(rows)));
+}
+
+fn server_state(view: &Value) -> String {
+    if let Some(error) = view["error"].as_str() {
+        return error.to_owned();
+    }
+    let names: Vec<_> = view["clients"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(Value::as_str)
+        .collect();
+    if names.is_empty() {
+        return String::new();
+    }
+    tf("settings.server.clients", &[("names", &names.join(", "))])
 }
 
 fn openrgb_row(controller: &Value) -> OpenRgbRow {

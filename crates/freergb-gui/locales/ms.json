@@ -1378,5 +1378,8 @@
   "screen.primary": "Monitor utama",
   "screen.bars": "Abaikan jalur hitam",
   "startup.held": "Komputer berhenti bertindak balas dua kali berturut-turut sebaik sahaja freeRGB bermula. Oleh itu freeRGB tidak menggunakan sebarang perkakasan buat masa ini.",
-  "startup.allow": "Guna perkakasan semula dari permulaan seterusnya"
+  "startup.allow": "Guna perkakasan semula dari permulaan seterusnya",
+  "settings.server": "Benarkan program yang dibuat untuk OpenRGB mengawal freeRGB",
+  "settings.server.hint": "Semasa ini dihidupkan, mana-mana program pada komputer ini boleh menukar lampu. Warnanya kekal sehingga anda memilih kesan.",
+  "settings.server.clients": "Disambungkan: {names}"
 }

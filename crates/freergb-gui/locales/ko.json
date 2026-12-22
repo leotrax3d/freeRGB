@@ -1378,5 +1378,8 @@
   "screen.primary": "주 모니터",
   "screen.bars": "검은 띠 무시",
   "startup.held": "freeRGB가 시작된 직후 컴퓨터가 두 번 연속 응답을 멈췄습니다. 그래서 freeRGB는 지금 어떤 하드웨어도 사용하지 않습니다.",
-  "startup.allow": "다음 시작부터 하드웨어 다시 사용"
+  "startup.allow": "다음 시작부터 하드웨어 다시 사용",
+  "settings.server": "OpenRGB용 프로그램이 freeRGB를 제어하도록 허용",
+  "settings.server.hint": "이 옵션이 켜져 있으면 이 컴퓨터의 모든 프로그램이 조명을 바꿀 수 있습니다. 효과를 선택할 때까지 해당 색상이 유지됩니다.",
+  "settings.server.clients": "연결됨: {names}"
 }

@@ -1378,5 +1378,8 @@
   "screen.primary": "Pangunahing monitor",
   "screen.bars": "Balewalain ang mga itim na bar",
   "startup.held": "Dalawang beses na sunod na huminto ang computer pagkatapos magsimula ng freeRGB. Kaya hindi muna gumagamit ang freeRGB ng anumang hardware.",
-  "startup.allow": "Gamitin muli ang hardware sa susunod na pagsisimula"
+  "startup.allow": "Gamitin muli ang hardware sa susunod na pagsisimula",
+  "settings.server": "Hayaang kontrolin ng mga program na ginawa para sa OpenRGB ang freeRGB",
+  "settings.server.hint": "Habang naka-on ito, maaaring baguhin ng anumang program sa computer na ito ang mga ilaw. Mananatili ang mga kulay nito hanggang pumili ka ng effect.",
+  "settings.server.clients": "Nakakonekta: {names}"
 }

@@ -1393,5 +1393,8 @@
   "screen.primary": "Príomh-mhonatóir",
   "screen.bars": "Déan neamhaird de bharraí dubha",
   "startup.held": "Stop an ríomhaire ag freagairt faoi dhó as a chéile díreach tar éis do freeRGB tosú. Mar sin níl freeRGB ag úsáid aon chrua-earraí faoi láthair.",
-  "startup.allow": "Úsáid crua-earraí arís ón gcéad tosú eile"
+  "startup.allow": "Úsáid crua-earraí arís ón gcéad tosú eile",
+  "settings.server": "Lig do chláir a rinneadh le haghaidh OpenRGB freeRGB a rialú",
+  "settings.server.hint": "Fad atá sé seo ar siúl, is féidir le haon chlár ar an ríomhaire seo na soilse a athrú. Fanann a chuid dathanna go dtí go roghnaíonn tú maisíocht.",
+  "settings.server.clients": "Ceangailte: {names}"
 }

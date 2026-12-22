@@ -1388,5 +1388,8 @@
   "screen.primary": "Glavni monitor",
   "screen.bars": "Prezri črne pasove",
   "startup.held": "Računalnik se je dvakrát zapored nehal odzivati takoj po zagonu freeRGB. Zato freeRGB zdaj ne uporablja nobene strojne opreme.",
-  "startup.allow": "Znova uporabi strojno opremo od naslednjega zagona"
+  "startup.allow": "Znova uporabi strojno opremo od naslednjega zagona",
+  "settings.server": "Dovoli programom za OpenRGB, da upravljajo freeRGB",
+  "settings.server.hint": "Ko je to vklopljeno, lahko kateri koli program v tem računalniku spreminja luči. Njegove barve ostanejo, dokler ne izberete učinka.",
+  "settings.server.clients": "Povezano: {names}"
 }

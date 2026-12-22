@@ -1383,5 +1383,8 @@
   "screen.primary": "Monitor principal",
   "screen.bars": "Ignoră barele negre",
   "startup.held": "Computerul a încetat să răspundă de două ori la rând imediat după pornirea freeRGB. De aceea freeRGB nu folosește acum niciun hardware.",
-  "startup.allow": "Folosește din nou hardware-ul de la următoarea pornire"
+  "startup.allow": "Folosește din nou hardware-ul de la următoarea pornire",
+  "settings.server": "Permite programelor create pentru OpenRGB să controleze freeRGB",
+  "settings.server.hint": "Cât timp opțiunea este activată, orice program de pe acest computer poate schimba luminile. Culorile lui rămân până când alegi un efect.",
+  "settings.server.clients": "Conectate: {names}"
 }

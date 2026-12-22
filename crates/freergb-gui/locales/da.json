@@ -1378,5 +1378,8 @@
   "screen.primary": "Primær skærm",
   "screen.bars": "Ignorer sorte bjælker",
   "startup.held": "Computeren holdt op med at svare to gange i træk lige efter, at freeRGB startede. Derfor bruger freeRGB ingen hardware lige nu.",
-  "startup.allow": "Brug hardware igen fra næste start"
+  "startup.allow": "Brug hardware igen fra næste start",
+  "settings.server": "Lad programmer lavet til OpenRGB styre freeRGB",
+  "settings.server.hint": "Når dette er slået til, kan ethvert program på denne computer ændre lyset. Programmets farver bliver, indtil du vælger en effekt.",
+  "settings.server.clients": "Forbundet: {names}"
 }

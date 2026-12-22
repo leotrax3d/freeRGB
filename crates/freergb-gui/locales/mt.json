@@ -1393,5 +1393,8 @@
   "screen.primary": "Monitor primarju",
   "screen.bars": "Injora l-istrixxi suwed",
   "startup.held": "Il-kompjuter waqaf jirrispondi darbtejn wara xulxin eżatt wara li beda freeRGB. Għalhekk freeRGB bħalissa ma juża l-ebda ħardwer.",
-  "startup.allow": "Erġa' uża l-ħardwer mill-bidu li jmiss"
+  "startup.allow": "Erġa' uża l-ħardwer mill-bidu li jmiss",
+  "settings.server": "Ħalli programmi magħmula għal OpenRGB jikkontrollaw freeRGB",
+  "settings.server.hint": "Sakemm din tkun mixgħula, kull programm fuq dan il-kompjuter jista' jbiddel id-dwal. Il-kuluri tiegħu jibqgħu sakemm tagħżel effett.",
+  "settings.server.clients": "Konnessi: {names}"
 }

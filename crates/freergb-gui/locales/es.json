@@ -1383,5 +1383,8 @@
   "screen.primary": "Monitor principal",
   "screen.bars": "Ignorar las barras negras",
   "startup.held": "El equipo dejó de responder dos veces seguidas justo después de iniciar freeRGB. Por eso freeRGB no usa ningún hardware por ahora.",
-  "startup.allow": "Volver a usar el hardware desde el próximo inicio"
+  "startup.allow": "Volver a usar el hardware desde el próximo inicio",
+  "settings.server": "Permitir que los programas hechos para OpenRGB controlen freeRGB",
+  "settings.server.hint": "Mientras esta opción esté activada, cualquier programa de este equipo puede cambiar las luces. Sus colores se mantienen hasta que elijas un efecto.",
+  "settings.server.clients": "Conectados: {names}"
 }

@@ -1388,5 +1388,8 @@
   "screen.primary": "Pagrindinis monitorius",
   "screen.bars": "Nepaisyti juodų juostų",
   "startup.held": "Kompiuteris du kartus iš eilės nustojo reaguoti iškart paleidus freeRGB. Todėl freeRGB dabar nenaudoja jokios aparatinės įrangos.",
-  "startup.allow": "Vėl naudoti aparatinę įrangą nuo kito paleidimo"
+  "startup.allow": "Vėl naudoti aparatinę įrangą nuo kito paleidimo",
+  "settings.server": "Leisti OpenRGB skirtoms programoms valdyti freeRGB",
+  "settings.server.hint": "Kol tai įjungta, bet kuri šio kompiuterio programa gali keisti apšvietimą. Jos spalvos išlieka, kol pasirinksite efektą.",
+  "settings.server.clients": "Prisijungę: {names}"
 }
