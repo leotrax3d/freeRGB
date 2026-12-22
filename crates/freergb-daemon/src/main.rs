@@ -75,6 +75,9 @@ struct Args {
     /// Add a virtual 16-LED strip for testing.
     #[arg(long)]
     virtual_device: bool,
+    /// Add this many virtual 100-LED strips, for performance measurements.
+    #[arg(long, hide = true, default_value_t = 0, value_parser = clap::value_parser!(u16).range(..=256))]
+    virtual_devices: u16,
     /// Seconds between hot-plug rescans.
     #[arg(long, default_value_t = 5)]
     rescan_secs: u64,
@@ -320,6 +323,11 @@ fn main() -> Result<()> {
             LedLayout::strip(16),
         )));
     }
+    for number in 1..=args.virtual_devices {
+        let name = format!("Bench Strip {number}");
+        let device = VirtualDevice::new(&name, LedLayout::strip(100)).without_history();
+        lock(&engine).add_device(Box::new(device));
+    }
     let user_devices = match &args.user_devices {
         Some(dir) => {
             let (ok, errors) = freergb_protocols::descriptions::load_user_dir(dir);
@@ -343,6 +351,8 @@ fn main() -> Result<()> {
         let n = hardware::scan(&engine, &scan_opts);
         tracing::info!(added = n, "initial hardware scan");
     }
+
+    freergb_daemon::automation::spawn(engine.clone())?;
 
     let stop = Arc::new(AtomicBool::new(false));
     let render = {
