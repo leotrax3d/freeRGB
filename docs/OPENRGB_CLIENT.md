@@ -9,7 +9,7 @@ or real hardware has been done yet.
 
 ## Switch it on
 
-Off by default.
+Off by default. For the opposite direction, see [OPENRGB_SERVER.md](OPENRGB_SERVER.md).
 
 1. In OpenRGB, open the SDK Server tab and start the server.
 2. In freeRGB, turn on *Settings > Devices through OpenRGB*, or run
