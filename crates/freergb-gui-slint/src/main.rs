@@ -3,13 +3,17 @@
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod cooling;
 mod ctx;
 mod devices;
 mod i18n;
 mod lighting;
+mod models;
+mod monitoring;
 mod prefs;
 mod profiles;
 mod scene;
+mod sensors;
 mod settings;
 
 #[allow(unsafe_code, clippy::all)]
@@ -33,6 +37,8 @@ fn main() -> Result<(), slint::PlatformError> {
     lighting::init(&ctx);
     devices::init(&ctx);
     profiles::init(&ctx);
+    cooling::init(&ctx);
+    monitoring::init(&ctx);
     ctx.on_slice(shell_state);
 
     let shell = ui.global::<Shell>();

@@ -1,11 +1,13 @@
 import { Palette } from "std-widgets.slint";
 import { Theme, Tr } from "theme.slint";
 import { Icons } from "icons.slint";
-import { Icon, Txt, Muted, Button, ButtonVariant, FocusRing, Tone } from "kit.slint";
+import { Icon, Txt, Muted, Button, ButtonVariant, FocusRing, Badge, Tone } from "kit.slint";
 import { Lighting, LightingPage } from "lighting.slint";
 import { Devices, DevicesPage } from "devices.slint";
-import { CoolingPage } from "cooling.slint";
-import { MonitoringPage } from "monitoring.slint";
+import { Cooling, CoolingPage } from "cooling.slint";
+import { Fans } from "cooling_fans.slint";
+import { CoolingExpert } from "cooling_expert.slint";
+import { Monitoring, MonitoringPage } from "monitoring.slint";
 import { Profiles, ProfilesPage } from "profiles.slint";
 import { MacrosPage } from "macros.slint";
 import { MarketplacePage } from "marketplace.slint";
@@ -14,6 +16,7 @@ import "../../freergb-gui/assets/fonts/Inter-Regular.ttf";
 import "../../freergb-gui/assets/fonts/Inter-SemiBold.ttf";
 
 export { Theme, Tr, Lighting, Devices, Profiles, Settings, Palette }
+export { Cooling, Fans, CoolingExpert, Monitoring }
 
 export global Shell {
     // 0 lighting, 1 devices, 2 profiles, 3 cooling, 4 monitoring, 5 macros, 6 marketplace, 7 settings
@@ -25,6 +28,8 @@ export global Shell {
     in property <string> banner;
     in property <string> toast;
     in property <bool> toast-bad;
+    // Sensor warnings nobody acknowledged yet.
+    in property <int> sensor-warnings;
     callback page-changed(int);
 }
 
@@ -32,6 +37,7 @@ component NavItem inherits Rectangle {
     in property <image> icon;
     in property <string> text;
     in property <int> page;
+    in property <int> count;
     property <bool> active: Shell.page == page;
     function open() { Shell.page = page; Shell.page-changed(page); }
     height: 36px;
@@ -56,6 +62,7 @@ component NavItem inherits Rectangle {
             horizontal-stretch: 1;
             overflow: elide;
         }
+        if root.count > 0: VerticalLayout { alignment: center; Badge { text: root.count; tone: danger; } }
     }
     touch := TouchArea { mouse-cursor: pointer; clicked => { root.open(); } }
     scope := FocusScope {
@@ -100,7 +107,7 @@ export component AppWindow inherits Window {
                 NavItem { icon: Icons.bookmark; text: Tr.t("nav.profiles"); page: 2; }
                 Rectangle { height: 12px; }
                 NavItem { icon: Icons.fan; text: Tr.t("nav.cooling"); page: 3; }
-                NavItem { icon: Icons.activity; text: Tr.t("nav.monitoring"); page: 4; }
+                NavItem { icon: Icons.activity; text: Tr.t("nav.monitoring"); page: 4; count: Shell.sensor-warnings; }
                 Rectangle { height: 12px; }
                 NavItem { icon: Icons.zap; text: Tr.t("nav.macros"); page: 5; }
                 NavItem { icon: Icons.store; text: Tr.t("nav.marketplace"); page: 6; }
