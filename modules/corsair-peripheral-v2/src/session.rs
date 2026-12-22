@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-//! Corsair V2 hardware-controller session for the M75 Gaming Mouse (wired, 1B1C:1BF0).
+//! Corsair V2 hardware-controller session for wired mice (1B1C:xxxx).
 //!
 //! Sequence and byte layouts come from OpenRGB bbc77470a7cba56af60989e54ba910d5ac66a3ac:
 //! `CorsairPeripheralV2Controller` constructor (PID lookup, light endpoint probe),
@@ -12,10 +12,65 @@ use crate::protocol::{self, Packet, ADDR_LIGHTING_HW, LIGHT_CTRL1, LIGHT_CTRL2, 
 use freergb_module_api::sdk::Hid;
 use freergb_module_api::{ErrorCode, ModuleError};
 
-/// Wired M75 Gaming Mouse PID (`CORSAIR_M75_GAMING_MOUSE_PID`).
-pub const M75_WIRED_PID: u16 = 0x1BF0;
-/// Number of colour outputs for the M75: Logo (1) and Scroll Wheel (1).
-pub const M75_LEDS: usize = 2;
+/// One wired mouse from the upstream device table: PID and the total of its zone LEDs.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct MouseSpec {
+    pub name: &'static str,
+    pub pid: u16,
+    /// Sum of rows * cols over the device's zones, in upstream zone order.
+    pub leds: usize,
+}
+
+/// Wired hardware-controller mice that upstream registers with the
+/// `DetectCorsairV2HardwareControllers` handler and whose zones are all single or
+/// linear (no matrix). Zone sizes come from `CorsairPeripheralV2Devices.cpp`.
+pub const MICE: &[MouseSpec] = &[
+    MouseSpec {
+        name: "M75 Gaming Mouse",
+        pid: 0x1BF0,
+        leds: 2,
+    }, // logo + scroll
+    MouseSpec {
+        name: "Dark Core RGB SE",
+        pid: 0x1B4B,
+        leds: 12,
+    }, // 1+4+1+1+1+4
+    MouseSpec {
+        name: "Dark Core RGB Pro SE",
+        pid: 0x1B7E,
+        leds: 12,
+    }, // 1+4+1+1+1+4
+    MouseSpec {
+        name: "Katar Pro",
+        pid: 0x1B93,
+        leds: 2,
+    }, // scroll + DPI
+    MouseSpec {
+        name: "Katar Pro V2",
+        pid: 0x1BBA,
+        leds: 2,
+    }, // scroll + DPI
+    MouseSpec {
+        name: "Katar Pro XT",
+        pid: 0x1BAC,
+        leds: 2,
+    }, // scroll + DPI
+    MouseSpec {
+        name: "M65 RGB Ultra",
+        pid: 0x1BB5,
+        leds: 2,
+    }, // logo + DPI
+    MouseSpec {
+        name: "Scimitar Elite RGB V2",
+        pid: 0x1BE3,
+        leds: 5,
+    }, // logo, scroll, front R, side, front L
+];
+
+/// Look up a mouse by the PID the device reports.
+pub fn spec_for_pid(pid: u32) -> Option<&'static MouseSpec> {
+    MICE.iter().find(|m| u32::from(m.pid) == pid)
+}
 
 const READ_TIMEOUT_MS: i32 = 50; // CORSAIR_V2_TIMEOUT
 const REPLY_LEN: usize = protocol::WRITE_SIZE;
@@ -46,15 +101,13 @@ fn get_address(h: &mut dyn Hid, write_cmd: u8, address: u8) -> Result<Option<u32
     ))
 }
 
-/// Read PID, then the device identity request (0x11). Returns the PID if it is the M75.
-pub fn open_m75(h: &mut dyn Hid) -> Result<(), ModuleError> {
+/// Read PID, then the device identity request (0x11). Returns the matching mouse.
+pub fn open(h: &mut dyn Hid) -> Result<&'static MouseSpec, ModuleError> {
     let pid = get_address(h, WRITE_WIRED_ID, 0x12)?;
     // The 0x11 request is sent by the upstream constructor; its reply is not used.
     let _ = exchange(h, &protocol::get_address(WRITE_WIRED_ID, 0x11))?;
-    match pid {
-        Some(p) if p == M75_WIRED_PID as u32 => Ok(()),
-        _ => Err(proto("device is not the wired M75 (PID 1BF0)")),
-    }
+    pid.and_then(spec_for_pid)
+        .ok_or_else(|| proto("reported PID is not in the wired mouse table"))
 }
 
 /// The light endpoint probe from the upstream constructor: start a transaction on
@@ -80,15 +133,16 @@ pub fn enter_software_mode(h: &mut dyn Hid, write_cmd: u8) -> Result<(), ModuleE
     Ok(())
 }
 
-/// `SetLedsDirect` for the M75: colours in zone order (Logo, Scroll Wheel).
+/// `SetLedsDirect` for a mouse: colours in upstream zone order.
 pub fn frame(
     h: &mut dyn Hid,
+    spec: &MouseSpec,
     write_cmd: u8,
     light_ctrl: u8,
     colors: &[[u8; 3]],
 ) -> Result<(), ModuleError> {
-    if colors.len() != M75_LEDS {
-        return Err(proto("M75 expects exactly 2 colours"));
+    if colors.len() != spec.leds {
+        return Err(proto("colour count does not match the device's LEDs"));
     }
     let data = match light_ctrl {
         LIGHT_CTRL1 => protocol::colour_blocks(colors),
@@ -104,6 +158,10 @@ pub fn frame(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn spec(pid: u16) -> &'static MouseSpec {
+        MICE.iter().find(|m| m.pid == pid).unwrap()
+    }
 
     /// Records every write and answers reads from a script of replies.
     struct Sim {
@@ -141,6 +199,7 @@ mod tests {
     }
 
     /// PID 0x1BF0 as the device reports it: read[3]=0xF0, read[4]=0x1B.
+    const M75_PID: u16 = 0x1BF0;
     const M75_PID_REPLY: [u8; 4] = [0xF0, 0x1B, 0, 0];
 
     #[test]
@@ -149,7 +208,7 @@ mod tests {
             writes: vec![],
             replies: vec![reply(Some(M75_PID_REPLY), 0), reply(None, 0)],
         };
-        open_m75(&mut s).unwrap();
+        assert_eq!(open(&mut s).unwrap().pid, M75_PID);
         assert_eq!(s.writes.len(), 2);
         assert_eq!(&s.writes[0][..4], &[0, 8, 0x02, 0x12]);
         assert_eq!(&s.writes[1][..4], &[0, 8, 0x02, 0x11]);
@@ -161,7 +220,7 @@ mod tests {
             writes: vec![],
             replies: vec![reply(Some([0x9E, 0x1B, 0, 0]), 0), reply(None, 0)],
         };
-        assert!(open_m75(&mut s).is_err());
+        assert!(open(&mut s).is_err());
     }
 
     #[test]
@@ -210,7 +269,14 @@ mod tests {
             writes: vec![],
             replies: vec![],
         };
-        frame(&mut s, WRITE_WIRED_ID, LIGHT_CTRL2, &[[1, 2, 3], [4, 5, 6]]).unwrap();
+        frame(
+            &mut s,
+            spec(M75_PID),
+            WRITE_WIRED_ID,
+            LIGHT_CTRL2,
+            &[[1, 2, 3], [4, 5, 6]],
+        )
+        .unwrap();
         // start, block 1 (8 bytes of data), stop
         assert_eq!(s.writes.len(), 3);
         assert_eq!(&s.writes[0][..5], &[0, 8, 0x0D, 0, 34]);
@@ -224,9 +290,37 @@ mod tests {
             writes: vec![],
             replies: vec![],
         };
-        frame(&mut s, WRITE_WIRED_ID, LIGHT_CTRL1, &[[1, 2, 3], [4, 5, 6]]).unwrap();
+        frame(
+            &mut s,
+            spec(M75_PID),
+            WRITE_WIRED_ID,
+            LIGHT_CTRL1,
+            &[[1, 2, 3], [4, 5, 6]],
+        )
+        .unwrap();
         // blocks: reds [1,4], greens [2,5], blues [3,6]
         assert_eq!(&s.writes[1][8..14], &[1, 4, 2, 5, 3, 6]);
+    }
+
+    #[test]
+    fn every_listed_mouse_opens_and_frames_with_its_led_count() {
+        for m in MICE {
+            let pid = u32::from(m.pid);
+            let b = [(pid & 0xFF) as u8, (pid >> 8) as u8, 0, 0];
+            let mut s = Sim {
+                writes: vec![],
+                replies: vec![reply(Some(b), 0), reply(None, 0)],
+            };
+            assert_eq!(open(&mut s).unwrap(), m, "{}", m.name);
+            let colors = vec![[7u8, 8, 9]; m.leds];
+            let mut f = Sim {
+                writes: vec![],
+                replies: vec![],
+            };
+            frame(&mut f, m, WRITE_WIRED_ID, LIGHT_CTRL2, &colors).unwrap();
+            // Block header length is 3 * leds + 2 in triplet mode.
+            assert_eq!(f.writes[1][4] as usize, 3 * m.leds + 2, "{}", m.name);
+        }
     }
 
     #[test]
@@ -235,7 +329,14 @@ mod tests {
             writes: vec![],
             replies: vec![],
         };
-        assert!(frame(&mut s, WRITE_WIRED_ID, LIGHT_CTRL2, &[[0, 0, 0]]).is_err());
+        assert!(frame(
+            &mut s,
+            spec(M75_PID),
+            WRITE_WIRED_ID,
+            LIGHT_CTRL2,
+            &[[0, 0, 0]]
+        )
+        .is_err());
         assert!(s.writes.is_empty());
     }
 }
