@@ -1,6 +1,7 @@
 name: Release
 
-# Pushing a new workspace version to main is the release trigger: when no
+# Pushing a new workspace version to main is the release trigger. Other changes to
+# Cargo.toml never release anything, so a withdrawn version stays withdrawn. When no
 # published release with installer assets exists for v<version>, this builds
 # and tests via the Package workflow, (re)points the tag at the tested commit
 # and uploads everything to a draft with docs/RELEASE_NOTES_<version>.md. The
@@ -28,8 +29,11 @@ jobs:
       needed: ${{ steps.v.outputs.needed }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
       - id: v
         env:
+          BEFORE: ${{ github.event.before }}
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
@@ -37,6 +41,14 @@ jobs:
           version=$(python3 scripts/check-release.py >/dev/null && python3 -c 'import tomllib;print(tomllib.load(open("Cargo.toml","rb"))["workspace"]["package"]["version"])')
           tag="v$version"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            previous=$(git show "$BEFORE:Cargo.toml" | python3 -c 'import sys,tomllib;print(tomllib.loads(sys.stdin.read())["workspace"]["package"]["version"])')
+            if [ "$previous" = "$version" ]; then
+              echo "needed=false" >> "$GITHUB_OUTPUT"
+              echo "Version $version is unchanged; nothing to release"
+              exit 0
+            fi
+          fi
           # A missing release is an empty result here; an API failure stops the run.
           names=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
             --jq ".[] | select(.tag_name == \"$tag\" and (.draft | not)) | .assets[].name")
