@@ -1261,5 +1261,13 @@
   "error.daemon.modulesDisabled": "Hardware-Module sind deaktiviert.",
   "error.daemon.unknownMethod": "Der Dienst kennt diese Anfrage nicht (Versionskonflikt?).",
   "error.daemon.invalidParams": "Ungültige Anfrage",
-  "error.daemon.unreachable": "freergbd ist nicht erreichbar. Läuft der Dienst?"
+  "error.daemon.unreachable": "freergbd ist nicht erreichbar. Läuft der Dienst?",
+  "settings.appearance": "Darstellung",
+  "settings.theme": "Design",
+  "settings.theme.system": "System",
+  "settings.theme.light": "Hell",
+  "settings.theme.dark": "Dunkel",
+  "settings.updates.automatic": "Automatisch nach Updates suchen und sie herunterladen",
+  "settings.updates.ready": "Das Update ist heruntergeladen und geprüft.",
+  "settings.updates.found": "freeRGB {version} ist verfügbar."
 }

@@ -1,0 +1,7 @@
+import { Theme, Tr } from "theme.slint";
+import { PageHeader } from "kit.slint";
+
+export component MonitoringPage inherits VerticalLayout {
+    PageHeader { title: Tr.t("nav.monitoring"); description: Tr.t("nav.monitoring.hint"); }
+    Rectangle { vertical-stretch: 1; }
+}

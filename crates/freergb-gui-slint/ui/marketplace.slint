@@ -1,0 +1,7 @@
+import { Theme, Tr } from "theme.slint";
+import { PageHeader } from "kit.slint";
+
+export component MarketplacePage inherits VerticalLayout {
+    PageHeader { title: Tr.t("nav.marketplace"); description: Tr.t("nav.marketplace.hint"); }
+    Rectangle { vertical-stretch: 1; }
+}

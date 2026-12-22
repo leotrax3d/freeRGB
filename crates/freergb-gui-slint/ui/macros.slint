@@ -1,0 +1,7 @@
+import { Theme, Tr } from "theme.slint";
+import { PageHeader } from "kit.slint";
+
+export component MacrosPage inherits VerticalLayout {
+    PageHeader { title: Tr.t("nav.macros"); description: Tr.t("nav.macros.hint"); }
+    Rectangle { vertical-stretch: 1; }
+}

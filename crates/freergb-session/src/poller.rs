@@ -47,6 +47,12 @@ pub const OPTIONAL: &[(&str, &str)] = &[
     ("sensor_graph", "cooling.sensors.get"),
     ("sensor_sources", "cooling.sensors.sources"),
     ("cooling_status", "cooling.status"),
+    ("curve_set", "cooling.curve_set.get"),
+    ("curve_set_values", "cooling.curve_set.values"),
+    ("hwmon", "cooling.hwmon.get"),
+    ("mainboard_rgb", "mainboard_rgb.get"),
+    ("macro_device_keys", "macros.device_keys.get"),
+    ("marketplace", "marketplace.status"),
 ];
 
 #[derive(Clone, Serialize, PartialEq, Debug)]

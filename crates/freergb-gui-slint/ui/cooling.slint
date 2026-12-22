@@ -1,0 +1,7 @@
+import { Theme, Tr } from "theme.slint";
+import { PageHeader } from "kit.slint";
+
+export component CoolingPage inherits VerticalLayout {
+    PageHeader { title: Tr.t("nav.cooling"); description: Tr.t("nav.cooling.hint"); }
+    Rectangle { vertical-stretch: 1; }
+}
