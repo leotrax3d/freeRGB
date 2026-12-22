@@ -1,6 +1,6 @@
 # Origin review of the locked hardware modules
 
-Engineering review of all 96 modules that are not on `packaging/modules/release-allowlist.txt`. It is not a legal opinion, and nothing was unlocked. Release is the owner's decision (`OWNER_DECISIONS.md`, D2/D3).
+Engineering review of all 96 modules that are not on `packaging/modules/release-allowlist.txt`. It is not a legal opinion, and the review itself unlocked nothing. Release is the owner's decision (`OWNER_DECISIONS.md`, D2/D3): on 2026-12-22 the owner approved the 47 group A modules, which are now on the allowlist. Groups B to E stay locked.
 
 ## What was checked
 
