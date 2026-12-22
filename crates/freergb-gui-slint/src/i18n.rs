@@ -176,4 +176,38 @@ mod tests {
             }
         }
     }
+
+    /// Only keys with a dot written directly into a call can be checked.
+    #[test]
+    fn every_literal_key_used_in_rust_exists() {
+        fn scan(dir: &std::path::Path, english: &HashMap<String, String>, seen: &mut usize) {
+            for entry in std::fs::read_dir(dir).unwrap() {
+                let path = entry.unwrap().path();
+                if path.is_dir() {
+                    scan(&path, english, seen);
+                    continue;
+                }
+                let text = std::fs::read_to_string(&path).unwrap();
+                for part in text.split('"').skip(1) {
+                    let area = part.split('.').next().unwrap();
+                    let is_key = matches!(area, "cooling" | "monitoring" | "validation")
+                        && part
+                            .bytes()
+                            .all(|b| b.is_ascii_alphanumeric() || b"._".contains(&b));
+                    // JSON-RPC methods of the daemon look the same.
+                    if is_key
+                        && !freergb_session::queue::ALLOWED.contains(&part)
+                        && part.contains('.')
+                    {
+                        assert!(english.contains_key(part), "{part} in {}", path.display());
+                        *seen += 1;
+                    }
+                }
+            }
+        }
+        let mut seen = 0;
+        let source = concat!(env!("CARGO_MANIFEST_DIR"), "/src");
+        scan(source.as_ref(), &table("en").unwrap(), &mut seen);
+        assert!(seen > 50, "only {seen} keys found");
+    }
 }
