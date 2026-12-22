@@ -3,8 +3,8 @@
 //! hwmon tree and file-backed GPU fans. Proves process behaviour and timing,
 //! not that a physical driver or BIOS accepts the return.
 //!
-//! The daemon runs with hardware access enabled (fans are redirected into the
-//! temporary directory), so on a desktop it also opens RGB devices briefly.
+//! Fans are redirected into a temporary directory and the fixture build skips
+//! the device scan, so no real device is opened.
 use serde_json::{json, Value};
 use std::io::{BufRead, BufReader, Write};
 use std::os::unix::net::UnixStream;

@@ -364,7 +364,8 @@ fn main() -> Result<()> {
         enable_link_hub: args.enable_link_hub,
         user_devices: Arc::new(user_devices),
     };
-    if !args.no_hardware {
+    let scan_devices = !args.no_hardware && !simulated_fans_only();
+    if scan_devices {
         let n = hardware::scan(&engine, &scan_opts);
         tracing::info!(added = n, "initial hardware scan");
     }
@@ -373,7 +374,7 @@ fn main() -> Result<()> {
     let render = {
         let engine = engine.clone();
         let stop = stop.clone();
-        let rescan = (!args.no_hardware).then(|| Duration::from_secs(args.rescan_secs.max(1)));
+        let rescan = scan_devices.then(|| Duration::from_secs(args.rescan_secs.max(1)));
         std::thread::Builder::new()
             .name("render".into())
             .spawn(move || render_loop(engine, stop, rescan, scan_opts))?
@@ -405,6 +406,12 @@ fn main() -> Result<()> {
     tracing::info!("devices released, bye");
     api_result?;
     Ok(())
+}
+
+/// Guard process tests need the real fan paths, but must never open the RGB
+/// devices of the machine they run on.
+fn simulated_fans_only() -> bool {
+    cfg!(feature = "cooling-fixture") && std::env::var_os("FREERGB_SIM_GPU_DIR").is_some()
 }
 
 /// Resolves on SIGTERM, which gets the same orderly shutdown as Ctrl+C.

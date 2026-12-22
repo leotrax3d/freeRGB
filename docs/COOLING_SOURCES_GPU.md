@@ -53,7 +53,7 @@ saves atomically (`-32602` on error, saved state unchanged).
 
 ## GPU fans
 
-`cooling.gpu.list` → `{started,paused,backends,fans:[{fan,floor_percent,assignment,applied_percent,fault}]}`.
+`cooling.gpu.list` → `{started,paused,guard,backends,fans:[{fan,floor_percent,assignment,applied_percent,unguarded,interlock,fault}]}`.
 `cooling.gpu.set` takes `{fan_id,mode:"manual",percent}` or
 `{fan_id,mode:"composite",output}` (a `cooling.curve_set` node) and requires the
 accepted safety notice (`-32006` otherwise). `cooling.gpu.release {fan_id?}`
