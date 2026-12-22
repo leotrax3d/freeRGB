@@ -1,14 +1,14 @@
 # Installation, releases and updates
 
-Windows setup is built from `packaging/windows/freergb.iss` using
-`build-installer.ps1`. The GitHub Package workflow produces an installer, SHA-256
+Windows setup is the project's own installer (`crates/freergb-installer`), packed by
+`packaging/windows/build-installer.ps1`. The GitHub Package workflow produces an installer, SHA-256
 sidecar and build manifest. Pushing a new workspace version to `main` starts the
 Release workflow (it can also be started by hand). It builds and tests that commit,
 uploads the packages to a **draft** and publishes it only after the installer
 signature passes the updater's own check against its pinned key.
 
 Setup installs machine-wide under Program Files and requests UAC elevation.
-Shortcuts launch the modern GUI, Classic fallback or virtual demo; login startup
+Shortcuts launch the GUI or the virtual demo; login startup
 runs the background components. Interactive setup prepares motherboard dependencies
 and the protected service. Silent setup skips that preparation unless the exact
 `/WITHMAINBOARD` argument is present. Dependency downloads require pinned hashes
@@ -23,7 +23,7 @@ installed components prevents removal. Profiles under `%APPDATA%\freeRGB` surviv
 uninstallation. See `INSTALL.md` for lifecycle tests and `MAINBOARD_INSTALLATION.md`
 for protected-service behavior.
 
-Both GUIs use `freergb-update` and the fixed `leotrax3d/freeRGB` GitHub repository.
+The GUI and the installer use `freergb-update` and the fixed `leotrax3d/freeRGB` GitHub repository.
 Stable builds use the latest stable release. Prerelease builds examine up to 100
 releases, accept only the same prerelease channel or promotion to stable, and
 select by SemVer. Drafts, rolling/non-version tags, other prerelease channels and
@@ -70,19 +70,20 @@ The installer is hashed before staging and again before launch. On Windows the
 verified file handle denies modification/deletion through the synchronous launch
 handoff; DOS/UNC paths support spaces and Unicode. `ShellExecuteW` with `runas`
 requests UAC explicitly. Cancellation/failure returns an error; installation remains
-a visible user action. Native UAC acceptance of this candidate is still required.
+a visible user action. Native UAC acceptance is still required.
 
-Classic's automatic check/download is opt-in (startup and every six hours while
-running). Its preference is `automatic-updates.json`; staged files live in the
-per-user config `updates/` directory. Modern Settings → Updates exposes manual
-check/download/install and rejects concurrent update operations. It has no periodic
-background update check. No Git checkout is modified.
+Settings → Updates in the GUI offers manual check, download and install. The
+automatic check and download is opt-in (at startup and every six hours while
+running); installing stays a manual step. The preference is `automatic-updates.json`;
+staged files live in the per-user config `updates/` directory. The installer also
+checks for a newer signed release when it starts and offers to run that instead
+(`FREERGB_SETUP_NO_UPDATE=1` turns this off). No Git checkout is modified.
 
 `FREERGB_GITHUB_TOKEN` may supply authorized API access and is not persisted by the
 application. Access/not-found errors do not imply that the repository is private.
-There is no completed live version-to-version acceptance of the current candidate.
+There is no completed live version-to-version acceptance yet.
 
-Release tooling pins Rust, Node, action commits and Inno Setup. Preflight checks
+Release tooling pins Rust, Node and action commits. Preflight checks
 version/tag parity, release notes, trust anchors, exact artifact set, checksums and
 clean source provenance. The build manifest records the source commit, tools,
 installer Authenticode status and shipped executable hashes. The module source
