@@ -22,6 +22,16 @@ Not checked: a line-by-line comparison of the Rust code with upstream, the sourc
 6. **GPL-2.0-only upstream files** exist for Lian Li UniHub SL, Mountain Everest 60 and two Gigabyte device files. The modules do not port them. Porting them would change the module licence.
 7. No module other than the cooling plugins has a licence conflict in the files it names as ported, apart from the open point in finding 2.
 
+## Pending change: PR 38
+
+This review describes `main` including [PR 25](https://github.com/leotrax3d/freeRGB/pull/25). [PR 38](https://github.com/leotrax3d/freeRGB/pull/38), open at the time of writing, fixes the defects behind findings 3 and 4. By its compatibility matrix the locked modules would accept 552 entries instead of 384:
+
+- `msi-motherboard` (124) and `lexip-mouse` (1) start matching their devices (group B).
+- 17 group D modules start accepting devices: the `asus-aura-headset-stand`, `-monitor`, `-mouse`, `-mousemat`, `asus-monitor`, `instant-mouse`, `msi-monitor72`, `nzxt-hue1`, `turtle-beach-kp7`, `zalman-z-sync` and seven `roccat-*` modules.
+- Groups A and C keep their counts.
+
+Re-check the moved modules (origin of the changed lines, `--list-devices`, generator output) before unlocking any of them.
+
 ## Recommendation by group
 
 ### A. Ready for release after owner sign-off (47 modules, 196 claimed entries)
