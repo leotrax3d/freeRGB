@@ -284,7 +284,7 @@ mod tests {
         let (slide, slide_rx) = job("device_effects.set", json!({"id":"a","zone":"z"}));
         let (other, _) = job("device_effects.set", json!({"id":"a","zone":"y"}));
         let (slide2, _) = job("device_effects.set", json!({"id":"a","zone":"z"}));
-        let mut pending = Vec::new();
+        let mut pending: Vec<Job> = Vec::new();
         for j in [define, slide, other, slide2] {
             push_job(&mut pending, j);
         }
