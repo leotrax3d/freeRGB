@@ -24,7 +24,7 @@ backend call does not prove physical fan speed or cooling capacity.
 | Missing or stale temperature, or the critical temperature, requests 100 % | Linux hwmon and GPU curves; Windows native telemetry guard | `docs/COOLING_LINUX_HWMON.md`; `gpu_cooling.rs` header (`fail-safe composite output means 100 %`); `NativeSessionTests.cs` (emergency latches 100 %) | A working sensor; that 100 % is actually applied by the hardware |
 | On a fault a **verified** Windows channel attempts 100 % and keeps its reservation; it does **not** return to firmware until an authenticated supervisor resolves it | Windows motherboard, verified tier | `NativeSessionTests.cs` (transport does not silently release after emergency), `NativeTierTests.cs` (verified fault behaviour) | Firmware return for this tier |
 | On a fault a lower-tier Windows channel attempts a return to the firmware mode captured in its worker context | Windows motherboard, lower tiers | `NativeTierTests.cs` (tiered lease expiry ends ownership; failed return keeps intent) | A verified readback on every chip; any recovery after process, OS or power failure |
-| Manual mode requests 100 % for missing, invalid, stale or critical temperature and after a loop gap, when evaluation runs | Linux hwmon, GPU | `manual_interlock.rs` (85 C critical, 5 C hysteresis, 3000 ms sensor age/loop gap); `hwmon.rs` `manual_without_a_fresh_temperature_goes_full`; `gpu_cooling.rs` `manual_interlock_forces_full_duty_without_a_trusted_sensor` | Execution while the daemon or driver is hung; GPU production backends currently provide no Manual temperature, so request 100 % |
+| Manual mode requests 100 % for missing, invalid, stale or critical temperature and after a loop gap, when evaluation runs | Linux hwmon, GPU | `manual_interlock.rs` (85 C critical, 5 C hysteresis, 3000 ms sensor age/loop gap); `hwmon.rs` `manual_without_a_fresh_temperature_goes_full`; `gpu_cooling.rs` `manual_interlock_forces_full_duty_without_a_trusted_sensor`, `manual_duty_uses_the_polled_temperature_and_goes_full_when_it_stops`; `gpu_temps.rs` | Execution while the daemon or driver is hung; readings by NVML/ADLX on a physical card (simulated tests only). The 85 C limit applies to the GPU core; a hotter hotspot alone does not trigger it |
 | Manual acquisition requires a durable journal; failed restoration remains unresolved and blocks reacquisition | Linux hwmon, GPU | `hwmon.rs` `unavailable_journal_blocks_first_write`, `failed_restore_stays_journaled_until_proven`, `unreadable_journal_blocks_provider_and_is_kept`; `legal_audit_gpu_recovery.rs` | Successful recovery despite inaccessible hardware; control without a state directory |
 | Lease policy and guard process fall back to a **synthetic** 100 % request | Test fixture only | `cooling_guard_process` test (see below) | Any real fan; production emergency system |
 
@@ -59,6 +59,32 @@ Not covered: Windows motherboard channels (own worker leases), cooling plugins
 and the iCUE LINK hub. Real drivers have not been tested with the guard.
 
 `cargo test -p freergb-daemon --features cooling-fixture --test fan_guard_process --locked`
+
+## Never freeze the computer on every start
+
+A user reported in December 2026 that the then newest beta froze an ASUS laptop
+with Windows 11 after sign-in, until freeRGB was removed in safe mode. Motherboard
+support, including PawnIO, was installed. **The cause is not proven**: there was
+no crash dump and the freeze was not reproduced.
+
+What the code shows: the `freeRGBMainboard` service started with Windows and
+opened LibreHardwareMonitor at once, on any computer. LHM 0.9.6 looks for Super I/O
+chips by writing unlock sequences to ports 0x2E and 0x4E (`LpcIO.cs`,
+`LpcPort.cs`) before it knows what is there. A laptop has no such fan chip to
+offer; an embedded controller may answer on these ports instead.
+
+| Protection | Where | Not claimed |
+|---|---|---|
+| No motherboard access, driver installation or service on laptops, tablets and computers of unknown type (SMBIOS chassis type and Windows platform role) | `HardwareStartGuard.cs` (`PortableComputer`), `mainboard-prerequisites.psm1`, `freergb-installer`; an update removes a service already installed there | Correct detection when the firmware reports a wrong type |
+| Motherboard access starts 90 s after boot at the earliest. A marker on disk covers its first 5 minutes; if Windows goes down in that time, access stays off until Setup runs again | `HardwareStartGuard.cs`, `BrokerService.cs` | Freezes later than that, or right after waking from hibernation or a fast startup |
+| A failing motherboard reader is restarted less and less often (5 s up to 5 min) | `HardwareStartGuard.RetryDelay` | |
+| The daemon starts 45 s after sign-in on Windows. If the computer goes down within 3 minutes of its start twice in a row, it starts without any hardware access and the GUI says so | `startup_guard.rs`, `freergb-launcher.rs` | Freezes later than that |
+
+A power cut in these first minutes looks the same as a freeze and also switches
+access off. A daemon crash without a reboot does not count, because the daemon
+must reopen the hardware to return fans. Evidence: `BrokerTests.cs`,
+`test-mainboard-prerequisites.ps1`, unit tests in `startup_guard.rs`. No hardware
+acceptance.
 
 ## Unsafe code
 

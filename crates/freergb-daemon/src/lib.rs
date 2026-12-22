@@ -25,6 +25,7 @@ pub mod fan_coverage;
 pub mod fan_guard;
 pub mod fan_support;
 pub mod gpu_cooling;
+pub mod gpu_temps;
 pub mod hardware;
 pub mod hwmon;
 pub mod ipc;
@@ -38,8 +39,10 @@ pub mod native_bridge;
 pub mod native_session;
 pub mod onboarding;
 pub mod openrgb;
+pub mod openrgb_server;
 pub mod profiles;
 pub mod report;
+pub mod startup_guard;
 pub mod state;
 pub mod storage_temps;
 

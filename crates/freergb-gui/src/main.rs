@@ -886,6 +886,16 @@ impl eframe::App for App {
                     .and_then(Value::as_array)
                     .map(|a| a.iter().filter_map(Value::as_str).collect())
                     .unwrap_or_default();
+                let held = diag.as_ref().is_some_and(|d| d["hardware_held"] == true);
+                if held {
+                    ui.colored_label(theme::BAD, i18n::t("startup.held"));
+                    if ui.button(i18n::t("startup.allow")).clicked() {
+                        let _ = self.tx.send(Command {
+                            method: "startup.allow_hardware",
+                            params: Value::Null,
+                        });
+                    }
+                }
                 if !conflicts.is_empty() {
                     ui.colored_label(
                         theme::WARN,
@@ -1350,7 +1360,7 @@ fn nav_item(ui: &mut egui::Ui, current: &mut u8, page: u8, name: &str, badge: Op
 fn main() -> eframe::Result {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_title("freeRGB")
+            .with_title("freeRGB (legacy)")
             .with_icon(
                 eframe::icon_data::from_png_bytes(include_bytes!(
                     "../../../assets/icons/freergb.png"

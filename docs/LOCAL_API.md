@@ -36,7 +36,7 @@ CLI client: `freergb ctl <method> [params-json]`.
 | `daemon.version` | – | `{api_version, daemon_version}` |
 | `daemon.shutdown` | – | `true`; daemon releases devices and exits |
 | `daemon.shutdown_if` | `{expected_executable:absolute_path}` | `true` and shutdown only for a canonical executable-path match; `false` leaves another copy running; malformed relative/missing paths produce `-32602` |
-| `devices.list` | – | `[{info, status, brightness, region, leds, frames, dropped, last_error}]` |
+| `devices.list` | – | `[{info, status, brightness, region, orientation, hardware_verified, leds, frames, dropped, last_error}]`; `hardware_verified` is `false` when the device was only tested with simulated hardware, `null` for virtual devices and those driven by OpenRGB |
 | `cooling.status` | – | Hardware-control availability and reason (currently preview only) |
 | `cooling.sensors.get` / `cooling.sensors.save` | – / `{graph:{version:1,nodes:{...}}}` | Read/validate/save the custom Celsius source graph; evaluation and bounded history run in the daemon. See `CUSTOM_SENSORS.md`. |
 | `cooling.curves.list` | – | Map of curve names to definitions |
@@ -62,7 +62,10 @@ CLI client: `freergb ctl <method> [params-json]`.
 | `modules.light_test` | `{"devices":[engine ids]}` | `true`; one soft 2.4 s white pulse, then the running effect continues |
 | `openrgb.get` | – | `{settings:{version,enabled,port}, available, state:"off"\|"waiting"\|"connected", error, protocol_version, controllers:[{id,name,vendor,leds,unsupported,usb,usb_unknown,duplicate_of}], own_devices_paused}`; see [OPENRGB_CLIENT.md](OPENRGB_CLIENT.md) |
 | `openrgb.set` | `{enabled,port?}` | the same view; saved. Off by default, loopback only |
-| `diagnostics.get` | – | `{uptime_s, ticks, target_fps, measured_fps, effect, brightness, devices, conflicts, audio, screen}` – `conflicts` lists other RGB software that is running (hardware is released meanwhile) |
+| `openrgb.server.get` | – | `{settings:{version,enabled,port}, available, listening, error, clients:[name], controlled:[engine ids]}`; see [OPENRGB_SERVER.md](OPENRGB_SERVER.md) |
+| `openrgb.server.set` | `{enabled,port?}` | the same view; saved. Off by default, loopback only |
+| `diagnostics.get` | – | `{uptime_s, ticks, target_fps, measured_fps, effect, brightness, devices, conflicts, hardware_held, audio, screen}` – `conflicts` lists other RGB software that is running (hardware is released meanwhile); `hardware_held` is true while hardware stays closed because the computer went down right after the last two starts |
+| `startup.allow_hardware` | – | `true`; ends `hardware_held`, hardware is opened again from the next daemon start |
 | `diagnostics.export` | – | Offline report version 1 with anonymous device/plugin indexes and fault flags; omits IDs/serials, paths, names, raw errors and user macro/profile contents. See `DIAGNOSTICS.md`. |
 | `screen.monitors` | – | `[{id, label, primary, x, y, width, height}]`, the monitors `screen_ambience` can capture |
 | `screen.get` / `screen.set` | `{monitor?, region?, ignore_black_bars?, fps?}` | capture settings; `set` replaces all of them (missing fields take the defaults: primary monitor, `{x:0,y:0,w:1,h:1}`, `true`, `30`), is saved and restarts a running capture. An unplugged monitor falls back to the primary one. Under Wayland the portal dialog may decide the monitor. |
@@ -546,8 +549,10 @@ keeps lease, tier floor, critical-temperature override and fail-safe return.
   runs a FanControl linear curve as a validated two-point graph (`mode:"curve"`
   rules and floors). Remembered like curves.
 * Curves (`curve`, background channels, composite `graph` nodes) accept 2..64
-  points and `interpolation:"linear"|"step"` (omitted = linear; `step` holds the
-  lower point's duty up to the next point).
+  points and `interpolation:"linear"|"step"|"smooth"` (omitted = linear; `step` holds the
+  lower point's duty up to the next point; `smooth` is a monotone cubic that never
+  leaves the range between two points). Background channels run a smooth curve as
+  up to 16 straight pieces.
 * `mode:"rpm"` with `closed_loop:true` (optional `pi:{kp,ki,max_correction_percent}`,
   defaults 0.01 / 0.02 / 20): PI correction on top of the measured duty/RPM map.
   The integral is bounded and does not wind up against 0/100 %. Missing, stale
