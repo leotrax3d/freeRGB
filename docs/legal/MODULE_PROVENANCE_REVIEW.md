@@ -72,7 +72,7 @@ Corrected in this check: `amd-wraith-prism`, `cherry`, `coolermaster-mm712`, `co
 
 On the allowlist: 72 modules (46 of group A and 26 checked later), plus `razer-chroma`, which was listed before this review and was not re-checked here.
 
-`razer-keyboard` and the Static-mode mice added to `asus-aura-mouse` arrived after the review; both were checked the same way and are on the list.
+`hyperx-microphone` (with a 15 ms pause before the apply report added) and the Burst Pro in `roccat-burst-core` (#51) were checked too. `razer-keyboard` and the Static-mode mice added to `asus-aura-mouse` arrived after the review; both were checked the same way and are on the list.
 
 Held back:
 
