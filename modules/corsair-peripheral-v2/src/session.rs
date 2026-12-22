@@ -371,13 +371,14 @@ pub const LINEAR_KEYBOARDS: &[LinearKeyboardSpec] = &[LinearKeyboardSpec {
     leds: 6,
 }];
 
-/// Keepalive period (`CORSAIR_V2_UPDATE_PERIOD`): the upstream resends the last
-/// frame once it is older than this, or the keyboard falls back to its own rainbow.
+/// Keepalive period (`CORSAIR_V2_UPDATE_PERIOD`, 30 000 ms). OpenRGB resends the
+/// last frame once it is older than this. Here the repeat happens at this age or
+/// earlier, never later, so the keyboard does not fall back to its rainbow.
 pub const KEEPALIVE_PERIOD_MS: u64 = 30_000;
 
-/// True when the last frame is old enough that it must be sent again.
+/// True when the last frame is at least `KEEPALIVE_PERIOD_MS` old.
 pub fn keepalive_due(ms_since_last_frame: u64) -> bool {
-    ms_since_last_frame > KEEPALIVE_PERIOD_MS
+    ms_since_last_frame >= KEEPALIVE_PERIOD_MS
 }
 
 /// `CorsairPeripheralV2SWController::SetLedsDirect`: colour blocks (all reds,
@@ -448,8 +449,8 @@ mod keyboard_tests {
 
     #[test]
     fn keepalive_only_after_thirty_seconds() {
-        assert!(!keepalive_due(30_000));
-        assert!(keepalive_due(30_001));
+        assert!(!keepalive_due(29_999));
+        assert!(keepalive_due(30_000));
     }
 
     #[test]

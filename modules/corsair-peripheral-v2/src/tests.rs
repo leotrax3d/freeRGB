@@ -117,7 +117,7 @@ fn unsupported_initialize_fails_without_io() {
 }
 
 #[test]
-fn keepalive_resends_the_last_keyboard_frame_after_thirty_seconds() {
+fn keepalive_resends_the_last_keyboard_frame_at_thirty_seconds() {
     use freergb_core::Rgb;
     use std::cell::RefCell;
     struct Rec(RefCell<Vec<Vec<u8>>>);
@@ -157,11 +157,11 @@ fn keepalive_resends_the_last_keyboard_frame_after_thirty_seconds() {
     let colors = [Rgb { r: 1, g: 2, b: 3 }; 6];
     m.frame(&colors, &mut h).unwrap();
     let after_frame = h.0.borrow().len();
-    // Ticks at 10 s, 20 s and 30 s do nothing; the fourth (40 s) resends.
-    for _ in 0..3 {
+    // Ticks at 5 s, 10 s, ... 25 s do nothing; the sixth (30 s) resends.
+    for _ in 0..5 {
         m.tick(&mut h).unwrap();
     }
     assert_eq!(h.0.borrow().len(), after_frame);
     m.tick(&mut h).unwrap();
-    assert!(h.0.borrow().len() > after_frame);
+    assert_eq!(h.0.borrow().len(), after_frame + 3); // start, block, stop
 }

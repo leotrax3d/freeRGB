@@ -20,9 +20,9 @@ use freergb_module_api::{
 
 pub const MODULE_ID: &str = "corsair-peripheral-v2";
 
-/// Interval of the module tick. Keepalive needs one tick per 10 s; the host
-/// accepts 500..=10000 ms.
-pub const TICK_MS: u64 = 10_000;
+/// Interval of the module tick. Five seconds gives the keepalive a resolution
+/// fine enough to repeat at 30 s; the host accepts 500..=10000 ms.
+pub const TICK_MS: u64 = 5_000;
 
 fn err(e: impl std::fmt::Display) -> ModuleError {
     ModuleError::new(ErrorCode::Protocol, e.to_string())
@@ -148,8 +148,8 @@ impl freergb_module_api::sdk::Module for CorsairPeripheralV2 {
         Ok(())
     }
 
-    /// Keepalive: the K55 falls back to its own rainbow about a minute after the
-    /// last frame, so the last frame is resent once it is older than 30 s.
+    /// Keepalive: the last frame is resent once it is 30 s old, as OpenRGB does
+    /// (its check is `> 30 s`; this repeat happens at 30 s, never later).
     fn tick_interval_ms(&self) -> Option<u64> {
         match &self.active {
             Some(a) if a.is_keyboard => Some(TICK_MS),
