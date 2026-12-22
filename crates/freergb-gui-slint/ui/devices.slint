@@ -1,6 +1,6 @@
 import { Theme, Tr } from "@freergb/theme.slint";
 import { Icons } from "@freergb/icons.slint";
-import { Icon, Txt, Muted, Button, ButtonVariant, Card, Section, Slider, SliderField, PageHeader, Scroll, Badge, Tone,
+import { Icon, Txt, Muted, Button, ButtonVariant, Card, Section, Slider, SliderField, Input, PageHeader, Scroll, Badge, Tone,
     EmptyState, Tabs, Progress, Separator } from "@freergb/kit.slint";
 import { HeadersTab } from "headers.slint";
 import { KeyboardSection } from "keyboard.slint";
@@ -10,10 +10,15 @@ export struct DeviceRow {
     id: string, name: string, detail: string, kind: string, status: string, tone: Tone,
     fault: string, brightness: float, sensors: [SensorRow],
     x: float, y: float, w: float, h: float,
+    // Mirrored in the device's own directions first, then turned clockwise.
+    rotation: int, flip-x: bool, flip-y: bool,
+    // Link for a fault report on devices nobody has tested yet, else empty.
+    report: string,
 }
+export enum Turn { clockwise, mirror-x, mirror-y }
 export struct SetupRow {
     key: string, name: string, kind: string, phase: string, tone: Tone, hint: string,
-    progress: float, can-start: bool, can-retry: bool, can-forget: bool,
+    progress: float, can-start: bool, can-retry: bool, can-forget: bool, report: string,
 }
 
 export global Devices {
@@ -25,6 +30,12 @@ export global Devices {
     in property <image> canvas;
     callback set-brightness(string, float);
     callback set-region(int, float, float, float, float, bool);
+    callback turn(int, Turn);
+    in property <[string]> layouts;
+    in property <bool> can-save-layouts;
+    callback save-layout(string);
+    callback load-layout(string);
+    callback delete-layout(string);
     callback light-test(string);
     callback setup-start(string);
     callback setup-retry(string);
@@ -43,6 +54,16 @@ export component KindIcon inherits Rectangle {
         source: kind == "Keyboard" || kind == "keyboard" ? Icons.keyboard : kind == "Mouse" || kind == "mouse" ? Icons.mouse
             : kind == "FanHub" || kind == "Cooler" ? Icons.fan : kind == "Memory" ? Icons.memory-stick
             : kind == "Headset" || kind == "headset" ? Icons.headphones : kind == "LightingController" ? Icons.lightbulb : Icons.cpu;
+    }
+}
+
+component Untested inherits HorizontalLayout {
+    in property <string> report;
+    spacing: 8px;
+    Muted { text: Tr.t("devices.untested"); wrap: word-wrap; horizontal-stretch: 1; vertical-alignment: center; }
+    VerticalLayout {
+        alignment: center;
+        Button { small: true; variant: ghost; icon: Icons.external-link; text: Tr.t("devices.report"); clicked => { Platform.open-url(root.report); } }
     }
 }
 
@@ -72,6 +93,7 @@ component DeviceCard inherits Card {
             Muted { text: sensor.name; horizontal-stretch: 1; overflow: elide; }
             Txt { text: sensor.value; font-size: Theme.text-sm; }
         }
+        if root.data.report != "": Untested { report: root.data.report; }
         if root.data.fault != "": Text { text: root.data.fault; color: Theme.danger; font-size: Theme.text-sm; wrap: word-wrap; }
         HorizontalLayout {
             spacing: 12px;
@@ -100,6 +122,7 @@ component SetupCard inherits Card {
             spacing: 3px;
             Txt { text: root.data.name; font-weight: Theme.medium; overflow: elide; }
             Muted { text: root.data.hint; wrap: word-wrap; }
+            if root.data.report != "": Untested { report: root.data.report; }
             if root.data.progress >= 0: Progress { value: root.data.progress; }
         }
         VerticalLayout { alignment: center; Badge { text: root.data.phase; tone: root.data.tone; } }
@@ -136,6 +159,14 @@ component LayoutTab inherits HorizontalLayout {
             accessible-label: d.name;
             accessible-action-default => { Devices.picked = i; }
             Text { x: 10px; y: 8px; width: parent.width - 20px; text: d.name; color: #fafafa; font-size: Theme.text-sm; font-weight: Theme.medium; overflow: elide; }
+            // Points to the top of the device once it no longer is at the top.
+            if d.rotation != 0 || d.flip-y: Icon {
+                x: 10px;
+                y: 28px;
+                source: Icons.arrow-up;
+                color: #a1a1aa;
+                transform-rotation: (d.rotation + (d.flip-y ? 180 : 0)) * 1deg;
+            }
             move := TouchArea {
                 mouse-cursor: self.pressed ? grabbing : grab;
                 pointer-event(e) => {
@@ -185,6 +216,7 @@ component LayoutTab inherits HorizontalLayout {
     VerticalLayout {
         width: 284px;
         alignment: start;
+        spacing: 16px;
         if Devices.picked < Devices.rows.length: Section {
             property <DeviceRow> d: Devices.rows[Devices.picked];
             title: d.name;
@@ -193,7 +225,29 @@ component LayoutTab inherits HorizontalLayout {
             SliderField { label: Tr.t("layout.top"); value: d.y; value-text: Math.round(self.value * 100) + " %"; changed(v) => { Devices.set-region(Devices.picked, d.x, v, d.w, d.h, true); } }
             SliderField { label: Tr.t("layout.width"); minimum: 0.05; value: d.w; value-text: Math.round(self.value * 100) + " %"; changed(v) => { Devices.set-region(Devices.picked, d.x, d.y, v, d.h, true); } }
             SliderField { label: Tr.t("layout.height"); minimum: 0.05; value: d.h; value-text: Math.round(self.value * 100) + " %"; changed(v) => { Devices.set-region(Devices.picked, d.x, d.y, d.w, v, true); } }
+            HorizontalLayout {
+                spacing: 8px;
+                Button { icon: Icons.rotate-cw; label: Tr.t("layout.turn"); clicked => { Devices.turn(Devices.picked, Turn.clockwise); } }
+                Button { icon: Icons.flip-horizontal-2; label: Tr.t("layout.mirrorX"); clicked => { Devices.turn(Devices.picked, Turn.mirror-x); } }
+                Button { icon: Icons.flip-vertical-2; label: Tr.t("layout.mirrorY"); clicked => { Devices.turn(Devices.picked, Turn.mirror-y); } }
+                Rectangle { horizontal-stretch: 1; }
+            }
             Button { text: Tr.t("layout.whole"); clicked => { Devices.set-region(Devices.picked, 0, 0, 1, 1, true); } }
+        }
+        if Devices.can-save-layouts && Devices.rows.length > 0: Section {
+            title: Tr.t("layout.saved");
+            description: Tr.t("layout.saved.hint");
+            for name in Devices.layouts: HorizontalLayout {
+                spacing: 4px;
+                Button { small: true; variant: ghost; icon: Icons.bookmark; text: name; label: Tr.named("profileview.load", name); clicked => { Devices.load-layout(name); } }
+                Rectangle { horizontal-stretch: 1; }
+                Button { small: true; variant: ghost; icon: Icons.trash-2; label: Tr.named("profileview.delete", name); clicked => { Devices.delete-layout(name); } }
+            }
+            HorizontalLayout {
+                spacing: 8px;
+                entry := Input { placeholder: Tr.t("layout.name"); label: Tr.t("layout.name"); accepted(v) => { Devices.save-layout(v); self.text = ""; } }
+                Button { icon: Icons.save; label: Tr.t("automation.save"); enabled: entry.text != ""; clicked => { Devices.save-layout(entry.text); entry.text = ""; } }
+            }
         }
     }
 }

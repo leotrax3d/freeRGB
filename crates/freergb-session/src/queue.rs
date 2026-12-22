@@ -59,6 +59,8 @@ pub const ALLOWED: &[&str] = &[
     "devices.set_region",
     "devices.set_brightness",
     "devices.set_orientation",
+    "openrgb.get",
+    "openrgb.set",
     "layouts.list",
     "layouts.save",
     "layouts.load",

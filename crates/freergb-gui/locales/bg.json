@@ -1356,5 +1356,22 @@
   "automation.noDisplay": "Фоновата услуга няма достъп до работния ви плот. Рестартирайте я от сесията на работния плот.",
   "cooling.curve.followTitle": "Да се използва ли променената крива сега?",
   "cooling.curve.followText": "Все още работят с предишната версия: {fans}",
-  "startup.failed": "Прозорецът на freeRGB не можа да бъде отворен ({error}). Искате ли вместо това да отворите предишния интерфейс?"
+  "startup.failed": "Прозорецът на freeRGB не можа да бъде отворен ({error}). Искате ли вместо това да отворите предишния интерфейс?",
+  "layout.turn": "Завъртане по часовниковата стрелка",
+  "layout.mirrorX": "Огледално ляво–дясно",
+  "layout.mirrorY": "Огледално горе–долу",
+  "layout.saved": "Запазени разположения",
+  "layout.saved.hint": "Помни къде стои всяко устройство. Щракнете върху разположение, за да го използвате.",
+  "layout.name": "Име на разположението",
+  "layout.savedAs": "Разположението {name} е запазено",
+  "layout.loaded": "Разположението {name} е заредено",
+  "settings.openrgb": "Устройства чрез OpenRGB",
+  "settings.openrgb.hint": "Осветява и устройства, които freeRGB не може да управлява сам. OpenRGB трябва да работи с включен SDK сървър.",
+  "settings.openrgb.off": "Изключено",
+  "settings.openrgb.waiting": "Изчакване на OpenRGB",
+  "settings.openrgb.connected": "Свързано",
+  "settings.openrgb.paused": "freeRGB не пипа собствените си устройства: {reason}",
+  "settings.openrgb.unsupported": "Не може да се използва: {reason}",
+  "devices.untested": "Все още не е изпробвано с реален хардуер",
+  "devices.report": "Докладване на проблем"
 }

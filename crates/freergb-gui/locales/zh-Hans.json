@@ -1356,5 +1356,22 @@
   "automation.noDisplay": "后台服务无法访问你的桌面。请从你的桌面会话中重新启动它。",
   "cooling.curve.followTitle": "现在使用更改后的曲线吗？",
   "cooling.curve.followText": "仍在使用旧版本运行：{fans}",
-  "startup.failed": "无法打开 freeRGB 窗口（{error}）。是否改为打开旧版界面？"
+  "startup.failed": "无法打开 freeRGB 窗口（{error}）。是否改为打开旧版界面？",
+  "layout.turn": "顺时针旋转",
+  "layout.mirrorX": "左右镜像",
+  "layout.mirrorY": "上下镜像",
+  "layout.saved": "已保存的布局",
+  "layout.saved.hint": "记住每个设备的位置。点击即可使用。",
+  "layout.name": "布局名称",
+  "layout.savedAs": "已保存布局 {name}",
+  "layout.loaded": "已加载布局 {name}",
+  "settings.openrgb": "通过 OpenRGB 的设备",
+  "settings.openrgb.hint": "还能点亮 freeRGB 自身无法控制的设备。OpenRGB 必须正在运行，并已开启其 SDK 服务器。",
+  "settings.openrgb.off": "关闭",
+  "settings.openrgb.waiting": "正在等待 OpenRGB",
+  "settings.openrgb.connected": "已连接",
+  "settings.openrgb.paused": "freeRGB 不会改动自己的设备：{reason}",
+  "settings.openrgb.unsupported": "无法使用：{reason}",
+  "devices.untested": "尚未在真实硬件上测试",
+  "devices.report": "报告故障"
 }

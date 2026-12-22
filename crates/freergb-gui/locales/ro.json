@@ -1361,5 +1361,22 @@
   "automation.noDisplay": "Serviciul de fundal nu are acces la desktopul tău. Repornește-l din sesiunea ta de desktop.",
   "cooling.curve.followTitle": "Folosești acum curba modificată?",
   "cooling.curve.followText": "Încă rulează versiunea anterioară: {fans}",
-  "startup.failed": "Fereastra freeRGB nu a putut fi deschisă ({error}). Doriți să deschideți în schimb interfața anterioară?"
+  "startup.failed": "Fereastra freeRGB nu a putut fi deschisă ({error}). Doriți să deschideți în schimb interfața anterioară?",
+  "layout.turn": "Rotește în sens orar",
+  "layout.mirrorX": "Oglindește stânga și dreapta",
+  "layout.mirrorY": "Oglindește sus și jos",
+  "layout.saved": "Aspecte salvate",
+  "layout.saved.hint": "Reține unde stă fiecare dispozitiv. Dă clic pe unul pentru a-l folosi.",
+  "layout.name": "Numele aspectului",
+  "layout.savedAs": "Aspectul {name} a fost salvat",
+  "layout.loaded": "Aspectul {name} a fost încărcat",
+  "settings.openrgb": "Dispozitive prin OpenRGB",
+  "settings.openrgb.hint": "Luminează și dispozitive pe care freeRGB nu le poate controla singur. OpenRGB trebuie să ruleze cu serverul SDK pornit.",
+  "settings.openrgb.off": "Oprit",
+  "settings.openrgb.waiting": "Se așteaptă OpenRGB",
+  "settings.openrgb.connected": "Conectat",
+  "settings.openrgb.paused": "freeRGB nu se atinge de propriile dispozitive: {reason}",
+  "settings.openrgb.unsupported": "Nu poate fi folosit: {reason}",
+  "devices.untested": "Încă netestat pe hardware real",
+  "devices.report": "Raportează o defecțiune"
 }

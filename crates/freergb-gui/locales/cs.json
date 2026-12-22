@@ -1366,5 +1366,22 @@
   "automation.noDisplay": "Služba na pozadí nemá přístup k vaší pracovní ploše. Restartujte ji ze své relace plochy.",
   "cooling.curve.followTitle": "Použít teď upravenou křivku?",
   "cooling.curve.followText": "Stále běží s předchozí verzí: {fans}",
-  "startup.failed": "Okno freeRGB se nepodařilo otevřít ({error}). Chcete místo toho otevřít předchozí rozhraní?"
+  "startup.failed": "Okno freeRGB se nepodařilo otevřít ({error}). Chcete místo toho otevřít předchozí rozhraní?",
+  "layout.turn": "Otočit po směru hodinových ručiček",
+  "layout.mirrorX": "Zrcadlit vlevo a vpravo",
+  "layout.mirrorY": "Zrcadlit nahoře a dole",
+  "layout.saved": "Uložená rozložení",
+  "layout.saved.hint": "Pamatuje si, kde je každé zařízení. Kliknutím rozložení použijete.",
+  "layout.name": "Název rozložení",
+  "layout.savedAs": "Rozložení {name} uloženo",
+  "layout.loaded": "Rozložení {name} načteno",
+  "settings.openrgb": "Zařízení přes OpenRGB",
+  "settings.openrgb.hint": "Rozsvítí i zařízení, která freeRGB sám ovládat neumí. OpenRGB musí běžet se zapnutým serverem SDK.",
+  "settings.openrgb.off": "Vypnuto",
+  "settings.openrgb.waiting": "Čekání na OpenRGB",
+  "settings.openrgb.connected": "Připojeno",
+  "settings.openrgb.paused": "freeRGB nechává svá vlastní zařízení být: {reason}",
+  "settings.openrgb.unsupported": "Nelze použít: {reason}",
+  "devices.untested": "Zatím neotestováno na skutečném hardwaru",
+  "devices.report": "Nahlásit chybu"
 }

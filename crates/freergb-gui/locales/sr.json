@@ -1361,5 +1361,22 @@
   "automation.noDisplay": "Pozadinski servis nema pristup vašoj radnoj površini. Ponovo ga pokrenite iz sesije radne površine.",
   "cooling.curve.followTitle": "Koristiti izmenjenu krivu sada?",
   "cooling.curve.followText": "Još rade sa prethodnom verzijom: {fans}",
-  "startup.failed": "Prozor aplikacije freeRGB nije mogao da se otvori ({error}). Da li želite da umesto toga otvorite prethodni interfejs?"
+  "startup.failed": "Prozor aplikacije freeRGB nije mogao da se otvori ({error}). Da li želite da umesto toga otvorite prethodni interfejs?",
+  "layout.turn": "Okreni u smeru kazaljke na satu",
+  "layout.mirrorX": "Preslikaj levo i desno",
+  "layout.mirrorY": "Preslikaj gore i dole",
+  "layout.saved": "Sačuvani rasporedi",
+  "layout.saved.hint": "Pamti gde se nalazi svaki uređaj. Kliknite na raspored da biste ga koristili.",
+  "layout.name": "Naziv rasporeda",
+  "layout.savedAs": "Raspored {name} je sačuvan",
+  "layout.loaded": "Raspored {name} je učitan",
+  "settings.openrgb": "Uređaji preko OpenRGB-a",
+  "settings.openrgb.hint": "Osvetljava i uređaje kojima freeRGB ne može sam da upravlja. OpenRGB mora biti pokrenut sa uključenim SDK serverom.",
+  "settings.openrgb.off": "Isključeno",
+  "settings.openrgb.waiting": "Čeka se OpenRGB",
+  "settings.openrgb.connected": "Povezano",
+  "settings.openrgb.paused": "freeRGB ne dira sopstvene uređaje: {reason}",
+  "settings.openrgb.unsupported": "Ne može da se koristi: {reason}",
+  "devices.untested": "Još nije testirano na pravom hardveru",
+  "devices.report": "Prijavi kvar"
 }

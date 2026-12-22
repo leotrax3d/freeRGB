@@ -1356,5 +1356,22 @@
   "automation.noDisplay": "백그라운드 서비스가 데스크톱에 접근할 수 없습니다. 데스크톱 세션에서 다시 시작하세요.",
   "cooling.curve.followTitle": "변경한 곡선을 지금 사용할까요?",
   "cooling.curve.followText": "아직 이전 버전으로 실행 중: {fans}",
-  "startup.failed": "freeRGB 창을 열 수 없습니다({error}). 대신 이전 인터페이스를 여시겠습니까?"
+  "startup.failed": "freeRGB 창을 열 수 없습니다({error}). 대신 이전 인터페이스를 여시겠습니까?",
+  "layout.turn": "시계 방향으로 회전",
+  "layout.mirrorX": "좌우 반전",
+  "layout.mirrorY": "상하 반전",
+  "layout.saved": "저장된 레이아웃",
+  "layout.saved.hint": "각 장치의 위치를 기억합니다. 클릭하면 적용됩니다.",
+  "layout.name": "레이아웃 이름",
+  "layout.savedAs": "레이아웃 {name} 저장됨",
+  "layout.loaded": "레이아웃 {name} 불러옴",
+  "settings.openrgb": "OpenRGB를 통한 장치",
+  "settings.openrgb.hint": "freeRGB가 직접 제어할 수 없는 장치도 켭니다. OpenRGB가 SDK 서버를 켠 상태로 실행 중이어야 합니다.",
+  "settings.openrgb.off": "끔",
+  "settings.openrgb.waiting": "OpenRGB 대기 중",
+  "settings.openrgb.connected": "연결됨",
+  "settings.openrgb.paused": "freeRGB가 자체 장치를 건드리지 않습니다: {reason}",
+  "settings.openrgb.unsupported": "사용할 수 없음: {reason}",
+  "devices.untested": "아직 실제 하드웨어에서 테스트되지 않음",
+  "devices.report": "오류 신고"
 }

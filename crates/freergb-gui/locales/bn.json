@@ -1356,5 +1356,22 @@
   "automation.noDisplay": "পটভূমি সেবার আপনার ডেস্কটপে প্রবেশাধিকার নেই। আপনার ডেস্কটপ সেশন থেকে এটি পুনরায় চালু করুন।",
   "cooling.curve.followTitle": "পরিবর্তিত কার্ভটি এখন ব্যবহার করবেন?",
   "cooling.curve.followText": "এখনো আগের সংস্করণে চলছে: {fans}",
-  "startup.failed": "freeRGB উইন্ডোটি খোলা যায়নি ({error})। আপনি কি এর বদলে আগের ইন্টারফেসটি খুলতে চান?"
+  "startup.failed": "freeRGB উইন্ডোটি খোলা যায়নি ({error})। আপনি কি এর বদলে আগের ইন্টারফেসটি খুলতে চান?",
+  "layout.turn": "ঘড়ির কাঁটার দিকে ঘোরান",
+  "layout.mirrorX": "বাম-ডান উল্টান",
+  "layout.mirrorY": "উপর-নিচ উল্টান",
+  "layout.saved": "সংরক্ষিত লেআউট",
+  "layout.saved.hint": "প্রতিটি ডিভাইস কোথায় আছে তা মনে রাখে। ব্যবহার করতে একটিতে ক্লিক করুন।",
+  "layout.name": "লেআউটের নাম",
+  "layout.savedAs": "লেআউট {name} সংরক্ষিত হয়েছে",
+  "layout.loaded": "লেআউট {name} লোড হয়েছে",
+  "settings.openrgb": "OpenRGB-এর মাধ্যমে ডিভাইস",
+  "settings.openrgb.hint": "যেসব ডিভাইস freeRGB নিজে নিয়ন্ত্রণ করতে পারে না, সেগুলোতেও আলো জ্বালায়। OpenRGB চালু থাকতে হবে এবং তার SDK সার্ভার সক্রিয় থাকতে হবে।",
+  "settings.openrgb.off": "বন্ধ",
+  "settings.openrgb.waiting": "OpenRGB-এর জন্য অপেক্ষা করা হচ্ছে",
+  "settings.openrgb.connected": "সংযুক্ত",
+  "settings.openrgb.paused": "freeRGB নিজের ডিভাইসগুলোতে হাত দিচ্ছে না: {reason}",
+  "settings.openrgb.unsupported": "ব্যবহার করা যাচ্ছে না: {reason}",
+  "devices.untested": "আসল হার্ডওয়্যারে এখনও পরীক্ষা করা হয়নি",
+  "devices.report": "ত্রুটি জানান"
 }

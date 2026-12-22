@@ -1371,5 +1371,22 @@
   "automation.noDisplay": "Níl rochtain ag an tseirbhís chúlra ar do dheasc. Atosaigh í ó do sheisiún deisce.",
   "cooling.curve.followTitle": "Úsáid an cuar athraithe anois?",
   "cooling.curve.followText": "Fós ag rith an leagain roimhe: {fans}",
-  "startup.failed": "Níorbh fhéidir fuinneog freeRGB a oscailt ({error}). An bhfuil fonn ort an comhéadan roimhe seo a oscailt ina ionad?"
+  "startup.failed": "Níorbh fhéidir fuinneog freeRGB a oscailt ({error}). An bhfuil fonn ort an comhéadan roimhe seo a oscailt ina ionad?",
+  "layout.turn": "Rothlaigh ar deiseal",
+  "layout.mirrorX": "Scáthánaigh clé agus deas",
+  "layout.mirrorY": "Scáthánaigh barr agus bun",
+  "layout.saved": "Leaganacha amach sábháilte",
+  "layout.saved.hint": "Cuimhníonn sé cá bhfuil gach gléas. Cliceáil ar cheann chun é a úsáid.",
+  "layout.name": "Ainm an leagain amach",
+  "layout.savedAs": "Sábháladh an leagan amach {name}",
+  "layout.loaded": "Lódáladh an leagan amach {name}",
+  "settings.openrgb": "Gléasanna trí OpenRGB",
+  "settings.openrgb.hint": "Lasann sé gléasanna nach féidir le freeRGB a rialú é féin freisin. Ní mór OpenRGB a bheith ar siúl agus a fhreastalaí SDK casta air.",
+  "settings.openrgb.off": "As",
+  "settings.openrgb.waiting": "Ag fanacht le OpenRGB",
+  "settings.openrgb.connected": "Ceangailte",
+  "settings.openrgb.paused": "Tá freeRGB ag fágáil a ghléasanna féin mar atá: {reason}",
+  "settings.openrgb.unsupported": "Ní féidir é a úsáid: {reason}",
+  "devices.untested": "Níor tástáladh ar chrua-earraí fíora fós é",
+  "devices.report": "Tuairiscigh fabht"
 }

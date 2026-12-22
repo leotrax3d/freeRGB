@@ -1366,5 +1366,22 @@
   "automation.noDisplay": "У фоновой службы нет доступа к вашему рабочему столу. Перезапустите её из сеанса рабочего стола.",
   "cooling.curve.followTitle": "Использовать изменённую кривую сейчас?",
   "cooling.curve.followText": "Всё ещё с предыдущей версией: {fans}",
-  "startup.failed": "Не удалось открыть окно freeRGB ({error}). Открыть вместо него прежний интерфейс?"
+  "startup.failed": "Не удалось открыть окно freeRGB ({error}). Открыть вместо него прежний интерфейс?",
+  "layout.turn": "Повернуть по часовой стрелке",
+  "layout.mirrorX": "Отразить слева направо",
+  "layout.mirrorY": "Отразить сверху вниз",
+  "layout.saved": "Сохранённые расположения",
+  "layout.saved.hint": "Запоминает, где стоит каждое устройство. Нажмите на расположение, чтобы применить его.",
+  "layout.name": "Название расположения",
+  "layout.savedAs": "Расположение {name} сохранено",
+  "layout.loaded": "Расположение {name} загружено",
+  "settings.openrgb": "Устройства через OpenRGB",
+  "settings.openrgb.hint": "Подсвечивает и устройства, которыми freeRGB не может управлять самостоятельно. OpenRGB должен быть запущен с включённым сервером SDK.",
+  "settings.openrgb.off": "Выключено",
+  "settings.openrgb.waiting": "Ожидание OpenRGB",
+  "settings.openrgb.connected": "Подключено",
+  "settings.openrgb.paused": "freeRGB не трогает свои устройства: {reason}",
+  "settings.openrgb.unsupported": "Невозможно использовать: {reason}",
+  "devices.untested": "Ещё не проверено на реальном оборудовании",
+  "devices.report": "Сообщить о неисправности"
 }

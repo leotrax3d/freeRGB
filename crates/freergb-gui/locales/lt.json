@@ -1366,5 +1366,22 @@
   "automation.noDisplay": "Foninė tarnyba neturi prieigos prie jūsų darbalaukio. Paleiskite ją iš naujo iš darbalaukio seanso.",
   "cooling.curve.followTitle": "Naudoti pakeistą kreivę dabar?",
   "cooling.curve.followText": "Vis dar veikia su ankstesne versija: {fans}",
-  "startup.failed": "Nepavyko atverti freeRGB lango ({error}). Ar norite vietoj to atverti ankstesnę sąsają?"
+  "startup.failed": "Nepavyko atverti freeRGB lango ({error}). Ar norite vietoj to atverti ankstesnę sąsają?",
+  "layout.turn": "Pasukti pagal laikrodžio rodyklę",
+  "layout.mirrorX": "Apversti kairę ir dešinę",
+  "layout.mirrorY": "Apversti viršų ir apačią",
+  "layout.saved": "Išsaugoti išdėstymai",
+  "layout.saved.hint": "Įsimena, kur yra kiekvienas įrenginys. Spustelėkite išdėstymą, kad jį naudotumėte.",
+  "layout.name": "Išdėstymo pavadinimas",
+  "layout.savedAs": "Išdėstymas {name} išsaugotas",
+  "layout.loaded": "Išdėstymas {name} įkeltas",
+  "settings.openrgb": "Įrenginiai per OpenRGB",
+  "settings.openrgb.hint": "Apšviečia ir įrenginius, kurių freeRGB pati valdyti negali. OpenRGB turi veikti su įjungtu SDK serveriu.",
+  "settings.openrgb.off": "Išjungta",
+  "settings.openrgb.waiting": "Laukiama OpenRGB",
+  "settings.openrgb.connected": "Prisijungta",
+  "settings.openrgb.paused": "freeRGB neliečia savo įrenginių: {reason}",
+  "settings.openrgb.unsupported": "Negalima naudoti: {reason}",
+  "devices.untested": "Dar neišbandyta su tikra aparatine įranga",
+  "devices.report": "Pranešti apie triktį"
 }

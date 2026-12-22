@@ -1356,5 +1356,22 @@
   "automation.noDisplay": "Huduma ya chinichini haiwezi kufikia eneo-kazi lako. Iwashe upya kutoka kwenye kipindi chako cha eneo-kazi.",
   "cooling.curve.followTitle": "Utumie mkondo uliobadilishwa sasa?",
   "cooling.curve.followText": "Bado zinatumia toleo la awali: {fans}",
-  "startup.failed": "Dirisha la freeRGB halikuweza kufunguliwa ({error}). Je, ungependa kufungua kiolesura cha awali badala yake?"
+  "startup.failed": "Dirisha la freeRGB halikuweza kufunguliwa ({error}). Je, ungependa kufungua kiolesura cha awali badala yake?",
+  "layout.turn": "Zungusha kisaa",
+  "layout.mirrorX": "Geuza kushoto na kulia",
+  "layout.mirrorY": "Geuza juu na chini",
+  "layout.saved": "Layout zilizohifadhiwa",
+  "layout.saved.hint": "Hukumbuka mahali kila kifaa kilipo. Bofya moja ili kuitumia.",
+  "layout.name": "Jina la layout",
+  "layout.savedAs": "Layout {name} imehifadhiwa",
+  "layout.loaded": "Layout {name} imepakiwa",
+  "settings.openrgb": "Vifaa kupitia OpenRGB",
+  "settings.openrgb.hint": "Pia huwasha vifaa ambavyo freeRGB haiwezi kuvidhibiti yenyewe. OpenRGB lazima iwe inaendeshwa na seva yake ya SDK ikiwa imewashwa.",
+  "settings.openrgb.off": "Imezimwa",
+  "settings.openrgb.waiting": "Inasubiri OpenRGB",
+  "settings.openrgb.connected": "Imeunganishwa",
+  "settings.openrgb.paused": "freeRGB haigusi vifaa vyake yenyewe: {reason}",
+  "settings.openrgb.unsupported": "Haiwezi kutumika: {reason}",
+  "devices.untested": "Bado haijajaribiwa kwenye maunzi halisi",
+  "devices.report": "Ripoti hitilafu"
 }

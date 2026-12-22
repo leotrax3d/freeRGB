@@ -37,6 +37,8 @@ pub const OPTIONAL: &[(&str, &str)] = &[
     ("cooling_support", "cooling.support.get"),
     ("cooling_profiles", "cooling.profiles.list"),
     ("keyboard_reactive", "keyboard.reactive.get"),
+    ("layouts", "layouts.list"),
+    ("openrgb", "openrgb.get"),
     ("profiles", "profiles.list"),
     ("custom_effects", "custom_effects.list"),
     ("plugins", "plugins.list"),

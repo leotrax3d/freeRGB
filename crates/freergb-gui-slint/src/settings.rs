@@ -3,7 +3,7 @@
 use crate::ctx::{on_ui, Ctx};
 use crate::i18n::{self, t, tf};
 use crate::prefs::{self, Prefs};
-use crate::ui::{Palette, PluginRow, Settings, Theme, Tone, Tr};
+use crate::ui::{OpenRgbRow, Palette, PluginRow, Settings, Theme, Tone, Tr};
 use serde_json::{json, Value};
 use slint::language::ColorScheme;
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
@@ -98,6 +98,8 @@ pub fn init(ctx: &Ctx) {
         };
         c.act(method, json!({ "id": id.as_str() }), "");
     });
+    let c = ctx.clone();
+    g.on_set_openrgb(move |on| c.act("openrgb.set", json!({ "enabled": on }), ""));
     ctx.on_slice(|ctx, slice, value| {
         let ui = ctx.ui();
         let g = ui.global::<Settings>();
@@ -108,6 +110,7 @@ pub fn init(ctx: &Ctx) {
                     .map_or_else(|| t("settings.about.notConnected"), str::to_owned)
                     .into(),
             ),
+            "openrgb" => show_openrgb(&g, value),
             "plugins" => {
                 let rows: Vec<_> = value
                     .as_array()
@@ -138,6 +141,48 @@ fn apply_theme(ctx: &Ctx, theme: i32) {
         _ => ColorScheme::Unknown,
     });
     ui.global::<Theme>().set_choice(theme);
+}
+
+fn show_openrgb(g: &Settings, view: &Value) {
+    // Off limits with `--no-hardware`.
+    g.set_openrgb_available(view["available"] == true);
+    g.set_openrgb_on(view["settings"]["enabled"] == true);
+    let (state, tone) = match view["state"].as_str() {
+        Some("connected") => ("settings.openrgb.connected", Tone::Success),
+        Some("waiting") => ("settings.openrgb.waiting", Tone::Warning),
+        _ => ("settings.openrgb.off", Tone::Neutral),
+    };
+    g.set_openrgb_state(t(state).into());
+    g.set_openrgb_tone(tone);
+    let problem = match view["own_devices_paused"].as_str() {
+        Some(reason) => tf("settings.openrgb.paused", &[("reason", reason)]),
+        None => view["error"].as_str().unwrap_or_default().to_owned(),
+    };
+    g.set_openrgb_problem(problem.into());
+    let rows: Vec<_> = view["controllers"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(openrgb_row)
+        .collect();
+    g.set_openrgb_devices(ModelRc::new(VecModel::from(rows)));
+}
+
+fn openrgb_row(controller: &Value) -> OpenRgbRow {
+    let detail = match controller["unsupported"].as_str() {
+        Some(reason) => tf("settings.openrgb.unsupported", &[("reason", reason)]),
+        None => tf(
+            "layout.leds",
+            &[
+                ("n", &controller["leds"].as_u64().unwrap_or(0).to_string()),
+                ("vendor", controller["vendor"].as_str().unwrap_or_default()),
+            ],
+        ),
+    };
+    OpenRgbRow {
+        name: controller["name"].as_str().unwrap_or_default().into(),
+        detail: detail.into(),
+    }
 }
 
 fn plugin_row(plugin: &Value) -> PluginRow {

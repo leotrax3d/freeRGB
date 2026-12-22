@@ -1356,5 +1356,22 @@
   "automation.noDisplay": "Dịch vụ nền không có quyền truy cập màn hình nền của bạn. Hãy khởi động lại nó từ phiên màn hình nền.",
   "cooling.curve.followTitle": "Dùng đường cong đã đổi ngay bây giờ?",
   "cooling.curve.followText": "Vẫn đang chạy phiên bản trước: {fans}",
-  "startup.failed": "Không thể mở cửa sổ freeRGB ({error}). Bạn có muốn mở giao diện trước đây thay thế không?"
+  "startup.failed": "Không thể mở cửa sổ freeRGB ({error}). Bạn có muốn mở giao diện trước đây thay thế không?",
+  "layout.turn": "Xoay theo chiều kim đồng hồ",
+  "layout.mirrorX": "Lật trái phải",
+  "layout.mirrorY": "Lật trên dưới",
+  "layout.saved": "Bố cục đã lưu",
+  "layout.saved.hint": "Ghi nhớ vị trí của từng thiết bị. Nhấp vào một bố cục để dùng.",
+  "layout.name": "Tên bố cục",
+  "layout.savedAs": "Đã lưu bố cục {name}",
+  "layout.loaded": "Đã tải bố cục {name}",
+  "settings.openrgb": "Thiết bị qua OpenRGB",
+  "settings.openrgb.hint": "Chiếu sáng cả những thiết bị mà freeRGB không tự điều khiển được. OpenRGB phải đang chạy và đã bật máy chủ SDK.",
+  "settings.openrgb.off": "Tắt",
+  "settings.openrgb.waiting": "Đang chờ OpenRGB",
+  "settings.openrgb.connected": "Đã kết nối",
+  "settings.openrgb.paused": "freeRGB đang không đụng đến thiết bị của chính nó: {reason}",
+  "settings.openrgb.unsupported": "Không thể sử dụng: {reason}",
+  "devices.untested": "Chưa được thử nghiệm trên phần cứng thật",
+  "devices.report": "Báo lỗi"
 }

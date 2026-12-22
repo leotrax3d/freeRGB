@@ -391,6 +391,7 @@ fn sources(devices: &Value) -> Vec<scene::Source> {
             kind: d["info"]["kind"].as_str().unwrap_or("Other").to_owned(),
             leds: d["leds"].as_u64().unwrap_or(0) as usize,
             region: serde_json::from_value(d["region"].clone()).unwrap_or(Region::FULL),
+            orientation: serde_json::from_value(d["orientation"].clone()).unwrap_or_default(),
             brightness: d["brightness"].as_f64().unwrap_or(1.0) as f32,
             online: d["status"] == "Connected",
         })

@@ -1376,5 +1376,22 @@
   "automation.noDisplay": "لا يمكن للخدمة الخلفية الوصول إلى سطح المكتب. أعد تشغيلها من جلسة سطح المكتب.",
   "cooling.curve.followTitle": "هل تريد استخدام المنحنى المعدّل الآن؟",
   "cooling.curve.followText": "لا تزال تعمل بالإصدار السابق: {fans}",
-  "startup.failed": "تعذّر فتح نافذة freeRGB ‏({error}). هل تريد فتح الواجهة السابقة بدلاً منها؟"
+  "startup.failed": "تعذّر فتح نافذة freeRGB ‏({error}). هل تريد فتح الواجهة السابقة بدلاً منها؟",
+  "layout.turn": "تدوير باتجاه عقارب الساعة",
+  "layout.mirrorX": "عكس اليسار واليمين",
+  "layout.mirrorY": "عكس الأعلى والأسفل",
+  "layout.saved": "Layouts المحفوظة",
+  "layout.saved.hint": "يتذكر موضع كل جهاز. انقر على أحدها لاستخدامه.",
+  "layout.name": "اسم Layout",
+  "layout.savedAs": "تم حفظ Layout {name}",
+  "layout.loaded": "تم تحميل Layout {name}",
+  "settings.openrgb": "الأجهزة عبر OpenRGB",
+  "settings.openrgb.hint": "يضيء أيضًا الأجهزة التي لا يستطيع freeRGB التحكم بها بنفسه. يجب أن يكون OpenRGB قيد التشغيل مع تفعيل خادم SDK.",
+  "settings.openrgb.off": "متوقف",
+  "settings.openrgb.waiting": "في انتظار OpenRGB",
+  "settings.openrgb.connected": "متصل",
+  "settings.openrgb.paused": "يترك freeRGB أجهزته دون تغيير: {reason}",
+  "settings.openrgb.unsupported": "لا يمكن استخدامه: {reason}",
+  "devices.untested": "لم يُختبر بعد على عتاد حقيقي",
+  "devices.report": "الإبلاغ عن عطل"
 }

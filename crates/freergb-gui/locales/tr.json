@@ -1356,5 +1356,22 @@
   "automation.noDisplay": "Arka plan hizmetinin masaüstünüze erişimi yok. Hizmeti masaüstü oturumunuzdan yeniden başlatın.",
   "cooling.curve.followTitle": "Değiştirilen eğri şimdi kullanılsın mı?",
   "cooling.curve.followText": "Hâlâ önceki sürümle çalışanlar: {fans}",
-  "startup.failed": "freeRGB penceresi açılamadı ({error}). Bunun yerine önceki arayüzü açmak ister misiniz?"
+  "startup.failed": "freeRGB penceresi açılamadı ({error}). Bunun yerine önceki arayüzü açmak ister misiniz?",
+  "layout.turn": "Saat yönünde döndür",
+  "layout.mirrorX": "Sol ve sağı aynala",
+  "layout.mirrorY": "Üst ve altı aynala",
+  "layout.saved": "Kayıtlı yerleşimler",
+  "layout.saved.hint": "Her cihazın nerede durduğunu hatırlar. Kullanmak için birine tıklayın.",
+  "layout.name": "Yerleşimin adı",
+  "layout.savedAs": "{name} yerleşimi kaydedildi",
+  "layout.loaded": "{name} yerleşimi yüklendi",
+  "settings.openrgb": "OpenRGB üzerinden cihazlar",
+  "settings.openrgb.hint": "freeRGB'nin kendisinin kontrol edemediği cihazları da aydınlatır. OpenRGB, SDK sunucusu açık olarak çalışıyor olmalıdır.",
+  "settings.openrgb.off": "Kapalı",
+  "settings.openrgb.waiting": "OpenRGB bekleniyor",
+  "settings.openrgb.connected": "Bağlandı",
+  "settings.openrgb.paused": "freeRGB kendi cihazlarına dokunmuyor: {reason}",
+  "settings.openrgb.unsupported": "Kullanılamıyor: {reason}",
+  "devices.untested": "Henüz gerçek donanımda test edilmedi",
+  "devices.report": "Arıza bildir"
 }

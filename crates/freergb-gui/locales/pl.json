@@ -1366,5 +1366,22 @@
   "automation.noDisplay": "Usługa w tle nie ma dostępu do Twojego pulpitu. Uruchom ją ponownie z sesji pulpitu.",
   "cooling.curve.followTitle": "Użyć teraz zmienionej krzywej?",
   "cooling.curve.followText": "Nadal działają z poprzednią wersją: {fans}",
-  "startup.failed": "Nie udało się otworzyć okna freeRGB ({error}). Czy chcesz zamiast tego otworzyć poprzedni interfejs?"
+  "startup.failed": "Nie udało się otworzyć okna freeRGB ({error}). Czy chcesz zamiast tego otworzyć poprzedni interfejs?",
+  "layout.turn": "Obróć w prawo",
+  "layout.mirrorX": "Odbij lewo–prawo",
+  "layout.mirrorY": "Odbij góra–dół",
+  "layout.saved": "Zapisane układy",
+  "layout.saved.hint": "Zapamiętuje położenie każdego urządzenia. Kliknij układ, aby go użyć.",
+  "layout.name": "Nazwa układu",
+  "layout.savedAs": "Zapisano układ {name}",
+  "layout.loaded": "Wczytano układ {name}",
+  "settings.openrgb": "Urządzenia przez OpenRGB",
+  "settings.openrgb.hint": "Podświetla też urządzenia, którymi freeRGB nie może sterować samodzielnie. OpenRGB musi działać z włączonym serwerem SDK.",
+  "settings.openrgb.off": "Wyłączone",
+  "settings.openrgb.waiting": "Oczekiwanie na OpenRGB",
+  "settings.openrgb.connected": "Połączono",
+  "settings.openrgb.paused": "freeRGB nie rusza własnych urządzeń: {reason}",
+  "settings.openrgb.unsupported": "Nie można użyć: {reason}",
+  "devices.untested": "Jeszcze nie przetestowano na prawdziwym sprzęcie",
+  "devices.report": "Zgłoś usterkę"
 }

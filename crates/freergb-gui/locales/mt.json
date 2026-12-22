@@ -1371,5 +1371,22 @@
   "automation.noDisplay": "Is-servizz fl-isfond m'għandux aċċess għad-desktop tiegħek. Erġa' ibdieh mis-sessjoni tad-desktop tiegħek.",
   "cooling.curve.followTitle": "Tuża l-kurva mibdula issa?",
   "cooling.curve.followText": "Għadhom jaħdmu bil-verżjoni ta' qabel: {fans}",
-  "startup.failed": "It-tieqa ta' freeRGB ma setgħetx tinfetaħ ({error}). Trid tiftaħ l-interfaċċa preċedenti minflokha?"
+  "startup.failed": "It-tieqa ta' freeRGB ma setgħetx tinfetaħ ({error}). Trid tiftaħ l-interfaċċa preċedenti minflokha?",
+  "layout.turn": "Dawwar lejn il-lemin",
+  "layout.mirrorX": "Aqleb ix-xellug u l-lemin",
+  "layout.mirrorY": "Aqleb il-parti ta' fuq u ta' isfel",
+  "layout.saved": "Tqassimiet salvati",
+  "layout.saved.hint": "Jiftakar fejn qiegħed kull apparat. Ikklikkja wieħed biex tużah.",
+  "layout.name": "Isem it-tqassim",
+  "layout.savedAs": "It-tqassim {name} ġie salvat",
+  "layout.loaded": "It-tqassim {name} ġie mgħobbi",
+  "settings.openrgb": "Apparati permezz ta' OpenRGB",
+  "settings.openrgb.hint": "Jixgħel ukoll apparati li freeRGB ma jistax jikkontrolla waħdu. OpenRGB irid ikun qed jaħdem bis-server SDK tiegħu mixgħul.",
+  "settings.openrgb.off": "Mitfi",
+  "settings.openrgb.waiting": "Qed jistenna lil OpenRGB",
+  "settings.openrgb.connected": "Imqabbad",
+  "settings.openrgb.paused": "freeRGB qed iħalli l-apparati tiegħu kif inhuma: {reason}",
+  "settings.openrgb.unsupported": "Ma jistax jintuża: {reason}",
+  "devices.untested": "Għadu mhux ittestjat fuq ħardwer reali",
+  "devices.report": "Irrapporta ħsara"
 }

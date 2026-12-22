@@ -1356,5 +1356,22 @@
   "automation.noDisplay": "背景服務無法存取你的桌面。請從你的桌面工作階段重新啟動它。",
   "cooling.curve.followTitle": "現在使用變更後的曲線嗎？",
   "cooling.curve.followText": "仍以舊版本執行中：{fans}",
-  "startup.failed": "無法開啟 freeRGB 視窗（{error}）。是否改為開啟舊版介面？"
+  "startup.failed": "無法開啟 freeRGB 視窗（{error}）。是否改為開啟舊版介面？",
+  "layout.turn": "順時針旋轉",
+  "layout.mirrorX": "左右鏡像",
+  "layout.mirrorY": "上下鏡像",
+  "layout.saved": "已儲存的版面配置",
+  "layout.saved.hint": "記住每個裝置的位置。按一下即可套用。",
+  "layout.name": "版面配置名稱",
+  "layout.savedAs": "已儲存版面配置 {name}",
+  "layout.loaded": "已載入版面配置 {name}",
+  "settings.openrgb": "透過 OpenRGB 的裝置",
+  "settings.openrgb.hint": "也能點亮 freeRGB 本身無法控制的裝置。OpenRGB 必須正在執行，並已開啟其 SDK 伺服器。",
+  "settings.openrgb.off": "關閉",
+  "settings.openrgb.waiting": "正在等待 OpenRGB",
+  "settings.openrgb.connected": "已連線",
+  "settings.openrgb.paused": "freeRGB 不會變更自己的裝置：{reason}",
+  "settings.openrgb.unsupported": "無法使用：{reason}",
+  "devices.untested": "尚未在實體硬體上測試",
+  "devices.report": "回報故障"
 }

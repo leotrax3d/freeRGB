@@ -1356,5 +1356,22 @@
   "automation.noDisplay": "De achtergrondservice heeft geen toegang tot je desktop. Herstart hem vanuit je desktopsessie.",
   "cooling.curve.followTitle": "De gewijzigde curve nu gebruiken?",
   "cooling.curve.followText": "Draaien nog met de vorige versie: {fans}",
-  "startup.failed": "Het freeRGB-venster kon niet worden geopend ({error}). Wil je in plaats daarvan de vorige interface openen?"
+  "startup.failed": "Het freeRGB-venster kon niet worden geopend ({error}). Wil je in plaats daarvan de vorige interface openen?",
+  "layout.turn": "Rechtsom draaien",
+  "layout.mirrorX": "Links en rechts spiegelen",
+  "layout.mirrorY": "Boven en onder spiegelen",
+  "layout.saved": "Opgeslagen indelingen",
+  "layout.saved.hint": "Onthoudt waar elk apparaat zit. Klik op een indeling om die te gebruiken.",
+  "layout.name": "Naam van de indeling",
+  "layout.savedAs": "Indeling {name} opgeslagen",
+  "layout.loaded": "Indeling {name} geladen",
+  "settings.openrgb": "Apparaten via OpenRGB",
+  "settings.openrgb.hint": "Verlicht ook apparaten die freeRGB zelf niet kan aansturen. OpenRGB moet actief zijn met de SDK-server ingeschakeld.",
+  "settings.openrgb.off": "Uit",
+  "settings.openrgb.waiting": "Wachten op OpenRGB",
+  "settings.openrgb.connected": "Verbonden",
+  "settings.openrgb.paused": "freeRGB laat zijn eigen apparaten met rust: {reason}",
+  "settings.openrgb.unsupported": "Kan niet worden gebruikt: {reason}",
+  "devices.untested": "Nog niet getest op echte hardware",
+  "devices.report": "Fout melden"
 }

@@ -1,7 +1,7 @@
 //! Geometry of the preview stage: draws each device by kind and LED count,
 //! packs the devices into rows and colours them from an effect canvas.
 
-use freergb_core::{Canvas, Region, Rgb};
+use freergb_core::{Canvas, Orientation, Region, Rgb};
 use slint::{Image, Rgb8Pixel, SharedPixelBuffer};
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -24,6 +24,7 @@ pub struct Device {
     pub bodies: Vec<Shape>,
     pub leds: Vec<Shape>,
     pub region: Region,
+    pub orientation: Orientation,
     pub brightness: f32,
     pub online: bool,
 }
@@ -219,6 +220,7 @@ pub struct Source {
     pub kind: String,
     pub leds: usize,
     pub region: Region,
+    pub orientation: Orientation,
     pub brightness: f32,
     pub online: bool,
 }
@@ -261,6 +263,7 @@ pub fn arrange(sources: &[Source], aspect: f32) -> Scene {
                     bodies: d.bodies.clone(),
                     leds: d.leds.clone(),
                     region: s.region,
+                    orientation: s.orientation,
                     brightness: s.brightness,
                     online: s.online,
                 });
@@ -293,6 +296,7 @@ pub fn colors(device: &Device, canvas: &Canvas, brightness: f32) -> Vec<Rgb> {
         .map(|led| {
             let u = (led.x + led.w / 2.0) / device.w;
             let v = (led.y + led.h / 2.0) / device.h;
+            let (u, v) = device.orientation.apply(u, v);
             let c = canvas.sample(
                 device.region.x + u * device.region.w,
                 device.region.y + v * device.region.h,
@@ -371,6 +375,7 @@ mod tests {
             kind: kind.into(),
             leds,
             region: Region::FULL,
+            orientation: Orientation::default(),
             brightness: 1.0,
             online: true,
         }

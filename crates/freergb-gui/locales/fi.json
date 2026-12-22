@@ -1356,5 +1356,22 @@
   "automation.noDisplay": "Taustapalvelulla ei ole pääsyä työpöydällesi. Käynnistä se uudelleen työpöytäistunnostasi.",
   "cooling.curve.followTitle": "Käytetäänkö muutettua käyrää nyt?",
   "cooling.curve.followText": "Käyttävät yhä edellistä versiota: {fans}",
-  "startup.failed": "freeRGB-ikkunaa ei voitu avata ({error}). Haluatko avata sen sijaan aiemman käyttöliittymän?"
+  "startup.failed": "freeRGB-ikkunaa ei voitu avata ({error}). Haluatko avata sen sijaan aiemman käyttöliittymän?",
+  "layout.turn": "Kierrä myötäpäivään",
+  "layout.mirrorX": "Peilaa vasen ja oikea",
+  "layout.mirrorY": "Peilaa ylä- ja alaosa",
+  "layout.saved": "Tallennetut asettelut",
+  "layout.saved.hint": "Muistaa jokaisen laitteen paikan. Ota asettelu käyttöön napsauttamalla sitä.",
+  "layout.name": "Asettelun nimi",
+  "layout.savedAs": "Asettelu {name} tallennettu",
+  "layout.loaded": "Asettelu {name} ladattu",
+  "settings.openrgb": "Laitteet OpenRGB:n kautta",
+  "settings.openrgb.hint": "Valaisee myös laitteet, joita freeRGB ei pysty itse ohjaamaan. OpenRGB:n on oltava käynnissä ja sen SDK-palvelimen päällä.",
+  "settings.openrgb.off": "Pois",
+  "settings.openrgb.waiting": "Odotetaan OpenRGB:tä",
+  "settings.openrgb.connected": "Yhdistetty",
+  "settings.openrgb.paused": "freeRGB jättää omat laitteensa rauhaan: {reason}",
+  "settings.openrgb.unsupported": "Ei voi käyttää: {reason}",
+  "devices.untested": "Ei vielä testattu oikealla laitteistolla",
+  "devices.report": "Ilmoita viasta"
 }
