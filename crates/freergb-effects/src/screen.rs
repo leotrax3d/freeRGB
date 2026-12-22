@@ -51,8 +51,8 @@ mod tests {
             pixels: vec![Rgb::new(200, 100, 100), Rgb::BLUE],
         };
         let ctx = EffectContext {
-            audio: None,
             screen: Some(Arc::new(Mutex::new(frame))),
+            ..Default::default()
         };
         let mut e = ScreenAmbience {
             saturation: 1.0,

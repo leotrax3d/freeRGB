@@ -8,7 +8,7 @@ pub mod keyboard;
 pub mod layers;
 pub mod screen;
 
-pub use audio::{AudioHandle, EffectContext, ScreenHandle};
+pub use audio::{AudioHandle, EffectContext, ScreenHandle, TemperatureHandle};
 
 use freergb_core::{Canvas, Hsv, Rgb};
 use serde::{Deserialize, Serialize};
@@ -18,6 +18,9 @@ pub trait Effect: Send {
     fn name(&self) -> &str;
     /// Renders the state at time `t` since the effect started.
     fn render(&mut self, t: Duration, canvas: &mut Canvas);
+    /// Hands over the inputs of an effect that was loaded before its captures
+    /// started. Built-in effects get theirs from [`EffectSpec::build_with`].
+    fn connect(&mut self, _ctx: &EffectContext) {}
 }
 
 /// Serializable effect selection, used by profiles and the local API.

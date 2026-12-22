@@ -13,11 +13,15 @@ pub type AudioHandle = Arc<Mutex<AudioFeatures>>;
 /// Shared, continuously updated downscaled screen picture.
 pub type ScreenHandle = Arc<Mutex<freergb_core::ScreenFrame>>;
 
+/// Shared temperatures, updated about once per second.
+pub type TemperatureHandle = Arc<Mutex<freergb_core::Temperatures>>;
+
 /// Inputs an effect may use besides time.
 #[derive(Clone, Default)]
 pub struct EffectContext {
     pub audio: Option<AudioHandle>,
     pub screen: Option<ScreenHandle>,
+    pub temperatures: Option<TemperatureHandle>,
 }
 
 impl EffectContext {
@@ -87,7 +91,7 @@ mod tests {
     fn ctx(level: f32, bands: [f32; BANDS]) -> EffectContext {
         EffectContext {
             audio: Some(Arc::new(Mutex::new(AudioFeatures { level, bands }))),
-            screen: None,
+            ..Default::default()
         }
     }
 
