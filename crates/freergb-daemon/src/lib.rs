@@ -29,6 +29,7 @@ pub mod hardware;
 pub mod hwmon;
 pub mod ipc;
 pub mod keyboard;
+pub mod layouts;
 pub mod macro_recorder;
 pub mod mainboard;
 pub mod mainboard_rgb;
@@ -36,8 +37,10 @@ pub mod modules;
 pub mod native_bridge;
 pub mod native_session;
 pub mod onboarding;
+pub mod openrgb;
 pub mod profiles;
 pub mod report;
+pub mod startup_guard;
 pub mod state;
 pub mod storage_temps;
 
