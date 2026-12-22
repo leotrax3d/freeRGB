@@ -1269,5 +1269,14 @@
   "settings.theme.dark": "Dark",
   "settings.updates.automatic": "Check for and download updates automatically",
   "settings.updates.ready": "The update is downloaded and verified.",
-  "settings.updates.found": "freeRGB {version} is available."
+  "settings.updates.found": "freeRGB {version} is available.",
+  "macros.deleteNamed": "Delete {name}",
+  "macros.stepCount": "Steps: {n}",
+  "macros.nameTaken": "A macro with this name already exists.",
+  "macros.recordedKeys": "Keys pressed: {n}",
+  "macros.deviceKeysPanel.noDevices": "No connected keyboard reports assignable macro keys.",
+  "market.all": "All",
+  "market.activate": "Activate",
+  "market.disabled": "Disabled",
+  "market.unavailable": "The effect marketplace is not available in this service."
 }

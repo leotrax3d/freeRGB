@@ -263,6 +263,7 @@ fn on_slice(ctx: &Ctx, state: &Shared, slice: &str, value: &Value) {
             // Also on equal values: labels may need the new language.
             show_tiles(&mut state.borrow_mut());
             show_spec(ctx, state);
+            show_installed(ctx, state, &ctx.slice("marketplace"));
         }
         "diagnostics" => {
             if let (Some(b), false) = (
@@ -299,7 +300,7 @@ pub fn installed_spec(status: &Value, id: &str) -> Option<EffectSpec> {
         .as_array()
         .into_iter()
         .flatten()
-        .filter_map(|p| Some((p["id"].as_str()?.to_owned(), p["default"].as_f64()?)))
+        .filter_map(|p| Some((p["key"].as_str()?.to_owned(), p["default"].as_f64()?)))
         .collect();
     Some(EffectSpec::Marketplace {
         id: id.to_owned(),
@@ -308,24 +309,70 @@ pub fn installed_spec(status: &Value, id: &str) -> Option<EffectSpec> {
     })
 }
 
-fn show_installed(ctx: &Ctx, state: &Shared, status: &Value) {
-    let active = match &state.borrow().spec {
-        EffectSpec::Marketplace { id, .. } => id.clone(),
-        _ => String::new(),
-    };
-    let tiles: Vec<EffectTile> = status["packages"]["installed"]
+/// A `#rrggbb` preview colour of a package.
+pub fn hex_color(hex: Option<&str>) -> slint::Color {
+    let v = hex
+        .and_then(|h| u32::from_str_radix(h.strip_prefix('#')?, 16).ok())
+        .unwrap_or(0x303030);
+    slint::Color::from_rgb_u8((v >> 16) as u8, (v >> 8) as u8, v as u8)
+}
+
+/// Id, name and preview colours of the installed, enabled packages.
+fn installed_effects(status: &Value) -> Vec<(&str, &str, [slint::Color; 2])> {
+    let disabled = status["packages"]["disabled"].as_array();
+    status["packages"]["installed"]
         .as_array()
         .into_iter()
         .flatten()
         .filter_map(|p| {
             let id = p["id"].as_str()?;
-            Some(EffectTile {
-                name: id.into(),
-                label: p["name"].as_str().unwrap_or(id).into(),
-                hint: "".into(),
-                preview: scene::canvas_image(&Canvas::new(4, 2)),
-                active: id == active,
-            })
+            if disabled.is_some_and(|d| d.iter().any(|d| d == id)) {
+                return None;
+            }
+            let preview = [0, 1].map(|i| hex_color(p["preview"][i].as_str()));
+            Some((id, p["name"].as_str().unwrap_or(id), preview))
+        })
+        .collect()
+}
+
+fn gradient_image([from, to]: [slint::Color; 2]) -> slint::Image {
+    let mut canvas = Canvas::new(48, 20);
+    let (w, h) = (canvas.width(), canvas.height());
+    for x in 0..w {
+        let at = x as f32 / (w - 1) as f32;
+        let mix = |a: u8, b: u8| (f32::from(a) + (f32::from(b) - f32::from(a)) * at) as u8;
+        let rgb = Rgb::new(
+            mix(from.red(), to.red()),
+            mix(from.green(), to.green()),
+            mix(from.blue(), to.blue()),
+        );
+        for y in 0..h {
+            canvas.set(x, y, rgb);
+        }
+    }
+    scene::canvas_image(&canvas)
+}
+
+fn show_installed(ctx: &Ctx, state: &Shared, status: &Value) {
+    let active = match &state.borrow().spec {
+        EffectSpec::Marketplace { id, .. } => id.clone(),
+        _ => String::new(),
+    };
+    let effects = installed_effects(status);
+    // The status may arrive after the effect, so the panel title is set here too.
+    if let Some((_, name, _)) = effects.iter().find(|(id, ..)| *id == active) {
+        ctx.ui()
+            .global::<Lighting>()
+            .set_current_label((*name).into());
+    }
+    let tiles: Vec<EffectTile> = effects
+        .into_iter()
+        .map(|(id, name, preview)| EffectTile {
+            name: id.into(),
+            label: name.into(),
+            hint: "".into(),
+            preview: gradient_image(preview),
+            active: id == active,
         })
         .collect();
     ctx.ui()
@@ -528,7 +575,7 @@ fn edit_layer(ctx: &Ctx, state: &Shared, change: impl FnOnce(&mut Layer)) {
 }
 
 /// Sets one serialized field, keeping the previous spec if it does not fit.
-fn with_field(spec: &EffectSpec, key: &str, value: Value) -> Option<EffectSpec> {
+pub(crate) fn with_field(spec: &EffectSpec, key: &str, value: Value) -> Option<EffectSpec> {
     let mut object = serde_json::to_value(spec).ok()?;
     let slot = match key.strip_prefix("param:") {
         Some(name) => object.get_mut("parameters")?.get_mut(name)?,
@@ -607,7 +654,7 @@ fn number_text(key: &str, v: f32) -> String {
     }
 }
 
-fn fields(spec: &EffectSpec) -> Vec<Field> {
+pub(crate) fn fields(spec: &EffectSpec) -> Vec<Field> {
     let Ok(Value::Object(object)) = serde_json::to_value(spec) else {
         return Vec::new();
     };
@@ -670,7 +717,7 @@ fn fields(spec: &EffectSpec) -> Vec<Field> {
 
 /// Updates rows in place while the shape is the same, so a slider that is
 /// being dragged keeps its element.
-fn update_fields(model: &VecModel<Field>, next: Vec<Field>) {
+pub(crate) fn update_fields(model: &VecModel<Field>, next: Vec<Field>) {
     let same = model.row_count() == next.len()
         && next.iter().enumerate().all(|(i, f)| {
             model.row_data(i).is_some_and(|old| {
@@ -695,7 +742,10 @@ fn show_spec(ctx: &Ctx, state: &Shared) {
     let name = s.spec.name();
     g.set_current_label(
         match &s.spec {
-            EffectSpec::Marketplace { id, .. } => id.clone(),
+            EffectSpec::Marketplace { id, .. } => installed_effects(&ctx.slice("marketplace"))
+                .iter()
+                .find(|(installed, ..)| installed == id)
+                .map_or_else(|| id.clone(), |(_, name, _)| (*name).to_owned()),
             _ => label(name),
         }
         .into(),
@@ -783,9 +833,65 @@ fn show_spec(ctx: &Ctx, state: &Shared) {
     s.layer = index;
 }
 
+/// A realistic `marketplace.status` reply for tests.
+#[cfg(test)]
+pub(crate) mod tests_status {
+    use serde_json::{json, Value};
+
+    fn entry(id: &str, name: &str, version: &str) -> Value {
+        json!({
+            "publisher": {"id": "leotrax3d", "name": "freeRGB Team"},
+            "id": id, "version": version, "api": 1, "name": name,
+            "description": format!("{name} effect"), "category": "Ambient",
+            "preview": ["#102040", "#40ffb0"],
+            "parameters": [
+                {"key": "speed", "label": "Speed", "min": 0.1, "max": 4.0, "default": 1.0, "step": 0.1},
+                {"key": "intensity", "label": "Intensity", "min": 0.0, "max": 1.0, "default": 0.8, "step": 0.05}
+            ],
+            "permissions": [],
+            "artifact": {"url": format!("{id}-{version}.wasm"), "target": "wasm32-unknown-unknown",
+                         "size": 100, "sha256": "0".repeat(64)}
+        })
+    }
+
+    pub(crate) fn status() -> Value {
+        json!({
+            "packages": {
+                "source": "github:leotrax3d/freeRGB@effects",
+                "catalog": [entry("aurora", "Aurora", "1.0.1"), entry("comet", "Comet", "1.0.0")],
+                "installed": [entry("aurora", "Aurora", "1.0.0"), entry("retired", "Retired", "0.9.0")],
+                "disabled": ["retired"],
+                "job": {"action": "install", "id": "comet", "stage": "downloading", "bytes": 50, "total": 100},
+                "error": null, "failure": null, "ratings": {},
+                "community": {"online": false, "count_downloads": false}
+            },
+            "active": {"type": "marketplace", "id": "aurora", "version": "1.0.0",
+                       "parameters": {"speed": 2.5, "intensity": 0.8}},
+            "runtime_error": null, "runtime_error_code": null
+        })
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn installed_effects_use_the_declared_parameter_keys() {
+        let status = tests_status::status();
+        let spec = installed_spec(&status, "aurora").unwrap();
+        spec.validate().unwrap();
+        assert_eq!(
+            serde_json::to_value(&spec).unwrap(),
+            json!({"type": "marketplace", "id": "aurora", "version": "1.0.0",
+                   "parameters": {"speed": 1.0, "intensity": 0.8}})
+        );
+        assert_eq!(installed_spec(&status, "comet"), None);
+        let shown = installed_effects(&status);
+        assert_eq!(shown.len(), 1, "disabled packages cannot be selected");
+        assert_eq!((shown[0].0, shown[0].1), ("aurora", "Aurora"));
+        assert_eq!(shown[0].2[1], hex_color(Some("#40ffb0")));
+    }
 
     #[test]
     fn every_effect_parameter_has_a_control_inside_the_daemon_limits() {

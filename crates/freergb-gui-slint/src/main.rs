@@ -7,6 +7,8 @@ mod ctx;
 mod devices;
 mod i18n;
 mod lighting;
+mod macros;
+mod marketplace;
 mod prefs;
 mod profiles;
 mod scene;
@@ -33,6 +35,8 @@ fn main() -> Result<(), slint::PlatformError> {
     lighting::init(&ctx);
     devices::init(&ctx);
     profiles::init(&ctx);
+    macros::init(&ctx);
+    marketplace::init(&ctx);
     ctx.on_slice(shell_state);
 
     let shell = ui.global::<Shell>();

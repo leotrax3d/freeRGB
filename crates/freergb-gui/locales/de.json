@@ -1269,5 +1269,14 @@
   "settings.theme.dark": "Dunkel",
   "settings.updates.automatic": "Automatisch nach Updates suchen und sie herunterladen",
   "settings.updates.ready": "Das Update ist heruntergeladen und geprüft.",
-  "settings.updates.found": "freeRGB {version} ist verfügbar."
+  "settings.updates.found": "freeRGB {version} ist verfügbar.",
+  "macros.deleteNamed": "{name} löschen",
+  "macros.stepCount": "Schritte: {n}",
+  "macros.nameTaken": "Ein Makro mit diesem Namen gibt es bereits.",
+  "macros.recordedKeys": "Gedrückte Tasten: {n}",
+  "macros.deviceKeysPanel.noDevices": "Keine angeschlossene Tastatur meldet belegbare Makrotasten.",
+  "market.all": "Alle",
+  "market.activate": "Aktivieren",
+  "market.disabled": "Deaktiviert",
+  "market.unavailable": "Der Effekt-Marktplatz ist in diesem Dienst nicht verfügbar."
 }
