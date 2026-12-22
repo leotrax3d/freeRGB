@@ -17,7 +17,7 @@ this generator are listed under [Not covered](#not-covered).
 
 freeRGB's own license is in `LICENSE-MIT` and `LICENSE-APACHE`; see `NOTICE`.
 
-## Rust crates (428)
+## Rust crates (434)
 
 | Crate | Version | License | Authors | Repository | License texts |
 |---|---|---|---|---|---|
@@ -84,6 +84,8 @@ freeRGB's own license is in `LICENSE-MIT` and `LICENSE-APACHE`; see `NOTICE`.
 | cpufeatures | 0.3.1 | MIT OR Apache-2.0 | RustCrypto Developers | https://github.com/RustCrypto/utils | [LICENSE-APACHE](#text-59013a5c8d), [LICENSE-MIT](#text-ea753cf1e3) |
 | crc32fast | 1.5.2 | MIT OR Apache-2.0 | Sam Rijs; Alex Crichton | https://github.com/srijs/rust-crc32fast | [LICENSE-APACHE](#text-c5accbbd85), [LICENSE-MIT](#text-9599127e42) |
 | crossbeam-channel | 0.5.17 | MIT OR Apache-2.0 | (not declared) | https://github.com/crossbeam-rs/crossbeam | [LICENSE-APACHE](#text-769f80b5bc), [LICENSE-MIT](#text-5a7d13c671), [LICENSE-THIRD-PARTY](#text-d10fa7c720) |
+| crossbeam-deque | 0.8.8 | MIT OR Apache-2.0 | (not declared) | https://github.com/crossbeam-rs/crossbeam | [LICENSE-APACHE](#text-769f80b5bc), [LICENSE-MIT](#text-5a7d13c671) |
+| crossbeam-epoch | 0.9.21 | MIT OR Apache-2.0 | (not declared) | https://github.com/crossbeam-rs/crossbeam | [LICENSE-APACHE](#text-769f80b5bc), [LICENSE-MIT](#text-5a7d13c671) |
 | crossbeam-utils | 0.8.23 | MIT OR Apache-2.0 | (not declared) | https://github.com/crossbeam-rs/crossbeam | [LICENSE-APACHE](#text-769f80b5bc), [LICENSE-MIT](#text-5a7d13c671) |
 | crypto-common | 0.1.7 | MIT OR Apache-2.0 | RustCrypto Developers | https://github.com/RustCrypto/traits | [LICENSE-APACHE](#text-59013a5c8d), [LICENSE-MIT](#text-692b160496) |
 | cursor-icon | 1.2.0 | MIT OR Apache-2.0 OR Zlib | Kirill Chibisov | https://github.com/rust-windowing/cursor-icon | [LICENSE-APACHE](#text-b35bf2f42f), [LICENSE-MIT](#text-0e4063eaae), [LICENSE-ZLIB](#text-3d51f0acff) |
@@ -111,6 +113,7 @@ freeRGB's own license is in `LICENSE-MIT` and `LICENSE-APACHE`; see `NOTICE`.
 | egui-wgpu | 0.30.0 | MIT OR Apache-2.0 | Nils Hasenbanck; embotech; Emil Ernerfeldt | https://github.com/emilk/egui/tree/master/crates/egui-wgpu | none in package |
 | egui-winit | 0.30.0 | MIT OR Apache-2.0 | Emil Ernerfeldt | https://github.com/emilk/egui/tree/master/crates/egui-winit | none in package |
 | egui_glow | 0.30.0 | MIT OR Apache-2.0 | Emil Ernerfeldt | https://github.com/emilk/egui/tree/master/crates/egui_glow | none in package |
+| either | 1.19.0 | MIT OR Apache-2.0 | (not declared) | https://github.com/rayon-rs/either | [LICENSE-APACHE](#text-769f80b5bc), [LICENSE-MIT](#text-fdd1c2117b) |
 | emath | 0.30.0 | MIT OR Apache-2.0 | Emil Ernerfeldt | https://github.com/emilk/egui/tree/master/crates/emath | none in package |
 | endi | 1.1.1 | MIT | Zeeshan Ali Khan | https://github.com/zeenix/endi | [LICENSE-MIT](#text-30fefc3a7d) |
 | enigo | 0.6.1 | MIT | pentamassiv; Dustin Bensing | https://github.com/enigo-rs/enigo | [LICENSE](#text-46c7afc75c) |
@@ -259,6 +262,8 @@ freeRGB's own license is in `LICENSE-MIT` and `LICENSE-APACHE`; see `NOTICE`.
 | rand_core | 0.6.4 | MIT OR Apache-2.0 | The Rand Project Developers; The Rust Project Developers | https://github.com/rust-random/rand | [COPYRIGHT](#text-2411d70acb), [LICENSE-APACHE](#text-60fd4b5e12), [LICENSE-MIT](#text-cc367a7134) |
 | rand_pcg | 0.10.2 | MIT OR Apache-2.0 | The Rand Project Developers | https://github.com/rust-random/rngs | [COPYRIGHT](#text-2411d70acb), [LICENSE-APACHE](#text-60fd4b5e12), [LICENSE-MIT](#text-c3df7fccc8) |
 | raw-window-handle | 0.6.2 | MIT OR Apache-2.0 OR Zlib | Osspial | https://github.com/rust-windowing/raw-window-handle | [LICENSE-APACHE.md](#text-59899c6091), [LICENSE-MIT.md](#text-aa69fda6dd), [LICENSE-ZLIB.md](#text-81976b4834) |
+| rayon | 1.12.0 | MIT OR Apache-2.0 | (not declared) | https://github.com/rayon-rs/rayon | [LICENSE-APACHE](#text-769f80b5bc), [LICENSE-MIT](#text-9e0027807b) |
+| rayon-core | 1.13.0 | MIT OR Apache-2.0 | (not declared) | https://github.com/rayon-rs/rayon | [LICENSE-APACHE](#text-769f80b5bc), [LICENSE-MIT](#text-9e0027807b) |
 | regex-automata | 0.4.18 | MIT OR Apache-2.0 | The Rust Project Developers; Andrew Gallant | https://github.com/rust-lang/regex | [LICENSE-APACHE](#text-769f80b5bc), [LICENSE-MIT](#text-14435fbcd2) |
 | regex-syntax | 0.8.11 | MIT OR Apache-2.0 | The Rust Project Developers; Andrew Gallant | https://github.com/rust-lang/regex | [LICENSE-APACHE](#text-769f80b5bc), [LICENSE-MIT](#text-14435fbcd2) |
 | renderdoc-sys | 1.1.0 | MIT OR Apache-2.0 | Eyal Kalderon | https://github.com/ebkalderon/renderdoc-rs | [LICENSE-APACHE](#text-769f80b5bc), [LICENSE-MIT](#text-1d0205011b) |
@@ -383,6 +388,7 @@ freeRGB's own license is in `LICENSE-MIT` and `LICENSE-APACHE`; see `NOTICE`.
 | windows | 0.58.0 | MIT OR Apache-2.0 | Microsoft | https://github.com/microsoft/windows-rs | [license-apache-2.0](#text-72de958052), [license-mit](#text-d9a1b1e30d) |
 | windows | 0.61.3 | MIT OR Apache-2.0 | Microsoft | https://github.com/microsoft/windows-rs | [license-apache-2.0](#text-72de958052), [license-mit](#text-d9a1b1e30d) |
 | windows | 0.62.2 | MIT OR Apache-2.0 | (not declared) | https://github.com/microsoft/windows-rs | [license-apache-2.0](#text-72de958052), [license-mit](#text-d9a1b1e30d) |
+| windows-capture | 2.0.1 | MIT | NiiightmareXD | https://github.com/NiiightmareXD/windows-capture | [LICENCE](#text-5929736908) |
 | windows-collections | 0.2.0 | MIT OR Apache-2.0 | (not declared) | https://github.com/microsoft/windows-rs | [license-apache-2.0](#text-72de958052), [license-mit](#text-d9a1b1e30d) |
 | windows-collections | 0.3.2 | MIT OR Apache-2.0 | (not declared) | https://github.com/microsoft/windows-rs | [license-apache-2.0](#text-72de958052), [license-mit](#text-d9a1b1e30d) |
 | windows-core | 0.58.0 | MIT OR Apache-2.0 | Microsoft | https://github.com/microsoft/windows-rs | [license-apache-2.0](#text-72de958052), [license-mit](#text-d9a1b1e30d) |
@@ -1147,9 +1153,9 @@ OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 <a id="text-769f80b5bc"></a>
 
-### ahash 0.8.12 and 89 more
+### ahash 0.8.12 and 94 more
 
-Applies to: ahash 0.8.12, arrayvec 0.7.8, async-channel 2.5.0, async-executor 1.14.0, async-io 2.6.0, async-lock 3.4.2, async-process 2.5.0, async-recursion 1.2.0, async-signal 0.2.14, async-task 4.7.1, atomic-waker 1.1.2, base64 0.22.1, base64 0.23.1, bitflags 1.3.2, bitflags 2.13.2, blocking 1.7.0, bumpalo 3.20.3, cfg-if 1.0.5, concurrent-queue 2.5.0, crossbeam-channel 0.5.17, crossbeam-utils 0.8.23, curve25519-dalek-derive 0.1.1, displaydoc 0.2.7, equivalent 1.0.3, errno 0.3.14, event-listener 5.4.2, event-listener-strategy 0.5.4, fastrand 2.5.0, flate2 1.1.10, form_urlencoded 1.2.2, futures-lite 2.6.1, gethostname 1.1.0, glow 0.14.2, glow 0.16.0, hashbrown 0.14.5, hashbrown 0.15.5, hashbrown 0.17.1, heck 0.5.0, httparse 1.10.1, hyper-rustls 0.27.10, i2cdev 0.6.2, idna 1.1.0, idna_adapter 1.2.2, indexmap 2.14.2, io-lifetimes 1.0.11, keyboard-types 0.7.0, khronos-egl 6.0.0, lazy_static 1.5.1, linux-raw-sys 0.12.1, linux-raw-sys 0.4.15, linux-raw-sys 0.9.4, lock_api 0.4.14, log 0.4.34, muda 0.17.2, num-complex 0.4.6, num-derive 0.4.2, num-integer 0.1.47, num-traits 0.2.19, once_cell 1.21.4, ordered-stream 0.2.0, parking 2.2.1, parking_lot 0.12.5, parking_lot_core 0.9.12, percent-encoding 2.3.2, piper 0.2.5, png 0.18.1, polling 3.11.0, primal-check 0.3.4, regex-automata 0.4.18, regex-syntax 0.8.11, renderdoc-sys 1.1.0, rustc-hash 1.1.0, rustix 0.38.44, rustix 1.1.5, rustls 0.23.46, scoped-tls 1.0.1, scopeguard 1.2.0, signal-hook-registry 1.4.8, smallvec 1.16.3, smol_str 0.2.2, socket2 0.6.5, stable_deref_trait 1.2.1, thread_local 1.1.10, tray-icon 0.21.3, ttf-parser 0.25.1, unicode-segmentation 1.13.3, unicode-width 0.1.14, unicode-xid 0.2.6, url 2.5.8, uuid 1.28.0
+Applies to: ahash 0.8.12, arrayvec 0.7.8, async-channel 2.5.0, async-executor 1.14.0, async-io 2.6.0, async-lock 3.4.2, async-process 2.5.0, async-recursion 1.2.0, async-signal 0.2.14, async-task 4.7.1, atomic-waker 1.1.2, base64 0.22.1, base64 0.23.1, bitflags 1.3.2, bitflags 2.13.2, blocking 1.7.0, bumpalo 3.20.3, cfg-if 1.0.5, concurrent-queue 2.5.0, crossbeam-channel 0.5.17, crossbeam-deque 0.8.8, crossbeam-epoch 0.9.21, crossbeam-utils 0.8.23, curve25519-dalek-derive 0.1.1, displaydoc 0.2.7, either 1.19.0, equivalent 1.0.3, errno 0.3.14, event-listener 5.4.2, event-listener-strategy 0.5.4, fastrand 2.5.0, flate2 1.1.10, form_urlencoded 1.2.2, futures-lite 2.6.1, gethostname 1.1.0, glow 0.14.2, glow 0.16.0, hashbrown 0.14.5, hashbrown 0.15.5, hashbrown 0.17.1, heck 0.5.0, httparse 1.10.1, hyper-rustls 0.27.10, i2cdev 0.6.2, idna 1.1.0, idna_adapter 1.2.2, indexmap 2.14.2, io-lifetimes 1.0.11, keyboard-types 0.7.0, khronos-egl 6.0.0, lazy_static 1.5.1, linux-raw-sys 0.12.1, linux-raw-sys 0.4.15, linux-raw-sys 0.9.4, lock_api 0.4.14, log 0.4.34, muda 0.17.2, num-complex 0.4.6, num-derive 0.4.2, num-integer 0.1.47, num-traits 0.2.19, once_cell 1.21.4, ordered-stream 0.2.0, parking 2.2.1, parking_lot 0.12.5, parking_lot_core 0.9.12, percent-encoding 2.3.2, piper 0.2.5, png 0.18.1, polling 3.11.0, primal-check 0.3.4, rayon 1.12.0, rayon-core 1.13.0, regex-automata 0.4.18, regex-syntax 0.8.11, renderdoc-sys 1.1.0, rustc-hash 1.1.0, rustix 0.38.44, rustix 1.1.5, rustls 0.23.46, scoped-tls 1.0.1, scopeguard 1.2.0, signal-hook-registry 1.4.8, smallvec 1.16.3, smol_str 0.2.2, socket2 0.6.5, stable_deref_trait 1.2.1, thread_local 1.1.10, tray-icon 0.21.3, ttf-parser 0.25.1, unicode-segmentation 1.13.3, unicode-width 0.1.14, unicode-xid 0.2.6, url 2.5.8, uuid 1.28.0
 
 ~~~text
                               Apache License
@@ -3664,9 +3670,9 @@ SOFTWARE.
 
 <a id="text-5a7d13c671"></a>
 
-### crossbeam-channel 0.5.17 and 1 more
+### crossbeam-channel 0.5.17 and 3 more
 
-Applies to: crossbeam-channel 0.5.17, crossbeam-utils 0.8.23
+Applies to: crossbeam-channel 0.5.17, crossbeam-deque 0.8.8, crossbeam-epoch 0.9.21, crossbeam-utils 0.8.23
 
 ~~~text
 The MIT License (MIT)
@@ -5585,6 +5591,40 @@ PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
 LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
 NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE. 
+~~~
+
+<a id="text-fdd1c2117b"></a>
+
+### either 1.19.0
+
+Applies to: either 1.19.0
+
+~~~text
+Copyright (c) 2015
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
 ~~~
 
 <a id="text-46c7afc75c"></a>
@@ -11030,6 +11070,40 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~
 
+<a id="text-9e0027807b"></a>
+
+### rayon 1.12.0 and 1 more
+
+Applies to: rayon 1.12.0, rayon-core 1.13.0
+
+~~~text
+Copyright (c) 2010 The Rust Project Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+~~~
+
 <a id="text-1d0205011b"></a>
 
 ### renderdoc-sys 1.1.0
@@ -15305,6 +15379,36 @@ Applies to: windows 0.48.0, windows 0.58.0, windows 0.61.3, windows 0.62.2, wind
     LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
     SOFTWARE
+~~~
+
+<a id="text-5929736908"></a>
+
+### windows-capture 2.0.1
+
+Applies to: windows-capture 2.0.1
+
+~~~text
+MIT License
+
+Copyright (c) 2023 NiiightmareXD
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 ~~~
 
 <a id="text-8793aa4141"></a>
