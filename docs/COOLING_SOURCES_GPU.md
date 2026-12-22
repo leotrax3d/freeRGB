@@ -72,6 +72,8 @@ Safety (same pattern as the motherboard providers):
 
 * fan id journaled to `gpu-control-journal.json` *before* the first write; on
   the next start every journaled fan is released to driver auto (crash path);
+  the [fan guard](COOLING_SAFETY.md#emergency-fan-guard) already does so within
+  about 5 s of a crash or hang;
 * release, pause, daemon shutdown (`Drop`) and every failed write release to
   driver auto; a failed write also records a fault and drops the assignment;
 * duty never below `max(40 %, driver minimum)`; manual values below are refused;
