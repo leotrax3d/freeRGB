@@ -2,6 +2,8 @@ import { Theme, Tr } from "theme.slint";
 import { Icons } from "icons.slint";
 import { Icon, Txt, Muted, Button, ButtonVariant, Card, Section, Slider, SliderField, PageHeader, Scroll, Badge, Tone,
     EmptyState, Tabs, Progress, Separator } from "kit.slint";
+import { HeadersTab } from "headers.slint";
+import { KeyboardSection } from "keyboard.slint";
 
 export struct SensorRow { name: string, value: string }
 export struct DeviceRow {
@@ -199,10 +201,10 @@ component LayoutTab inherits HorizontalLayout {
 export component DevicesPage inherits VerticalLayout {
     PageHeader {
         title: Tr.t("devices.title");
-        description: Devices.tab == 0 ? Devices.summary : "";
+        description: Devices.tab == 0 ? Devices.summary : Devices.tab == 2 ? Tr.t("mainboardRgb.hint") : "";
         VerticalLayout {
             alignment: center;
-            Tabs { options: [Tr.t("devices.title"), Tr.t("layout.title")]; selected <=> Devices.tab; }
+            Tabs { options: [Tr.t("devices.title"), Tr.t("layout.title"), Tr.t("mainboardRgb.headers")]; selected <=> Devices.tab; }
         }
     }
     if Devices.tab == 0: Scroll {
@@ -224,6 +226,8 @@ export component DevicesPage inherits VerticalLayout {
         }
         if Devices.rows.length == 0: EmptyState { icon: Icons.plug; title: Tr.t("devices.empty.title"); text: Tr.t("devices.empty.text"); }
         for row in Devices.setup: SetupCard { data: row; }
+        KeyboardSection { }
     }
     if Devices.tab == 1: LayoutTab { vertical-stretch: 1; }
+    if Devices.tab == 2: HeadersTab { vertical-stretch: 1; }
 }

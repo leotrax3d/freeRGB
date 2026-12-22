@@ -1269,5 +1269,10 @@
   "settings.theme.dark": "Dunkel",
   "settings.updates.automatic": "Automatisch nach Updates suchen und sie herunterladen",
   "settings.updates.ready": "Das Update ist heruntergeladen und geprüft.",
-  "settings.updates.found": "freeRGB {version} ist verfügbar."
+  "settings.updates.found": "freeRGB {version} ist verfügbar.",
+  "onboarding.fans.later": "Ordne nach der Einrichtung unter Kühlung → Kanalzuordnungen jeden Lüfteranschluss des Mainboards zu und markiere Pumpen. Bis dahin lässt freeRGB deine Lüfter in Ruhe.",
+  "onboarding.devices.none": "Noch keine Geräte gefunden. Du kannst Hardware auch später ergänzen; freeRGB sucht weiter.",
+  "mainboardRgb.advanced": "Erweitert",
+  "mainboardRgb.header": "Anschluss {n}",
+  "settings.kbd.preview": "A-Taste testen"
 }

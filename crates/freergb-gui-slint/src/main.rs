@@ -5,8 +5,11 @@
 
 mod ctx;
 mod devices;
+mod headers;
 mod i18n;
+mod keyboard;
 mod lighting;
+mod onboarding;
 mod prefs;
 mod profiles;
 mod scene;
@@ -33,6 +36,9 @@ fn main() -> Result<(), slint::PlatformError> {
     lighting::init(&ctx);
     devices::init(&ctx);
     profiles::init(&ctx);
+    headers::init(&ctx);
+    keyboard::init(&ctx);
+    onboarding::init(&ctx);
     ctx.on_slice(shell_state);
 
     let shell = ui.global::<Shell>();

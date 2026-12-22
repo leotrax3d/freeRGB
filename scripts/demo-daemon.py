@@ -7,6 +7,9 @@ replaces only device and sensor lists, so nothing here can touch hardware.
   XDG_RUNTIME_DIR=/tmp/real  freergbd --no-hardware --virtual-device --no-modules
   scripts/demo-daemon.py /tmp/real/freergb.sock /tmp/demo/freergb.sock
   XDG_RUNTIME_DIR=/tmp/demo  freergb-gui-slint
+
+DEMO_HEADERS=1 also simulates a motherboard RGB controller and a keyboard with
+reaction support. For the setup wizard, start freergbd with --no-state.
 """
 import json, math, os, socket, sys, threading, time
 
@@ -29,6 +32,13 @@ DEVICES = [
     device("demo:strip", "ARGB header", "ASUS", "LightingController", 42, 0.02, 0.05, 0.54, 0.2),
 ]
 BY_ID = {d["info"]["id"]: d for d in DEVICES}
+HEADERS = os.environ.get("DEMO_HEADERS") == "1"
+if HEADERS:
+    BY_ID["demo:strip"]["info"].update(usb_vid=0x0B05, usb_pid=0x19AF)
+MAINBOARD = {"settings": {"enabled": True, "controllers": {"0b05:19af": [{"leds": 42, "name": "Case strip"}]}},
+             "max_headers": 4, "max_leds": 512, "fan_presets": [8, 12, 16, 24], "vendor_software": [], "error": None,
+             "detected": {"0b05:19af": {"fixed_leds": 0, "headers": [{"present": True}, {"present": False}]}},
+             "fixed_headers": {}}
 
 
 def wave(base, swing, period):
@@ -65,6 +75,23 @@ def handle(conn):
             result = True
         elif method == "devices.set_region" and params["id"] in BY_ID:
             BY_ID[params["id"]]["region"] = {k: params[k] for k in "xywh"}
+            result = True
+        elif HEADERS and method == "mainboard_rgb.get":
+            result = MAINBOARD
+        elif HEADERS and method == "mainboard_rgb.save":
+            MAINBOARD["settings"] = params["settings"]
+            print("mainboard_rgb.save", json.dumps(params), flush=True)
+            result = {"saved": True, "released": 0}
+        elif HEADERS and method == "mainboard_rgb.test":
+            print("mainboard_rgb.test", json.dumps(params), flush=True)
+            result = {"seconds": 6}
+        elif HEADERS and method == "keyboard.reactive.get":
+            reply = json.loads(forward(line))
+            result = reply["result"]
+            result["devices"] = [{"id": "demo:keyboard", "name": "K70 CORE", "connected": True,
+                                  "keys": {str(i): i for i in range(4, 108)}, "layout": None}]
+        elif HEADERS and method == "keyboard.reactive.preview":
+            print("keyboard.reactive.preview", json.dumps(params), flush=True)
             result = True
         if result is None:
             conn.sendall(forward(line))

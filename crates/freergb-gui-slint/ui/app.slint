@@ -10,10 +10,13 @@ import { Profiles, ProfilesPage } from "profiles.slint";
 import { MacrosPage } from "macros.slint";
 import { MarketplacePage } from "marketplace.slint";
 import { Settings, SettingsPage } from "settings.slint";
+import { Onboarding, OnboardingPage } from "onboarding.slint";
+import { Headers } from "headers.slint";
+import { Keyboard } from "keyboard.slint";
 import "../../freergb-gui/assets/fonts/Inter-Regular.ttf";
 import "../../freergb-gui/assets/fonts/Inter-SemiBold.ttf";
 
-export { Theme, Tr, Lighting, Devices, Profiles, Settings, Palette }
+export { Theme, Tr, Lighting, Devices, Profiles, Settings, Onboarding, Headers, Keyboard, Palette }
 
 export global Shell {
     // 0 lighting, 1 devices, 2 profiles, 3 cooling, 4 monitoring, 5 macros, 6 marketplace, 7 settings
@@ -80,6 +83,8 @@ export component AppWindow inherits Window {
     default-font-size: 14px;
 
     HorizontalLayout {
+        // Hidden controls cannot take the keyboard focus behind the wizard.
+        visible: !Onboarding.active;
         Rectangle {
             width: 216px;
             background: Theme.sidebar;
@@ -140,6 +145,11 @@ export component AppWindow inherits Window {
             if Shell.page == 6: MarketplacePage { vertical-stretch: 1; }
             if Shell.page == 7: SettingsPage { vertical-stretch: 1; }
         }
+    }
+
+    if Onboarding.active: OnboardingPage {
+        width: 100%;
+        height: 100%;
     }
 
     if Shell.toast != "": Rectangle {

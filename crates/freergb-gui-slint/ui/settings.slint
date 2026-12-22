@@ -1,6 +1,7 @@
 import { AboutSlint } from "std-widgets.slint";
 import { Theme, Tr } from "theme.slint";
 import { Icons } from "icons.slint";
+import { Onboarding } from "onboarding.slint";
 import { Icon, Txt, Muted, Button, ButtonVariant, Card, Section, Select, SwitchRow, Tabs, PageHeader, Scroll, Badge, Tone, Separator } from "kit.slint";
 
 export struct PluginRow { id: string, name: string, detail: string, state: string, tone: Tone, running: bool, allowed: bool }
@@ -78,6 +79,20 @@ export component SettingsPage inherits VerticalLayout {
                 if Settings.update-ready: Button { variant: primary; text: Tr.t("settings.updates.install"); clicked => { Settings.install-update(); } }
             }
             SwitchRow { title: Tr.t("settings.updates.automatic"); checked <=> Settings.update-automatic; toggled(v) => { Settings.set-automatic(v); } }
+        }
+        Section {
+            title: Tr.t("settings.setup");
+            HorizontalLayout {
+                spacing: 16px;
+                Muted { text: Tr.t("settings.setup.again"); wrap: word-wrap; horizontal-stretch: 1; }
+                VerticalLayout { alignment: center; Button { text: Tr.t("settings.setup.run"); clicked => { Onboarding.run-again(); } } }
+            }
+            Separator { }
+            HorizontalLayout {
+                spacing: 16px;
+                Muted { text: Onboarding.acknowledged ? Tr.t("settings.setup.accepted") : Tr.t("settings.setup.locked"); wrap: word-wrap; horizontal-stretch: 1; }
+                if Onboarding.acknowledged: VerticalLayout { alignment: center; Button { variant: destructive; text: Tr.t("settings.setup.withdraw"); clicked => { Onboarding.revoke(); } } }
+            }
         }
         Section {
             title: Tr.t("settings.plugins");
