@@ -3,13 +3,13 @@ import { Theme, Tr } from "theme.slint";
 import { Icons } from "icons.slint";
 import { Icon, Txt, Muted, Button, ButtonVariant, Card, Section, Input, Select, SwitchRow, ColorField, Separator, Scroll, EmptyState, Switch } from "kit.slint";
 
-export struct HeaderRow {
+export struct RgbHeaderRow {
     title: string, placeholder: string, name: string, kind: int, locked: bool, leds: string,
     order: int, has-fallback: bool, fallback: int, color: color,
     x: string, y: string, w: string, h: string,
     report: string, open: bool, can-test: bool,
 }
-export struct ControllerRow { key: string, title: string, subtitle: string, headers: [HeaderRow] }
+export struct ControllerRow { key: string, title: string, subtitle: string, headers: [RgbHeaderRow] }
 
 export global Headers {
     in property <bool> available;
@@ -61,7 +61,7 @@ component Caption inherits VerticalLayout {
 }
 
 component HeaderBlock inherits VerticalLayout {
-    in property <HeaderRow> data;
+    in property <RgbHeaderRow> data;
     in property <string> key;
     in property <int> index;
     spacing: 10px;

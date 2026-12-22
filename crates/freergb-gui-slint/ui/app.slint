@@ -24,9 +24,6 @@ export { Cooling, Fans, CoolingExpert, Monitoring }
 export global Shell {
     // 0 lighting, 1 devices, 2 profiles, 3 cooling, 4 monitoring, 5 macros, 6 marketplace, 7 settings
     in-out property <int> page;
-    in property <bool> connected;
-    in property <bool> connecting: true;
-    in property <string> status;
     // Banner above every page: other RGB software running, service offline.
     in property <string> banner;
     in property <string> toast;
@@ -118,16 +115,6 @@ export component AppWindow inherits Window {
                 NavItem { icon: Icons.store; text: Tr.t("nav.marketplace"); page: 6; }
                 Rectangle { vertical-stretch: 1; }
                 NavItem { icon: Icons.settings; text: Tr.t("nav.settings"); page: 7; }
-                HorizontalLayout {
-                    height: 32px;
-                    padding-left: 14px;
-                    spacing: 14px;
-                    VerticalLayout {
-                        alignment: center;
-                        Rectangle { width: 8px; height: 8px; border-radius: 4px; background: Shell.connected ? Theme.success : Shell.connecting ? Theme.muted-foreground : Theme.danger; }
-                    }
-                    Muted { text: Shell.status; font-size: Theme.text-xs; overflow: elide; horizontal-stretch: 1; }
-                }
             }
         }
         VerticalLayout {

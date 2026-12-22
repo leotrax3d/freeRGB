@@ -5,7 +5,7 @@
 
 use crate::ctx::Ctx;
 use crate::i18n::{t, tf};
-use crate::ui::{ControllerRow, HeaderRow, Headers};
+use crate::ui::{ControllerRow, Headers, RgbHeaderRow};
 use serde_json::{json, Map, Value};
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 use std::cell::RefCell;
@@ -558,7 +558,7 @@ fn show(ctx: &Ctx, page: &Page) {
         devices.as_array().map(Vec::as_slice).unwrap_or_default(),
         current["controllers"].as_object().unwrap_or(&Map::new()),
     );
-    let next: Vec<(ControllerRow, Vec<HeaderRow>)> = if enabled { list } else { Vec::new() }
+    let next: Vec<(ControllerRow, Vec<RgbHeaderRow>)> = if enabled { list } else { Vec::new() }
         .into_iter()
         .map(|c| {
             let fixed = fixed[&c.key].as_array();
@@ -579,7 +579,7 @@ fn show(ctx: &Ctx, page: &Page) {
                                 "mainboardRgb.mainboardRgb.notReportedByController"
                             })
                         });
-                    HeaderRow {
+                    RgbHeaderRow {
                         title: tf("mainboardRgb.header", &[("n", &(i + 1).to_string())]).into(),
                         placeholder: tf(
                             "mainboardRgb.mainboardRgb.argbHeaderValue",
@@ -635,7 +635,7 @@ fn show(ctx: &Ctx, page: &Page) {
 }
 
 /// Changes rows in place, so a field being typed in is not recreated.
-fn update(model: &VecModel<ControllerRow>, next: Vec<(ControllerRow, Vec<HeaderRow>)>) {
+fn update(model: &VecModel<ControllerRow>, next: Vec<(ControllerRow, Vec<RgbHeaderRow>)>) {
     let same = model.row_count() == next.len()
         && next.iter().enumerate().all(|(i, (row, headers))| {
             model

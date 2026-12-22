@@ -10,11 +10,11 @@ mod headers;
 mod i18n;
 mod keyboard;
 mod lighting;
-mod onboarding;
 mod macros;
 mod marketplace;
 mod models;
 mod monitoring;
+mod onboarding;
 mod prefs;
 mod profiles;
 mod scene;
@@ -52,7 +52,6 @@ fn main() -> Result<(), slint::PlatformError> {
     ctx.on_slice(shell_state);
 
     let shell = ui.global::<Shell>();
-    shell.set_status(t("status.connecting").into());
     let pages = ctx.clone();
     shell.on_page_changed(move |page| pages.set_page(page));
     // `--page N` opens a page directly (used for screenshots and shortcuts).
@@ -64,7 +63,7 @@ fn main() -> Result<(), slint::PlatformError> {
     ui.run()
 }
 
-/// Status line and the warning banner above every page.
+/// The warning banner above every page.
 fn shell_state(ctx: &ctx::Ctx, slice: &str, _: &Value) {
     if !matches!(slice, "connection" | "diagnostics") {
         return;
@@ -73,22 +72,10 @@ fn shell_state(ctx: &ctx::Ctx, slice: &str, _: &Value) {
     let shell = ui.global::<Shell>();
     let connected = ctx.slice("connection")["connected"] == true;
     let diagnostics = ctx.slice("diagnostics");
-    shell.set_connecting(false);
-    shell.set_connected(connected);
     if !connected {
-        shell.set_status(t("status.offline").into());
         shell.set_banner(t("shell.offline.title").into());
         return;
     }
-    shell.set_status(
-        diagnostics["measured_fps"]
-            .as_f64()
-            .map_or_else(
-                || t("status.running"),
-                |fps| tf("status.runningFps", &[("fps", &format!("{fps:.0}"))]),
-            )
-            .into(),
-    );
     let conflicts: Vec<_> = diagnostics["conflicts"]
         .as_array()
         .into_iter()
