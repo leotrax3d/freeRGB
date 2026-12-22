@@ -340,3 +340,107 @@ mod tests {
         assert!(s.writes.is_empty());
     }
 }
+
+/// Keyboards on the software path whose zones are all linear (no key layout needed).
+/// K55 RGB PRO: one linear zone of 1 x 6 LEDs (`k55_rgb_pro_zone`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct LinearKeyboardSpec {
+    pub name: &'static str,
+    pub pid: u16,
+    pub leds: usize,
+}
+
+pub const LINEAR_KEYBOARDS: &[LinearKeyboardSpec] = &[LinearKeyboardSpec {
+    name: "K55 RGB PRO",
+    pid: 0x1BA4,
+    leds: 6,
+}];
+
+/// Keepalive period (`CORSAIR_V2_UPDATE_PERIOD`): the upstream resends the last
+/// frame once it is older than this, or the keyboard falls back to its own rainbow.
+pub const KEEPALIVE_PERIOD_MS: u64 = 30_000;
+
+/// True when the last frame is old enough that it must be sent again.
+pub fn keepalive_due(ms_since_last_frame: u64) -> bool {
+    ms_since_last_frame > KEEPALIVE_PERIOD_MS
+}
+
+/// `CorsairPeripheralV2SWController::SetLedsDirect`: colour blocks (all reds,
+/// greens, blues), regardless of the light endpoint.
+pub fn frame_software(
+    h: &mut dyn Hid,
+    leds: usize,
+    write_cmd: u8,
+    light_ctrl: u8,
+    colors: &[[u8; 3]],
+) -> Result<(), ModuleError> {
+    if colors.len() != leds {
+        return Err(proto("colour count does not match the device's LEDs"));
+    }
+    for p in protocol::set_leds(write_cmd, light_ctrl, &protocol::colour_blocks(colors)) {
+        h.write(&p).map_err(proto)?;
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod keyboard_tests {
+    use super::*;
+
+    struct Rec(Vec<Vec<u8>>);
+    impl Hid for Rec {
+        fn write(&mut self, r: &[u8]) -> Result<usize, ModuleError> {
+            self.0.push(r.to_vec());
+            Ok(r.len())
+        }
+        fn read(&mut self, _: usize, _: i32) -> Result<Vec<u8>, ModuleError> {
+            Err(proto("no reply"))
+        }
+        fn send_feature(&mut self, _: &[u8]) -> Result<usize, ModuleError> {
+            panic!("unused")
+        }
+        fn get_feature(&mut self, _: &[u8], _: usize) -> Result<Vec<u8>, ModuleError> {
+            panic!("unused")
+        }
+    }
+
+    #[test]
+    fn k55_is_six_linear_leds() {
+        let k = LINEAR_KEYBOARDS[0];
+        assert_eq!((k.pid, k.leds), (0x1BA4, 6));
+    }
+
+    #[test]
+    fn k55_frame_is_colour_blocks_inside_a_transaction() {
+        let mut h = Rec(vec![]);
+        let colors = [
+            [1, 2, 3],
+            [4, 5, 6],
+            [7, 8, 9],
+            [10, 11, 12],
+            [13, 14, 15],
+            [16, 17, 18],
+        ];
+        frame_software(&mut h, 6, 8, LIGHT_CTRL2, &colors).unwrap();
+        // start, block header with length 18, one data packet, stop
+        assert_eq!(h.0.len(), 3);
+        assert_eq!(&h.0[1][4..6], &[18, 0]);
+        assert_eq!(
+            &h.0[1][8..26],
+            &[1, 4, 7, 10, 13, 16, 2, 5, 8, 11, 14, 17, 3, 6, 9, 12, 15, 18]
+        );
+    }
+
+    #[test]
+    fn keepalive_only_after_thirty_seconds() {
+        assert!(!keepalive_due(30_000));
+        assert!(keepalive_due(30_001));
+    }
+
+    #[test]
+    fn frame_rejects_wrong_count() {
+        let mut h = Rec(vec![]);
+        assert!(frame_software(&mut h, 6, 8, LIGHT_CTRL2, &[[0, 0, 0]]).is_err());
+        assert!(h.0.is_empty());
+    }
+}
