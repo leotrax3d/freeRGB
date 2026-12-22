@@ -2359,6 +2359,7 @@ dependencies = [
 ]
 
 [[package]]
+<<<<<<< HEAD
 name = "freergb-module-hyperx-alloy-origins"
 version = "0.1.0"
 dependencies = [
@@ -2368,6 +2369,8 @@ dependencies = [
 ]
 
 [[package]]
+=======
+>>>>>>> origin/main
 name = "freergb-module-hyperx-alloy-origins-core"
 version = "0.1.0"
 dependencies = [
