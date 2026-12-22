@@ -528,6 +528,8 @@ identified as the existing CHA_FAN2 hardware evidence in that record.
 
 ## CI timings — 2026-11-05 (prompt 10)
 
+> The `desktop` job was removed together with the Tauri client in December 2026; the figures below predate that.
+
 Baseline (CI run 42094247735 on `main`, before this change): `windows-latest`
 31 min, `ubuntu-latest` 24 min. Slowest Windows steps: workspace `test` 7.7 min,
 `release build` 4.7 min, Desktop Rust tests 4.7 min, rust-cache **save** 4.3 min
@@ -555,7 +557,9 @@ failed in `test-installer.ps1` (`upgrade-options-off`, setup exit 5): the
 upgrade's `stop-installed-daemon` returned when the pipe closed while
 `freergbd.exe` was still exiting, so Restart Manager could not close it and the
 silent setup aborted. `freergb stop-installed-daemon` now also waits (max 15 s)
-until the installed daemon image is no longer locked.
+until the installed daemon image is no longer locked. Without write access to
+the image (standard user, issue #5) the lock cannot be tested; the command then
+checks the process list and never reports a stopped daemon as running.
 
 ## Read-only module identity probes
 
