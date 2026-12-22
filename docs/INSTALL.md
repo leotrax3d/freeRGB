@@ -14,9 +14,10 @@ Windows login starts only the background daemon, without opening a GUI. The main
 shortcut opens the native GUI. It needs no WebView2 or other browser runtime.
 Upgrades remove the former **freeRGB Classic** shortcut and `freergb-desktop.exe`.
 Shortcut choices are retained on upgrades; deselection removes those shortcuts.
-Interactive setup prepares verified motherboard prerequisites and the protected
-service. Silent setup skips these components unless the exact `/WITHMAINBOARD`
-argument is supplied. Fan control still requires separate safety acknowledgement
+Motherboard support (driver and protected service) is off by default and must be
+selected in setup or with the exact `/WITHMAINBOARD` argument. An existing
+service is updated in either case. Setup never installs it on laptops, and removes
+it there if an earlier version did (see `COOLING_SAFETY.md`). Fan control still requires separate safety acknowledgement
 and channel identification. See
 `MAINBOARD_INSTALLATION.md`. The README logo is
 used for Setup, installed executables, shortcuts and the GUI window.
@@ -59,7 +60,8 @@ git clone https://github.com/leotrax3d/freeRGB.git
 cd FreeRGB
 cargo install --path crates/freergb-daemon   # freergbd
 cargo install --path crates/freergb-cli      # freergb
-cargo install --path crates/freergb-gui      # freergb-gui
+cargo install --path crates/freergb-gui-slint # freergb-gui
+cargo install --path crates/freergb-gui      # freergb-launcher, freergb-gui-legacy
 ```
 
 Run `freergb-launcher` (or `freergb-launcher --demo` for the virtual demo).
@@ -85,7 +87,7 @@ Build dependencies (Debian/Ubuntu names):
 ```bash
 sudo apt install build-essential pkg-config libudev-dev \
   libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libx11-dev libxcursor-dev libxrandr-dev libxi-dev libgl1-mesa-dev \
-  libpipewire-0.3-dev libspa-0.2-dev libclang-dev libasound2-dev libgbm-dev \
+  libpipewire-0.3-dev libspa-0.2-dev libclang-dev libasound2-dev libgbm-dev libfontconfig-dev \
   libglib2.0-dev
 ```
 
@@ -96,6 +98,7 @@ git clone https://github.com/leotrax3d/freeRGB.git
 cd FreeRGB
 cargo install --path crates/freergb-daemon
 cargo install --path crates/freergb-cli
+cargo install --path crates/freergb-gui-slint
 cargo install --path crates/freergb-gui
 ```
 
@@ -135,7 +138,7 @@ API socket: `$XDG_RUNTIME_DIR/freergb.sock`.
 ## Uninstall
 
 ```bash
-cargo uninstall freergb-daemon freergb-cli freergb-gui
+cargo uninstall freergb-daemon freergb-cli freergb-gui-slint freergb-gui
 ```
 
 Linux: remove `/etc/udev/rules.d/60-freergb.rules` and the user unit. Windows source

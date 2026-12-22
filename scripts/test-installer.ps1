@@ -101,12 +101,12 @@ try {
     foreach ($entry in $provenance.payload.PSObject.Properties) {
         Assert-True ((Get-FileHash -LiteralPath (Join-Path $app $entry.Name) -Algorithm SHA256).Hash.ToLowerInvariant() -eq $entry.Value) "Installed payload differs from build manifest: $($entry.Name)"
     }
-    foreach ($file in @('freergb.exe','freergbd.exe','freergb-gui.exe','freergb-launcher.exe','freergb-tray.exe','freergb-mainboard.exe','freergb-mainboard-service.exe','freergb-keyboard-input.exe','unins000.exe')) {
+    foreach ($file in @('freergb.exe','freergbd.exe','freergb-gui.exe','freergb-gui-legacy.exe','freergb-launcher.exe','freergb-tray.exe','freergb-mainboard.exe','freergb-mainboard-service.exe','freergb-keyboard-input.exe','unins000.exe')) {
         Assert-True (Test-Path -LiteralPath (Join-Path $app $file)) "Missing installed file $file"
     }
     Assert-True (Test-Path -LiteralPath "$group/freeRGB.lnk") 'Start Menu should default on.'
     Assert-True (-not (Test-Path -LiteralPath $desktop)) 'Desktop should default off.'
-    Assert-True ((Get-Startup) -eq ('"' + (Join-Path $app 'freergb-launcher.exe') + '" --daemon-only')) 'Autostart should start only the daemon and quote spaces.'
+    Assert-True ((Get-Startup) -eq ('"' + (Join-Path $app 'freergb-launcher.exe') + '" --daemon-only --autostart')) 'Autostart should start only the daemon and quote spaces.'
     Assert-True (Test-Path -LiteralPath "$app/freergb-gui.exe") 'Native GUI executable missing.'
     Assert-True (-not (Test-Path -LiteralPath "$app/freergb-desktop.exe")) 'Retired Tauri GUI must not be installed.'
     foreach ($file in @('install-mainboard.ps1','remove-mainboard.ps1','stop-installed-tray.ps1','mainboard-prerequisites.psm1','mainboard-packages.json')) {
@@ -124,7 +124,7 @@ try {
     $daemon = $null
     Assert-True (-not (Test-Path -LiteralPath "$group/freeRGB.lnk")) 'Deselected Start Menu shortcut remains.'
     Assert-True (Test-Path -LiteralPath $desktop) 'Selected desktop shortcut missing.'
-    Assert-True ((Get-Startup) -eq ('"' + (Join-Path $app 'freergb-launcher.exe') + '" --daemon-only')) 'Service autostart must always stay registered.'
+    Assert-True ((Get-Startup) -eq ('"' + (Join-Path $app 'freergb-launcher.exe') + '" --daemon-only --autostart')) 'Service autostart must always stay registered.'
     $daemon = Start-Virtual $BinDir
     Install-Test 'upgrade-other-copy-running' 'startmenu'
     Assert-True (-not $daemon.HasExited) 'Setup stopped a daemon from another checkout.'
@@ -150,7 +150,7 @@ try {
     Invoke-TestProcess "$app/unins000.exe" @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',('/LOG="{0}"' -f (Join-Path $logs 'uninstall.log')))
     Assert-True ($daemon.WaitForExit(10000) -and $daemon.ExitCode -eq 0) 'Uninstall did not gracefully stop its daemon.'
     $daemon = $null
-    foreach ($file in @('freergb.exe','freergbd.exe','freergb-gui.exe','freergb-launcher.exe','freergb-mainboard.exe','freergb-mainboard-service.exe','freergb-keyboard-input.exe','remove-mainboard.ps1')) {
+    foreach ($file in @('freergb.exe','freergbd.exe','freergb-gui.exe','freergb-gui-legacy.exe','freergb-launcher.exe','freergb-mainboard.exe','freergb-mainboard-service.exe','freergb-keyboard-input.exe','remove-mainboard.ps1')) {
         Assert-True (-not (Test-Path -LiteralPath (Join-Path $app $file))) "Installed file remains: $file"
     }
     Assert-True (-not (Test-Path -LiteralPath $uninstallKey)) 'Uninstall registry entry remains.'

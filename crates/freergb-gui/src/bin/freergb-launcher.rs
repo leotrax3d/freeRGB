@@ -27,10 +27,14 @@ fn installed_library(directory: &std::path::Path) -> Option<std::ffi::OsString> 
         .then(|| library.into_os_string())
 }
 
+const AUTOSTART_DELAY: std::time::Duration = std::time::Duration::from_secs(45);
+
 #[derive(Default)]
 struct Options {
     demo: bool,
     daemon_only: bool,
+    legacy: bool,
+    autostart: bool,
     mainboard_library: Option<std::ffi::OsString>,
     asus_aura: bool,
     asus_argb_leds: Option<std::ffi::OsString>,
@@ -46,8 +50,13 @@ fn options(args: impl Iterator<Item = std::ffi::OsString>) -> Result<Options, &'
         if arg == "--daemon-only" {
             options.daemon_only = true;
         }
-        // `--classic` used to pick the egui client over the Tauri app; the
-        // native client is now the only GUI, so the flag is accepted and ignored.
+        // `--classic` is what old shortcuts to the egui client pass.
+        if arg == "--legacy" || arg == "--classic" {
+            options.legacy = true;
+        }
+        if arg == "--autostart" {
+            options.autostart = true;
+        }
         if arg == "--mainboard-library" {
             options.mainboard_library = Some(
                 args.next()
@@ -93,6 +102,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             name.into()
         })
     };
+    if options.autostart {
+        // Windows is still loading drivers right after sign-in. Waiting also
+        // leaves time to switch freeRGB off if it ever causes trouble.
+        std::thread::sleep(AUTOSTART_DELAY);
+    }
     if freergb_client::call("daemon.version", serde_json::Value::Null).is_err() {
         let mut command = Command::new(executable("freergbd"));
         if options.demo {
@@ -121,7 +135,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let _ = Command::new(tray).spawn();
     }
     if !options.daemon_only {
-        Command::new(executable("freergb-gui")).spawn()?;
+        let gui = if options.legacy {
+            "freergb-gui-legacy"
+        } else {
+            "freergb-gui"
+        };
+        Command::new(executable(gui)).spawn()?;
     }
     Ok(())
 }
@@ -133,8 +152,13 @@ mod tests {
     fn launch_modes_are_explicit() {
         let parse = |args: &[&str]| options(args.iter().map(std::ffi::OsString::from)).unwrap();
         assert!(!parse(&[]).daemon_only);
+        assert!(!parse(&[]).legacy);
+        assert!(parse(&["--classic"]).legacy && parse(&["--legacy"]).legacy);
         assert!(!parse(&["--classic"]).daemon_only);
-        assert!(parse(&["--daemon-only"]).daemon_only);
+        let manual = parse(&["--daemon-only"]);
+        assert!(manual.daemon_only && !manual.autostart);
+        let boot = parse(&["--daemon-only", "--autostart"]);
+        assert!(boot.daemon_only && boot.autostart);
     }
     #[test]
     fn installed_provider_requires_version_consent_fixed_path_and_runtime() {

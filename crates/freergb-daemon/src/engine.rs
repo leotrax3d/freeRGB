@@ -79,11 +79,22 @@ pub struct DeviceSummary {
     pub region: Region,
     /// Rotation and mirroring inside that region.
     pub orientation: Orientation,
+    /// Whether someone confirmed this device on real hardware; `null` for virtual
+    /// devices and those that OpenRGB drives.
+    pub hardware_verified: Option<bool>,
     pub leds: usize,
     pub frames: u64,
     /// Frames replaced before the device could take them (device slower than the engine).
     pub dropped: u64,
     pub last_error: Option<String>,
+}
+
+fn hardware_verified(info: &DeviceInfo) -> Option<bool> {
+    if info.kind == freergb_device_api::DeviceKind::Virtual || crate::openrgb::is_device(&info.id) {
+        return None;
+    }
+    let ids = info.usb_vid.zip(info.usb_pid);
+    Some(ids.is_some_and(|(vid, pid)| freergb_device_api::hardware_verified(vid, pid)))
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -94,6 +105,8 @@ pub struct Diagnostics {
     pub screen: Option<String>,
     /// Other RGB software currently running; hardware is left alone meanwhile.
     pub conflicts: Vec<&'static str>,
+    /// Hardware stays closed because the computer froze on earlier starts.
+    pub hardware_held: bool,
     pub uptime_s: f64,
     pub ticks: u64,
     pub target_fps: u32,
@@ -139,6 +152,7 @@ pub struct Engine {
     /// Profile channels waiting for their previous job to return.
     profile_pending: Vec<(crate::cooling_sessions::StartRequest, Instant)>,
     pub onboarding: crate::onboarding::Onboarding,
+    pub startup: crate::startup_guard::StartupGuard,
     pub mainboard_rgb: crate::mainboard_rgb::MainboardRgb,
     recorded_test_job: Option<u64>,
     pub channel_bindings: crate::channel_bindings::Bindings,
@@ -160,6 +174,7 @@ pub struct Engine {
     pub modules: Option<Arc<freergb_modules::setup::Manager>>,
     pub openrgb: crate::openrgb::OpenRgb,
     pub network: crate::network::Network,
+    pub openrgb_server: crate::openrgb_server::OpenRgbServer,
     light_test: Option<(std::collections::BTreeSet<String>, Instant)>,
     workers: Vec<Worker>,
     spec: EffectSpec,
@@ -188,6 +203,8 @@ pub struct Engine {
     /// Screen capture, running only while a screen effect is active.
     screen: Option<freergb_screen::ScreenInput>,
     screen_error: Option<String>,
+    screen_settings: freergb_screen::CaptureSettings,
+    screen_settings_path: Option<PathBuf>,
 }
 
 struct PluginEntry {
@@ -378,9 +395,11 @@ impl Engine {
             profile_pending: Vec::new(),
             cooling_service: Default::default(),
             onboarding: Default::default(),
+            startup: Default::default(),
             mainboard_rgb: Default::default(),
             openrgb: Default::default(),
             network: Default::default(),
+            openrgb_server: Default::default(),
             cooling_assignments: Default::default(),
             recorded_test_job: None,
             sensor_refresh_at: None,
@@ -409,6 +428,8 @@ impl Engine {
             audio_error: None,
             screen: None,
             screen_error: None,
+            screen_settings: freergb_screen::CaptureSettings::default(),
+            screen_settings_path: None,
         };
         if engine.spec.needs_audio() || engine.spec.needs_screen() {
             // Starts the capture the effect needs.
@@ -746,6 +767,17 @@ impl Engine {
     /// there.
     pub fn with_state_file(mut self, path: PathBuf) -> Self {
         if let Some(parent) = path.parent() {
+            let file = parent.join("screen-capture.json");
+            if let Some(settings) = std::fs::read_to_string(&file)
+                .ok()
+                .and_then(|text| {
+                    serde_json::from_str::<freergb_screen::CaptureSettings>(&text).ok()
+                })
+                .filter(|settings| settings.validate().is_ok())
+            {
+                self.screen_settings = settings;
+            }
+            self.screen_settings_path = Some(file);
             self.controls =
                 crate::control::Controls::default().with_file(parent.join("control.json"));
             self.device_macros = std::mem::take(&mut self.device_macros)
@@ -769,6 +801,8 @@ impl Engine {
             self.mainboard_rgb = std::mem::take(&mut self.mainboard_rgb)
                 .with_file(parent.join("mainboard-rgb.json"));
             self.openrgb = std::mem::take(&mut self.openrgb).with_file(parent.join("openrgb.json"));
+            self.openrgb_server = std::mem::take(&mut self.openrgb_server)
+                .with_file(parent.join("openrgb-server.json"));
             self.automation =
                 std::mem::take(&mut self.automation).with_directory(parent.to_path_buf());
             self.network = std::mem::take(&mut self.network).with_file(parent.join("network.json"));
@@ -930,7 +964,7 @@ impl Engine {
             return None;
         }
         if self.screen.is_none() {
-            match freergb_screen::ScreenInput::start_primary(30) {
+            match freergb_screen::ScreenInput::start(&self.screen_settings) {
                 Ok(s) => {
                     tracing::info!(monitor = %s.monitor_name(), "screen capture started for screen effect");
                     self.screen = Some(s);
@@ -945,6 +979,34 @@ impl Engine {
         self.screen
             .as_ref()
             .map(freergb_screen::ScreenInput::shared)
+    }
+
+    pub fn screen_settings(&self) -> &freergb_screen::CaptureSettings {
+        &self.screen_settings
+    }
+
+    /// Saves what to capture and restarts a running capture with it.
+    pub fn set_screen_settings(
+        &mut self,
+        settings: freergb_screen::CaptureSettings,
+    ) -> Result<(), String> {
+        settings.validate()?;
+        if let Some(path) = &self.screen_settings_path {
+            let text = serde_json::to_string_pretty(&settings).map_err(|e| e.to_string())?;
+            std::fs::write(path, text).map_err(|e| format!("cannot save settings ({e})"))?;
+        }
+        if self.screen_settings == settings {
+            return Ok(());
+        }
+        self.screen_settings = settings;
+        self.screen = None;
+        self.screen_error = None;
+        if self.spec.needs_screen() {
+            let spec = self.spec.clone();
+            let context = self.audio_context(&spec);
+            self.effect = spec.build_with(&context);
+        }
+        Ok(())
     }
 
     pub fn runtime_error_code(&self) -> Option<&'static str> {
@@ -1017,6 +1079,8 @@ impl Engine {
         self.activation_error = None;
         self.spec = spec;
         self.effect_start = Instant::now();
+        // Choosing an effect takes back what OpenRGB programs had coloured.
+        self.openrgb_server.release();
         Ok(())
     }
 
@@ -1111,6 +1175,7 @@ impl Engine {
                 .into_iter()
                 .chain(self.hwmon.sensors())
                 .chain(self.storage_temps.sensors())
+                .chain(self.gpu.temps.sensors())
                 .chain(self.cooling_plugins.sensors())
             {
                 devices.as_array_mut().unwrap().push(serde_json::json!({
@@ -1240,6 +1305,16 @@ impl Engine {
                     frame = Frame::solid(layout.len(), *color);
                 }
             }
+            // Colours from an OpenRGB program replace the effect; brightness
+            // and header settings still apply.
+            if test_color
+                .as_ref()
+                .is_none_or(|(ids, _)| !ids.contains(&w.id.0))
+            {
+                if let Some(colors) = self.openrgb_server.colors(&w.id.0, layout.len()) {
+                    frame = Frame::from_colors(colors.to_vec());
+                }
+            }
             if let Some(key) = crate::mainboard_rgb::device_key(&w.id.0) {
                 self.mainboard_rgb
                     .apply(&key, &layout, &self.canvas, &mut frame);
@@ -1278,6 +1353,30 @@ impl Engine {
         view
     }
 
+    /// Connected devices with LEDs, as the OpenRGB server offers them.
+    pub(crate) fn lit_devices(&self) -> Vec<(DeviceInfo, LedLayout)> {
+        self.workers
+            .iter()
+            .filter_map(|w| {
+                let v = guard(&w.view);
+                (v.status == DeviceStatus::Connected && !v.layout.is_empty())
+                    .then(|| (v.info.clone(), v.layout.clone()))
+            })
+            .collect()
+    }
+
+    /// What the running effect shows on a device, before any correction.
+    pub(crate) fn effect_colors(&self, id: &str) -> Option<Vec<freergb_core::Rgb>> {
+        let w = self.workers.iter().find(|w| w.id.0 == id)?;
+        let layout = guard(&w.view).layout.clone();
+        Some(
+            self.canvas
+                .sample_layout_oriented(&layout, w.region, w.orientation)
+                .colors()
+                .to_vec(),
+        )
+    }
+
     pub fn devices(&self) -> Vec<DeviceSummary> {
         self.workers
             .iter()
@@ -1304,6 +1403,7 @@ impl Engine {
                     brightness: w.correction.brightness,
                     region: w.region,
                     orientation: w.orientation,
+                    hardware_verified: hardware_verified(&v.info),
                     leds: v.layout.len(),
                     frames: v.frames,
                     dropped: v.dropped,
@@ -1836,6 +1936,7 @@ impl Engine {
         let mut entries = self.mainboard.sensors();
         entries.extend(self.hwmon.sensors());
         entries.extend(self.storage_temps.sensors());
+        entries.extend(self.gpu.temps.sensors());
         entries.extend(self.cooling_plugins.sensors());
         for device in self.devices() {
             for mut sensor in device.sensors {
@@ -1866,6 +1967,7 @@ impl Engine {
                 _ => None,
             },
             conflicts: self.conflicts.clone(),
+            hardware_held: self.startup.held(),
             uptime_s: self.started.elapsed().as_secs_f64(),
             ticks: self.ticks,
             target_fps: self.target_fps,
@@ -1897,6 +1999,7 @@ impl Engine {
     /// Stops every worker; each releases its device back to hardware mode.
     /// Waits until all workers have finished.
     pub fn shutdown(&mut self) {
+        self.openrgb_server.stop();
         let _ = self
             .controls
             .call("macros.cancel", &serde_json::Value::Null);
@@ -1942,6 +2045,22 @@ mod tests {
             std::thread::sleep(Duration::from_millis(5));
         }
         false
+    }
+
+    #[test]
+    fn driver_gpu_temperatures_are_curve_sources() {
+        let mut engine = Engine::new(EffectSpec::Solid { color: Rgb::BLACK }, 30);
+        let now = Instant::now();
+        engine.gpu.temps.set_for_test("nvml:GPU-1", now, Some(57.0));
+        engine.tick(now);
+        let catalog = engine
+            .controls
+            .call("cooling.sensors.catalog", &serde_json::Value::Null)
+            .unwrap();
+        assert_eq!(catalog[0]["id"], r#"["nvml:GPU-1","temperature/core"]"#);
+        assert_eq!(catalog[0]["category"], "gpu");
+        assert_eq!(catalog[0]["value"], 57.0);
+        assert_eq!(engine.monitoring_sensors()[0].provider, "gpu.driver");
     }
 
     #[test]
