@@ -39,7 +39,11 @@ modules. Resident memory (`VmRSS`) 15 s after the window opened, three runs.
 | `freergb-gui`, default renderer on emulated graphics (llvmpipe) | 168.5-191.9 |
 
 The last row mostly measures the emulated graphics driver. The default renderer
-on a real GPU and Windows were not measured.
+on a real GPU was not measured. Most users get that renderer, so do not quote the
+44 MiB of the software renderer as what the window needs.
+
+Windows: one reading of about 140 MB with beta.10 on a desktop PC (2026-12-23). It
+is not known whether that is the window alone or all freeRGB processes together.
 
 ## What this does not cover
 

@@ -69,10 +69,10 @@
 The interface speaks 50 languages (most translated by machine). The service keeps running when the window is closed. Windows and Linux do not have
 full parity yet; global shortcuts and application rules need X11 on Linux.
 
-**Memory use:** about 11 MiB for the background service and 44 MiB for the window
-(software renderer). Measured on a Linux virtual machine with one virtual device;
-not measured on Windows or with a graphics card
-([performance](docs/PERFORMANCE.md)).
+**Memory use:** one Windows desktop PC with beta.10 showed about 140 MB. That is a
+single reading, and it is not known which freeRGB processes it includes. On a Linux
+virtual machine the background service alone took about 11 MiB
+([measurements and their limits](docs/PERFORMANCE.md)).
 
 ## Install
 
