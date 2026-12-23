@@ -1415,5 +1415,19 @@
   "network.white": "Utepe una LED nyeupe",
   "network.error.address": "Weka anwani ya mtandao wako mwenyewe, kwa mfano 192.168.1.50.",
   "network.error.taken": "Taa hii tayari iko kwenye orodha.",
-  "network.yeelight": "Kwanza washa “LAN Control” ya taa katika programu ya Yeelight."
+  "network.yeelight": "Kwanza washa “LAN Control” ya taa katika programu ya Yeelight.",
+  "settings.backup.title": "Nakala rudufu",
+  "settings.backup.save": "Hifadhi mipangilio",
+  "settings.backup.load": "Pakia",
+  "settings.backup.undo": "Tendua upakiaji",
+  "settings.backup.contents": "Katika faili hii",
+  "settings.backup.effects": "Athari zangu",
+  "settings.backup.network": "Taa za mtandao",
+  "settings.backup.note": "Vipengee vyenye jina sawa hubadilishwa. Mipangilio ya feni huongezwa tu: unaiwasha mwenyewe. Njia za mkato na kanuni za programu huzimwa.",
+  "settings.backup.saved": "Mipangilio imehifadhiwa",
+  "settings.backup.loaded": "Mipangilio imepakiwa",
+  "settings.backup.undone": "Mipangilio ya awali imerejeshwa",
+  "settings.backup.partial": "Si kila kitu kiliweza kupakiwa: {name}",
+  "settings.backup.damaged": "Faili imeharibika au si nakala ya freeRGB.",
+  "settings.backup.newer": "Faili inatoka toleo jipya zaidi la freeRGB. Sasisha kwanza."
 }

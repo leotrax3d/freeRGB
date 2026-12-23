@@ -1420,5 +1420,19 @@
   "network.white": "Трака има беле LED диоде",
   "network.error.address": "Унесите адресу из сопствене мреже, на пример 192.168.1.50.",
   "network.error.taken": "Ово светло је већ на листи.",
-  "network.yeelight": "Прво у апликацији Yeelight укључите „LAN Control“ за лампу."
+  "network.yeelight": "Прво у апликацији Yeelight укључите „LAN Control“ за лампу.",
+  "settings.backup.title": "Резервна копија",
+  "settings.backup.save": "Сачувај подешавања",
+  "settings.backup.load": "Учитај",
+  "settings.backup.undo": "Опозови учитавање",
+  "settings.backup.contents": "У овој датотеци",
+  "settings.backup.effects": "Сопствени ефекти",
+  "settings.backup.network": "Мрежна светла",
+  "settings.backup.note": "Уноси истог назива се замењују. Подешавања вентилатора се само додају: сами их укључујете. Пречице и правила апликација се искључују.",
+  "settings.backup.saved": "Подешавања сачувана",
+  "settings.backup.loaded": "Подешавања учитана",
+  "settings.backup.undone": "Претходна подешавања враћена",
+  "settings.backup.partial": "Није све могло да се учита: {name}",
+  "settings.backup.damaged": "Датотека је оштећена или није резервна копија freeRGB-а.",
+  "settings.backup.newer": "Датотека је из новије верзије freeRGB-а. Прво ажурирајте."
 }

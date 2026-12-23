@@ -1420,5 +1420,19 @@
   "network.white": "ברצועה יש נורות LED לבנות",
   "network.error.address": "יש להזין כתובת מהרשת שלך, למשל 192.168.1.50.",
   "network.error.taken": "התאורה הזו כבר ברשימה.",
-  "network.yeelight": "תחילה יש להפעיל את \"LAN Control\" עבור המנורה באפליקציית Yeelight."
+  "network.yeelight": "תחילה יש להפעיל את \"LAN Control\" עבור המנורה באפליקציית Yeelight.",
+  "settings.backup.title": "גיבוי",
+  "settings.backup.save": "שמירת הגדרות",
+  "settings.backup.load": "טעינה",
+  "settings.backup.undo": "ביטול הטעינה האחרונה",
+  "settings.backup.contents": "בקובץ הזה",
+  "settings.backup.effects": "אפקטים שלי",
+  "settings.backup.network": "תאורת רשת",
+  "settings.backup.note": "פריטים בעלי אותו שם יוחלפו. הגדרות המאווררים רק מתווספות: אתם מפעילים אותן. קיצורי דרך וכללי יישומים יכובו.",
+  "settings.backup.saved": "ההגדרות נשמרו",
+  "settings.backup.loaded": "ההגדרות נטענו",
+  "settings.backup.undone": "ההגדרות הקודמות שוחזרו",
+  "settings.backup.partial": "לא ניתן היה לטעון הכול: {name}",
+  "settings.backup.damaged": "הקובץ פגום או שאינו גיבוי של freeRGB.",
+  "settings.backup.newer": "הקובץ מגרסה חדשה יותר של freeRGB. יש לעדכן תחילה."
 }

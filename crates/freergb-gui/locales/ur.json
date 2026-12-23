@@ -1415,5 +1415,19 @@
   "network.white": "پٹی میں سفید LED ہیں",
   "network.error.address": "اپنے نیٹ ورک کا پتہ درج کریں، مثلاً 192.168.1.50۔",
   "network.error.taken": "یہ لائٹ پہلے سے فہرست میں ہے۔",
-  "network.yeelight": "پہلے Yeelight ایپ میں لیمپ کے لیے “LAN Control” آن کریں۔"
+  "network.yeelight": "پہلے Yeelight ایپ میں لیمپ کے لیے “LAN Control” آن کریں۔",
+  "settings.backup.title": "بیک اپ",
+  "settings.backup.save": "ترتیبات محفوظ کریں",
+  "settings.backup.load": "لوڈ کریں",
+  "settings.backup.undo": "آخری لوڈ واپس کریں",
+  "settings.backup.contents": "اس فائل میں",
+  "settings.backup.effects": "اپنے ایفیکٹس",
+  "settings.backup.network": "نیٹ ورک لائٹس",
+  "settings.backup.note": "ایک جیسے نام والے اندراجات بدل دیے جاتے ہیں۔ پنکھے کی ترتیبات صرف شامل ہوتی ہیں: انہیں آپ خود چلاتے ہیں۔ شارٹ کٹ اور ایپ قواعد بند کر دیے جاتے ہیں۔",
+  "settings.backup.saved": "ترتیبات محفوظ ہو گئیں",
+  "settings.backup.loaded": "ترتیبات لوڈ ہو گئیں",
+  "settings.backup.undone": "پچھلی ترتیبات بحال ہو گئیں",
+  "settings.backup.partial": "سب کچھ لوڈ نہیں ہو سکا: {name}",
+  "settings.backup.damaged": "یہ فائل خراب ہے یا freeRGB کا بیک اپ نہیں۔",
+  "settings.backup.newer": "یہ فائل freeRGB کے نئے ورژن کی ہے۔ پہلے اپ ڈیٹ کریں۔"
 }

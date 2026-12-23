@@ -1415,5 +1415,19 @@
   "network.white": "燈條帶有白色 LED",
   "network.error.address": "請輸入您自己網路中的位址,例如 192.168.1.50。",
   "network.error.taken": "此燈光已在清單中。",
-  "network.yeelight": "請先在 Yeelight 應用程式中為該燈開啟「LAN Control」(區域網路控制)。"
+  "network.yeelight": "請先在 Yeelight 應用程式中為該燈開啟「LAN Control」(區域網路控制)。",
+  "settings.backup.title": "備份",
+  "settings.backup.save": "儲存設定",
+  "settings.backup.load": "載入",
+  "settings.backup.undo": "復原上次載入",
+  "settings.backup.contents": "此檔案包含",
+  "settings.backup.effects": "自訂燈效",
+  "settings.backup.network": "網路燈具",
+  "settings.backup.note": "同名項目將被取代。風扇設定僅會新增，需由你自行啟用。快速鍵和應用程式規則將被關閉。",
+  "settings.backup.saved": "設定已儲存",
+  "settings.backup.loaded": "設定已載入",
+  "settings.backup.undone": "已還原先前的設定",
+  "settings.backup.partial": "部分內容無法載入：{name}",
+  "settings.backup.damaged": "檔案已損毀或不是 freeRGB 備份。",
+  "settings.backup.newer": "此檔案來自較新版本的 freeRGB，請先更新。"
 }

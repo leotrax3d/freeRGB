@@ -4,9 +4,11 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod automation;
+mod backup;
 mod cooling;
 mod ctx;
 mod devices;
+mod dialog;
 mod headers;
 mod i18n;
 mod keyboard;
@@ -59,6 +61,7 @@ fn open(software: bool) -> Result<(), slint::PlatformError> {
     screen::init(&ctx);
     macros::init(&ctx);
     automation::init(&ctx);
+    backup::init(&ctx);
     marketplace::init(&ctx);
     cooling::init(&ctx);
     monitoring::init(&ctx);

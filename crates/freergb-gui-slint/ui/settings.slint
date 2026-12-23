@@ -2,6 +2,7 @@ import { AboutSlint } from "std-widgets.slint";
 import { Theme, Tr } from "@freergb/theme.slint";
 import { Icons } from "@freergb/icons.slint";
 import { Onboarding } from "onboarding.slint";
+import { Backup } from "backup.slint";
 import { Icon, Txt, Muted, Button, ButtonVariant, Card, Section, Select, SwitchRow, Tabs, PageHeader, Scroll, Badge, Tone, Separator, Info } from "@freergb/kit.slint";
 
 export struct PluginRow { id: string, name: string, detail: string, state: string, tone: Tone, running: bool, allowed: bool }
@@ -102,6 +103,16 @@ export component SettingsPage inherits VerticalLayout {
                 if Settings.update-ready: Button { variant: primary; text: Tr.t("settings.updates.install"); clicked => { Settings.install-update(); } }
             }
             SwitchRow { title: Tr.t("settings.updates.automatic"); checked <=> Settings.update-automatic; toggled(v) => { Settings.set-automatic(v); } }
+        }
+        Section {
+            title: Tr.t("settings.backup.title");
+            HorizontalLayout {
+                alignment: start;
+                spacing: 8px;
+                Button { text: Tr.t("settings.backup.save"); icon: Icons.save; enabled: !Backup.busy; clicked => { Backup.save(); } }
+                Button { text: Tr.t("settings.backup.load"); icon: Icons.arrow-up-to-line; enabled: !Backup.busy; clicked => { Backup.choose(); } }
+                if Backup.can-undo: Button { variant: ghost; icon: Icons.rotate-ccw; label: Tr.t("settings.backup.undo"); clicked => { Backup.undo(); } }
+            }
         }
         Section {
             title: Tr.t("settings.setup");

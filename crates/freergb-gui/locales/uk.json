@@ -1425,5 +1425,19 @@
   "network.white": "Стрічка має білі світлодіоди",
   "network.error.address": "Введіть адресу зі своєї мережі, наприклад 192.168.1.50.",
   "network.error.taken": "Цей світильник уже є у списку.",
-  "network.yeelight": "Спочатку ввімкніть «LAN Control» для лампи в застосунку Yeelight."
+  "network.yeelight": "Спочатку ввімкніть «LAN Control» для лампи в застосунку Yeelight.",
+  "settings.backup.title": "Резервна копія",
+  "settings.backup.save": "Зберегти налаштування",
+  "settings.backup.load": "Завантажити",
+  "settings.backup.undo": "Скасувати завантаження",
+  "settings.backup.contents": "У цьому файлі",
+  "settings.backup.effects": "Власні ефекти",
+  "settings.backup.network": "Мережеві світильники",
+  "settings.backup.note": "Записи з такою самою назвою замінюються. Налаштування вентиляторів лише додаються: вмикаєте їх ви. Гарячі клавіші та правила програм вимикаються.",
+  "settings.backup.saved": "Налаштування збережено",
+  "settings.backup.loaded": "Налаштування завантажено",
+  "settings.backup.undone": "Попередні налаштування відновлено",
+  "settings.backup.partial": "Не все вдалося завантажити: {name}",
+  "settings.backup.damaged": "Файл пошкоджено або це не копія freeRGB.",
+  "settings.backup.newer": "Файл створено новішою версією freeRGB. Спочатку оновіть."
 }

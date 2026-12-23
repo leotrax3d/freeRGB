@@ -1415,5 +1415,19 @@
   "network.white": "Stripen har hvite LED-er",
   "network.error.address": "Skriv inn en adresse i ditt eget nettverk, for eksempel 192.168.1.50.",
   "network.error.taken": "Dette lyset er allerede på listen.",
-  "network.yeelight": "Slå først på «LAN Control» for lampen i Yeelight-appen."
+  "network.yeelight": "Slå først på «LAN Control» for lampen i Yeelight-appen.",
+  "settings.backup.title": "Sikkerhetskopi",
+  "settings.backup.save": "Lagre innstillinger",
+  "settings.backup.load": "Last inn",
+  "settings.backup.undo": "Angre innlasting",
+  "settings.backup.contents": "I denne filen",
+  "settings.backup.effects": "Egne effekter",
+  "settings.backup.network": "Nettverkslys",
+  "settings.backup.note": "Oppføringer med samme navn erstattes. Vifteinnstillinger blir bare lagt til: du slår dem på selv. Snarveier og appregler slås av.",
+  "settings.backup.saved": "Innstillinger lagret",
+  "settings.backup.loaded": "Innstillinger lastet inn",
+  "settings.backup.undone": "Tidligere innstillinger gjenopprettet",
+  "settings.backup.partial": "Ikke alt kunne lastes inn: {name}",
+  "settings.backup.damaged": "Filen er skadet eller er ikke en freeRGB-sikkerhetskopi.",
+  "settings.backup.newer": "Filen kommer fra en nyere versjon av freeRGB. Oppdater først."
 }

@@ -1420,5 +1420,19 @@
   "network.white": "Lentei ir baltas LED",
   "network.error.address": "Ievadiet adresi savā tīklā, piemēram, 192.168.1.50.",
   "network.error.taken": "Šī gaisma jau ir sarakstā.",
-  "network.yeelight": "Vispirms lietotnē Yeelight ieslēdziet lampai “LAN Control”."
+  "network.yeelight": "Vispirms lietotnē Yeelight ieslēdziet lampai “LAN Control”.",
+  "settings.backup.title": "Dublējums",
+  "settings.backup.save": "Saglabāt iestatījumus",
+  "settings.backup.load": "Ielādēt",
+  "settings.backup.undo": "Atsaukt ielādi",
+  "settings.backup.contents": "Šajā failā",
+  "settings.backup.effects": "Savi efekti",
+  "settings.backup.network": "Tīkla gaismas",
+  "settings.backup.note": "Ieraksti ar tādu pašu nosaukumu tiek aizstāti. Ventilatoru iestatījumi tikai tiek pievienoti: tos ieslēdzat pats. Īsinājumtaustiņi un lietotņu noteikumi tiek izslēgti.",
+  "settings.backup.saved": "Iestatījumi saglabāti",
+  "settings.backup.loaded": "Iestatījumi ielādēti",
+  "settings.backup.undone": "Iepriekšējie iestatījumi atjaunoti",
+  "settings.backup.partial": "Ne visu izdevās ielādēt: {name}",
+  "settings.backup.damaged": "Fails ir bojāts vai nav freeRGB dublējums.",
+  "settings.backup.newer": "Fails ir no jaunākas freeRGB versijas. Vispirms atjauniniet."
 }

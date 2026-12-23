@@ -1425,5 +1425,19 @@
   "network.white": "Pásik má biele LED",
   "network.error.address": "Zadajte adresu z vlastnej siete, napríklad 192.168.1.50.",
   "network.error.taken": "Toto svetlo už je v zozname.",
-  "network.yeelight": "Najprv v aplikácii Yeelight zapnite pre lampu „LAN Control“."
+  "network.yeelight": "Najprv v aplikácii Yeelight zapnite pre lampu „LAN Control“.",
+  "settings.backup.title": "Záloha",
+  "settings.backup.save": "Uložiť nastavenia",
+  "settings.backup.load": "Načítať",
+  "settings.backup.undo": "Vrátiť načítanie",
+  "settings.backup.contents": "V tomto súbore",
+  "settings.backup.effects": "Vlastné efekty",
+  "settings.backup.network": "Sieťové svetlá",
+  "settings.backup.note": "Položky s rovnakým názvom sa nahradia. Nastavenia ventilátorov sa len pridajú: zapnete ich sami. Skratky a pravidlá aplikácií sa vypnú.",
+  "settings.backup.saved": "Nastavenia uložené",
+  "settings.backup.loaded": "Nastavenia načítané",
+  "settings.backup.undone": "Predchádzajúce nastavenia obnovené",
+  "settings.backup.partial": "Nepodarilo sa načítať všetko: {name}",
+  "settings.backup.damaged": "Súbor je poškodený alebo to nie je záloha freeRGB.",
+  "settings.backup.newer": "Súbor pochádza z novšej verzie freeRGB. Najprv aktualizujte."
 }

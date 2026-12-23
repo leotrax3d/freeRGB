@@ -1415,5 +1415,19 @@
   "network.white": "Şeritte beyaz LED'ler var",
   "network.error.address": "Kendi ağınızdan bir adres girin, örneğin 192.168.1.50.",
   "network.error.taken": "Bu ışık zaten listede.",
-  "network.yeelight": "Önce Yeelight uygulamasında lamba için “LAN Control” seçeneğini açın."
+  "network.yeelight": "Önce Yeelight uygulamasında lamba için “LAN Control” seçeneğini açın.",
+  "settings.backup.title": "Yedek",
+  "settings.backup.save": "Ayarları kaydet",
+  "settings.backup.load": "Yükle",
+  "settings.backup.undo": "Son yüklemeyi geri al",
+  "settings.backup.contents": "Bu dosyada",
+  "settings.backup.effects": "Kendi efektlerim",
+  "settings.backup.network": "Ağ ışıkları",
+  "settings.backup.note": "Aynı adlı girdiler değiştirilir. Fan ayarları yalnızca eklenir: onları siz açarsınız. Kısayollar ve uygulama kuralları kapatılır.",
+  "settings.backup.saved": "Ayarlar kaydedildi",
+  "settings.backup.loaded": "Ayarlar yüklendi",
+  "settings.backup.undone": "Önceki ayarlar geri getirildi",
+  "settings.backup.partial": "Her şey yüklenemedi: {name}",
+  "settings.backup.damaged": "Dosya bozuk ya da bir freeRGB yedeği değil.",
+  "settings.backup.newer": "Dosya freeRGB'nin daha yeni bir sürümünden. Önce güncelleyin."
 }

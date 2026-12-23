@@ -1425,5 +1425,19 @@
   "network.white": "Trak ima bele LED-diode",
   "network.error.address": "Vnesite naslov iz svojega omrežja, na primer 192.168.1.50.",
   "network.error.taken": "Ta luč je že na seznamu.",
-  "network.yeelight": "Najprej v aplikaciji Yeelight za svetilko vklopite »LAN Control«."
+  "network.yeelight": "Najprej v aplikaciji Yeelight za svetilko vklopite »LAN Control«.",
+  "settings.backup.title": "Varnostna kopija",
+  "settings.backup.save": "Shrani nastavitve",
+  "settings.backup.load": "Naloži",
+  "settings.backup.undo": "Razveljavi nalaganje",
+  "settings.backup.contents": "V tej datoteki",
+  "settings.backup.effects": "Lastni učinki",
+  "settings.backup.network": "Omrežne luči",
+  "settings.backup.note": "Vnosi z enakim imenom se zamenjajo. Nastavitve ventilatorjev se le dodajo: vklopite jih sami. Bližnjice in pravila aplikacij se izklopijo.",
+  "settings.backup.saved": "Nastavitve shranjene",
+  "settings.backup.loaded": "Nastavitve naložene",
+  "settings.backup.undone": "Prejšnje nastavitve obnovljene",
+  "settings.backup.partial": "Vsega ni bilo mogoče naložiti: {name}",
+  "settings.backup.damaged": "Datoteka je poškodovana ali ni kopija freeRGB.",
+  "settings.backup.newer": "Datoteka je iz novejše različice freeRGB. Najprej posodobite."
 }

@@ -1415,5 +1415,19 @@
   "network.white": "白色LED付きのテープ",
   "network.error.address": "自分のネットワーク内のアドレスを入力してください(例: 192.168.1.50)。",
   "network.error.taken": "このライトはすでにリストにあります。",
-  "network.yeelight": "先にYeelightアプリでランプの「LAN Control」をオンにしてください。"
+  "network.yeelight": "先にYeelightアプリでランプの「LAN Control」をオンにしてください。",
+  "settings.backup.title": "バックアップ",
+  "settings.backup.save": "設定を保存",
+  "settings.backup.load": "読み込む",
+  "settings.backup.undo": "読み込みを元に戻す",
+  "settings.backup.contents": "このファイルの内容",
+  "settings.backup.effects": "自作エフェクト",
+  "settings.backup.network": "ネットワークライト",
+  "settings.backup.note": "同じ名前の項目は置き換えられます。ファン設定は追加されるだけで、有効化はご自身で行います。ショートカットとアプリルールはオフになります。",
+  "settings.backup.saved": "設定を保存しました",
+  "settings.backup.loaded": "設定を読み込みました",
+  "settings.backup.undone": "以前の設定に戻しました",
+  "settings.backup.partial": "一部を読み込めませんでした: {name}",
+  "settings.backup.damaged": "ファイルが壊れているか、freeRGB のバックアップではありません。",
+  "settings.backup.newer": "このファイルは新しいバージョンの freeRGB で作成されています。先に更新してください。"
 }

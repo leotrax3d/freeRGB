@@ -1415,5 +1415,19 @@
   "network.white": "Listen har vita lysdioder",
   "network.error.address": "Ange en adress i ditt eget nätverk, till exempel 192.168.1.50.",
   "network.error.taken": "Den här lampan finns redan i listan.",
-  "network.yeelight": "Slå först på ”LAN Control” för lampan i Yeelight-appen."
+  "network.yeelight": "Slå först på ”LAN Control” för lampan i Yeelight-appen.",
+  "settings.backup.title": "Säkerhetskopia",
+  "settings.backup.save": "Spara inställningar",
+  "settings.backup.load": "Läs in",
+  "settings.backup.undo": "Ångra inläsningen",
+  "settings.backup.contents": "I den här filen",
+  "settings.backup.effects": "Egna effekter",
+  "settings.backup.network": "Nätverksljus",
+  "settings.backup.note": "Poster med samma namn ersätts. Fläktinställningar läggs bara till: du slår på dem själv. Genvägar och appregler stängs av.",
+  "settings.backup.saved": "Inställningarna sparades",
+  "settings.backup.loaded": "Inställningarna lästes in",
+  "settings.backup.undone": "Tidigare inställningar återställdes",
+  "settings.backup.partial": "Allt kunde inte läsas in: {name}",
+  "settings.backup.damaged": "Filen är skadad eller är inte en freeRGB-säkerhetskopia.",
+  "settings.backup.newer": "Filen kommer från en nyare version av freeRGB. Uppdatera först."
 }

@@ -1415,5 +1415,19 @@
   "network.white": "A szalagon fehér LED-ek is vannak",
   "network.error.address": "Adj meg egy címet a saját hálózatodból, például: 192.168.1.50.",
   "network.error.taken": "Ez a fény már szerepel a listán.",
-  "network.yeelight": "Először kapcsold be a lámpához a „LAN Control” funkciót a Yeelight alkalmazásban."
+  "network.yeelight": "Először kapcsold be a lámpához a „LAN Control” funkciót a Yeelight alkalmazásban.",
+  "settings.backup.title": "Biztonsági mentés",
+  "settings.backup.save": "Beállítások mentése",
+  "settings.backup.load": "Betöltés",
+  "settings.backup.undo": "Betöltés visszavonása",
+  "settings.backup.contents": "Ebben a fájlban",
+  "settings.backup.effects": "Saját effektek",
+  "settings.backup.network": "Hálózati fények",
+  "settings.backup.note": "Az azonos nevű elemek lecserélődnek. A ventilátorbeállítások csak hozzáadódnak: ön kapcsolja be őket. A gyorsbillentyűk és alkalmazásszabályok kikapcsolnak.",
+  "settings.backup.saved": "Beállítások mentve",
+  "settings.backup.loaded": "Beállítások betöltve",
+  "settings.backup.undone": "Előző beállítások visszaállítva",
+  "settings.backup.partial": "Nem sikerült mindent betölteni: {name}",
+  "settings.backup.damaged": "A fájl sérült, vagy nem freeRGB-mentés.",
+  "settings.backup.newer": "A fájl a freeRGB újabb verziójából származik. Előbb frissítsen."
 }

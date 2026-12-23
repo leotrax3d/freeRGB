@@ -1420,5 +1420,19 @@
   "network.white": "Le ruban a des LED blanches",
   "network.error.address": "Saisissez une adresse de votre propre réseau, par exemple 192.168.1.50.",
   "network.error.taken": "Cet éclairage est déjà dans la liste.",
-  "network.yeelight": "Activez d'abord « LAN Control » pour la lampe dans l'application Yeelight."
+  "network.yeelight": "Activez d'abord « LAN Control » pour la lampe dans l'application Yeelight.",
+  "settings.backup.title": "Sauvegarde",
+  "settings.backup.save": "Enregistrer les réglages",
+  "settings.backup.load": "Charger",
+  "settings.backup.undo": "Annuler le chargement",
+  "settings.backup.contents": "Dans ce fichier",
+  "settings.backup.effects": "Effets personnels",
+  "settings.backup.network": "Lumières réseau",
+  "settings.backup.note": "Les entrées de même nom sont remplacées. Les réglages de ventilateurs sont seulement ajoutés : c'est vous qui les activez. Les raccourcis et les règles d'applications sont désactivés.",
+  "settings.backup.saved": "Réglages enregistrés",
+  "settings.backup.loaded": "Réglages chargés",
+  "settings.backup.undone": "Réglages précédents rétablis",
+  "settings.backup.partial": "Tout n'a pas pu être chargé : {name}",
+  "settings.backup.damaged": "Ce fichier est endommagé ou n'est pas une sauvegarde freeRGB.",
+  "settings.backup.newer": "Ce fichier vient d'une version plus récente de freeRGB. Mettez d'abord à jour."
 }

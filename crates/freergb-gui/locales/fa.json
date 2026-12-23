@@ -1415,5 +1415,19 @@
   "network.white": "نوار LED سفید دارد",
   "network.error.address": "یک نشانی از شبکهٔ خودتان وارد کنید، مانند 192.168.1.50.",
   "network.error.taken": "این چراغ از قبل در فهرست است.",
-  "network.yeelight": "ابتدا در برنامهٔ Yeelight گزینهٔ «LAN Control» را برای چراغ روشن کنید."
+  "network.yeelight": "ابتدا در برنامهٔ Yeelight گزینهٔ «LAN Control» را برای چراغ روشن کنید.",
+  "settings.backup.title": "پشتیبان‌گیری",
+  "settings.backup.save": "ذخیرهٔ تنظیمات",
+  "settings.backup.load": "بارگذاری",
+  "settings.backup.undo": "واگرد آخرین بارگذاری",
+  "settings.backup.contents": "در این پرونده",
+  "settings.backup.effects": "افکت‌های خودم",
+  "settings.backup.network": "چراغ‌های شبکه",
+  "settings.backup.note": "موارد هم‌نام جایگزین می‌شوند. تنظیمات پنکه فقط افزوده می‌شوند: خودتان آن‌ها را روشن می‌کنید. میانبرها و قواعد برنامه خاموش می‌شوند.",
+  "settings.backup.saved": "تنظیمات ذخیره شد",
+  "settings.backup.loaded": "تنظیمات بارگذاری شد",
+  "settings.backup.undone": "تنظیمات قبلی بازیابی شد",
+  "settings.backup.partial": "همه چیز بارگذاری نشد: {name}",
+  "settings.backup.damaged": "این پرونده خراب است یا پشتیبان freeRGB نیست.",
+  "settings.backup.newer": "این پرونده از نسخهٔ جدیدتر freeRGB است. ابتدا به‌روزرسانی کنید."
 }

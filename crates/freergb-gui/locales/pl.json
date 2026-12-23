@@ -1425,5 +1425,19 @@
   "network.white": "Taśma ma białe diody LED",
   "network.error.address": "Podaj adres z własnej sieci, na przykład 192.168.1.50.",
   "network.error.taken": "To światło jest już na liście.",
-  "network.yeelight": "Najpierw włącz „LAN Control” dla lampy w aplikacji Yeelight."
+  "network.yeelight": "Najpierw włącz „LAN Control” dla lampy w aplikacji Yeelight.",
+  "settings.backup.title": "Kopia zapasowa",
+  "settings.backup.save": "Zapisz ustawienia",
+  "settings.backup.load": "Wczytaj",
+  "settings.backup.undo": "Cofnij wczytanie",
+  "settings.backup.contents": "W tym pliku",
+  "settings.backup.effects": "Własne efekty",
+  "settings.backup.network": "Światła sieciowe",
+  "settings.backup.note": "Pozycje o tej samej nazwie zostaną zastąpione. Ustawienia wentylatorów są tylko dodawane: włączasz je samodzielnie. Skróty i reguły aplikacji zostaną wyłączone.",
+  "settings.backup.saved": "Ustawienia zapisane",
+  "settings.backup.loaded": "Ustawienia wczytane",
+  "settings.backup.undone": "Przywrócono poprzednie ustawienia",
+  "settings.backup.partial": "Nie wszystko udało się wczytać: {name}",
+  "settings.backup.damaged": "Plik jest uszkodzony lub nie jest kopią freeRGB.",
+  "settings.backup.newer": "Plik pochodzi z nowszej wersji freeRGB. Najpierw zaktualizuj."
 }

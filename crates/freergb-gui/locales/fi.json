@@ -1415,5 +1415,19 @@
   "network.white": "Nauhassa on valkoiset LEDit",
   "network.error.address": "Anna oman verkkosi osoite, esimerkiksi 192.168.1.50.",
   "network.error.taken": "Tämä valo on jo luettelossa.",
-  "network.yeelight": "Ota ensin Yeelight-sovelluksessa lampun ”LAN Control” käyttöön."
+  "network.yeelight": "Ota ensin Yeelight-sovelluksessa lampun ”LAN Control” käyttöön.",
+  "settings.backup.title": "Varmuuskopio",
+  "settings.backup.save": "Tallenna asetukset",
+  "settings.backup.load": "Lataa",
+  "settings.backup.undo": "Kumoa lataus",
+  "settings.backup.contents": "Tässä tiedostossa",
+  "settings.backup.effects": "Omat tehosteet",
+  "settings.backup.network": "Verkkovalot",
+  "settings.backup.note": "Samannimiset kohteet korvataan. Tuuletinasetukset vain lisätään: otat ne itse käyttöön. Pikanäppäimet ja sovellussäännöt poistetaan käytöstä.",
+  "settings.backup.saved": "Asetukset tallennettu",
+  "settings.backup.loaded": "Asetukset ladattu",
+  "settings.backup.undone": "Aiemmat asetukset palautettu",
+  "settings.backup.partial": "Kaikkea ei voitu ladata: {name}",
+  "settings.backup.damaged": "Tiedosto on vioittunut tai se ei ole freeRGB-varmuuskopio.",
+  "settings.backup.newer": "Tiedosto on uudemmasta freeRGB-versiosta. Päivitä ensin."
 }

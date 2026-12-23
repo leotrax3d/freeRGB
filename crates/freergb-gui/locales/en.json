@@ -1415,5 +1415,19 @@
   "network.white": "The strip has white LEDs",
   "network.error.address": "Enter an address in your own network, such as 192.168.1.50.",
   "network.error.taken": "This light is already on the list.",
-  "network.yeelight": "First turn on “LAN Control” for the lamp in the Yeelight app."
+  "network.yeelight": "First turn on “LAN Control” for the lamp in the Yeelight app.",
+  "settings.backup.title": "Backup",
+  "settings.backup.save": "Save settings",
+  "settings.backup.load": "Load",
+  "settings.backup.undo": "Undo last load",
+  "settings.backup.contents": "In this file",
+  "settings.backup.effects": "Own effects",
+  "settings.backup.network": "Network lights",
+  "settings.backup.note": "Entries with the same name are replaced. Fan settings are only added: you switch them on yourself. Shortcuts and app rules are turned off.",
+  "settings.backup.saved": "Settings saved",
+  "settings.backup.loaded": "Settings loaded",
+  "settings.backup.undone": "Previous settings restored",
+  "settings.backup.partial": "Not everything could be loaded: {name}",
+  "settings.backup.damaged": "This file is damaged or is not a freeRGB backup.",
+  "settings.backup.newer": "This file comes from a newer version of freeRGB. Please update first."
 }

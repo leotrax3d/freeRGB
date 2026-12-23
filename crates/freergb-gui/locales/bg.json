@@ -1415,5 +1415,19 @@
   "network.white": "Лентата има бели светодиоди",
   "network.error.address": "Въведете адрес от собствената си мрежа, например 192.168.1.50.",
   "network.error.taken": "Това осветление вече е в списъка.",
-  "network.yeelight": "Първо включете „LAN Control“ за лампата в приложението Yeelight."
+  "network.yeelight": "Първо включете „LAN Control“ за лампата в приложението Yeelight.",
+  "settings.backup.title": "Архив",
+  "settings.backup.save": "Запазване на настройките",
+  "settings.backup.load": "Зареждане",
+  "settings.backup.undo": "Отмяна на зареждането",
+  "settings.backup.contents": "В този файл",
+  "settings.backup.effects": "Собствени ефекти",
+  "settings.backup.network": "Мрежови светлини",
+  "settings.backup.note": "Записите със същото име се заменят. Настройките на вентилаторите само се добавят: включвате ги сами. Преките пътища и правилата за приложения се изключват.",
+  "settings.backup.saved": "Настройките са запазени",
+  "settings.backup.loaded": "Настройките са заредени",
+  "settings.backup.undone": "Предишните настройки са възстановени",
+  "settings.backup.partial": "Не всичко можа да се зареди: {name}",
+  "settings.backup.damaged": "Файлът е повреден или не е архив на freeRGB.",
+  "settings.backup.newer": "Файлът е от по-нова версия на freeRGB. Първо обновете."
 }
