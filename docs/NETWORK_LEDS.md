@@ -62,3 +62,18 @@ The light's replies and state pushes are read and discarded.
   effect after its realtime timeout.
 * If another program also sends to a strip, the two will flicker. Remove the strip in one
   of them, including OpenRGB.
+
+## Lamps not yet supported, and why
+
+Only lamps whose local protocol is documented by the vendor are built into the core
+(LIFX, Yeelight). The rest wait for a separate GPL module based on OpenRGB. That needs a
+network path for modules first, which is planned as its own piece of work.
+
+| Family | Reason |
+|---|---|
+| Govee | Only community sources for the command format; the official LAN page was not reachable. |
+| Philips Hue | The local API docs were behind a login; the current API needs HTTPS with the bridge certificate. |
+| Nanoleaf | The official OpenAPI page redirects to the forum; no protocol details were found. Pairing needs a token. |
+| Philips WiZ | Only community reverse engineering; no public documentation. |
+| Kasa | Only community reverse engineering, with an encrypted protocol. |
+| Elgato Key Light | The HTTP API is not official documentation. |
