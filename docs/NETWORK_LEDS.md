@@ -22,8 +22,8 @@ freergb ctl network.get
 | Field | Meaning |
 |---|---|
 | `address` | IP address of the controller (no host names) |
-| `protocol` | `wled`, `ddp` or `e131` |
-| `leds` | 1 to 4096; required for `ddp` and `e131` |
+| `protocol` | `wled`, `ddp`, `e131` or `yeelight` |
+| `leds` | 1 to 4096; required for `ddp` and `e131`; must not be set for `yeelight` |
 | `universe` | `e131` only: first universe, default 1. 170 pixels per universe (128 with `rgbw`) |
 | `rgbw` | `ddp` and `e131`: the strip has a white LED, which gets the common part of red, green and blue |
 
@@ -33,11 +33,26 @@ At most 32 entries. They are stored in `network.json` next to `state.json`.
 
 * Only the addresses in this list. No discovery, multicast, broadcast or name lookup.
 * Only private, link-local or loopback addresses.
+* Yeelight: TCP port 55443, one light per entry. Connects, switches the light on once
+  (`set_power`), then sends `set_rgb` only when the colour changes. LAN control must be
+  enabled in the Yeelight app (Device, Settings, LAN Control). No SSDP discovery.
 * DDP: UDP port 4048. E1.31: UDP port 5568. WLED: `GET /json/info` on TCP port 80 for
   the LED count and white channel, then DDP.
 * Nothing while lighting is paused, while SignalRGB or iCUE runs, or with `--no-hardware`.
 * These protocols have no password or encryption. Anyone on the network can send to
   such a controller, and can read the colours.
+
+## Yeelight lights
+
+`{"name":"Lamp","address":"192.168.1.61","protocol":"yeelight"}`. One light, one colour.
+Commands follow the Yeelight Inter-Operation Spec (JSON lines with CRLF; `set_power`
+and `set_rgb` with `"sudden"` and duration 0; rgb as r*65536+g*256+b). The spec was read
+through a public mirror,
+<https://numberonebot.github.io/yeelight-client/commands> and
+<https://numberonebot.github.io/yeelight-client/protocol>, not the original PDF.
+The light's replies and state pushes are read and discarded.
+
+**Tested with unit tests and a local TCP listener only. Not tested with a real Yeelight.**
 
 ## Behaviour
 

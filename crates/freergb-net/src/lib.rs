@@ -8,6 +8,7 @@ pub mod ddp;
 mod device;
 pub mod e131;
 pub mod wled;
+pub mod yeelight;
 
 pub use device::{NetDevice, Protocol, Target, TargetError, MAX_LEDS};
 
