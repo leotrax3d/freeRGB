@@ -43,7 +43,7 @@ jobs:
           set -euo pipefail
           flatpak run --command=sh "$APP" -c 'command -v pactl parec && test -s /app/share/freergb/60-freergb.rules'
           dbus-run-session -- bash -euc '
-            flatpak run "$APP" --demo --daemon-only
+            flatpak run --command=freergb-launcher "$APP" --demo --daemon-only
             # A second sandbox instance has to reach the same service.
             for i in $(seq 20); do
               flatpak run --command=freergb "$APP" ctl daemon.version && break
@@ -56,7 +56,7 @@ jobs:
           # The runner has no RGB hardware.
           xvfb-run -a dbus-run-session -- bash -euc '
             sleep 2
-            flatpak run --socket=x11 --env=FREERGB_SOFTWARE_RENDERER=1 "$APP" &
+            flatpak run --env=FREERGB_SOFTWARE_RENDERER=1 "$APP" &
             answers() { flatpak run --command=freergb "$APP" ctl daemon.version; }
             diagnose() { pgrep -af freergb; cat "$HOME/.var/app/$APP/cache/freergb/service.log"; false; }
             for i in $(seq 40); do answers && break; sleep 1; test "$i" -lt 40 || diagnose; done
