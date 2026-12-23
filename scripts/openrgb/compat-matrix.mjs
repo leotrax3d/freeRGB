@@ -61,7 +61,9 @@ const probesFor = (macro, args, ids, value) => {
   const pages = given.P !== undefined ? [given.P] : [0, 1, 0xff00, ...(macro === "REGISTER_WOOTING_DETECTOR" ? [0x1337, 0xff55] : [])];
   for (const i of given.I !== undefined ? [given.I] : [0, 1, 2, 3])
     for (const page of pages)
-      for (const usage of given.U !== undefined ? [given.U] : [0, 1])
+      // Logitech keyboards register usage page 0xFF43 without a usage and then
+      // open the collection with usage 0x0602 themselves (DetectLogitechKeyboardG815).
+      for (const usage of given.U !== undefined ? [given.U] : page === 0xff43 ? [0, 1, 0x0602] : [0, 1])
         out.push({ vid, pid, interface: i, usage_page: page, usage });
   return out;
 };
