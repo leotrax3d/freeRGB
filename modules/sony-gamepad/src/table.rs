@@ -16,17 +16,15 @@ pub fn device(i: &InterfaceInfo) -> Option<&'static Detector> {
 
 pub fn identify(i: &InterfaceInfo) -> Identification {
     let d = device(i);
-    // Only the DualShock 4 light bar is ported. DualSense needs its own report
-    // layout and stays inventoried.
-    let supported = d.is_some_and(|x| !x.dualsense);
+    // DualShock 4 and DualSense light bars are ported. Both DualSense PIDs
+    // share one detector upstream (the Edge is registered the same way).
+    let supported = d.is_some();
     Identification {
         supported,
         model: d.map(|x| x.name.into()),
         kind: d.map(|_| DeviceKind::Accessory),
         reason: Some(if supported {
-            "DualShock 4 light bar (simulated only)".into()
-        } else if d.is_some() {
-            "Sony DualSense report layout is not ported".into()
+            "Sony light bar report (simulated only)".into()
         } else {
             "no Sony gamepad HID detector".into()
         }),
