@@ -76,6 +76,10 @@ jobs:
       - name: Build installer
         shell: pwsh
         run: ./packaging/windows/build-installer.ps1
+      # The runner has the Visual C++ runtime, a user's PC may not: read the
+      # import tables of the setup and of everything it installs.
+      - name: No DLLs that a clean Windows lacks
+        run: python scripts/check-windows-imports.py target/installer-stage target/dist
       - name: Verify candidate artifact checksums and provenance
         run: python scripts/check-release.py --artifacts target/dist
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
