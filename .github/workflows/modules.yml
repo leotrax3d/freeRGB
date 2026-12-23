@@ -89,7 +89,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for p in dist/*.zip; do unzip -q "$p" -d "$RUNNER_TEMP/packed/$(basename "$p" .zip)"; done
+          for p in dist/*.zip; do python -m zipfile -e "$p" "$RUNNER_TEMP/packed/$(basename "$p" .zip)"; done
           python scripts/check-windows-imports.py "$RUNNER_TEMP/packed"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
