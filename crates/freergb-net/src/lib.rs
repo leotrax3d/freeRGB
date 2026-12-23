@@ -7,6 +7,7 @@
 pub mod ddp;
 mod device;
 pub mod e131;
+pub mod lifx;
 pub mod wled;
 pub mod yeelight;
 
