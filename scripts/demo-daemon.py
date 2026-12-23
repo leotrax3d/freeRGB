@@ -10,6 +10,7 @@ replaces only device and sensor lists, so nothing here can touch hardware.
 
 DEMO_HEADERS=1 also simulates a motherboard RGB controller and a keyboard with
 reaction support, DEMO_FANS=1 motherboard fan headers,
+DEMO_NETWORK=1 the entered network strips as connected devices,
 DEMO_BOARD=1 the protected Windows cooling service. For the setup wizard, start freergbd with --no-state.
 """
 import json, math, os, socket, sys, threading, time
@@ -29,7 +30,6 @@ DEVICES = [
     device("demo:keyboard", "K70 CORE", "Corsair", "Keyboard", 104, 0.02, 0.45, 0.42, 0.5),
     device("demo:mouse", "Viper Mini", "Razer", "Mouse", 3, 0.48, 0.5, 0.08, 0.35),
     device("demo:fans", "iCUE LINK Hub", "Corsair", "FanHub", 60, 0.6, 0.05, 0.38, 0.35),
-    device("demo:ram", "Vengeance RGB", "Corsair", "Memory", 16, 0.62, 0.5, 0.1, 0.45),
     device("demo:strip", "ARGB header", "ASUS", "LightingController", 42, 0.02, 0.05, 0.54, 0.2),
 ]
 BY_ID = {d["info"]["id"]: d for d in DEVICES}
@@ -84,6 +84,16 @@ def forward(line):
         s.connect(REAL)
         s.sendall(line)
         return s.makefile("rb").readline()
+
+
+def network_strips():
+    """The network strips on the service's list, shown as if they were driven."""
+    strips = []
+    for t in forward_call("network.get").get("devices", []) if os.environ.get("DEMO_NETWORK") == "1" else []:
+        id = f"net:{t['protocol']}:{t['address']}" + (f":{t.get('universe', 1)}" if t["protocol"] == "e131" else "")
+        strips.append(device(id, t["name"], t["protocol"].upper(), "LightingController", t.get("leds", 60), 0, 0, 1, 1)
+                      | {"hardware_verified": False})
+    return strips
 
 
 BOARD_BASE = "/lpc/nct6701d/0"
@@ -152,7 +162,7 @@ def handle(conn):
             pass
         elif method == "devices.list":
             BY_ID["demo:fans"]["sensors"] = sensors()
-            result = DEVICES
+            result = DEVICES + network_strips()
         elif method == "monitoring.sensors.list":
             result = [{"provider": "devices", "device_id": "demo:fans", "device_name": "iCUE LINK Hub", "sensor": s}
                       for s in sensors()]
