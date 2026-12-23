@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //! Wooting keyboards with the V2 HID usage page (0x1337): direct per-key colour.
-//! No init command is sent for V2, as upstream. Keepalive and the V1/V3 protocols are not ported.
+//! One init feature report (command 33) at start, as upstream SendInitialize(). Keepalive and the V1/V3 protocols are not ported.
 pub mod devices_table;
 pub mod matrix_table;
 pub mod report;
