@@ -23108,9 +23108,9 @@
    "macro": "REGISTER_WOOTING_DETECTOR",
    "ids": "31e3:1300",
    "implementation": "module:wooting-v2",
-   "status": "blocked:detector-mismatch",
-   "functions": "",
-   "evidence": "module lists the device but refuses the interface OpenRGB uses"
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Wooting 60HE (ARM)",
@@ -23119,9 +23119,9 @@
    "macro": "REGISTER_WOOTING_DETECTOR",
    "ids": "31e3:1310",
    "implementation": "module:wooting-v2",
-   "status": "blocked:detector-mismatch",
-   "functions": "",
-   "evidence": "module lists the device but refuses the interface OpenRGB uses"
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Wooting 60HE+",
@@ -23130,9 +23130,9 @@
    "macro": "REGISTER_WOOTING_DETECTOR",
    "ids": "31e3:1320",
    "implementation": "module:wooting-v2",
-   "status": "blocked:detector-mismatch",
-   "functions": "",
-   "evidence": "module lists the device but refuses the interface OpenRGB uses"
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Wooting 60HEv2",
@@ -23141,9 +23141,9 @@
    "macro": "REGISTER_WOOTING_DETECTOR",
    "ids": "31e3:1340",
    "implementation": "module:wooting-v2",
-   "status": "blocked:detector-mismatch",
-   "functions": "",
-   "evidence": "module lists the device but refuses the interface OpenRGB uses"
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Wooting 80HE",
@@ -23152,9 +23152,9 @@
    "macro": "REGISTER_WOOTING_DETECTOR",
    "ids": "31e3:1400",
    "implementation": "module:wooting-v2",
-   "status": "blocked:detector-mismatch",
-   "functions": "",
-   "evidence": "module lists the device but refuses the interface OpenRGB uses"
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Wooting One",
@@ -23163,9 +23163,9 @@
    "macro": "REGISTER_WOOTING_DETECTOR",
    "ids": "31e3:1100",
    "implementation": "module:wooting-v2",
-   "status": "blocked:detector-mismatch",
-   "functions": "",
-   "evidence": "module lists the device but refuses the interface OpenRGB uses"
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Wooting One (Legacy)",
@@ -23185,9 +23185,9 @@
    "macro": "REGISTER_WOOTING_DETECTOR",
    "ids": "31e3:1200",
    "implementation": "module:wooting-v2",
-   "status": "blocked:detector-mismatch",
-   "functions": "",
-   "evidence": "module lists the device but refuses the interface OpenRGB uses"
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Wooting Two (Legacy)",
@@ -23207,9 +23207,9 @@
    "macro": "REGISTER_WOOTING_DETECTOR",
    "ids": "31e3:1220",
    "implementation": "module:wooting-v2",
-   "status": "blocked:detector-mismatch",
-   "functions": "",
-   "evidence": "module lists the device but refuses the interface OpenRGB uses"
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Wooting Two HE (ARM)",
@@ -23218,9 +23218,9 @@
    "macro": "REGISTER_WOOTING_DETECTOR",
    "ids": "31e3:1230",
    "implementation": "module:wooting-v2",
-   "status": "blocked:detector-mismatch",
-   "functions": "",
-   "evidence": "module lists the device but refuses the interface OpenRGB uses"
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Wooting Two Lekker Edition",
@@ -23229,9 +23229,9 @@
    "macro": "REGISTER_WOOTING_DETECTOR",
    "ids": "31e3:1210",
    "implementation": "module:wooting-v2",
-   "status": "blocked:detector-mismatch",
-   "functions": "",
-   "evidence": "module lists the device but refuses the interface OpenRGB uses"
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Wooting UwU RGB",
@@ -23240,9 +23240,9 @@
    "macro": "REGISTER_WOOTING_DETECTOR",
    "ids": "31e3:1510",
    "implementation": "module:wooting-v2",
-   "status": "blocked:detector-mismatch",
-   "functions": "",
-   "evidence": "module lists the device but refuses the interface OpenRGB uses"
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "JSAUX RGB Docking Station",
