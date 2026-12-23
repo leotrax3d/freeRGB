@@ -3082,6 +3082,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "freergb-module-logitech-lightsync"
+version = "0.1.0"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
 name = "freergb-module-luxafor"
 version = "0.1.1"
 dependencies = [
@@ -3338,6 +3347,15 @@ dependencies = [
 [[package]]
 name = "freergb-module-roccat-sense-aimo"
 version = "0.1.1"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
+name = "freergb-module-roccat-vulcan"
+version = "0.1.0"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
