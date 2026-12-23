@@ -7,6 +7,7 @@ use crate::lighting::{sources, STAGE_ASPECT};
 use crate::scene;
 use crate::ui::{DeviceRow, Devices, SensorRow, SetupRow, Tone, Turn};
 use freergb_core::{Orientation, Region};
+use freergb_session::queue::CallError;
 use serde_json::{json, Value};
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 use std::cell::Cell;
@@ -119,11 +120,13 @@ pub fn init(ctx: &Ctx) {
 
     let c = ctx.clone();
     g.on_light_test(move |id| {
-        c.act(
-            "modules.light_test",
-            json!({ "devices": [id.as_str()] }),
-            "",
-        )
+        let params = json!({ "devices": [id.as_str()] });
+        c.call("modules.light_test", params, |ctx, reply| match reply {
+            Ok(_) | Err(CallError::Superseded) => {}
+            // The service refuses only devices that are gone.
+            Err(CallError::Rpc { .. }) => ctx.toast_error(&t("devices.testFailed")),
+            Err(error) => ctx.fail(&error),
+        });
     });
     let setup = |method: &'static str| {
         let c = ctx.clone();
@@ -205,7 +208,7 @@ fn turned(row: &mut DeviceRow, turn: Turn) {
 }
 
 /// Opens a prefilled issue; the user sends it. No serial number or device id.
-fn report_url(name: &str, usb: Option<(u64, u64)>) -> String {
+pub fn report_url(name: &str, usb: Option<(u64, u64)>) -> String {
     let usb = usb.map_or_else(String::new, |(vid, pid)| {
         format!("USB: {vid:04x}:{pid:04x}\n")
     });
@@ -370,7 +373,7 @@ fn usb_ids(key: &str) -> Option<(u64, u64)> {
     Some((next()?, next()?))
 }
 
-fn setup_row(card: &Value) -> Option<SetupRow> {
+pub fn setup_row(card: &Value) -> Option<SetupRow> {
     let text = |key: &str| card[key].as_str().unwrap_or_default();
     let phase = text("phase");
     let is = |key: &str| card[key] == true;
@@ -387,7 +390,7 @@ fn setup_row(card: &Value) -> Option<SetupRow> {
     };
     let hint = match phase {
         "failed" => {
-            let kind = card["error"]["kind"].as_str().unwrap_or("other");
+            let kind = card["error"]["code"].as_str().unwrap_or("other");
             let key = format!("setup.err.{kind}");
             let known = t(&key);
             if known == key {
