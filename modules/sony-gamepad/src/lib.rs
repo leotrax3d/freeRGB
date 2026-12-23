@@ -37,7 +37,7 @@ pub fn usb_report(r: u8, g: u8, b: u8) -> Vec<u8> {
 /// Bluetooth light-bar report (`sendReportBT`): built as 79 bytes, the leading
 /// 0xA2 removed (hidapi adds it), and CRC-32 of the first 75 bytes appended.
 pub fn bt_report(r: u8, g: u8, b: u8) -> Vec<u8> {
-    let mut buf = vec![0u8; 79];
+    let mut buf = [0u8; 79];
     buf[..12].copy_from_slice(&[
         0xa2, 0x11, 0xC0, 0x00, 0x07, 0x00, 0x00, 0x00, 0x00, r, g, b,
     ]);
