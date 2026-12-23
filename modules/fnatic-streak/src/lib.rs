@@ -6,6 +6,7 @@
 //! fragmented `0F 03` request, and a `07` keepalive is sent when no frame has
 //! arrived for a tick. Streak65 is listed but not claimed.
 pub mod devices_table;
+pub mod layout;
 pub mod report;
 pub mod table;
 
@@ -61,15 +62,22 @@ impl freergb_module_api::sdk::Module for A {
         Ok(Capabilities {
             name: id.model.unwrap_or_else(|| "Fnatic Streak".into()),
             kind: DeviceKind::Keyboard,
-            layout: LedLayout {
-                width: self.leds as u16,
-                height: 1,
-                leds: (0..self.leds)
-                    .map(|n| Led {
-                        name: format!("Key {n}"),
-                        pos: (n as u16, 0),
-                    })
-                    .collect(),
+            layout: {
+                let (width, pos): (u16, &[(u16, u16)]) = if self.leds == 106 {
+                    (layout::MINI_WIDTH, &layout::MINI)
+                } else {
+                    (layout::FULL_WIDTH, &layout::FULL)
+                };
+                LedLayout {
+                    width,
+                    height: layout::HEIGHT,
+                    leds: (0..self.leds)
+                        .map(|n| Led {
+                            name: format!("Key {n}"),
+                            pos: pos[n],
+                        })
+                        .collect(),
+                }
             },
             firmware: None,
             restore: Restore::LastFrame,

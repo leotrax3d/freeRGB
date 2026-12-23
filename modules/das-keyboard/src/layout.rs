@@ -4,7 +4,7 @@
 //! and extra keys) are put on an extra row 7 for display only; the protocol
 //! addresses keys by index and does not use these positions.
 
-pub const WIDTH: u16 = 21;
+pub const WIDTH: u16 = 23;
 pub const HEIGHT: u16 = 8;
 
 pub const POS: [(u16, u16); 131] = [

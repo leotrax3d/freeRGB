@@ -90,27 +90,31 @@ impl freergb_module_api::sdk::Module for A {
         if !id.supported {
             return Err(err("this Das Keyboard is not supported"));
         }
-        // upstream SendInitialize: handshake, then the version string.
-        let mut version = None;
+        // upstream SendInitialize: handshake; the version text starts 2 bytes
+        // after the payload start (usb_buf[2] of the reply buffer).
+        let mut payload = None;
         for _ in 0..3 {
             self.send(&report::init(), h)?;
             if let Some(p) = self.receive(h) {
-                version = Some(p);
+                payload = Some(p);
                 break;
             }
         }
-        let version = version.ok_or_else(|| err("Das Keyboard did not answer the handshake"))?;
-        let text: String = version
-            .iter()
-            .take_while(|b| **b != 0)
-            .map(|b| *b as char)
-            .collect();
-        // upstream GetVersionString: "V" + chars 6..8 + "." + chars 15..17 + ".0"
-        let firmware = if text.len() >= 17 {
-            format!("V{}.{}.0", &text[6..8], &text[15..17])
-        } else {
-            text.clone()
-        };
+        let payload = payload.ok_or_else(|| err("Das Keyboard did not answer the handshake"))?;
+        let version: &[u8] = payload.get(2..).unwrap_or(&[]);
+        let version: Vec<u8> = version.iter().take_while(|b| **b != 0).copied().collect();
+        // upstream GetLayoutString: text shorter than 17 makes the detector drop the device.
+        if version.len() < 17 {
+            return Err(err(
+                "Das Keyboard firmware text too short; device refused as upstream does",
+            ));
+        }
+        // upstream GetVersionString: "V" + bytes 6..8 + "." + bytes 15..17 + ".0"
+        let firmware = format!(
+            "V{}.{}.0",
+            String::from_utf8_lossy(&version[6..8]),
+            String::from_utf8_lossy(&version[15..17])
+        );
         self.firmware = Some(firmware.clone());
         self.active = true;
         self.last = vec![None; LED_COUNT];

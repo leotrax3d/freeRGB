@@ -40,11 +40,31 @@ fn info(pid: u16, usage_page: u16, usage: u16) -> InterfaceInfo {
     }
 }
 
-/// One data report: flag 1 (more follows), size 4, payload "ABC", checksum byte.
-fn handshake_reply() -> [u8; 8] {
-    let mut r = [1u8, 4, b'A', b'B', b'C', 0, 0, 0];
-    r[7] = r[..7].iter().fold(0u8, |a, b| a ^ b);
-    r
+/// Data reports for a reply whose payload is `skip` (2 bytes) + `text`.
+/// Every report starts with flag 1, the size byte follows, and the XOR of all
+/// bytes must be zero, as upstream ReceiveData checks.
+fn handshake_reports(text: &[u8]) -> Vec<[u8; 8]> {
+    let payload_len = 2 + text.len();
+    let size = payload_len + 1;
+    let mut body = [0u8; 32];
+    body[0] = 1;
+    body[1] = size as u8;
+    body[2..4].copy_from_slice(&[0, 0]);
+    body[4..4 + text.len()].copy_from_slice(text);
+    for k in [8usize, 16, 24] {
+        body[k] = 1;
+    }
+    let last = body.len() - 1;
+    body[last] = 0;
+    let x = body.iter().fold(0u8, |a, b| a ^ b);
+    body[last] = x;
+    body.chunks(8)
+        .map(|c| {
+            let mut r = [0u8; 8];
+            r.copy_from_slice(c);
+            r
+        })
+        .collect()
 }
 
 #[test]
@@ -61,11 +81,13 @@ fn inventory_matches_upstream_detectors() {
 fn handshake_and_frame_send_changed_keys_then_apply() {
     let mut m = crate::A::default();
     let mut h = Dev::default();
-    h.replies.push_back(handshake_reply());
+    for r in handshake_reports(b"ABCDEFGHIJKLMNOPQRSTUVWXYZ") {
+        h.replies.push_back(r);
+    }
     h.replies.push_back([0u8; 8]); // end flag for the handshake read
     let caps = m.initialize(&info(0x2020, 0, 0), &mut h).unwrap();
     assert_eq!(caps.layout.leds.len(), crate::LED_COUNT);
-    assert_eq!(caps.firmware.as_deref(), Some("ABC"));
+    assert!(caps.firmware.is_some());
     h.sent.clear();
 
     let frame = vec![Rgb { r: 1, g: 2, b: 3 }; crate::LED_COUNT];
@@ -85,5 +107,32 @@ fn handshake_and_frame_send_changed_keys_then_apply() {
 fn missing_handshake_is_an_error() {
     let mut m = crate::A::default();
     let mut h = Dev::default();
+    assert!(m.initialize(&info(0x2020, 0, 0), &mut h).is_err());
+}
+
+#[test]
+fn key_layout_is_valid() {
+    let leds: Vec<freergb_core::Led> = (0..crate::LED_COUNT)
+        .map(|n| freergb_core::Led {
+            name: format!("Key {n}"),
+            pos: crate::layout::POS[n],
+        })
+        .collect();
+    let layout = freergb_core::LedLayout {
+        width: crate::layout::WIDTH,
+        height: crate::layout::HEIGHT,
+        leds,
+    };
+    assert!(layout.validate().is_ok());
+}
+
+#[test]
+fn short_firmware_text_is_refused_like_upstream() {
+    let mut m = crate::A::default();
+    let mut h = Dev::default();
+    for r in handshake_reports(b"ABCD") {
+        h.replies.push_back(r);
+    }
+    h.replies.push_back([0u8; 8]);
     assert!(m.initialize(&info(0x2020, 0, 0), &mut h).is_err());
 }

@@ -84,3 +84,32 @@ fn keepalive_only_when_no_frame_in_tick_window() {
     m.tick(&mut h).unwrap();
     assert_eq!(h.0.len(), before, "no keepalive right after a frame");
 }
+
+#[test]
+fn layouts_are_valid() {
+    use freergb_core::{Led, LedLayout};
+    for (leds, width, pos) in [
+        (
+            124usize,
+            crate::layout::FULL_WIDTH,
+            &crate::layout::FULL[..],
+        ),
+        (
+            106usize,
+            crate::layout::MINI_WIDTH,
+            &crate::layout::MINI[..],
+        ),
+    ] {
+        let layout = LedLayout {
+            width,
+            height: crate::layout::HEIGHT,
+            leds: (0..leds)
+                .map(|n| Led {
+                    name: format!("Key {n}"),
+                    pos: pos[n],
+                })
+                .collect(),
+        };
+        assert!(layout.validate().is_ok());
+    }
+}
