@@ -100,3 +100,11 @@ and 0x1BC7 and 0x1BED (K60 RGB PRO TKL Black and White), ANSI, ISO and JIS. Extr
 the same way as before (OpenRGB commit bbc77470, harness not committed). All five are
 hardware-path keyboards in OpenRGB's detector table and read their layout on open.
 Status: simulated only, not verified on hardware.
+
+## Update: software-controller matrix keyboards
+
+Added PIDs 0x1BA0 (K60 RGB PRO), 0x1B8D (K60 RGB PRO SE), 0x1BAD (K60 RGB PRO Low
+Profile) and 0x1B6E (K57 RGB Wired), ANSI, ISO and JIS, from the same harness run. OpenRGB
+lists them under `DetectCorsairV2SoftwareControllers`, so their frames are colour blocks
+on any endpoint (`SOFTWARE_MATRIX_PIDS`). The layout is read on open, as before.
+Status: simulated only, not verified on hardware.

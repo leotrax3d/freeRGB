@@ -243,3 +243,20 @@ fn k70_keepalive_resends_the_same_mapped_frame_as_the_first_frame() {
         "keepalive must match the mapped frame"
     );
 }
+
+#[test]
+fn software_matrix_keyboards_are_claimed_on_their_software_handler() {
+    for pid in crate::session::SOFTWARE_MATRIX_PIDS {
+        let rows: Vec<usize> = (0..crate::devices_table::DETECTORS.len())
+            .filter(|r| crate::devices_table::DETECTORS[*r].pid == *pid)
+            .collect();
+        assert!(!rows.is_empty(), "{pid:04X} has no detector row");
+        for r in rows {
+            let d = &crate::devices_table::DETECTORS[r];
+            assert_eq!(d.handler, "DetectCorsairV2SoftwareControllers", "{pid:04X}");
+            let id = crate::table::identify(&info_for(r));
+            assert!(id.supported, "{pid:04X} row {r}");
+            assert_eq!(id.kind, Some(freergb_module_api::DeviceKind::Keyboard));
+        }
+    }
+}

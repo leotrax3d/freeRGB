@@ -250,8 +250,14 @@ pub fn matrix_buffer(
     Ok(buffer)
 }
 
-/// Matrix keyboard frame on the hardware path: the whole buffer is sent, so the
-/// device receives `buffer_len` colours, not the key count.
+/// Matrix keyboards that OpenRGB drives through its software controller
+/// (`DetectCorsairV2SoftwareControllers`): colour blocks on any endpoint.
+pub const SOFTWARE_MATRIX_PIDS: &[u16] = &[0x1BA0, 0x1B8D, 0x1BAD, 0x1B6E];
+
+/// Matrix keyboard frame: the whole buffer is sent, so the device receives
+/// `buffer_len` colours, not the key count. Hardware-controller keyboards use
+/// colour blocks or triplets by endpoint; software-controller keyboards use
+/// colour blocks only.
 pub fn frame_matrix(
     h: &mut dyn Hid,
     layout: &MatrixLayout,
@@ -260,7 +266,11 @@ pub fn frame_matrix(
     colors: &[[u8; 3]],
 ) -> Result<(), ModuleError> {
     let buffer = matrix_buffer(layout, colors)?;
-    frame_hardware(h, write_cmd, light_ctrl, &buffer)
+    if SOFTWARE_MATRIX_PIDS.contains(&layout.pid) {
+        frame_software(h, layout.buffer_len, write_cmd, light_ctrl, &buffer)
+    } else {
+        frame_hardware(h, write_cmd, light_ctrl, &buffer)
+    }
 }
 
 #[cfg(test)]
