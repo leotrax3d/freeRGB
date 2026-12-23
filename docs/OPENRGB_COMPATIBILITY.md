@@ -12,7 +12,7 @@ lists the device but refuses the interface OpenRGB uses);
 have no static IDs.
 
 Total: **2142** device entries in **197** families —
-hardware-verified: 2, implemented: 794, blocked: 1, not-implemented: 1345.
+hardware-verified: 2, implemented: 803, blocked: 1, not-implemented: 1336.
 
 ## By transport
 
@@ -21,7 +21,7 @@ hardware-verified: 2, implemented: 794, blocked: 1, not-implemented: 1345.
 | I2C/PCI (GPU) | 903 | 0 | 0 | 0 | 903 |
 | SMBus DRAM | 7 | 0 | 0 | 0 | 7 |
 | SMBus/I2C | 9 | 0 | 0 | 1 | 8 |
-| USB HID | 1175 | 2 | 794 | 0 | 379 |
+| USB HID | 1175 | 2 | 803 | 0 | 370 |
 | USB serial | 7 | 0 | 0 | 0 | 7 |
 | other (network/serial/OS) | 41 | 0 | 0 | 0 | 41 |
 
@@ -46,7 +46,7 @@ hardware-verified: 2, implemented: 794, blocked: 1, not-implemented: 1345.
 | `ASRockSMBusController` | SMBus/I2C, I2C/PCI (GPU) | 8 | 0 | 0 | 0 | 8 | — |
 | `AsusAuraCoreController` | USB HID | 5 | 0 | 0 | 0 | 5 | — |
 | `AsusAuraGPUController` | I2C/PCI (GPU) | 74 | 0 | 0 | 0 | 74 | — |
-| `AsusAuraUSBController` | USB HID | 101 | 0 | 50 | 0 | 51 | native:asus-aura, module:asus-aura-mousemat, module:asus-aura-mouse, module:asus-aura-monitor, module:asus-aura-headset-stand |
+| `AsusAuraUSBController` | USB HID | 101 | 0 | 59 | 0 | 42 | module:asus-aura-usb, native:asus-aura, module:asus-aura-mousemat, module:asus-aura-mouse, module:asus-aura-monitor, module:asus-aura-headset-stand |
 | `AsusLegacyUSBController` | USB HID | 3 | 0 | 0 | 0 | 3 | — |
 | `AsusMonitorController` | USB HID | 7 | 0 | 7 | 0 | 0 | module:asus-monitor |
 | `AsusTUFLaptopController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
@@ -351,10 +351,10 @@ hardware-verified: 2, implemented: 794, blocked: 1, not-implemented: 1345.
 | ASUS ROG STRIX Radeon RX 590 Gaming | `AsusAuraGPUController` | I2C/PCI (GPU) | 1002:67df:1043:056a | — | — | not-implemented |
 | ASUS ROG STRIX Radeon Vega 64 | `AsusAuraGPUController` | I2C/PCI (GPU) | 1002:687f:1043:04c4 | — | — | not-implemented |
 | ASUS TUF GeForce RTX 3060 Ti Gaming OC | `AsusAuraGPUController` | I2C/PCI (GPU) | 10de:2489:1043:87c6 | — | — | not-implemented |
-| ASUS Aura Addressable | `AsusAuraUSBController` | USB HID | 0b05:1867 | — | — | not-implemented |
-| ASUS Aura Addressable | `AsusAuraUSBController` | USB HID | 0b05:1872 | — | — | not-implemented |
-| ASUS Aura Addressable | `AsusAuraUSBController` | USB HID | 0b05:18a3 | — | — | not-implemented |
-| ASUS Aura Addressable | `AsusAuraUSBController` | USB HID | 0b05:18a5 | — | — | not-implemented |
+| ASUS Aura Addressable | `AsusAuraUSBController` | USB HID | 0b05:1867 | module:asus-aura-usb | direct colour | implemented |
+| ASUS Aura Addressable | `AsusAuraUSBController` | USB HID | 0b05:1872 | module:asus-aura-usb | direct colour | implemented |
+| ASUS Aura Addressable | `AsusAuraUSBController` | USB HID | 0b05:18a3 | module:asus-aura-usb | direct colour | implemented |
+| ASUS Aura Addressable | `AsusAuraUSBController` | USB HID | 0b05:18a5 | module:asus-aura-usb | direct colour | implemented |
 | ASUS Aura Motherboard | `AsusAuraUSBController` | USB HID | 0b05:18f3 | — | — | not-implemented |
 | ASUS Aura Motherboard | `AsusAuraUSBController` | USB HID | 0b05:1939 | — | — | not-implemented |
 | ASUS Aura Motherboard | `AsusAuraUSBController` | USB HID | 0b05:19af | native:asus-aura | direct colour, header configuration | implemented |
@@ -362,7 +362,7 @@ hardware-verified: 2, implemented: 794, blocked: 1, not-implemented: 1345.
 | ASUS Aura Motherboard | `AsusAuraUSBController` | USB HID | 0b05:1bed | — | — | not-implemented |
 | ASUS ROG Ally | `AsusAuraUSBController` | USB HID | 0b05:1abe | — | — | not-implemented |
 | ASUS ROG Ally X | `AsusAuraUSBController` | USB HID | 0b05:1b4c | — | — | not-implemented |
-| ASUS ROG AURA Terminal | `AsusAuraUSBController` | USB HID | 0b05:1889 | — | — | not-implemented |
+| ASUS ROG AURA Terminal | `AsusAuraUSBController` | USB HID | 0b05:1889 | module:asus-aura-usb | direct colour | implemented |
 | ASUS ROG Azoth 2.4GHz | `AsusAuraUSBController` | USB HID | 0b05:1a85 | — | — | not-implemented |
 | ASUS ROG Azoth USB | `AsusAuraUSBController` | USB HID | 0b05:1a83 | — | — | not-implemented |
 | ASUS ROG Balteus | `AsusAuraUSBController` | USB HID | 0b05:1891 | module:asus-aura-mousemat | direct colour | implemented |
@@ -427,14 +427,14 @@ hardware-verified: 2, implemented: 794, blocked: 1, not-implemented: 1345.
 | ASUS ROG Strix Scope II 96 RX Wireless USB | `AsusAuraUSBController` | USB HID | 0b05:1b78 | — | — | not-implemented |
 | ASUS ROG Strix Scope II 96 Wireless USB | `AsusAuraUSBController` | USB HID | 0b05:1aae | — | — | not-implemented |
 | ASUS ROG Strix Scope II RX | `AsusAuraUSBController` | USB HID | 0b05:1ab5 | — | — | not-implemented |
-| ASUS ROG Strix Scope NX TKL Moonlight White | `AsusAuraUSBController` | USB HID | 0b05:19d0 | — | — | not-implemented |
+| ASUS ROG Strix Scope NX TKL Moonlight White | `AsusAuraUSBController` | USB HID | 0b05:19d0 | module:asus-aura-usb | direct colour | implemented |
 | ASUS ROG Strix Scope NX Wireless Deluxe 2.4GHz | `AsusAuraUSBController` | USB HID | 0b05:19f8 | — | — | not-implemented |
 | ASUS ROG Strix Scope NX Wireless Deluxe USB | `AsusAuraUSBController` | USB HID | 0b05:19f6 | — | — | not-implemented |
 | ASUS ROG Strix Scope RX | `AsusAuraUSBController` | USB HID | 0b05:1951 | — | — | not-implemented |
 | ASUS ROG Strix Scope RX EVA-02 Edition | `AsusAuraUSBController` | USB HID | 0b05:1b12 | — | — | not-implemented |
-| ASUS ROG Strix Scope RX TKL Wireless Deluxe | `AsusAuraUSBController` | USB HID | 0b05:1a05 | — | — | not-implemented |
-| ASUS ROG Strix Scope TKL | `AsusAuraUSBController` | USB HID | 0b05:190c | — | — | not-implemented |
-| ASUS ROG Strix Scope TKL PNK LTD | `AsusAuraUSBController` | USB HID | 0b05:1954 | — | — | not-implemented |
+| ASUS ROG Strix Scope RX TKL Wireless Deluxe | `AsusAuraUSBController` | USB HID | 0b05:1a05 | module:asus-aura-usb | direct colour | implemented |
+| ASUS ROG Strix Scope TKL | `AsusAuraUSBController` | USB HID | 0b05:190c | module:asus-aura-usb | direct colour | implemented |
+| ASUS ROG Strix Scope TKL PNK LTD | `AsusAuraUSBController` | USB HID | 0b05:1954 | module:asus-aura-usb | direct colour | implemented |
 | ASUS ROG Strix XG279Q | `AsusAuraUSBController` | USB HID | 0b05:1919 | module:asus-aura-monitor | direct colour | implemented |
 | ASUS ROG Strix XG27AQ | `AsusAuraUSBController` | USB HID | 0b05:198c | — | — | not-implemented |
 | ASUS ROG Strix XG27AQM | `AsusAuraUSBController` | USB HID | 0b05:19bb | — | — | not-implemented |

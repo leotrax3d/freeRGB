@@ -1327,10 +1327,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR",
    "ids": "0b05:1867",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS Aura Addressable",
@@ -1338,10 +1338,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR",
    "ids": "0b05:1872",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS Aura Addressable",
@@ -1349,10 +1349,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR",
    "ids": "0b05:18a3",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS Aura Addressable",
@@ -1360,10 +1360,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR",
    "ids": "0b05:18a5",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS Aura Motherboard",
@@ -1374,7 +1374,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS Aura Motherboard",
@@ -1385,7 +1385,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS Aura Motherboard",
@@ -1407,7 +1407,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS Aura Motherboard",
@@ -1418,7 +1418,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Ally",
@@ -1429,7 +1429,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Ally X",
@@ -1440,7 +1440,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG AURA Terminal",
@@ -1448,10 +1448,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR",
    "ids": "0b05:1889",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS ROG Azoth 2.4GHz",
@@ -1462,7 +1462,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Azoth USB",
@@ -1473,7 +1473,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Balteus",
@@ -1561,7 +1561,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Falchion (Wired)",
@@ -1572,7 +1572,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Falchion (Wireless)",
@@ -1583,7 +1583,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Gladius II",
@@ -1858,7 +1858,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Ryuo AIO",
@@ -1869,7 +1869,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Spatha Wired",
@@ -1880,7 +1880,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Spatha Wireless",
@@ -1891,7 +1891,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "Asus ROG Spatha X 2.4GHz",
@@ -1935,7 +1935,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Strix Flare",
@@ -1946,7 +1946,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Strix Flare CoD Black Ops 4 Edition",
@@ -1957,7 +1957,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Strix Flare II",
@@ -1968,7 +1968,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Strix Flare II Animate",
@@ -1979,7 +1979,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Strix Flare PNK LTD",
@@ -1990,7 +1990,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Strix Impact",
@@ -2034,7 +2034,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Strix Impact II Moonlight White",
@@ -2089,7 +2089,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Strix LC III",
@@ -2100,7 +2100,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Strix Scope",
@@ -2111,7 +2111,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Strix Scope II",
@@ -2122,7 +2122,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Strix Scope II 96 RX Wireless USB",
@@ -2133,7 +2133,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Strix Scope II 96 Wireless USB",
@@ -2144,7 +2144,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Strix Scope II RX",
@@ -2155,7 +2155,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Strix Scope NX TKL Moonlight White",
@@ -2163,10 +2163,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:19d0",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS ROG Strix Scope NX Wireless Deluxe 2.4GHz",
@@ -2177,7 +2177,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Strix Scope NX Wireless Deluxe USB",
@@ -2188,7 +2188,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Strix Scope RX",
@@ -2199,7 +2199,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Strix Scope RX EVA-02 Edition",
@@ -2210,7 +2210,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Strix Scope RX TKL Wireless Deluxe",
@@ -2218,10 +2218,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:1a05",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS ROG Strix Scope TKL",
@@ -2229,10 +2229,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:190c",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS ROG Strix Scope TKL PNK LTD",
@@ -2240,10 +2240,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:1954",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS ROG Strix XG279Q",
@@ -2265,7 +2265,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Strix XG27AQM",
@@ -2276,7 +2276,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Strix XG27W",
@@ -2287,7 +2287,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS ROG Strix XG32VC",
@@ -2342,7 +2342,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS TUF Gaming K3",
@@ -2353,7 +2353,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS TUF Gaming K3 GEN II",
@@ -2364,7 +2364,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS TUF Gaming K3 GEN II MIKU EDITION",
@@ -2375,7 +2375,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS TUF Gaming K5",
@@ -2386,7 +2386,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS TUF Gaming K7",
@@ -2397,7 +2397,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:asus-aura-usb: ASUS Aura detector is inventoried but its complete controller protocol is not ported"
+   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
   },
   {
    "name": "ASUS TUF Gaming M3",
