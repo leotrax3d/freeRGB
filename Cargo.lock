@@ -2413,7 +2413,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-a4tech"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2440,7 +2440,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-amd-wraith-prism"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2449,7 +2449,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-annepro2"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2458,7 +2458,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-aoc-mouse"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2467,7 +2467,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-aoc-mousemat"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2486,7 +2486,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-areson"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2504,7 +2504,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-asus-aura-headset-stand"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2513,7 +2513,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-asus-aura-monitor"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2522,7 +2522,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-asus-aura-mouse"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2531,7 +2531,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-asus-aura-mousemat"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2558,7 +2558,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-asus-monitor"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2567,7 +2567,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-cherry"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2576,7 +2576,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-clevo-lightbar"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2594,7 +2594,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-coolermaster-argb"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2648,7 +2648,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-coolermaster-mm712"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2684,7 +2684,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-corsair-hydro-platinum"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2693,7 +2693,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-corsair-k55-pro-xt"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2702,7 +2702,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-corsair-k65-mini"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2711,7 +2711,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-corsair-lighting-node"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2738,7 +2738,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-creative-soundblaster-xg6"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2747,7 +2747,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-cryorig-h7-quad-lumi"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2756,7 +2756,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-dark-project"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2774,7 +2774,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-dream-cheeky"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2801,7 +2801,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-evision-keyboard"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2819,7 +2819,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-gaizonggai"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2828,7 +2828,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-gamesir"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2837,7 +2837,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-gigabyte-aorus-laptop"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2846,7 +2846,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-gigabyte-aorus-mouse"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2864,7 +2864,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-hp-omen-30l"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2873,7 +2873,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-hyperx-alloy-elite-2"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2882,7 +2882,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-hyperx-alloy-origins"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2891,7 +2891,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-hyperx-alloy-origins-60-65"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2900,7 +2900,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-hyperx-alloy-origins-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2909,7 +2909,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-hyperx-eve-1800"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2918,7 +2918,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-hyperx-keyboard"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2927,7 +2927,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-hyperx-microphone"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2936,7 +2936,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-hyperx-microphone-v2"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2945,7 +2945,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-hyperx-mouse"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2963,7 +2963,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-instant-mouse"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2972,7 +2972,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-intel-arc-a770-le"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2981,7 +2981,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-ionico"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2990,7 +2990,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-lego-dimensions-toypad"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3008,7 +3008,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-lenovo-motherboard-led"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3017,7 +3017,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-lexip-mouse"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3035,7 +3035,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-logitech"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3044,7 +3044,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-luxafor"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3053,7 +3053,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-madcatz-cyborg"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3071,7 +3071,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-msi-3-zone"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3098,7 +3098,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-msi-monitor72"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3116,7 +3116,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-msi-optix"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3125,7 +3125,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-n5312a"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3143,7 +3143,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-nvidia-esa"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3152,7 +3152,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-nzxt-hue1"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3161,7 +3161,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-nzxt-hue2"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3170,7 +3170,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-nzxt-mouse"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3179,7 +3179,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-patriot-viper-mouse"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3198,7 +3198,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-razer-keyboard"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3208,7 +3208,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-redragon-mouse"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3226,7 +3226,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-roccat-burst-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3235,7 +3235,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-roccat-burst-pro-air"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3244,7 +3244,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-roccat-elo"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3253,7 +3253,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-roccat-horde-aimo"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3262,7 +3262,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-roccat-kone-aimo"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3271,7 +3271,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-roccat-kone-pro"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3280,7 +3280,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-roccat-kone-pro-air"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3289,7 +3289,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-roccat-kone-xp"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3298,7 +3298,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-roccat-sense-aimo"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3316,7 +3316,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-sayo-device"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3334,7 +3334,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-skydimo-hid"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3361,7 +3361,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-tecknet"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3370,7 +3370,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-thermaltake-poseidon-z-rgb"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3379,7 +3379,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-thermaltake-riing"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3388,7 +3388,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-thingm-blink"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3414,7 +3414,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-turtle-beach-kp7"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3450,7 +3450,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-xpg-summoner-keyboard"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3459,7 +3459,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-zalman-z-sync"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
