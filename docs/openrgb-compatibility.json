@@ -23107,10 +23107,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_WOOTING_DETECTOR",
    "ids": "31e3:1300",
-   "implementation": "",
-   "status": "not-implemented",
+   "implementation": "module:wooting-v2",
+   "status": "blocked:detector-mismatch",
    "functions": "",
-   "evidence": ""
+   "evidence": "module lists the device but refuses the interface OpenRGB uses"
   },
   {
    "name": "Wooting 60HE (ARM)",
@@ -23118,10 +23118,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_WOOTING_DETECTOR",
    "ids": "31e3:1310",
-   "implementation": "",
-   "status": "not-implemented",
+   "implementation": "module:wooting-v2",
+   "status": "blocked:detector-mismatch",
    "functions": "",
-   "evidence": ""
+   "evidence": "module lists the device but refuses the interface OpenRGB uses"
   },
   {
    "name": "Wooting 60HE+",
@@ -23129,10 +23129,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_WOOTING_DETECTOR",
    "ids": "31e3:1320",
-   "implementation": "",
-   "status": "not-implemented",
+   "implementation": "module:wooting-v2",
+   "status": "blocked:detector-mismatch",
    "functions": "",
-   "evidence": ""
+   "evidence": "module lists the device but refuses the interface OpenRGB uses"
   },
   {
    "name": "Wooting 60HEv2",
@@ -23140,10 +23140,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_WOOTING_DETECTOR",
    "ids": "31e3:1340",
-   "implementation": "",
-   "status": "not-implemented",
+   "implementation": "module:wooting-v2",
+   "status": "blocked:detector-mismatch",
    "functions": "",
-   "evidence": ""
+   "evidence": "module lists the device but refuses the interface OpenRGB uses"
   },
   {
    "name": "Wooting 80HE",
@@ -23151,10 +23151,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_WOOTING_DETECTOR",
    "ids": "31e3:1400",
-   "implementation": "",
-   "status": "not-implemented",
+   "implementation": "module:wooting-v2",
+   "status": "blocked:detector-mismatch",
    "functions": "",
-   "evidence": ""
+   "evidence": "module lists the device but refuses the interface OpenRGB uses"
   },
   {
    "name": "Wooting One",
@@ -23162,10 +23162,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_WOOTING_DETECTOR",
    "ids": "31e3:1100",
-   "implementation": "",
-   "status": "not-implemented",
+   "implementation": "module:wooting-v2",
+   "status": "blocked:detector-mismatch",
    "functions": "",
-   "evidence": ""
+   "evidence": "module lists the device but refuses the interface OpenRGB uses"
   },
   {
    "name": "Wooting One (Legacy)",
@@ -23184,10 +23184,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_WOOTING_DETECTOR",
    "ids": "31e3:1200",
-   "implementation": "",
-   "status": "not-implemented",
+   "implementation": "module:wooting-v2",
+   "status": "blocked:detector-mismatch",
    "functions": "",
-   "evidence": ""
+   "evidence": "module lists the device but refuses the interface OpenRGB uses"
   },
   {
    "name": "Wooting Two (Legacy)",
@@ -23206,10 +23206,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_WOOTING_DETECTOR",
    "ids": "31e3:1220",
-   "implementation": "",
-   "status": "not-implemented",
+   "implementation": "module:wooting-v2",
+   "status": "blocked:detector-mismatch",
    "functions": "",
-   "evidence": ""
+   "evidence": "module lists the device but refuses the interface OpenRGB uses"
   },
   {
    "name": "Wooting Two HE (ARM)",
@@ -23217,10 +23217,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_WOOTING_DETECTOR",
    "ids": "31e3:1230",
-   "implementation": "",
-   "status": "not-implemented",
+   "implementation": "module:wooting-v2",
+   "status": "blocked:detector-mismatch",
    "functions": "",
-   "evidence": ""
+   "evidence": "module lists the device but refuses the interface OpenRGB uses"
   },
   {
    "name": "Wooting Two Lekker Edition",
@@ -23228,10 +23228,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_WOOTING_DETECTOR",
    "ids": "31e3:1210",
-   "implementation": "",
-   "status": "not-implemented",
+   "implementation": "module:wooting-v2",
+   "status": "blocked:detector-mismatch",
    "functions": "",
-   "evidence": ""
+   "evidence": "module lists the device but refuses the interface OpenRGB uses"
   },
   {
    "name": "Wooting UwU RGB",
@@ -23239,10 +23239,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_WOOTING_DETECTOR",
    "ids": "31e3:1510",
-   "implementation": "",
-   "status": "not-implemented",
+   "implementation": "module:wooting-v2",
+   "status": "blocked:detector-mismatch",
    "functions": "",
-   "evidence": ""
+   "evidence": "module lists the device but refuses the interface OpenRGB uses"
   },
   {
    "name": "JSAUX RGB Docking Station",
