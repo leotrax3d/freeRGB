@@ -21,7 +21,8 @@ inside that deadline. Reply version/ID and result/error structure are validated.
 Async callers must use `spawn_blocking` for the blocking API.
 
 ## Protocol
-JSON-RPC 2.0, one request per line, one response per line (UTF-8, `\n`).
+JSON-RPC 2.0, one request per line, one response per line (UTF-8, `\n`). The one
+exception is a connection that has called `events.subscribe` (below).
 
 ```
 → {"jsonrpc":"2.0","id":1,"method":"color.set","params":{"color":"#00ff00"}}
@@ -37,6 +38,10 @@ CLI client: `freergb ctl <method> [params-json]`.
 | `daemon.shutdown` | – | `true`; daemon releases devices and exits |
 | `daemon.shutdown_if` | `{expected_executable:absolute_path}` | `true` and shutdown only for a canonical executable-path match; `false` leaves another copy running; malformed relative/missing paths produce `-32602` |
 | `devices.list` | – | `[{info, status, brightness, region, orientation, hardware_verified, leds, frames, dropped, last_error}]`; `hardware_verified` is `false` when the device was only tested with simulated hardware, `null` for virtual devices and those driven by OpenRGB |
+| `devices.layout` | `{"id": "…"}` | `{width, height, leds:[{name, pos:[x,y]}]}` in frame order; `-32004` unknown device |
+| `events.subscribe` | `{"topics":[…], "frame_rate"?: 1..30}` | see [Events](#events) |
+| `frames.push` | `{"device"\|"canvas", "pixels", "hold_ms"?}` | `true`; see [External frames](#external-frames) |
+| `frames.release` | `{"device"?: "…"}` | `{released: n}`; without `device`, ends every override |
 | `cooling.status` | – | Hardware-control availability and reason (currently preview only) |
 | `cooling.sensors.get` / `cooling.sensors.save` | – / `{graph:{version:1,nodes:{...}}}` | Read/validate/save the custom Celsius source graph; evaluation and bounded history run in the daemon. See `CUSTOM_SENSORS.md`. |
 | `cooling.curves.list` | – | Map of curve names to definitions |
@@ -60,6 +65,8 @@ CLI client: `freergb ctl <method> [params-json]`.
 | `modules.setup.dismiss` / `modules.forget` | `{"keys":[...]}` | `true`; dismiss hides new devices, forget removes a device from the configuration |
 | `modules.rollback` | `{"id":"razer-chroma"}` | `{"version":"0.1.0"}`; returns to the last working or previous version |
 | `modules.light_test` | `{"devices":[engine ids]}` | `true`; one soft 2.4 s white pulse, then the running effect continues |
+| `network.get` | – | `{devices, available, blocked}`; see [NETWORK_LEDS.md](NETWORK_LEDS.md) |
+| `network.set` | `{devices:[{name,address,protocol,leds?,universe?,rgbw?}]}` | the same view; replaces the list and saves it |
 | `openrgb.get` | – | `{settings:{version,enabled,port}, available, state:"off"\|"waiting"\|"connected", error, protocol_version, controllers:[{id,name,vendor,leds,unsupported,usb,usb_unknown,duplicate_of}], own_devices_paused}`; see [OPENRGB_CLIENT.md](OPENRGB_CLIENT.md) |
 | `openrgb.set` | `{enabled,port?}` | the same view; saved. Off by default, loopback only |
 | `openrgb.server.get` | – | `{settings:{version,enabled,port}, available, listening, error, clients:[name], controlled:[engine ids]}`; see [OPENRGB_SERVER.md](OPENRGB_SERVER.md) |
@@ -82,6 +89,10 @@ CLI client: `freergb ctl <method> [params-json]`.
 | `brightness.set` | `{"value": 0.0..=1.0}` | `true` |
 | `devices.set_region` | `{"id": "…", "x": 0.0, "y": 0.0, "w": 0.5, "h": 1.0}` | `true`; places the device on the effect canvas (normalised, persisted) |
 | `devices.set_orientation` | `{"id": "…", "rotation": 90, "flip_x": false, "flip_y": false}` | `true`; turns (0, 90, 180, 270 degrees clockwise) or mirrors the device inside its region, mirroring first. Omitted fields mean no rotation/mirroring (persisted) |
+| `device_effects.list` | none | effects of single devices and zones by device id, see [Effects per device and zone](#effects-per-device-and-zone) |
+| `device_effects.zones` | `{"id": "…"}` | `[{name, leds}]`; zones suggested by the LED names, often empty |
+| `device_effects.set` | `{"id": "…", "zone"?: "Fan 1", "leds"?: [0,1], "effect": EffectSpec or null, "span"?: "target" or "canvas"}` | `true`; gives the device or zone its own effect, `null` takes it away (persisted) |
+| `device_effects.clear` | `{"id"?: "…"}` | `{cleared}`; returns one device, or all of them, to the main effect |
 | `layouts.list` | none | names of saved layouts |
 | `layouts.save` / `layouts.load` / `layouts.delete` | `{"name": "…"}` | `true`; a layout is the region and orientation of every device, without effect or brightness. Loading replaces all placements |
 | `devices.set_brightness` | `{"id": "hid:1b1c:1bfd:…", "value": 0.0..=1.0}` | `true`; per-device brightness, multiplied with the global one, persisted |
@@ -90,16 +101,89 @@ CLI client: `freergb ctl <method> [params-json]`.
 | `automation.hotkeys.save` | `{bindings:[{function_key,alt,shift,macro_name,cooling_profile?}]}` | `true`; Ctrl plus Alt and/or Shift with F6–F10 |
 | `automation.app_rules.enable` / `automation.hotkeys.enable` | `{enabled}` | `true`; consent is persisted; enabling fails if unsupported or a referenced profile/macro is missing |
 | `profiles.list` | – | sorted profile names |
-| `profiles.save` | `{"name": "…"}` | `true`; saves current effect + brightness |
+| `profiles.save` | `{"name": "…"}` | `true`; saves the current lighting: main effect, device and zone effects, brightness and placement |
 | `profiles.load` | `{"name": "…"}` | `true`; applies and persists the profile |
 | `profiles.delete` | `{"name": "…"}` | `true` |
+
+## Events
+
+`events.subscribe` turns the connection into an event stream. After the normal
+reply, `{topics, frame_interval_ms, frames_push:{max_canvas, hold_ms}}`, the daemon
+sends notifications (no `id`) until the client closes the connection. Sending
+anything else on it also closes it; use a second connection for requests.
+
+```
+→ {"jsonrpc":"2.0","id":1,"method":"events.subscribe","params":{"topics":["lighting","frames"]}}
+← {"jsonrpc":"2.0","id":1,"result":{"topics":["lighting","frames"],"frame_interval_ms":66,…}}
+← {"jsonrpc":"2.0","method":"events.changed","params":{"topic":"lighting","data":{…}}}
+```
+
+The first event of each topic carries the current state, later ones are sent only
+after a change.
+
+| Topic | `data` | Checked every |
+|---|---|---|
+| `lighting` | `{effect, brightness, paused, conflicts}` | 200 ms |
+| `devices` | `devices.list` without `frames`, `dropped` and `sensors` | 200 ms |
+| `sensors` | as `monitoring.sensors.list`; a change of `age_ms` alone sends nothing | 1 s |
+| `cooling` | `{sessions}`: active jobs as in `cooling.sessions.list` | 200 ms |
+| `frames` | `{id: pixels\|null}` for devices whose colours changed (`rrggbb` per LED, after brightness); `null` once a device is gone | 1/`frame_rate` (default 15) |
+
+Intermediate states may be skipped: nothing is queued for a slow client, it gets
+the latest state once it reads again. A client that does not take a message for
+5 s is disconnected. At most 16 subscriptions exist at once (`-32005`). The render
+thread never waits for subscribers.
+
+The Rust client offers `freergb_client::subscribe`; `freergb watch [topics…]`
+prints events as JSON lines.
+
+## External frames
+
+`frames.push` shows colours from another program instead of the running effect.
+Give exactly one target:
+
+* `"device": "<id>"` with `pixels` for every LED of `devices.layout`, or
+* `"canvas": {"width": 1..160, "height": 1..100}` with `pixels` row by row; every
+  device samples its region of it. A device frame wins over the canvas.
+
+`pixels` is a hex string, `rrggbb` per colour, of exactly the required length.
+The frame stays for `hold_ms` (50..10000, default 1000) and then the effect takes
+over again, so a program that exits cannot leave lighting stuck. Push again before
+it expires to keep control. Only the newest frame per target is kept. Global and
+device brightness, keyboard reactions and the light test still apply. Nothing is
+persisted and no new hardware path is used.
+
+### Effects per device and zone
+
+`effects.set` chooses the main effect, which every device shows. That stays the
+normal case. A device can have an effect of its own, and so can a zone, a named
+group of its LEDs. The most specific one wins: zone, device, main effect. A new
+main effect does not touch devices that have their own; `device_effects.clear`
+returns everything to one effect.
+
+- **Zones.** `device_effects.zones` suggests groups from the LED names, for
+  example one per fan. Any other group works too: pass a name and `leds`, the
+  indices in layout order. `leds` can be left out for a suggested or existing
+  zone. A LED belongs to at most one zone (`-32602` otherwise).
+- **`span`.** `target` (default) stretches the whole effect over the device or
+  zone. `canvas` lets it flow over the shared canvas using the device's place
+  there, as the main effect does.
+- **In step.** Devices and zones with exactly the same effect share one instance.
+- **Where to read it.** `devices.list` adds `effects`
+  (`{effect, span, zones:[{name, leds, effect, span}]}`) to devices that have any,
+  and `effect_error` when one cannot run, for example because its marketplace
+  package was removed. Those LEDs show the main effect meanwhile.
+- **Saved** in the state and in profiles. A profile without this information,
+  such as one from an older version, uses the main effect everywhere.
+- **Limits.** 32 zones per device, 64 different effects and 4 different
+  marketplace effects over all devices.
 
 ## Errors
 
 `modules.*` returns -32006 when the service runs with `--no-modules`.
 
 `-32700` parse error, `-32600` missing method, `-32601` unknown method,
-`-32602` invalid params (also invalid profile names), `-32004` profile not found,
+`-32602` invalid params (also invalid profile names), `-32004` profile, device or zone not found,
 `-32003` profiles disabled (`--no-state`), `-32000` storage I/O error,
 `-32005` plugin missing from allowlist or hardware start disabled.
 
@@ -124,8 +208,7 @@ channel identities explicitly labelled. No extra transport requests. Age continu
 to increase if frame delivery stops. See `COOLING.md` and `MACROS.md` for validation
 and current execution limits. New cooling/macro validation/storage errors currently
 use `-32602` and an explanatory message.
-`layouts.get|set`,
-`frames.push` (screen ambience / external plugins), event subscription for the GUI.
+`layouts.get|set`.
 
 ### Custom sensor readings
 
@@ -620,6 +703,35 @@ profile holds `channels` (background curves, at most 8), optional `assignments`
   ones (`{"/lpc/it8689e/0":"/lpc/nct6701d/0"}`, automatic with one device on
   each side). On another board or after a remap every `confirmed_fan` is
   cleared.
+
+### FanControl import
+
+Takes a FanControl `userConfig.json` (`document`, as text or object). It only
+ever writes a new cooling profile; it never activates one or starts a fan.
+
+* `cooling.fancontrol.preview {document}` ->
+  `{fans:[{fan, name, mode:"curve"|"manual"|"composite"|null, problem, notes,
+  suggested_control_id, suggested_rpm_id, temperatures:{"<id in file>":
+  "<id here>"|null}, curve}], unknown}`. Writes nothing. Disabled controls are
+  not listed. Suggestions are not confirmations.
+* `cooling.fancontrol.import {document, name, fans:[{fan, control_id, rpm_id,
+  confirmed_fan}], temperatures?:{"<id in file>":"<id here>"}}` ->
+  `{name, imported:[control_id], skipped:[{fan,name,reason}], notes, unknown,
+  not_ready:[{control_id,reason}]}`. Only fans listed with `confirmed_fan:true`
+  are imported; the user must confirm each one. `name` must be unused, also by
+  the boot profile, application rules and shortcuts. `name` is `null` and nothing
+  is saved when no fan could be imported. `not_ready` lists channels that
+  activation would refuse today (safety notice, channel test). The profile also
+  holds the current live channels, background curves and composite curves, so
+  activating it does not drop them.
+
+Imported: graph, linear, flat, trigger, mix (maximum, average, named minimum or
+sum) and sync curves, manual speeds, offsets and the down hysteresis. Speeds are
+at least 40 %, falling curves hold the higher speed, and 85 C requests 100 %.
+Not imported, and reported: pumps, graphics card fans, auto and RPM curves,
+custom sensors, mix numbers 1 and 3 (their meaning is not documented), fan stop,
+start speed. Response times and step rates are ignored. Tested only with our
+own example files.
 
 ## Cooling service (additive, 2026-11-04)
 

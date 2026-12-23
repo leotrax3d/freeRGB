@@ -2259,6 +2259,7 @@ dependencies = [
  "freergb-hid",
  "freergb-module-api",
  "freergb-modules",
+ "freergb-net",
  "freergb-openrgb",
  "freergb-plugins",
  "freergb-protocols",
@@ -2400,8 +2401,12 @@ dependencies = [
 name = "freergb-installer"
 version = "0.1.0-beta.8"
 dependencies = [
- "eframe",
  "freergb-update",
+ "semver",
+ "serde_json",
+ "slint",
+ "slint-build",
+ "sys-locale",
  "winresource",
 ]
 
@@ -3343,6 +3348,17 @@ dependencies = [
  "tracing",
  "winreg",
  "zip",
+]
+
+[[package]]
+name = "freergb-net"
+version = "0.1.0-beta.8"
+dependencies = [
+ "freergb-core",
+ "freergb-device-api",
+ "serde",
+ "serde_json",
+ "thiserror 1.0.69",
 ]
 
 [[package]]

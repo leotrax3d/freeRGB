@@ -21,18 +21,32 @@ fn detector(i: &InterfaceInfo) -> Option<&'static Detector> {
 }
 pub fn identify(i: &InterfaceInfo) -> Identification {
     let d = detector(i);
-    Identification {
-        // Detector inventory is not a protocol implementation: the upstream V2
-        // protocol needs StartTransaction/SubmitData/EndTransaction framing with
-        // the hardware/software controller split, per-key layouts and read
-        // validation; the audited branch version sent fabricated packets.
-        supported: false,
-        model: d.map(|x| x.name.into()),
-        kind: d.map(|_| DeviceKind::Accessory),
-        reason: Some(if d.is_some() {
-            "Corsair V2 detector is inventoried but its transaction protocol is not ported".into()
+    // Claimed: the eight simulated wired mice on the hardware handler, and the
+    // K55 RGB PRO on the software handler. The simulation covers open, probe,
+    // software mode, colour framing and the keepalive tick.
+    let kind = d.and_then(|x| {
+        if x.handler == "DetectCorsairV2HardwareControllers"
+            && crate::session::MICE.iter().any(|m| m.pid == x.pid)
+        {
+            Some(DeviceKind::Mouse)
+        } else if x.handler == "DetectCorsairV2SoftwareControllers"
+            && crate::session::is_keyboard_pid(x.pid)
+        {
+            Some(DeviceKind::Keyboard)
         } else {
-            "no Corsair V2 HID detector for this interface".into()
-        }),
+            None
+        }
+    });
+    Identification {
+        supported: kind.is_some(),
+        model: d.map(|x| x.name.into()),
+        kind: kind.or_else(|| d.map(|_| DeviceKind::Accessory)),
+        reason: if kind.is_some() {
+            None
+        } else if d.is_some() {
+            Some("Corsair V2 detector is inventoried but its protocol is not ported".into())
+        } else {
+            Some("no Corsair V2 HID detector for this interface".into())
+        },
     }
 }
