@@ -31,6 +31,9 @@ version therefore limits what freeRGB does at startup:
 - **New user interface,** light and dark, now the default. It covers lighting, devices,
   profiles, cooling, monitoring, macros, the marketplace and settings. The previous one
   is still included and starts with `freergb-gui --legacy`.
+- **New Setup window** to install, update, repair and remove freeRGB. An update keeps the
+  chosen folder, and a failed update restores the previous version. If the motherboard
+  service cannot be removed normally, removal works after a restart or in safe mode.
 - **Fan curves** can be rounded, and the background service follows the same curve.
 - **GPU temperatures** are read directly from the NVIDIA driver and, on Windows, the AMD
   driver, so curves and manual GPU fan speeds can use them.
@@ -43,6 +46,8 @@ version therefore limits what freeRGB does at startup:
 - **Signed releases.** A release now goes public only after the updater's own check
   has accepted the installer signature.
 - **Linux packages:** `.deb` and AppImage, for Ubuntu 24.04, Debian 13 or newer.
+- **Different effects per device or zone,** for programs that use the local API; there is
+  no switch in the window yet.
 - **28 effects built in** instead of 3; they work offline.
 - **Fan guard:** an independent process hands Linux hwmon and GPU fans back when the
   background service crashes or hangs. SIGTERM now also returns them. Assigning GPU
@@ -56,13 +61,15 @@ version therefore limits what freeRGB does at startup:
   processor time while the picture stands still.
 - **Hardware modules:** many modules that never answered or looked for the wrong
   device or sent wrong data were fixed, and Razer keyboards, older ASUS Aura mice and
-  several HyperX and Roccat devices were added. The
+  several HyperX, Roccat and other devices were added. The
   compatibility list now counts only devices the modules really accept.
 
 ## Known gaps
 
 - The new interface was not tried on a real PC with real devices. Its translations are
   machine-made.
+- The new Setup was tested on a Windows test machine only, without the motherboard driver
+  and not in safe mode.
 - Reading GPU temperatures was tested in simulation only.
 - The protection against freezes was not tested on real hardware. Freezes later than
   a few minutes after the start are not detected.
@@ -75,5 +82,5 @@ version therefore limits what freeRGB does at startup:
   channels, cooling plugins or the iCUE LINK hub.
 - Application rules and shortcuts were not tested on a real Windows or Linux desktop.
 - The Windows installer has no Authenticode signature, so SmartScreen may warn.
-- Upgrading from beta.8 by hand and updating from beta.9 to a later version have not
-  been tested on a real computer.
+- Installing over beta.7 is tested automatically with simulated devices, not on a real
+  computer. The automatic update from beta.9 to a later version has not run yet.
