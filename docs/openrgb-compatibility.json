@@ -5023,10 +5023,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "24f0:2037",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:das-keyboard: Das Keyboard detector is inventoried but the complete keyboard protocol is not ported"
+   "implementation": "module:das-keyboard",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Das Keyboard Q5 RGB",
@@ -5034,10 +5034,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_I",
    "ids": "24f0:2020",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:das-keyboard: Das Keyboard detector is inventoried but the complete keyboard protocol is not ported"
+   "implementation": "module:das-keyboard",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Das Keyboard Q5S RGB",
@@ -5045,10 +5045,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_I",
    "ids": "24f0:209a",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:das-keyboard: Das Keyboard detector is inventoried but the complete keyboard protocol is not ported"
+   "implementation": "module:das-keyboard",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "DDP",
@@ -8873,10 +8873,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_I",
    "ids": "2f0e:0102",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:fnatic-streak: Fnatic Streak detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:fnatic-streak",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Fnatic Streak",
@@ -8884,10 +8884,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_I",
    "ids": "2f0e:0101",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:fnatic-streak: Fnatic Streak detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:fnatic-streak",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Fnatic Streak65",
@@ -8898,7 +8898,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:fnatic-streak: Fnatic Streak detector is inventoried but its controller-specific protocol is not ported"
+   "evidence": "module:fnatic-streak: Fnatic Streak65 direct packet is not ported (upstream sets one colour only)"
   },
   {
    "name": "Framework Desktop",
@@ -12965,10 +12965,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "046d:c085",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:logitech: Logitech detector DetectLogitechMouseGPRO is inventoried but its direct-mode protocol path is not fully ported (audit)"
+   "implementation": "module:logitech-lightsync",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Logitech G Pro HERO Gaming Mouse",
@@ -12976,10 +12976,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "046d:c08c",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:logitech: Logitech detector DetectLogitechMouseGPRO is inventoried but its direct-mode protocol path is not fully ported (audit)"
+   "implementation": "module:logitech-lightsync",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Logitech G Pro Wireless Gaming Mouse",
@@ -13031,10 +13031,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "046d:c084",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:logitech: Logitech detector DetectLogitechMouseG203 is inventoried but its direct-mode protocol path is not fully ported (audit)"
+   "implementation": "module:logitech-lightsync",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Logitech G213",
@@ -13053,10 +13053,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "046d:c080",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:logitech: Logitech detector DetectLogitechMouseG303 is inventoried but its direct-mode protocol path is not fully ported (audit)"
+   "implementation": "module:logitech-lightsync",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Logitech G403 HERO",
@@ -13064,10 +13064,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "046d:c08f",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:logitech: Logitech detector DetectLogitechMouseG403 is inventoried but its direct-mode protocol path is not fully ported (audit)"
+   "implementation": "module:logitech-lightsync",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Logitech G403 Prodigy Gaming Mouse",
@@ -20676,10 +20676,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1e7d:3124",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:roccat: Roccat detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:roccat-vulcan",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Roccat Magma Mini",
@@ -20687,10 +20687,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1e7d:69a0",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:roccat: Roccat detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:roccat-vulcan",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Roccat Pyro",
@@ -20698,10 +20698,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1e7d:314c",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:roccat: Roccat detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:roccat-vulcan",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Roccat Sense Aimo Mid",
@@ -20731,10 +20731,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1e7d:307a",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:roccat: Roccat detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:roccat-vulcan",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Roccat Vulcan 120-Series Aimo",
@@ -20742,10 +20742,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1e7d:3098",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:roccat: Roccat detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:roccat-vulcan",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Roccat Vulcan II",
@@ -20753,10 +20753,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1e7d:2f4e",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:roccat: Roccat detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:roccat-vulcan",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Roccat Vulcan II Max",
@@ -20764,10 +20764,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1e7d:2ee2",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:roccat: Roccat detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:roccat-vulcan",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Roccat Vulcan II Mini",
@@ -20775,10 +20775,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1e7d:2f09",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:roccat: Roccat detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:roccat-vulcan",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Roccat Vulcan Pro",
@@ -20786,10 +20786,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1e7d:30f7",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:roccat: Roccat detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:roccat-vulcan",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Roccat Vulcan TKL",
@@ -20797,10 +20797,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1e7d:2fee",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:roccat: Roccat detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:roccat-vulcan",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Roccat Vulcan TKL Pro",
@@ -20808,10 +20808,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1e7d:311a",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:roccat: Roccat detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:roccat-vulcan",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Turtle Beach Vulcan II",
@@ -20819,10 +20819,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "10f5:501b",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:roccat: Roccat detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:roccat-vulcan",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Turtle Beach Vulcan II TKL",
@@ -20830,10 +20830,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "10f5:5023",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:roccat: Roccat detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:roccat-vulcan",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Turtle Beach Vulcan II TKL Pro",
@@ -20841,10 +20841,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "10f5:5001",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:roccat: Roccat detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:roccat-vulcan",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Akko 3068B Plus",
@@ -21743,10 +21743,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_I",
    "ids": "1038:161c",
-   "implementation": "module:steelseries",
-   "status": "implemented",
-   "functions": "direct colour",
-   "evidence": "simulated tests"
+   "implementation": "",
+   "status": "not-implemented",
+   "functions": "",
+   "evidence": "module:steelseries: SteelSeries detector is inventoried but its controller-specific protocol is not ported"
   },
   {
    "name": "SteelSeries Apex 7",
@@ -21754,10 +21754,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_I",
    "ids": "1038:1612",
-   "implementation": "module:steelseries",
-   "status": "implemented",
-   "functions": "direct colour",
-   "evidence": "simulated tests"
+   "implementation": "",
+   "status": "not-implemented",
+   "functions": "",
+   "evidence": "module:steelseries: SteelSeries detector is inventoried but its controller-specific protocol is not ported"
   },
   {
    "name": "SteelSeries Apex 7 TKL",
@@ -21765,10 +21765,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_I",
    "ids": "1038:1618",
-   "implementation": "module:steelseries",
-   "status": "implemented",
-   "functions": "direct colour",
-   "evidence": "simulated tests"
+   "implementation": "",
+   "status": "not-implemented",
+   "functions": "",
+   "evidence": "module:steelseries: SteelSeries detector is inventoried but its controller-specific protocol is not ported"
   },
   {
    "name": "SteelSeries Apex 9 Mini",
@@ -21776,10 +21776,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_I",
    "ids": "1038:1620",
-   "implementation": "module:steelseries",
-   "status": "implemented",
-   "functions": "direct colour",
-   "evidence": "simulated tests"
+   "implementation": "",
+   "status": "not-implemented",
+   "functions": "",
+   "evidence": "module:steelseries: SteelSeries detector is inventoried but its controller-specific protocol is not ported"
   },
   {
    "name": "SteelSeries Apex 9 TKL",
@@ -21787,10 +21787,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_I",
    "ids": "1038:1634",
-   "implementation": "module:steelseries",
-   "status": "implemented",
-   "functions": "direct colour",
-   "evidence": "simulated tests"
+   "implementation": "",
+   "status": "not-implemented",
+   "functions": "",
+   "evidence": "module:steelseries: SteelSeries detector is inventoried but its controller-specific protocol is not ported"
   },
   {
    "name": "SteelSeries Apex M750",
@@ -21809,10 +21809,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_I",
    "ids": "1038:1610",
-   "implementation": "module:steelseries",
-   "status": "implemented",
-   "functions": "direct colour",
-   "evidence": "simulated tests"
+   "implementation": "",
+   "status": "not-implemented",
+   "functions": "",
+   "evidence": "module:steelseries: SteelSeries detector is inventoried but its controller-specific protocol is not ported"
   },
   {
    "name": "SteelSeries Apex Pro 3",
@@ -21820,10 +21820,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_I",
    "ids": "1038:1640",
-   "implementation": "module:steelseries",
-   "status": "implemented",
-   "functions": "direct colour",
-   "evidence": "simulated tests"
+   "implementation": "",
+   "status": "not-implemented",
+   "functions": "",
+   "evidence": "module:steelseries: SteelSeries detector is inventoried but its controller-specific protocol is not ported"
   },
   {
    "name": "SteelSeries Apex Pro TKL",
@@ -21831,10 +21831,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_I",
    "ids": "1038:1614",
-   "implementation": "module:steelseries",
-   "status": "implemented",
-   "functions": "direct colour",
-   "evidence": "simulated tests"
+   "implementation": "",
+   "status": "not-implemented",
+   "functions": "",
+   "evidence": "module:steelseries: SteelSeries detector is inventoried but its controller-specific protocol is not ported"
   },
   {
    "name": "SteelSeries Apex Pro TKL 2023 Wired",
@@ -21842,10 +21842,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_I",
    "ids": "1038:1628",
-   "implementation": "module:steelseries",
-   "status": "implemented",
-   "functions": "direct colour",
-   "evidence": "simulated tests"
+   "implementation": "",
+   "status": "not-implemented",
+   "functions": "",
+   "evidence": "module:steelseries: SteelSeries detector is inventoried but its controller-specific protocol is not ported"
   },
   {
    "name": "SteelSeries Apex Pro TKL 2023 Wireless",
@@ -21853,10 +21853,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "1038:1630",
-   "implementation": "module:steelseries",
-   "status": "implemented",
-   "functions": "direct colour",
-   "evidence": "simulated tests"
+   "implementation": "",
+   "status": "not-implemented",
+   "functions": "",
+   "evidence": "module:steelseries: SteelSeries detector is inventoried but its controller-specific protocol is not ported"
   },
   {
    "name": "SteelSeries Apex Pro TKL 2023 Wireless",
@@ -21864,10 +21864,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "1038:1632",
-   "implementation": "module:steelseries",
-   "status": "implemented",
-   "functions": "direct colour",
-   "evidence": "simulated tests"
+   "implementation": "",
+   "status": "not-implemented",
+   "functions": "",
+   "evidence": "module:steelseries: SteelSeries detector is inventoried but its controller-specific protocol is not ported"
   },
   {
    "name": "SteelSeries Apex Pro TKL Gen 3 Wired",
@@ -21875,10 +21875,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_I",
    "ids": "1038:1642",
-   "implementation": "module:steelseries",
-   "status": "implemented",
-   "functions": "direct colour",
-   "evidence": "simulated tests"
+   "implementation": "",
+   "status": "not-implemented",
+   "functions": "",
+   "evidence": "module:steelseries: SteelSeries detector is inventoried but its controller-specific protocol is not ported"
   },
   {
    "name": "SteelSeries Apex Pro TKL Gen 3 Wireless",
@@ -21886,10 +21886,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "1038:1644",
-   "implementation": "module:steelseries",
-   "status": "implemented",
-   "functions": "direct colour",
-   "evidence": "simulated tests"
+   "implementation": "",
+   "status": "not-implemented",
+   "functions": "",
+   "evidence": "module:steelseries: SteelSeries detector is inventoried but its controller-specific protocol is not ported"
   },
   {
    "name": "SteelSeries Apex Pro TKL Gen 3 Wireless",
@@ -21897,10 +21897,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "1038:1646",
-   "implementation": "module:steelseries",
-   "status": "implemented",
-   "functions": "direct colour",
-   "evidence": "simulated tests"
+   "implementation": "",
+   "status": "not-implemented",
+   "functions": "",
+   "evidence": "module:steelseries: SteelSeries detector is inventoried but its controller-specific protocol is not ported"
   },
   {
    "name": "SteelSeries Arctis 5",

@@ -125,3 +125,18 @@
     live reload cannot add any. Guests get band energies, a 64 x 36 picture and the
     hottest value per kind of hardware, never recordings, full screenshots or device
     names. API 1 packages are unchanged. See EFFECT_PLUGINS.md.
+26. **The Linux app starts the service (2026-12-23).** Packages and the AppImage open the
+    window directly, so the window starts `freergbd` when none answers; nothing enables a
+    systemd unit. An AppImage starts itself again with `--daemon`, because its mount ends
+    with the process that owns it. The daemon claims its API lock before it opens any
+    hardware and exits with code 4 if another one holds it. Start at login is an XDG
+    autostart entry, which works for every package and without systemd. The udev rules are
+    offered with `pkexec` and only when a supported device is connected but closed. See
+    INSTALL.md.
+27. **Further HID interfaces of one device (2026-12-23).** Modules may reach more
+    interfaces of the device they were assigned, and of no other. The signed package
+    lists them, the daemon finds and opens them, and anything uncertain is refused,
+    because VID and PID cannot tell two equal devices apart. This is module API 5
+    instead of an optional field, so older versions refuse such modules rather than
+    send every report to the wrong interface. Simulated tests only. See
+    HARDWARE_MODULES.md, further interfaces of the same device.

@@ -2,7 +2,7 @@
 // like the others. The one left alone is the reference.
 import { Theme, Tr } from "@freergb/theme.slint";
 import { Icons } from "@freergb/icons.slint";
-import { Icon, Muted, Button, ButtonVariant, Slider, TipSpot } from "@freergb/kit.slint";
+import { Icon, Button, ButtonVariant, Slider, TipSpot } from "@freergb/kit.slint";
 import { SyncSelect, Modal } from "cooling_kit.slint";
 
 export global Match {
@@ -53,8 +53,7 @@ export component MatchDialog inherits Modal {
     title: Tr.t("match.title");
     dismissed => { Match.close(); }
     Timer { interval: 2s; running: true; triggered => { Match.hold(); } }
-    Muted { text: Tr.t("match.hint"); wrap: word-wrap; }
-    SyncSelect { label: Tr.t("devices.title"); options: Match.names; source: Match.picked; edited(i) => { Match.pick(i); } }
+    SyncSelect { show-label: false; label: Tr.t("devices.title"); options: Match.names; source: Match.picked; edited(i) => { Match.pick(i); } }
     Row { icon: Icons.thermometer; label: Tr.t("match.warmth"); low: #ffb46b; high: #9fc4ff; value <=> Match.warmth; changed => { Match.adjust(); } }
     Row { icon: Icons.palette; label: Tr.t("match.tint"); low: #7fe08a; high: #f08ad8; value <=> Match.tint; changed => { Match.adjust(); } }
     Row { icon: Icons.sun; label: Tr.t("lighting.brightness"); minimum: 0; low: #404040; high: #ffffff; value <=> Match.brightness; changed => { Match.dim(); } }
