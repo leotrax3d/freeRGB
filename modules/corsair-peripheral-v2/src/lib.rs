@@ -7,6 +7,7 @@
 //! simulated only. Matrix keyboards, headsets, receivers and the rest of the
 //! family are not claimed.
 pub mod devices_table;
+pub mod matrix_layouts;
 pub mod protocol;
 pub mod session;
 pub mod table;

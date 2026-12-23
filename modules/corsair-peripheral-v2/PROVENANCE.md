@@ -67,3 +67,15 @@ mode, direct colour) for eight wired mice: PIDs 0x1BF0, 0x1B4B, 0x1B7E, 0x1B93,
 from `CorsairPeripheralV2Controller.cpp`, `CorsairPeripheralV2HardwareController.cpp`
 and `CorsairPeripheralV2Devices.cpp`. Status: simulated only, not verified on
 hardware. Keyboards, headsets, receivers and the software controllers are not claimed.
+
+## Update: K70 key tables (data only)
+
+`src/matrix_layouts.rs` holds the LED-to-buffer-index tables for the K70 family
+(PIDs 0x1B73, 0x1BC4, 0x1BB3, 0x1BB9, 0x2B01) in ANSI, ISO and JIS variants.
+The values were not typed by hand. They were printed by a throwaway C++ harness
+that compiled OpenRGB's `KeyboardLayoutManager.cpp` and
+`CorsairPeripheralV2Devices.cpp` at commit bbc77470a7cba56af60989e54ba910d5ac66a3ac,
+with a stub for OpenRGB's logging. The harness is not committed. Only its output is.
+The K70 CORE (1BFD) and 1BFF are not included.
+Status: data only. No frame path uses these tables yet, no device is claimed, and
+nothing is verified on hardware.
