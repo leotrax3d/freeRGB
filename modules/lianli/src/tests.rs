@@ -71,7 +71,9 @@ fn only_the_ported_rows_are_supported() {
         if is_trinity(row) {
             trinity_rows += 1;
             assert!(id.supported, "trinity row {row} must be supported");
-        } else if crate::unihub::Hub::of(&info_for(row)).is_some() {
+        } else if crate::unihub::Hub::of(&info_for(row)).is_some()
+            || crate::strimer::matches(&info_for(row))
+        {
             assert!(id.supported, "hub row {row} must be supported");
         } else {
             assert!(!id.supported, "row {row} must not claim support");
@@ -208,4 +210,22 @@ fn hubs_refuse_partial_fans_and_the_sl_stays_off() {
         .is_err());
     assert!(!crate::table::identify(&hub_info(0xa100)).supported);
     assert!(h.writes.is_empty());
+}
+
+#[test]
+fn strimer_sends_twelve_strips_and_one_apply() {
+    let mut m = crate::LianLi::default();
+    let mut h = Fake::default();
+    let caps = m.initialize(&hub_info(0xa200), &mut h).unwrap();
+    assert_eq!(caps.layout.leds.len(), 282);
+    let c = freergb_core::Rgb { r: 1, g: 2, b: 3 };
+    m.frame(&[c; 282], &mut h).unwrap();
+    assert_eq!(h.writes.len(), 25);
+    assert!(h.writes.iter().all(|w| w.len() == 255 && w[0] == 0xe0));
+    assert_eq!(&h.writes[0][1..5], &[0x30, 1, 3, 2]);
+    assert_eq!(&h.writes[1][1..7], &[0x10, 1, 0, 1, 0, 0]);
+    assert_eq!(&h.writes[24][1..4], &[0x2c, 0x0f, 0xff]);
+    // A second frame right away is dropped, upstream waits 90 ms.
+    m.frame(&[c; 282], &mut h).unwrap();
+    assert_eq!(h.writes.len(), 25);
 }

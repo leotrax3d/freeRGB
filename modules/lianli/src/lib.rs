@@ -12,6 +12,7 @@
 //! GPL-2.0-only SPDX headers; porting those paths would constrain the module
 //! license accordingly.
 pub mod devices_table;
+pub mod strimer;
 pub mod table;
 pub mod trinity;
 pub mod unihub;
@@ -28,6 +29,8 @@ pub struct LianLi {
     trinity: bool,
     /// The Uni Hub and its LED count per channel.
     hub: Option<(unihub::Hub, Vec<usize>)>,
+    /// Set for the Strimer L Connect, with the time of the last frame sent.
+    strimer: Option<Option<std::time::Instant>>,
 }
 impl freergb_module_api::sdk::Module for LianLi {
     fn info(&self) -> ModuleInfo {
@@ -55,6 +58,14 @@ impl freergb_module_api::sdk::Module for LianLi {
         }
         self.trinity = false;
         self.hub = None;
+        self.strimer = None;
+        if strimer::matches(i) {
+            self.strimer = Some(None);
+            return Ok(strimer_capabilities(
+                id.model
+                    .unwrap_or_else(|| "Lian Li Strimer L Connect".into()),
+            ));
+        }
         if let Some(hub) = unihub::Hub::of(i) {
             let name = id.model.unwrap_or_else(|| "Lian Li Uni Hub".into());
             let (caps, counts) = hub_capabilities(hub, name, zones)?;
@@ -103,6 +114,19 @@ impl freergb_module_api::sdk::Module for LianLi {
         colors: &[freergb_core::Rgb],
         hid: &mut dyn Hid,
     ) -> Result<(), ModuleError> {
+        if let Some(last) = &mut self.strimer {
+            if colors.len() != strimer::STRIPS.iter().sum::<usize>() {
+                return Err(err("invalid Strimer frame length"));
+            }
+            if last.is_some_and(|t| t.elapsed().as_millis() < strimer::INTERVAL_MS) {
+                return Ok(());
+            }
+            for p in strimer::frame(colors) {
+                hid.write(&p)?;
+            }
+            *last = Some(std::time::Instant::now());
+            return Ok(());
+        }
         if let Some((hub, counts)) = &self.hub {
             if colors.len() != counts.iter().sum::<usize>() {
                 return Err(err("invalid Uni Hub frame length"));
@@ -127,6 +151,42 @@ impl freergb_module_api::sdk::Module for LianLi {
         _: &mut dyn Hid,
     ) -> Result<(), ModuleError> {
         Ok(())
+    }
+}
+fn strimer_capabilities(name: String) -> Capabilities {
+    let zones: Vec<_> = strimer::STRIPS
+        .iter()
+        .enumerate()
+        .map(|(n, &leds)| freergb_module_api::Zone {
+            name: if n < 6 {
+                format!("24 Pin ATX Strip {n}")
+            } else {
+                format!("8 Pin GPU Strip {}", n - 6)
+            },
+            leds,
+        })
+        .collect();
+    let leds = zones
+        .iter()
+        .enumerate()
+        .flat_map(|(row, zone)| {
+            (0..zone.leds).map(move |n| freergb_core::Led {
+                name: format!("{} LED {n}", zone.name),
+                pos: (n as u16, row as u16),
+            })
+        })
+        .collect();
+    Capabilities {
+        name,
+        kind: freergb_module_api::DeviceKind::LightingController,
+        layout: freergb_core::LedLayout {
+            width: 27,
+            height: 12,
+            leds,
+        },
+        firmware: None,
+        restore: freergb_module_api::Restore::LastFrame,
+        zones,
     }
 }
 /// One zone per channel. Without a configuration every channel has four fans.

@@ -43,6 +43,13 @@ und folgen nicht dem Modul-Protokoll.
 
 Simuliert geprüft, nicht auf Hardware bestätigt.
 
+## Strimer L Connect
+
+`src/strimer.rs` ports the direct path of `LianLiStrimerLConnectController`
+(colours, direct mode, apply `2C`, at most every 90 ms). Upstream marks the
+device as not saving and has no save command. Whether the controller keeps the
+direct mode after power off is not tested on hardware.
+
 ## Uni Hubs
 
 `src/unihub.rs` ports `SetChannelLEDs` of the AL, SL V2 (also AL V2 and v0.5)

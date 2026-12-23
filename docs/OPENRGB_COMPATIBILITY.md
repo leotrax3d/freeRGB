@@ -12,7 +12,7 @@ lists the device but refuses the interface OpenRGB uses);
 have no static IDs.
 
 Total: **2142** device entries in **197** families —
-hardware-verified: 2, implemented: 865, blocked: 1, not-implemented: 1274.
+hardware-verified: 2, implemented: 866, blocked: 1, not-implemented: 1273.
 
 ## By transport
 
@@ -21,7 +21,7 @@ hardware-verified: 2, implemented: 865, blocked: 1, not-implemented: 1274.
 | I2C/PCI (GPU) | 903 | 0 | 0 | 0 | 903 |
 | SMBus DRAM | 7 | 0 | 0 | 0 | 7 |
 | SMBus/I2C | 9 | 0 | 0 | 1 | 8 |
-| USB HID | 1175 | 2 | 865 | 0 | 308 |
+| USB HID | 1175 | 2 | 866 | 0 | 307 |
 | USB serial | 7 | 0 | 0 | 0 | 7 |
 | other (network/serial/OS) | 41 | 0 | 0 | 0 | 41 |
 
@@ -143,7 +143,7 @@ hardware-verified: 2, implemented: 865, blocked: 1, not-implemented: 1274.
 | `LenovoMotherboardController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:lenovo-motherboard-led |
 | `LexipMouseController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:lexip-mouse |
 | `LGMonitorController` | USB HID | 1 | 0 | 0 | 0 | 1 | — |
-| `LianLiController` | USB HID, other (network/serial/OS) | 12 | 0 | 7 | 0 | 5 | module:lianli |
+| `LianLiController` | USB HID, other (network/serial/OS) | 12 | 0 | 8 | 0 | 4 | module:lianli |
 | `LIFXController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
 | `LightSaltController` | USB HID | 1 | 0 | 0 | 0 | 1 | — |
 | `LinuxLEDController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
@@ -1395,7 +1395,7 @@ hardware-verified: 2, implemented: 865, blocked: 1, not-implemented: 1274.
 | LG 27GN950-B Monitor | `LGMonitorController` | USB HID | 043e:9a8a | — | — | not-implemented |
 | Lian Li GA II Trinity | `LianLiController` | USB HID | 0416:7373 | module:lianli | direct colour | implemented |
 | Lian Li GA II Trinity Performance | `LianLiController` | USB HID | 0416:7371 | module:lianli | direct colour | implemented |
-| Lian Li Strimer L Connect | `LianLiController` | USB HID | 0cf2:a200 | — | — | not-implemented |
+| Lian Li Strimer L Connect | `LianLiController` | USB HID | 0cf2:a200 | module:lianli | direct colour | implemented |
 | Lian Li Uni Hub | `LianLiController` | other (network/serial/OS) | dynamic | — | — | not-implemented |
 | Lian Li Uni Hub - AL | `LianLiController` | other (network/serial/OS) | dynamic | — | — | not-implemented |
 | Lian Li Uni Hub - AL | `LianLiController` | USB HID | 0cf2:a101 | module:lianli | direct colour | implemented |

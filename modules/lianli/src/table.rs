@@ -19,7 +19,7 @@ fn detector(i: &InterfaceInfo) -> Option<&'static Detector> {
 pub fn identify(i: &InterfaceInfo) -> Identification {
     let d = detector(i);
     let trinity = d.is_some_and(|x| x.handler == "DetectLianLiGAIITrinity");
-    let hub = crate::unihub::Hub::of(i).is_some();
+    let hub = crate::unihub::Hub::of(i).is_some() || crate::strimer::matches(i);
     Identification {
         supported: trinity || hub,
         model: d.map(|x| x.name.into()),
@@ -27,7 +27,7 @@ pub fn identify(i: &InterfaceInfo) -> Identification {
         reason: Some(if trinity {
             "Lian Li GA II Trinity static colour (simulated only)".into()
         } else if hub {
-            "Lian Li Uni Hub colours (simulated only)".into()
+            "Lian Li Uni Hub or Strimer colours (simulated only)".into()
         } else if d.is_some() {
             "Lian Li detector is inventoried but its controller-specific protocol is not ported"
                 .into()
