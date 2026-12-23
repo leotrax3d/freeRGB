@@ -128,9 +128,25 @@ pub fn leds_for_pid(pid: u32) -> Option<usize> {
 /// The ANSI layout of a K70 matrix keyboard. The module has no layout setting
 /// yet, so ANSI is the default, as in OpenRGB.
 pub fn matrix_layout(pid: u16) -> Option<&'static MatrixLayout> {
+    matrix_layout_named(pid, "ANSI")
+}
+
+/// The table for one PID and layout name ("ANSI", "ISO" or "JIS").
+pub fn matrix_layout_named(pid: u16, layout: &str) -> Option<&'static MatrixLayout> {
     K70_LAYOUTS
         .iter()
-        .find(|l| l.pid == pid && l.layout == "ANSI")
+        .find(|l| l.pid == pid && l.layout == layout)
+}
+
+/// `GetKeyboardLayout` (`GetAddress(0x41)`): 2 is ISO, 4 is JIS. ANSI, ABNT (3),
+/// an unknown value and a protocol error all map to ANSI, as in
+/// `RGBController_CorsairV2Hardware::SetupZones`.
+pub fn keyboard_layout(h: &mut dyn Hid, write_cmd: u8) -> Result<&'static str, ModuleError> {
+    Ok(match get_address(h, write_cmd, 0x41)? {
+        Some(2) => "ISO",
+        Some(4) => "JIS",
+        _ => "ANSI",
+    })
 }
 
 /// True for a PID in the linear keyboard table (software colour path).
@@ -640,5 +656,62 @@ mod matrix_tests {
     fn matrix_frame_rejects_wrong_colour_count() {
         let layout = k70_ansi();
         assert!(matrix_buffer(layout, &[[0, 0, 0]; 5]).is_err());
+    }
+}
+
+#[cfg(test)]
+mod layout_tests {
+    use super::*;
+
+    /// Answers every write with one GET reply carrying `value` in bytes 3..=6.
+    /// `error` sets reply byte 2 (protocol error).
+    struct Answer {
+        value: u32,
+        error: bool,
+    }
+
+    impl Hid for Answer {
+        fn write(&mut self, r: &[u8]) -> Result<usize, ModuleError> {
+            Ok(r.len())
+        }
+        fn read(&mut self, len: usize, _: i32) -> Result<Vec<u8>, ModuleError> {
+            let mut r = vec![0u8; len];
+            r[2] = u8::from(self.error);
+            r[3..7].copy_from_slice(&self.value.to_le_bytes());
+            Ok(r)
+        }
+        fn send_feature(&mut self, _: &[u8]) -> Result<usize, ModuleError> {
+            panic!("unused")
+        }
+        fn get_feature(&mut self, _: &[u8], _: usize) -> Result<Vec<u8>, ModuleError> {
+            panic!("unused")
+        }
+    }
+
+    fn layout_of(value: u32, error: bool) -> &'static str {
+        keyboard_layout(&mut Answer { value, error }, WRITE_WIRED_ID).unwrap()
+    }
+
+    #[test]
+    fn layout_codes_map_like_openrgb() {
+        assert_eq!(layout_of(1, false), "ANSI");
+        assert_eq!(layout_of(2, false), "ISO");
+        assert_eq!(layout_of(3, false), "ANSI"); // ABNT is treated as ANSI
+        assert_eq!(layout_of(4, false), "JIS");
+        assert_eq!(layout_of(9, false), "ANSI"); // unknown
+        assert_eq!(layout_of(2, true), "ANSI"); // protocol error
+    }
+
+    #[test]
+    fn iso_and_jis_have_their_own_led_counts_and_buffers() {
+        let iso = matrix_layout_named(0x1B73, "ISO").unwrap();
+        let jis = matrix_layout_named(0x1B73, "JIS").unwrap();
+        assert_eq!(iso.led_values.len(), 98);
+        assert_eq!(jis.led_values.len(), 99);
+        let colors = vec![[5u8, 5, 5]; 98];
+        let buffer = matrix_buffer(iso, &colors).unwrap();
+        assert_eq!(buffer.len(), iso.buffer_len);
+        // An ANSI-sized frame must not be accepted for an ISO keyboard.
+        assert!(matrix_buffer(iso, &[[0, 0, 0]; 97]).is_err());
     }
 }

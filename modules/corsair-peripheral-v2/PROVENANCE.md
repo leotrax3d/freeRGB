@@ -80,5 +80,8 @@ The K70 CORE (1BFD) and 1BFF are not included.
 Status: simulated only. The frame path and the claim of four K70 PIDs are in this
 update. Nothing is verified on hardware.
 K70 frames go out on the hardware path (`DetectCorsairV2HardwareControllers`), as in
-OpenRGB. Claimed PIDs: 1B73, 1BC4, 1BB3, 1BB9 (ANSI layout by default). 2B01 has key
+OpenRGB. Claimed PIDs: 1B73, 1BC4, 1BB3, 1BB9 (layout read from the keyboard with GetAddress(0x41): 2 ISO, 4 JIS, others ANSI). 2B01 has key
 tables but no detector row in OpenRGB's device table, so it is not claimed.
+Layout query: `CorsairPeripheralV2Controller::GetKeyboardLayout` (GetAddress 0x41) and
+`RGBController_CorsairV2Hardware::SetupZones` (1 ANSI, 2 ISO, 3 ABNT treated as ANSI,
+4 JIS, unknown or error as ANSI). The module reads it on open and sizes the keyboard by it.
