@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/leotrax3d/freeRGB/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/leotrax3d/freeRGB/ci.yml?style=flat-square&label=CI" alt="CI"></a>
-  <a href="docs/RELEASE_NOTES_0.1.0-beta.9.md"><img src="https://img.shields.io/badge/status-beta-orange?style=flat-square" alt="Beta"></a>
+  <a href="docs/RELEASE_NOTES_0.1.0-beta.10.md"><img src="https://img.shields.io/badge/status-beta-orange?style=flat-square" alt="Beta"></a>
   <img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux-lightgrey?style=flat-square" alt="Windows and Linux">
   <a href="#license"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-green?style=flat-square" alt="MIT or Apache-2.0"></a>
 </p>
@@ -51,7 +51,7 @@
 
 </details>
 
-<sub>Screenshots show the app with simulated devices, fans and sensor readings. They show the look of the next version; beta.9 looks different.</sub>
+<sub>Screenshots show the app with simulated devices, fans and sensor readings.</sub>
 
 ## What it does
 
@@ -81,8 +81,9 @@ Debian 13 or newer) from [Releases](https://github.com/leotrax3d/freeRGB/release
 On Linux, open freeRGB and it starts its background service itself; if Linux does not
 let it use your devices yet, it offers to set that up.
 
-- **Coming from beta.5 to beta.8?** Install beta.9 once by hand over the old version.
-  Your profiles are kept; automatic updates work again afterwards.
+- The Windows setup is about 39 MB. On Linux the app starts its background service itself.
+- **Coming from beta.5 to beta.8?** Run the new installer once by hand over the old
+  version. Your profiles are kept.
 - The Windows installer is not signed yet, so SmartScreen may warn you.
 
 Details: [installation](docs/INSTALL.md) · [updates and checksums](docs/UPDATES.md).
@@ -93,11 +94,11 @@ Details: [installation](docs/INSTALL.md) · [updates and checksums](docs/UPDATES
 | --- | --- |
 | **Tested on real hardware** | Corsair K70 CORE RGB, and selected Corsair iCUE LINK parts (experimental, opt-in) |
 | **Built in, simulated tests only** | Mainboard RGB headers (ASUS, Gigabyte, ASRock), mainboard fans, network lights |
-| **Hardware modules, not downloadable yet** | Hundreds of further USB devices, simulated tests only |
+| **Hardware modules, downloaded in the app** | 608 entries of the compatibility list, simulated tests only |
 | **Only through OpenRGB** | RAM and graphics card lighting |
 
 The [compatibility matrix](docs/OPENRGB_COMPATIBILITY.md) lists every OpenRGB
-device and its state in freeRGB: 795 of 2142 entries are implemented so far,
+device and its state in freeRGB: 897 of 2142 entries are implemented so far,
 mostly as modules. "Implemented" does not mean tested on the real device.
 AIO display content is not supported. Exact models and limits:
 [devices](docs/DEVICES.md) · [mainboards](docs/MAINBOARD_SUPPORT.md).
@@ -110,7 +111,7 @@ AIO display content is not supported. Exact models and limits:
   [cooling safety](docs/COOLING_SAFETY.md) first.
 - **Freeze on one laptop:** the cause is not proven. freeRGB now does less at startup
   and keeps away from laptop mainboards, but this is untested on real hardware. See the
-  [beta.9 notes](docs/RELEASE_NOTES_0.1.0-beta.9.md#protection-against-freezes-at-startup).
+  [startup protection](docs/COOLING_SAFETY.md#never-freeze-the-computer-on-every-start).
 - Close other RGB software before using physical devices.
 - Unknown devices are never written to. No firmware or flash writes.
 - Device plugins run native code and are not sandboxed; effect packages are.
