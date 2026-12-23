@@ -100,7 +100,13 @@
     so after two. Motherboard support is no longer preselected in Setup, because
     it installs a kernel driver. There is no override for laptops. See
     COOLING_SAFETY.md, "Never freeze the computer on every start".
-22. **Effects per device and zone (2026-12-22).** One main effect stays the
+22. **OpenRGB-compatible server (2026-12-22).** Programs written for OpenRGB can
+    colour freeRGB's devices over the OpenRGB SDK protocol (version 5). This is the
+    one TCP port besides the local API, which stays pipe or socket only: off by
+    default, bound to 127.0.0.1, lighting only, one Direct mode per device. Colours
+    stay until the user chooses an effect. freeRGB's own client is refused so it
+    cannot loop. See OPENRGB_SERVER.md.
+23. **Effects per device and zone (2026-12-22).** One main effect stays the
     default. Assignments are exceptions on top of it (zone, then device, then
     main effect), stored in the state and in profiles as an optional field, so
     old profiles load unchanged. Zones are LED groups chosen by the user or
@@ -108,7 +114,7 @@
     fills its device or zone unless it is told to follow the canvas. Equal
     effects share one instance, and only the pixels that LEDs look at are
     computed, so many effects cost little more than one.
-23. **Inputs for downloadable effects (2026-12-22).** Effect API 2 adds sound,
+24. **Inputs for downloadable effects (2026-12-22).** Effect API 2 adds sound,
     screen and temperature snapshots without host functions: the guest exports one
     buffer per permission and the host fills it before each frame, so the rule "no
     imports" stays. Package metadata and exports must name the same inputs. The
