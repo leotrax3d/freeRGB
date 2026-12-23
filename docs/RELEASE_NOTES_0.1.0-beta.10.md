@@ -33,8 +33,9 @@ Profiles and settings are kept.
 - **Linux device access:** if a supported device is connected but may not be used, the app
   says so and offers to install the needed rule after showing it.
 - **Smaller download:** the Windows installer has about 40 MB instead of 126 MB.
-- **Reworked interface:** a calmer lighting page with recognisable devices, compact effect
-  tiles, and a tooltip on every icon button. Safety texts and warnings stay visible.
+- **Reworked interface:** a calmer lighting page with recognisable devices, and a tooltip on
+  every icon button. Safety texts and warnings stay visible.
+- **New effect previews:** every effect plays on a small LED matrix.
 - **Clear layout page:** devices no longer cover each other, and "Arrange automatically"
   gives each one its own place. Arrow keys move and resize a device.
 - If the background service is not running, the app says so and what to do, instead of
