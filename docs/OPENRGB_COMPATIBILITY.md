@@ -12,7 +12,7 @@ lists the device but refuses the interface OpenRGB uses);
 have no static IDs.
 
 Total: **2142** device entries in **197** families —
-hardware-verified: 2, implemented: 793, blocked: 1, not-implemented: 1346.
+hardware-verified: 2, implemented: 800, blocked: 1, not-implemented: 1339.
 
 ## By transport
 
@@ -21,7 +21,7 @@ hardware-verified: 2, implemented: 793, blocked: 1, not-implemented: 1346.
 | I2C/PCI (GPU) | 903 | 0 | 0 | 0 | 903 |
 | SMBus DRAM | 7 | 0 | 0 | 0 | 7 |
 | SMBus/I2C | 9 | 0 | 0 | 1 | 8 |
-| USB HID | 1175 | 2 | 793 | 0 | 380 |
+| USB HID | 1175 | 2 | 800 | 0 | 373 |
 | USB serial | 7 | 0 | 0 | 0 | 7 |
 | other (network/serial/OS) | 41 | 0 | 0 | 0 | 41 |
 
@@ -56,7 +56,7 @@ hardware-verified: 2, implemented: 793, blocked: 1, not-implemented: 1346.
 | `ClevoLightbarController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:clevo-lightbar |
 | `ColorfulGPUController` | I2C/PCI (GPU) | 40 | 0 | 0 | 0 | 40 | — |
 | `ColorfulTuringGPUController` | I2C/PCI (GPU) | 2 | 0 | 0 | 0 | 2 | — |
-| `CoolerMasterController` | USB HID | 37 | 0 | 2 | 0 | 35 | module:coolermaster-argb, module:coolermaster-mm712 |
+| `CoolerMasterController` | USB HID | 37 | 0 | 9 | 0 | 28 | module:coolermaster-argb, module:coolermaster-keyboard-v2, module:coolermaster-mm712 |
 | `CorsairCommanderCoreController` | USB HID | 7 | 0 | 7 | 0 | 0 | module:corsair-commander-core |
 | `CorsairDRAMController` | SMBus/I2C | 1 | 0 | 0 | 1 | 0 | — |
 | `CorsairHydro2Controller` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
@@ -540,7 +540,7 @@ hardware-verified: 2, implemented: 793, blocked: 1, not-implemented: 1346.
 | Cooler Master ARGB Gen 2 A1 V2 | `CoolerMasterController` | USB HID | 2516:01c9 | — | — | not-implemented |
 | Cooler Master CK530 | `CoolerMasterController` | USB HID | 2516:009f | — | — | not-implemented |
 | Cooler Master CK530 V2 | `CoolerMasterController` | USB HID | 2516:0147 | — | — | not-implemented |
-| Cooler Master CK550 V1 / CK552 | `CoolerMasterController` | USB HID | 2516:007f | — | — | not-implemented |
+| Cooler Master CK550 V1 / CK552 | `CoolerMasterController` | USB HID | 2516:007f | module:coolermaster-keyboard-v2 | direct colour | implemented |
 | Cooler Master CK550 V2 | `CoolerMasterController` | USB HID | 2516:0145 | — | — | not-implemented |
 | Cooler Master GD160 ARGB Gaming Desk | `CoolerMasterController` | USB HID | 2516:01a9 | — | — | not-implemented |
 | Cooler Master GM27-FQS ARGB Monitor | `CoolerMasterController` | USB HID | 2516:01bb | — | — | not-implemented |
@@ -562,14 +562,14 @@ hardware-verified: 2, implemented: 793, blocked: 1, not-implemented: 1346.
 | Cooler Master Radeon RX 6000 GPU | `CoolerMasterController` | USB HID | 2516:014d | — | — | not-implemented |
 | Cooler Master Radeon RX 6900 GPU | `CoolerMasterController` | USB HID | 2516:015b | — | — | not-implemented |
 | Cooler Master RGB | `CoolerMasterController` | USB HID | 2516:004f | — | — | not-implemented |
-| Cooler Master SK620 Black | `CoolerMasterController` | USB HID | 2516:0157 | — | — | not-implemented |
-| Cooler Master SK620 White | `CoolerMasterController` | USB HID | 2516:0159 | — | — | not-implemented |
-| Cooler Master SK622 Black | `CoolerMasterController` | USB HID | 2516:0149 | — | — | not-implemented |
-| Cooler Master SK622 White | `CoolerMasterController` | USB HID | 2516:014b | — | — | not-implemented |
+| Cooler Master SK620 Black | `CoolerMasterController` | USB HID | 2516:0157 | module:coolermaster-keyboard-v2 | direct colour | implemented |
+| Cooler Master SK620 White | `CoolerMasterController` | USB HID | 2516:0159 | module:coolermaster-keyboard-v2 | direct colour | implemented |
+| Cooler Master SK622 Black | `CoolerMasterController` | USB HID | 2516:0149 | module:coolermaster-keyboard-v2 | direct colour | implemented |
+| Cooler Master SK622 White | `CoolerMasterController` | USB HID | 2516:014b | module:coolermaster-keyboard-v2 | direct colour | implemented |
 | Cooler Master SK630 | `CoolerMasterController` | USB HID | 2516:0089 | — | — | not-implemented |
 | Cooler Master SK650 | `CoolerMasterController` | USB HID | 2516:008d | — | — | not-implemented |
-| Cooler Master SK652 | `CoolerMasterController` | USB HID | 2516:015d | — | — | not-implemented |
-| Cooler Master SK653 | `CoolerMasterController` | USB HID | 2516:01ab | — | — | not-implemented |
+| Cooler Master SK652 | `CoolerMasterController` | USB HID | 2516:015d | module:coolermaster-keyboard-v2 | direct colour | implemented |
+| Cooler Master SK653 | `CoolerMasterController` | USB HID | 2516:01ab | module:coolermaster-keyboard-v2 | direct colour | implemented |
 | Cooler Master Small ARGB | `CoolerMasterController` | USB HID | 2516:1000 | — | — | not-implemented |
 | Corsair Commander Core | `CorsairCommanderCoreController` | USB HID | 1b1c:0c1c | module:corsair-commander-core | direct colour | implemented |
 | Corsair Commander Core | `CorsairCommanderCoreController` | USB HID | 1b1c:0c32 | module:corsair-commander-core | direct colour | implemented |
