@@ -3,6 +3,7 @@
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod access;
 mod automation;
 mod cooling;
 mod ctx;
@@ -14,6 +15,7 @@ mod lighting;
 mod live;
 mod macros;
 mod marketplace;
+mod matrix;
 mod models;
 mod monitoring;
 mod onboarding;
@@ -22,10 +24,12 @@ mod profiles;
 mod scene;
 mod screen;
 mod sensors;
+mod service;
 mod settings;
 mod startup;
 mod strips;
 mod targets;
+mod tour;
 
 #[allow(unsafe_code, clippy::all)]
 mod ui {
@@ -38,6 +42,9 @@ use slint::ComponentHandle;
 use ui::{AppWindow, Shell, Tr};
 
 fn main() -> std::process::ExitCode {
+    if std::env::args_os().any(|arg| arg == service::AUTOSTART) {
+        return service::autostart();
+    }
     startup::run(open)
 }
 
@@ -49,19 +56,22 @@ fn open(software: bool) -> Result<(), slint::PlatformError> {
 
     let ctx = ctx::Ctx::new(&ui);
     settings::init(&ctx);
-    lighting::init(&ctx);
+    lighting::init(&ctx, software);
     devices::init(&ctx);
     strips::init(&ctx);
     profiles::init(&ctx);
     headers::init(&ctx);
     keyboard::init(&ctx);
     onboarding::init(&ctx);
+    tour::init(&ctx);
     screen::init(&ctx);
     macros::init(&ctx);
     automation::init(&ctx);
     marketplace::init(&ctx);
     cooling::init(&ctx);
     monitoring::init(&ctx);
+    service::init(&ctx);
+    access::init(&ctx);
     ctx.on_slice(shell_state);
 
     let shell = ui.global::<Shell>();

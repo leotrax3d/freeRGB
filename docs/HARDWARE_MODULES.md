@@ -322,7 +322,7 @@ In the module, return `companion::API` from `info()` and wrap the transport:
 `pack --companion-policy`. Add a test that compares it with the device table.
 Examples: `modules/roccat-vulcan`, `modules/logitech-lightsync`.
 
-API 1 modules and packages are unchanged and need no rebuild. Versions up to beta.9
+API 1 modules and packages are unchanged and need no rebuild. Versions up to beta.10
 read the catalog entry, call the module incompatible ("module speaks protocol [5]")
 and offer every other module as before; they also refuse the package itself.
 
@@ -468,7 +468,7 @@ Release: the **Hardware modules** workflow (`.github/workflows/modules.yml`)
 builds Windows and Linux x86_64 packages, the source archive (and checks that
 it builds standalone and that the OpenRGB table regenerates identically), adds
 the modules to the existing catalog, signs and verifies it. The input `module` is
-one id or `all` (default: every id on `packaging/modules/release-allowlist.txt`);
+one or more ids separated by spaces, or `all` (default: every id on `packaging/modules/release-allowlist.txt`);
 the steps are in `scripts/release-modules.sh`. The standalone workspace manifest is
 derived from `modules/razer-chroma/source-workspace.toml`, and every module must
 ship the full GPL text as `COPYING`. Tags
@@ -492,13 +492,22 @@ First publication, step by step:
    the latest release that the stable updater reads.
 
 Later runs continue the published catalog: other modules stay, the sequence
-rises, and a published module version is never replaced (`all` skips it, a single
+rises, and a published module version is never replaced (`all` skips it, a named
 id stops with an error), so raise the version in `modules/<id>/Cargo.toml` first. A later run with `publish: true`
-updates the published release directly, without another draft.
+updates the published release directly, without another draft. Modules that left the
+allowlist leave the catalog. `scripts/publish-modules.sh` uploads the new packages first
+and then exchanges the catalog by renaming, so apps always get a matching pair or keep
+their cached catalog.
+
+Windows packages link the C runtime statically (`.cargo/config.toml`), because a clean
+Windows has no `VCRUNTIME140.dll`; `scripts/check-windows-imports.py` checks every package.
+A `RUSTFLAGS` variable would override that setting. Source archives contain the file, too.
 
 Uploads stop at 450 files in the release. freeRGB up to `0.1.0-beta.9` no longer finds
 app updates once the list of all releases exceeds 1 MiB (about 570 module files, fewer
-with every app release). Remove packages that the catalog no longer names first. The
+with every app release). Each run first removes packages that the live catalog no longer
+names, so replaced packages stay available until the run after. When too many modules
+change at once for the limit, publish a part by naming the ids, then run `all`. The
 limit can go when those versions are no longer in use.
 
 Local equivalent:
@@ -633,7 +642,9 @@ collection (interface 0, usage 1/2) through hidapi from the daemon.
 * The release signing key exists (public key in `keys/release-keys.txt`); until
   the `modules` release is published, the default source reports "catalog unavailable".
 * Only Windows and Linux x86_64 packages; Linux needs udev access to the
-  hidraw node (not yet in `packaging/linux` rules for Razer).
+  hidraw node. `scripts/udev-rules.py` writes the devices of all modules on the
+  release list into `packaging/linux/60-freergb.rules`; run it after changing the
+  list or `docs/openrgb-compatibility.json` (CI checks it).
 * Razer: no keyboard-layout devices, no custom/ARGB matrix devices, no
   receiver-paired devices, no hardware effect modes; Blade 14 keep-alive not
   ported.
