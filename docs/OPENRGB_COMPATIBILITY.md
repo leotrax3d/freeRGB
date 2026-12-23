@@ -12,7 +12,7 @@ lists the device but refuses the interface OpenRGB uses);
 have no static IDs.
 
 Total: **2142** device entries in **197** families —
-hardware-verified: 2, implemented: 793, blocked: 1, not-implemented: 1346.
+hardware-verified: 2, implemented: 794, blocked: 1, not-implemented: 1345.
 
 ## By transport
 
@@ -21,7 +21,7 @@ hardware-verified: 2, implemented: 793, blocked: 1, not-implemented: 1346.
 | I2C/PCI (GPU) | 903 | 0 | 0 | 0 | 903 |
 | SMBus DRAM | 7 | 0 | 0 | 0 | 7 |
 | SMBus/I2C | 9 | 0 | 0 | 1 | 8 |
-| USB HID | 1175 | 2 | 793 | 0 | 380 |
+| USB HID | 1175 | 2 | 794 | 0 | 379 |
 | USB serial | 7 | 0 | 0 | 0 | 7 |
 | other (network/serial/OS) | 41 | 0 | 0 | 0 | 41 |
 
@@ -196,7 +196,7 @@ hardware-verified: 2, implemented: 793, blocked: 1, not-implemented: 1346.
 | `SapphireGPUController` | I2C/PCI (GPU) | 33 | 0 | 0 | 0 | 33 | — |
 | `SayoDeviceController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:sayo-device |
 | `SeagateController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
-| `SinowealthController` | USB HID | 11 | 0 | 0 | 0 | 11 | — |
+| `SinowealthController` | USB HID | 11 | 0 | 1 | 0 | 10 | module:sinowealth |
 | `SkydimoHIDController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:skydimo-hid |
 | `SkydimoSerialController` | USB serial | 1 | 0 | 0 | 0 | 1 | — |
 | `SkyloongController` | USB HID | 1 | 0 | 0 | 0 | 1 | — |
@@ -2175,7 +2175,7 @@ hardware-verified: 2, implemented: 793, blocked: 1, not-implemented: 1346.
 | Glorious Model O / O- | `SinowealthController` | USB HID | 258a:0036 | — | — | not-implemented |
 | Glorious Model O / O- Wireless | `SinowealthController` | USB HID | 258a:2022 | — | — | not-implemented |
 | Glorious Model O / O- Wireless | `SinowealthController` | USB HID | 258a:2011 | — | — | not-implemented |
-| Sinowealth Keyboard | `SinowealthController` | USB HID | 258a:010c | — | — | not-implemented |
+| Sinowealth Keyboard | `SinowealthController` | USB HID | 258a:010c | module:sinowealth | direct colour | implemented |
 | ZET Fury Pro | `SinowealthController` | USB HID | 258a:1007 | — | — | not-implemented |
 | Skydimo SK0902 | `SkydimoHIDController` | USB HID | 1a86:e316 | module:skydimo-hid | direct colour | implemented |
 | Skydimo Serial | `SkydimoSerialController` | USB serial | 1a86:7523 | — | — | not-implemented |

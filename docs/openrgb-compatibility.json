@@ -21295,7 +21295,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:sinowealth: Sinowealth detector is inventoried but its controller-specific protocol is not ported"
+   "evidence": "module:sinowealth: upstream only changes this device's saved settings; not ported"
   },
   {
    "name": "Genesis Thor 300",
@@ -21306,7 +21306,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:sinowealth: Sinowealth detector is inventoried but its controller-specific protocol is not ported"
+   "evidence": "module:sinowealth: upstream only changes this device's saved settings; not ported"
   },
   {
    "name": "Genesis Xenon 200",
@@ -21317,7 +21317,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:sinowealth: Sinowealth detector is inventoried but its controller-specific protocol is not ported"
+   "evidence": "module:sinowealth: upstream only changes this device's saved settings; not ported"
   },
   {
    "name": "Glorious Model D / D-",
@@ -21328,7 +21328,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:sinowealth: Sinowealth detector is inventoried but its controller-specific protocol is not ported"
+   "evidence": "module:sinowealth: upstream only changes this device's saved settings; not ported"
   },
   {
    "name": "Glorious Model D / D- Wireless",
@@ -21339,7 +21339,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:sinowealth: Sinowealth detector is inventoried but its controller-specific protocol is not ported"
+   "evidence": "module:sinowealth: upstream only changes this device's saved settings; not ported"
   },
   {
    "name": "Glorious Model D / D- Wireless",
@@ -21350,7 +21350,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:sinowealth: Sinowealth detector is inventoried but its controller-specific protocol is not ported"
+   "evidence": "module:sinowealth: upstream only changes this device's saved settings; not ported"
   },
   {
    "name": "Glorious Model O / O-",
@@ -21361,7 +21361,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:sinowealth: Sinowealth detector is inventoried but its controller-specific protocol is not ported"
+   "evidence": "module:sinowealth: upstream only changes this device's saved settings; not ported"
   },
   {
    "name": "Glorious Model O / O- Wireless",
@@ -21372,7 +21372,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:sinowealth: Sinowealth detector is inventoried but its controller-specific protocol is not ported"
+   "evidence": "module:sinowealth: upstream only changes this device's saved settings; not ported"
   },
   {
    "name": "Glorious Model O / O- Wireless",
@@ -21383,7 +21383,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:sinowealth: Sinowealth detector is inventoried but its controller-specific protocol is not ported"
+   "evidence": "module:sinowealth: upstream only changes this device's saved settings; not ported"
   },
   {
    "name": "Sinowealth Keyboard",
@@ -21391,10 +21391,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "258a:010c",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:sinowealth: Sinowealth detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:sinowealth",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ZET Fury Pro",
@@ -21405,7 +21405,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:sinowealth: Sinowealth detector is inventoried but its controller-specific protocol is not ported"
+   "evidence": "module:sinowealth: upstream only changes this device's saved settings; not ported"
   },
   {
    "name": "Skydimo SK0902",
