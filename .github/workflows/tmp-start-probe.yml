@@ -1,0 +1,19 @@
+name: Temporary start probe
+on:
+  push:
+    branches: [claude/project-thread-of22in]
+    paths: ['.github/workflows/tmp-start-probe.yml', 'scripts/tmp-start-probe.ps1']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, windows-2022, windows-11-vs2026]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - shell: pwsh
+        run: ./scripts/tmp-start-probe.ps1
