@@ -38,6 +38,7 @@ gigabyte-aorus-laptop
 gigabyte-aorus-mouse
 hp-omen-30l
 hyperx-alloy-origins
+hyperx-alloy-origins-60-65
 hyperx-alloy-origins-core
 hyperx-eve-1800
 hyperx-keyboard
