@@ -28,9 +28,11 @@ Profiles and settings are kept.
 
 - **Setup and app start on every Windows PC.** beta.9 needed the Visual C++ runtime and
   stopped with "VCRUNTIME140.dll is missing" where it was not installed.
-- **Linux:** the app starts the background service itself. The beta.9 AppImage only opened
-  the window, without any devices or lighting.
-- **Smaller download:** the Windows installer is compressed now.
+- **Linux:** the app starts the background service itself. beta.9 only opened the window,
+  without any devices or lighting. Starting at login can be switched on in the settings.
+- **Linux device access:** if a supported device is connected but may not be used, the app
+  says so and offers to install the needed rule after showing it.
+- **Smaller download:** the Windows installer has about 40 MB instead of 126 MB.
 - **Reworked interface:** a calmer lighting page with recognisable devices, compact effect
   tiles, and a tooltip on every icon button. Safety texts and warnings stay visible.
 - **Clear layout page:** devices no longer cover each other, and "Arrange automatically"
@@ -45,6 +47,8 @@ Profiles and settings are kept.
 ## Hardware modules
 
 Modules are downloaded separately in the app and get their own updates, also in beta.9.
+The Windows modules no longer need the Visual C++ runtime either; if one of them does not
+start, update it in the app.
 Module support was added or extended for Wooting, Cooler Master, Lian Li, Nollie, ASUS,
 Lenovo Legion, Corsair and Sony devices, among others. A module appears in the app once it
 has been checked and published. All of this is simulated only.
@@ -56,6 +60,8 @@ has been checked and published. All of this is simulated only.
   update inside the app has never run as a whole.
 - The protection against freezes does not detect freezes later than a few minutes after
   the start.
+- On Linux, the password prompt for device access and starting at login were not tried on a
+  real desktop.
 - Translations are machine-made.
 - The Windows installer has no Authenticode signature, so SmartScreen may warn.
 - The gaps listed for beta.9 still apply.
