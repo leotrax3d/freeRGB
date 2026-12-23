@@ -12,7 +12,7 @@ lists the device but refuses the interface OpenRGB uses);
 have no static IDs.
 
 Total: **2142** device entries in **197** families —
-hardware-verified: 2, implemented: 947, blocked: 1, not-implemented: 1192.
+hardware-verified: 2, implemented: 967, blocked: 1, not-implemented: 1172.
 
 ## By transport
 
@@ -21,7 +21,7 @@ hardware-verified: 2, implemented: 947, blocked: 1, not-implemented: 1192.
 | I2C/PCI (GPU) | 903 | 0 | 0 | 0 | 903 |
 | SMBus DRAM | 7 | 0 | 0 | 0 | 7 |
 | SMBus/I2C | 9 | 0 | 0 | 1 | 8 |
-| USB HID | 1175 | 2 | 947 | 0 | 226 |
+| USB HID | 1175 | 2 | 967 | 0 | 206 |
 | USB serial | 7 | 0 | 0 | 0 | 7 |
 | other (network/serial/OS) | 41 | 0 | 0 | 0 | 41 |
 
@@ -147,7 +147,7 @@ hardware-verified: 2, implemented: 947, blocked: 1, not-implemented: 1192.
 | `LIFXController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
 | `LightSaltController` | USB HID | 1 | 0 | 0 | 0 | 1 | — |
 | `LinuxLEDController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
-| `LogitechController` | USB HID | 48 | 0 | 25 | 0 | 23 | module:logitech-lightsync, module:logitech, module:logitech-headset |
+| `LogitechController` | USB HID | 48 | 0 | 45 | 0 | 3 | module:logitech-lightsync, module:logitech-hidpp-mouse, module:logitech, module:logitech-headset |
 | `LuxaforController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:luxafor |
 | `MadCatzCyborgController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:madcatz-cyborg |
 | `ManliGPUController` | I2C/PCI (GPU) | 1 | 0 | 0 | 0 | 1 | — |
@@ -1411,39 +1411,39 @@ hardware-verified: 2, implemented: 947, blocked: 1, not-implemented: 1192.
 | Logitech G Powerplay Mousepad | `LogitechController` | USB HID | 046d:c53a | — | — | not-implemented |
 | Logitech G Pro Gaming Mouse | `LogitechController` | USB HID | 046d:c085 | module:logitech-lightsync | direct colour | implemented |
 | Logitech G Pro HERO Gaming Mouse | `LogitechController` | USB HID | 046d:c08c | module:logitech-lightsync | direct colour | implemented |
-| Logitech G Pro Wireless Gaming Mouse | `LogitechController` | USB HID | 046d:4079 | — | — | not-implemented |
-| Logitech G Pro Wireless Gaming Mouse (wired) | `LogitechController` | USB HID | 046d:c088 | — | — | not-implemented |
+| Logitech G Pro Wireless Gaming Mouse | `LogitechController` | USB HID | 046d:4079 | module:logitech-hidpp-mouse | direct colour | implemented |
+| Logitech G Pro Wireless Gaming Mouse (wired) | `LogitechController` | USB HID | 046d:c088 | module:logitech-hidpp-mouse | direct colour | implemented |
 | Logitech G203 Lightsync | `LogitechController` | USB HID | 046d:c092 | module:logitech | direct colour | implemented |
 | Logitech G203 Lightsync | `LogitechController` | USB HID | 046d:c09d | module:logitech | direct colour | implemented |
 | Logitech G203 Prodigy | `LogitechController` | USB HID | 046d:c084 | module:logitech-lightsync | direct colour | implemented |
 | Logitech G213 | `LogitechController` | USB HID | 046d:c336 | module:logitech | direct colour | implemented |
 | Logitech G303 Daedalus Apex | `LogitechController` | USB HID | 046d:c080 | module:logitech-lightsync | direct colour | implemented |
 | Logitech G403 HERO | `LogitechController` | USB HID | 046d:c08f | module:logitech-lightsync | direct colour | implemented |
-| Logitech G403 Prodigy Gaming Mouse | `LogitechController` | USB HID | 046d:c083 | — | — | not-implemented |
-| Logitech G403 Wireless Gaming Mouse | `LogitechController` | USB HID | 046d:405d | — | — | not-implemented |
-| Logitech G403 Wireless Gaming Mouse (wired) | `LogitechController` | USB HID | 046d:c082 | — | — | not-implemented |
-| Logitech G502 HERO Gaming Mouse | `LogitechController` | USB HID | 046d:c08b | — | — | not-implemented |
-| Logitech G502 Proteus Spectrum Gaming Mouse | `LogitechController` | USB HID | 046d:c332 | — | — | not-implemented |
-| Logitech G502 Wireless Gaming Mouse | `LogitechController` | USB HID | 046d:407f | — | — | not-implemented |
-| Logitech G502 Wireless Gaming Mouse (wired) | `LogitechController` | USB HID | 046d:c08d | — | — | not-implemented |
+| Logitech G403 Prodigy Gaming Mouse | `LogitechController` | USB HID | 046d:c083 | module:logitech-hidpp-mouse | direct colour | implemented |
+| Logitech G403 Wireless Gaming Mouse | `LogitechController` | USB HID | 046d:405d | module:logitech-hidpp-mouse | direct colour | implemented |
+| Logitech G403 Wireless Gaming Mouse (wired) | `LogitechController` | USB HID | 046d:c082 | module:logitech-hidpp-mouse | direct colour | implemented |
+| Logitech G502 HERO Gaming Mouse | `LogitechController` | USB HID | 046d:c08b | module:logitech-hidpp-mouse | direct colour | implemented |
+| Logitech G502 Proteus Spectrum Gaming Mouse | `LogitechController` | USB HID | 046d:c332 | module:logitech-hidpp-mouse | direct colour | implemented |
+| Logitech G502 Wireless Gaming Mouse | `LogitechController` | USB HID | 046d:407f | module:logitech-hidpp-mouse | direct colour | implemented |
+| Logitech G502 Wireless Gaming Mouse (wired) | `LogitechController` | USB HID | 046d:c08d | module:logitech-hidpp-mouse | direct colour | implemented |
 | Logitech G600 Gaming Mouse | `LogitechController` | USB HID | 046d:c24a | module:logitech | direct colour | implemented |
 | Logitech G633 Gaming Headset | `LogitechController` | USB HID | 046d:0a5c | module:logitech-headset | direct colour | implemented |
 | Logitech G635 Gaming Headset | `LogitechController` | USB HID | 046d:0a89 | module:logitech-headset | direct colour | implemented |
-| Logitech G703 HERO Wireless Gaming Mouse | `LogitechController` | USB HID | 046d:4086 | — | — | not-implemented |
-| Logitech G703 HERO Wireless Gaming Mouse (wired) | `LogitechController` | USB HID | 046d:c090 | — | — | not-implemented |
-| Logitech G703 Wireless Gaming Mouse | `LogitechController` | USB HID | 046d:4070 | — | — | not-implemented |
-| Logitech G703 Wireless Gaming Mouse (wired) | `LogitechController` | USB HID | 046d:c087 | — | — | not-implemented |
+| Logitech G703 HERO Wireless Gaming Mouse | `LogitechController` | USB HID | 046d:4086 | module:logitech-hidpp-mouse | direct colour | implemented |
+| Logitech G703 HERO Wireless Gaming Mouse (wired) | `LogitechController` | USB HID | 046d:c090 | module:logitech-hidpp-mouse | direct colour | implemented |
+| Logitech G703 Wireless Gaming Mouse | `LogitechController` | USB HID | 046d:4070 | module:logitech-hidpp-mouse | direct colour | implemented |
+| Logitech G703 Wireless Gaming Mouse (wired) | `LogitechController` | USB HID | 046d:c087 | module:logitech-hidpp-mouse | direct colour | implemented |
 | Logitech G733 Gaming Headset | `LogitechController` | USB HID | 046d:0ab5 | module:logitech-headset | direct colour | implemented |
 | Logitech G733 Gaming Headset | `LogitechController` | USB HID | 046d:0afe | module:logitech-headset | direct colour | implemented |
 | Logitech G733 Gaming Headset | `LogitechController` | USB HID | 046d:0b1f | module:logitech-headset | direct colour | implemented |
 | Logitech G813 RGB Mechanical Gaming Keyboard | `LogitechController` | USB HID | 046d:c232 | module:logitech | direct colour | implemented |
 | Logitech G815 RGB Mechanical Gaming Keyboard | `LogitechController` | USB HID | 046d:c33f | module:logitech | direct colour | implemented |
-| Logitech G900 Wireless Gaming Mouse | `LogitechController` | USB HID | 046d:4053 | — | — | not-implemented |
-| Logitech G900 Wireless Gaming Mouse (wired) | `LogitechController` | USB HID | 046d:c081 | — | — | not-implemented |
-| Logitech G903 HERO Wireless Gaming Mouse | `LogitechController` | USB HID | 046d:4087 | — | — | not-implemented |
-| Logitech G903 HERO Wireless Gaming Mouse (wired) | `LogitechController` | USB HID | 046d:c091 | — | — | not-implemented |
-| Logitech G903 Wireless Gaming Mouse | `LogitechController` | USB HID | 046d:4067 | — | — | not-implemented |
-| Logitech G903 Wireless Gaming Mouse (wired) | `LogitechController` | USB HID | 046d:c086 | — | — | not-implemented |
+| Logitech G900 Wireless Gaming Mouse | `LogitechController` | USB HID | 046d:4053 | module:logitech-hidpp-mouse | direct colour | implemented |
+| Logitech G900 Wireless Gaming Mouse (wired) | `LogitechController` | USB HID | 046d:c081 | module:logitech-hidpp-mouse | direct colour | implemented |
+| Logitech G903 HERO Wireless Gaming Mouse | `LogitechController` | USB HID | 046d:4087 | module:logitech-hidpp-mouse | direct colour | implemented |
+| Logitech G903 HERO Wireless Gaming Mouse (wired) | `LogitechController` | USB HID | 046d:c091 | module:logitech-hidpp-mouse | direct colour | implemented |
+| Logitech G903 Wireless Gaming Mouse | `LogitechController` | USB HID | 046d:4067 | module:logitech-hidpp-mouse | direct colour | implemented |
+| Logitech G903 Wireless Gaming Mouse (wired) | `LogitechController` | USB HID | 046d:c086 | module:logitech-hidpp-mouse | direct colour | implemented |
 | Logitech G915 Wireless RGB Mechanical Gaming Keyboard | `LogitechController` | USB HID | 046d:c541 | module:logitech | direct colour | implemented |
 | Logitech G915 Wireless RGB Mechanical Gaming Keyboard (Receiver 2) | `LogitechController` | USB HID | 046d:c547 | module:logitech | direct colour | implemented |
 | Logitech G915 Wireless RGB Mechanical Gaming Keyboard (Wired) | `LogitechController` | USB HID | 046d:c33e | module:logitech | direct colour | implemented |
@@ -1453,7 +1453,7 @@ hardware-verified: 2, implemented: 947, blocked: 1, not-implemented: 1192.
 | Logitech G935 Gaming Headset | `LogitechController` | USB HID | 046d:0a87 | module:logitech-headset | direct colour | implemented |
 | Logitech HID++ 2.0 | `LogitechController` | USB HID | 046d:* | — | — | not-implemented |
 | Logitech Lightspeed Receiver | `LogitechController` | USB HID | 046d:c539 | — | — | not-implemented |
-| Logitech Powerplay Mat | `LogitechController` | USB HID | 046d:405f | — | — | not-implemented |
+| Logitech Powerplay Mat | `LogitechController` | USB HID | 046d:405f | module:logitech-hidpp-mouse | direct colour | implemented |
 | Logitech X56 Rhino Hotas Joystick | `LogitechController` | USB HID | 0738:2221 | module:logitech | direct colour | implemented |
 | Logitech X56 Rhino Hotas Throttle | `LogitechController` | USB HID | 0738:a221 | module:logitech | direct colour | implemented |
 | Luxafor Flag | `LuxaforController` | USB HID | 04d8:f372 | module:luxafor | direct colour | implemented |

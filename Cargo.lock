@@ -3090,6 +3090,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "freergb-module-logitech-hidpp-mouse"
+version = "0.1.0"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
 name = "freergb-module-logitech-lightsync"
 version = "0.1.0"
 dependencies = [
