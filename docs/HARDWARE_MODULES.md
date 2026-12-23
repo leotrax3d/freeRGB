@@ -457,6 +457,11 @@ rises, and a published module version is never replaced (`all` skips it, a singl
 id stops with an error), so raise the version in `modules/<id>/Cargo.toml` first. A later run with `publish: true`
 updates the published release directly, without another draft.
 
+Uploads stop at 450 files in the release. freeRGB up to `0.1.0-beta.9` no longer finds
+app updates once the list of all releases exceeds 1 MiB (about 570 module files, fewer
+with every app release). Remove packages that the catalog no longer names first. The
+limit can go when those versions are no longer in use.
+
 Local equivalent:
 
 ```bash
@@ -595,3 +600,9 @@ collection (interface 0, usage 1/2) through hidapi from the daemon.
   ported.
 * No sandbox: a module runs with the user's privileges (but never needs device
   permissions). Authenticity rests on the signing key.
+* Corsair mice (`corsair-peripheral`): while the module runs, the DPI and sniper
+  buttons are under software control (`07 04 02`, as OpenRGB does) and may not
+  act, because freeRGB does not handle their events. A normal end (device
+  released, module disabled, service stopped) sends `07 04 01` and hands them
+  back. After a crash, replug the mouse. Affected: Glaive, Harpoon, Ironclaw,
+  M65, Nightsword, Sabre and Scimitar models. Not tested on hardware.
