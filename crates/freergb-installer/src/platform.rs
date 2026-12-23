@@ -44,6 +44,8 @@ const DRIVER_UNINSTALL_KEY: &str =
 /// Written when this setup brought PawnIO along, so removal can suggest it.
 #[cfg_attr(not(windows), allow(dead_code))]
 const DRIVER_MARKER: &str = "pawnio-installed-by-freergb.txt";
+/// What this setup did, for the app's problem report.
+const SETUP_RESULT: &str = "setup-result.txt";
 /// Boot time of the last failed service removal (see `remove_service`).
 #[cfg(windows)]
 const PENDING_REMOVAL: &str = "mainboard-removal-pending.txt";
@@ -222,7 +224,36 @@ fn reg_read(key: &str, value: &str) -> Option<String> {
     let out = hidden(Command::new(system_tool("reg.exe")).args(["query", key, "/v", value]))
         .output()
         .ok()?;
-    policy::reg_value(&String::from_utf8_lossy(&out.stdout), value)
+    let text = policy::reg_value(&String::from_utf8_lossy(&out.stdout), value)?;
+    // reg.exe writes in the console code page: "Müller" is not readable as UTF-8.
+    if text.contains(char::REPLACEMENT_CHARACTER) {
+        reg_read_unicode(key, value)
+    } else {
+        Some(text)
+    }
+}
+
+#[cfg(windows)]
+fn reg_read_unicode(key: &str, value: &str) -> Option<String> {
+    let (hive, path) = key.split_once('\\')?;
+    let hive = match hive {
+        "HKLM" => "HKEY_LOCAL_MACHINE",
+        "HKCU" => "HKEY_CURRENT_USER",
+        other => other,
+    };
+    let quoted = |s: &str| s.replace('\'', "''");
+    let script = format!(
+        "[Console]::OutputEncoding=New-Object Text.UTF8Encoding $false;\
+         [Console]::Out.Write([Microsoft.Win32.Registry]::GetValue('{hive}\\{}','{}',''))",
+        quoted(path),
+        quoted(value)
+    );
+    let out = hidden(Command::new(powershell()).args(["-NoProfile", "-Command", &script]))
+        .output()
+        .ok()?;
+    let text = String::from_utf8(out.stdout).ok()?;
+    let text = text.trim_start_matches('\u{feff}').trim();
+    (!text.is_empty()).then(|| text.to_owned())
 }
 
 #[cfg(windows)]
@@ -416,6 +447,15 @@ fn install_inner(
     let _ = fs::remove_file(opts.dir.join("unins000.dat"));
     manifest.push_str(UNINSTALLER);
     manifest.push('\n');
+    manifest.push_str(SETUP_RESULT);
+    manifest.push('\n');
+    let _ = fs::write(
+        opts.dir.join(SETUP_RESULT),
+        format!(
+            "setup {VERSION}\nmotherboard selected: {}\n",
+            opts.mainboard
+        ),
+    );
 
     // Written before the integration too: if that fails, removal still works.
     fs::write(opts.dir.join(MANIFEST), &manifest)?;
@@ -441,8 +481,22 @@ fn install_inner(
     if needs_udev_hint(opts) {
         notices.push(t("notice.udev"));
     }
+    for notice in &notices {
+        record(&opts.dir, &format!("notice: {notice}"));
+    }
+    record(&opts.dir, "finished");
     report(1.0, t("step.done"));
     Ok(notices)
+}
+
+fn record(dir: &Path, line: &str) {
+    use std::io::Write;
+    if let Ok(mut file) = fs::OpenOptions::new()
+        .append(true)
+        .open(dir.join(SETUP_RESULT))
+    {
+        let _ = writeln!(file, "{line}");
+    }
 }
 
 /// Copies only the executable part (without payload) of `exe` to `dest`.
@@ -560,19 +614,25 @@ fn mainboard(opts: &Options, tmp: &Path, report: &dyn Fn(f32, String)) -> Notice
     let Ok(mut child) = hidden(&mut cmd).spawn() else {
         return vec![t("notice.mainboard_failed")];
     };
+    let mut last_step = String::new();
     if let Some(out) = child.stdout.take() {
         // Lines "PROGRESS:<percent>:<text>" drive the progress bar.
-        for line in io::BufReader::new(out).lines().map_while(Result::ok) {
-            if let Some((pct, text)) = line
-                .strip_prefix("PROGRESS:")
-                .and_then(|r| r.split_once(':'))
-            {
-                let pct: f32 = pct.trim().parse().unwrap_or(0.0);
-                report(0.78 + 0.2 * pct.clamp(0.0, 100.0) / 100.0, text.to_string());
+        for line in io::BufReader::new(out).split(b'\n').map_while(Result::ok) {
+            if let Some((percent, text)) = policy::progress(&line) {
+                last_step.clone_from(&text);
+                report(0.78 + 0.2 * percent / 100.0, text);
             }
         }
     }
     let code = child.wait().ok().and_then(|s| s.code());
+    record(
+        &opts.dir,
+        &format!("motherboard script exit: {code:?}, last step: {last_step}"),
+    );
+    record(
+        &opts.dir,
+        &format!("PawnIO installed: {}", reg_exists(DRIVER_KEY, None)),
+    );
     if !had_driver && reg_exists(DRIVER_KEY, None) {
         let _ = fs::write(opts.dir.join(DRIVER_MARKER), VERSION);
     }
@@ -975,7 +1035,7 @@ fn data_dirs() -> Vec<PathBuf> {
             )
         })
         .map(PathBuf::from)
-        .filter(|p| p.is_absolute());
+        .filter(|p| p.is_absolute() && p.is_dir());
     match profile {
         Some(p) => vec![
             p.join("AppData\\Roaming\\freeRGB"),
@@ -1139,7 +1199,13 @@ fn remove_empty_dirs(dir: &Path, installed: &[&str]) {
 
 /// Opens the app as the signed-in user. Setup runs as administrator, and a
 /// child process would inherit that; Explorer starts it with normal rights.
-pub fn launch_app(dir: &Path) {
+/// Returns whether the app is on its way.
+pub fn launch_app(dir: &Path) -> bool {
+    // On Linux there is no way back from root to the signed-in user.
+    #[cfg(not(windows))]
+    if is_root() {
+        return false;
+    }
     #[cfg(windows)]
     let mut command = {
         let root = std::env::var_os("SystemRoot").unwrap_or_else(|| "C:\\Windows".into());
@@ -1149,7 +1215,7 @@ pub fn launch_app(dir: &Path) {
     };
     #[cfg(not(windows))]
     let mut command = Command::new(dir.join("bin/freergb-gui"));
-    let _ = command.current_dir(dir).spawn();
+    command.current_dir(dir).spawn().is_ok()
 }
 
 /// Another RGB product found in Windows' app list.
@@ -1169,7 +1235,8 @@ pub struct Competitor {
 /// Scans the uninstall entries of HKLM/HKCU (64 and 32 bit) for known products.
 #[cfg(windows)]
 pub fn scan_competitors() -> Vec<Competitor> {
-    let script = "foreach($h in 'HKLM','HKCU'){foreach($p in 'Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall',\
+    let script = "[Console]::OutputEncoding=New-Object Text.UTF8Encoding $false;\
+        foreach($h in 'HKLM','HKCU'){foreach($p in 'Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall',\
         'Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall'){\
         Get-ChildItem -LiteralPath \"${h}:\\$p\" -ErrorAction SilentlyContinue | ForEach-Object {\
         $v=Get-ItemProperty -LiteralPath $_.PSPath -ErrorAction SilentlyContinue;\
@@ -1181,7 +1248,8 @@ pub fn scan_competitors() -> Vec<Competitor> {
         return Vec::new();
     };
     let mut found: Vec<Competitor> = Vec::new();
-    for line in String::from_utf8_lossy(&out.stdout).lines() {
+    let text = String::from_utf8_lossy(&out.stdout);
+    for line in text.trim_start_matches('\u{feff}').lines() {
         let parts: Vec<&str> = line.split('\t').collect();
         let [hive, key, name, publisher, command] = parts[..] else {
             continue;

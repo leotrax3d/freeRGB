@@ -44,7 +44,8 @@ struct Args {
     #[cfg(windows)]
     #[arg(long,hide=true,value_parser=ipc::validate_instance,requires_all=["no_hardware","no_state"])]
     ipc_instance: Option<String>,
-    /// Allow user-triggered macros to send text/keys to the foreground app.
+    /// Allow user-triggered macros to send text/keys to the foreground app,
+    /// whatever the switch in the app says.
     #[arg(long)]
     enable_input_macros: bool,
     /// Test override: open ASUS Aura motherboard RGB even when vendor software
@@ -187,6 +188,15 @@ fn main() -> Result<()> {
         .init();
     let mut args = Args::parse();
 
+    let claim = match ipc::claim() {
+        Ok(claim) => claim,
+        Err(error) if error.kind() == std::io::ErrorKind::AddrInUse => {
+            tracing::error!("freeRGB is already running");
+            std::process::exit(ipc::ALREADY_RUNNING);
+        }
+        Err(error) => return Err(error.into()),
+    };
+
     let mut startup = StartupGuard::default();
     if !args.no_hardware && !args.no_state && !simulated_fans_only() {
         if let (Some(state), Some(boot)) = (state::default_path(), freergb_desktop::boot_identity())
@@ -269,7 +279,8 @@ fn main() -> Result<()> {
         });
     if !args.no_hardware {
         // GPU fans: discovery is read-only; a fan is written only after
-        // cooling.gpu.set. Journaled fans from a crash return to driver auto.
+        // cooling.gpu.set, or for a saved assignment with acknowledgement of the
+        // current safety notice. Journaled fans from a crash return first.
         let state_dir = (!args.no_state)
             .then(state::default_path)
             .flatten()
@@ -282,6 +293,7 @@ fn main() -> Result<()> {
             engine.gpu.set_guard(guard.clone());
         }
         engine.gpu.start();
+        engine.gpu.resume(engine.onboarding.safety_acknowledged());
     }
     #[cfg(windows)]
     if !args.no_hardware {
@@ -320,7 +332,7 @@ fn main() -> Result<()> {
         .iter()
         .map(|path| freergb_plugins::Manifest::load(path))
         .collect::<std::io::Result<Vec<_>>>()?;
-    engine.controls.input_enabled = args.enable_input_macros;
+    engine.controls.input_forced = args.enable_input_macros;
     if !args.no_hardware {
         // Connects only if switched on (openrgb.set); off by default.
         engine.openrgb.allow();
@@ -428,7 +440,7 @@ fn main() -> Result<()> {
             r = async {
                 #[cfg(windows)]
                 if let Some(instance) = &args.ipc_instance { return ipc::serve_instance(engine.clone(),shutdown.clone(),instance).await; }
-                ipc::serve(engine.clone(),shutdown.clone()).await
+                ipc::serve(engine.clone(),shutdown.clone(),&claim).await
             } => {
                 r
             }
@@ -460,11 +472,20 @@ fn simulated_fans_only() -> bool {
 /// orderly shutdown as Ctrl+C.
 async fn terminated() {
     #[cfg(unix)]
-    if let Ok(mut signal) =
-        tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())
     {
-        signal.recv().await;
-        return;
+        use tokio::signal::unix::{signal, SignalKind};
+        // At the end of a session systemd sends SIGHUP right after SIGTERM. The
+        // handler stays, so it cannot kill the process while it releases devices.
+        if let (Ok(mut terminate), Ok(mut hangup)) = (
+            signal(SignalKind::terminate()),
+            signal(SignalKind::hangup()),
+        ) {
+            tokio::select! {
+                _ = terminate.recv() => {}
+                _ = hangup.recv() => {}
+            }
+            return;
+        }
     }
     #[cfg(windows)]
     {

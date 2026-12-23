@@ -17,14 +17,16 @@ import { Settings, SettingsPage } from "settings.slint";
 import { Onboarding, OnboardingPage } from "onboarding.slint";
 import { Backup, BackupDialog } from "backup.slint";
 import { BugReport, BugReportDialog } from "bug_report.slint";
+import { Tour, TourTarget, TourSpot, TourLayer } from "tour.slint";
 import { Headers } from "headers.slint";
 import { Keyboard } from "keyboard.slint";
 import { Strips } from "strips.slint";
+import { Service, ServiceState, Access, OfflinePage, AccessBanner, AccessDialog } from "service.slint";
 import "../../freergb-ui/fonts/Inter-Regular.ttf";
 import "../../freergb-ui/fonts/Inter-SemiBold.ttf";
 
 export { Theme, Tr, Lighting, Screen, Devices, Profiles, Settings, Onboarding, Headers, Keyboard, Strips, Backup, BugReport, Palette, Macros, Marketplace }
-export { Automation, Cooling, Fans, FanImport, CoolingExpert, Monitoring }
+export { Automation, Cooling, Fans, FanImport, CoolingExpert, Monitoring, Service, ServiceState, Access, Tour, TourTarget }
 
 export global Shell {
     // 0 lighting, 1 devices, 2 profiles, 3 cooling, 4 monitoring, 5 macros, 6 marketplace, 7 settings
@@ -35,6 +37,9 @@ export global Shell {
     in property <bool> offline;
     // Hardware stays closed after two starts the computer did not survive.
     in property <bool> hardware-held;
+    // Inside the Flatpak sandbox: no host udev rules, no fan control.
+    in property <bool> flatpak;
+    callback copy-udev-command();
     callback allow-hardware();
     in property <string> toast;
     in property <bool> toast-bad;
@@ -124,7 +129,7 @@ export component AppWindow inherits Window {
                 NavItem { icon: Icons.zap; text: Tr.t("nav.macros"); page: 5; }
                 NavItem { icon: Icons.store; text: Tr.t("nav.marketplace"); page: 6; }
                 Rectangle { vertical-stretch: 1; }
-                NavItem { icon: Icons.settings; text: Tr.t("nav.settings"); page: 7; }
+                NavItem { icon: Icons.settings; text: Tr.t("nav.settings"); page: 7; TourSpot { target: TourTarget.settings; } }
             }
         }
         VerticalLayout {
@@ -141,16 +146,26 @@ export component AppWindow inherits Window {
                     if Shell.hardware-held: VerticalLayout { alignment: center; Button { small: true; text: Tr.t("startup.allow"); clicked => { Shell.allow-hardware(); } } }
                 }
             }
-            if Shell.offline && Shell.page != 7: VerticalLayout {
-                vertical-stretch: 1;
-                alignment: center;
-                padding: 28px;
-                spacing: 8px;
-                HorizontalLayout { alignment: center; Icon { size: 28px; source: Icons.plug; color: Theme.muted-foreground; } }
-                Txt { text: Tr.t("shell.offline.title"); font-size: Theme.text-lg; font-weight: Theme.medium; horizontal-alignment: center; accessible-role: text; }
-                Muted { text: Tr.t("shell.offline.hint"); horizontal-alignment: center; wrap: word-wrap; accessible-role: text; }
+            if Shell.flatpak && !Shell.offline && (Shell.page == 1 || Shell.page == 3): HorizontalLayout {
+                vertical-stretch: 0;
+                padding: 12px;
+                padding-left: 28px;
+                spacing: 10px;
+                VerticalLayout { alignment: center; Icon { source: Icons.triangle-alert; color: Theme.warning; } }
+                Txt { text: Shell.page == 1 ? Tr.t("flatpak.devices") : Tr.t("flatpak.fans"); wrap: word-wrap; horizontal-stretch: 1; font-size: Theme.text-sm; }
+                if Shell.page == 1: VerticalLayout { alignment: center; Button { small: true; text: Tr.t("flatpak.copy"); clicked => { Shell.copy-udev-command(); } } }
             }
-            if Shell.page == 0 && !Shell.offline: LightingPage { vertical-stretch: 1; }
+            if Shell.offline && Shell.page != 7: OfflinePage { vertical-stretch: 1; }
+            if Access.devices != "" && Shell.page == 1 && !Shell.offline: VerticalLayout {
+                vertical-stretch: 0;
+                padding: 28px;
+                padding-bottom: 0px;
+                AccessBanner { }
+            }
+            // Without anything here the window could not grow.
+            if Onboarding.active: Rectangle { vertical-stretch: 1; }
+            // Made anew after the setup, whose tiles have another size.
+            if Shell.page == 0 && !Shell.offline && !Onboarding.active: LightingPage { vertical-stretch: 1; open-devices => { Shell.page = 1; Shell.page-changed(1); } }
             if Shell.page == 1 && !Shell.offline: DevicesPage { vertical-stretch: 1; }
             if Shell.page == 2 && !Shell.offline: ProfilesPage { vertical-stretch: 1; }
             if Shell.page == 3 && !Shell.offline: CoolingPage { vertical-stretch: 1; }
@@ -171,7 +186,25 @@ export component AppWindow inherits Window {
         height: 100%;
     }
 
+    // Slint reaches the clipboard only through a text input.
+    clipboard := TextInput { visible: false; width: 0; height: 0; }
+    public function copy(text: string) {
+        clipboard.text = text;
+        clipboard.select-all();
+        clipboard.copy();
+    }
+
     if Onboarding.active: OnboardingPage {
+        width: 100%;
+        height: 100%;
+        blocked: Shell.banner;
+        held: Shell.hardware-held;
+        allow-hardware => { Shell.allow-hardware(); }
+    }
+
+    if Tour.active && !Onboarding.active && !Shell.offline: TourLayer { width: 100%; height: 100%; }
+
+    if Access.open && Access.devices != "": AccessDialog {
         width: 100%;
         height: 100%;
     }

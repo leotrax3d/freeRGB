@@ -3,7 +3,9 @@
 
 use crate::redact::Redactor;
 use crate::{lock, logbuf, SharedEngine};
+use freergb_modules::setup::Status;
 use serde_json::{json, Value};
+use std::io::Read;
 
 const ISSUES: &str = "https://github.com/leotrax3d/freeRGB/issues/new";
 /// Longer links are cut off or refused by browsers and GitHub.
@@ -90,6 +92,150 @@ fn redactor(engine: &mut crate::engine::Engine, modules: Vec<String>) -> Redacto
     r
 }
 
+/// The installer's note next to the program files, if this is an installation.
+fn installer_result() -> Option<String> {
+    let path = std::env::current_exe()
+        .ok()?
+        .parent()?
+        .join("setup-result.txt");
+    let file = std::fs::File::open(path).ok()?;
+    let mut text = String::new();
+    file.take(4096).read_to_string(&mut text).ok()?;
+    Some(text)
+}
+
+/// Setup wizard, module catalogue and every device that did not come up.
+fn setup(engine: &crate::engine::Engine, status: Option<&Status>, r: &Redactor) -> String {
+    let mut text = String::from("\n## Setup\n");
+    match installer_result() {
+        Some(result) => {
+            for line in result.lines() {
+                text.push_str(&format!("- installer: {}\n", r.line(line)));
+            }
+        }
+        None => text.push_str("- installer: no result recorded\n"),
+    }
+    let wizard = engine.onboarding.view();
+    text.push_str(&format!(
+        "- wizard completed: {}, safety notice accepted: {}\n",
+        wizard["completed"], wizard["safety_acknowledged"]
+    ));
+    let Some(status) = status else {
+        text.push_str("- hardware modules: off\n");
+        return text;
+    };
+    let message = status.catalog.message.as_deref().unwrap_or_default();
+    text.push_str(&format!(
+        "- module catalogue: {} {}\n",
+        status.catalog.state,
+        r.line(message)
+    ));
+    for card in &status.cards {
+        let phase = json!(card.phase);
+        text.push_str(&format!(
+            "- device setup: {}: {}",
+            r.line(&card.name),
+            phase.as_str().unwrap_or("?")
+        ));
+        if let Some(error) = &card.error {
+            text.push_str(&format!(" ({}: {})", error.code, r.line(&error.message)));
+        }
+        text.push('\n');
+    }
+    text
+}
+
+/// State of a Windows service, such as the fan driver.
+fn service(name: &str) -> &'static str {
+    if !cfg!(windows) {
+        return "not on this system";
+    }
+    let mut command = std::process::Command::new("sc.exe");
+    command.args(["query", name]);
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        command.creation_flags(0x0800_0000); // CREATE_NO_WINDOW
+    }
+    let Ok(output) = command.output() else {
+        return "unknown";
+    };
+    // 1060: no such service.
+    if output.status.code() == Some(1060) {
+        return "not installed";
+    }
+    let text = String::from_utf8_lossy(&output.stdout).into_owned();
+    ["RUNNING", "STOPPED", "START_PENDING", "STOP_PENDING"]
+        .into_iter()
+        .find(|state| text.contains(state))
+        .unwrap_or("unknown")
+}
+
+/// Motherboard service, driver, and what became of the fans.
+fn motherboard(engine: &mut crate::engine::Engine, r: &Redactor) -> String {
+    let provider = engine.mainboard.summary();
+    let channels = engine.mainboard.channels();
+    let held = engine.diagnostics().hardware_held;
+    let background = engine.background.view();
+    let mut text = String::from("\n## Motherboard and fans\n");
+    if let Some(board) = &provider.board {
+        text.push_str(&format!(
+            "- board: {} {}, BIOS {}\n",
+            board.manufacturer, board.product, board.bios_version
+        ));
+    }
+    text.push_str(&format!(
+        "- provider: {} ({})\n",
+        provider.status,
+        r.line(&provider.message)
+    ));
+    if cfg!(windows) {
+        text.push_str(&format!("- PawnIO driver: {}\n", service("PawnIO")));
+        text.push_str(&format!(
+            "- freeRGB service: {}, helper: {}, status file: {}\n",
+            service("freeRGBMainboard"),
+            background["available"],
+            !background["service"].is_null()
+        ));
+    }
+    if engine.hwmon.started() {
+        let hwmon = engine.hwmon.summary();
+        text.push_str(&format!(
+            "- hwmon: {} ({})\n",
+            hwmon.status,
+            r.line(&hwmon.message)
+        ));
+    }
+    let fans = channels.iter().filter(|c| c.kind == "control").count();
+    let usable = channels
+        .iter()
+        .filter(|c| c.kind == "control" && c.control_available)
+        .count();
+    text.push_str(&format!(
+        "- channels: {}, fan outputs: {fans}, controllable: {usable}\n",
+        channels.len()
+    ));
+    if fans == 0 {
+        let why = if held {
+            "hardware access is held back after a crash at start".to_owned()
+        } else if provider.status != "ready" {
+            format!("motherboard provider is {}", provider.status)
+        } else {
+            "the board's sensor chip reports no fan output".to_owned()
+        };
+        text.push_str(&format!("- no fans listed because: {why}\n"));
+    }
+    for channel in channels.iter().filter(|c| c.kind == "control") {
+        text.push_str(&format!(
+            "- {}: controllable {}, support {}\n",
+            r.line(&channel.sensor_id.replace('/', " ")),
+            channel.control_available,
+            channel.support.as_ref().map_or("unknown", |s| &s.tier)
+        ));
+    }
+    text
+}
+
 fn encode(text: &str) -> String {
     text.bytes()
         .map(|b| match b {
@@ -123,7 +269,11 @@ fn link(title: &str, facts: &str, log: &[String]) -> String {
 
 pub fn create(engine: &SharedEngine) -> Value {
     let manager = lock(engine).modules.clone();
-    let modules = manager.map(|m| m.status().installed).unwrap_or_default();
+    let status = manager.map(|m| m.status());
+    let modules = status
+        .as_ref()
+        .map(|s| s.installed.clone())
+        .unwrap_or_default();
     let mut engine = lock(engine);
     let r = redactor(&mut engine, modules.iter().map(|m| m.id.clone()).collect());
 
@@ -168,6 +318,9 @@ pub fn create(engine: &SharedEngine) -> Value {
         facts.push_str(&format!("- {} {}\n", module.id, module.version));
     }
 
+    facts.push_str(&setup(&engine, status.as_ref(), &r));
+    facts.push_str(&motherboard(&mut engine, &r));
+
     let log: Vec<_> = logbuf::lines().iter().map(|l| r.line(l)).collect();
     let title = format!("Bug report (freeRGB {version}, {})", std::env::consts::OS);
     let url = link(&title, &facts, &log);
@@ -198,6 +351,10 @@ mod tests {
             "{text}"
         );
         assert!(!text.contains("10.1.2.3"));
+        assert!(
+            text.contains("## Setup") && text.contains("no fans listed because"),
+            "{text}"
+        );
         assert!(report["url"].as_str().unwrap().starts_with(ISSUES));
     }
 

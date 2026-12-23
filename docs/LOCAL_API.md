@@ -34,7 +34,8 @@ CLI client: `freergb ctl <method> [params-json]`.
 ## Bug report
 
 `diagnostics.bug_report` returns `{title, text, url}`: version, system, devices,
-installed modules and the last log lines of the service, with user and computer
+installed modules, the result of setup, the state of motherboard service and
+driver, why no fans are listed, and the last log lines of the service, with user and computer
 name, paths, serial numbers, network addresses and user-chosen names removed.
 `url` is a prefilled GitHub issue with as much of the log as a link can carry.
 Nothing is sent by the service.
@@ -89,6 +90,7 @@ the OpenRGB switches are not part of the file.
 | `macros.save` / `macros.delete` | `{name,definition}` / `{name}` | Validate/store or delete |
 | `macros.run` / `macros.cancel` | `{name}` / – | Start saved definition or cancel subsequent steps |
 | `macros.status` | – | `{running,input_enabled,error}` |
+| `macros.input.enable` | `{enabled}` | `true`; whether macros may type text and press keys (off by default, saved; Windows only) |
 | `plugins.list` | – | `[{id,name,access,enabled,allowed,status,last_error,frames}]`; status null while stopped or awaiting start/conflict resolution |
 | `plugins.start` / `plugins.stop` | `{"id":"example-strip"}` | `true`; only IDs explicitly configured with `--plugin`; start occurs on next render tick |
 | `modules.status` | – | Setup state: `{first_run, cards:[{key,name,vendor,kind,phase,module,download_size,progress,error,configured,dismissed,builtin,installed,connected,engine_id,technical}], catalog, job, installed, trusted_release_key, light_test_remaining_s}`. See [hardware modules](HARDWARE_MODULES.md) |
@@ -798,8 +800,9 @@ is non-zero on any daemon error.
   `{paused, released}`. Pausing hands every real device back to hardware mode
   (as with conflicting RGB software); `diagnostics.get` lists `"Paused by you"`
   under `conflicts` meanwhile.
-* `cooling.fans.pause {paused:bool}` -> `{paused}`: stops an active interactive
-  session and pauses/resumes all background channels in the protected service
+* `cooling.fans.pause {paused:bool}` -> `{paused}`: stops every interactive
+  session and cooling plugin (resuming starts them again), hwmon and GPU fans, and
+  pauses/resumes all background channels in the protected service
   (`freergb-mainboard.exe --background pause|resume|status`, broker pipe
   records `background pause|resume|status`). The service status file reports
   `paused`.
