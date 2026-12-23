@@ -24,14 +24,19 @@ pub fn identify(i: &InterfaceInfo) -> Identification {
         // the upstream LianLiUniHubSL* sources are GPL-2.0-only, which is a
         // licensing constraint for those paths under this module's
         // GPL-2.0-or-later license.
-        supported: false,
+        // Only the GA II Trinity rows (upstream DetectLianLiGAIITrinity) are ported.
+        supported: d.is_some_and(|x| x.handler == "DetectLianLiGAIITrinity"),
         model: d.map(|x| x.name.into()),
         kind: d.map(|_| DeviceKind::LightingController),
-        reason: Some(if d.is_some() {
-            "Lian Li detector is inventoried but its controller-specific protocol is not ported"
-                .into()
-        } else {
-            "no Lian Li HID detector for this interface".into()
-        }),
+        reason: Some(
+            if d.is_some_and(|x| x.handler == "DetectLianLiGAIITrinity") {
+                "Lian Li GA II Trinity static colour (simulated only)".into()
+            } else if d.is_some() {
+                "Lian Li detector is inventoried but its controller-specific protocol is not ported"
+                    .into()
+            } else {
+                "no Lian Li HID detector for this interface".into()
+            },
+        ),
     }
 }

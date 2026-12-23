@@ -13,6 +13,7 @@
 //! license accordingly.
 pub mod devices_table;
 pub mod table;
+pub mod trinity;
 use freergb_module_api::sdk::Hid;
 use freergb_module_api::{
     Capabilities, ErrorCode, Identification, InterfaceInfo, ModuleError, ModuleInfo, MODULE_API,
@@ -22,7 +23,9 @@ fn err(e: impl std::fmt::Display) -> ModuleError {
     ModuleError::new(ErrorCode::Protocol, e.to_string())
 }
 #[derive(Default)]
-pub struct LianLi;
+pub struct LianLi {
+    trinity: bool,
+}
 impl freergb_module_api::sdk::Module for LianLi {
     fn info(&self) -> ModuleInfo {
         ModuleInfo {
@@ -37,13 +40,45 @@ impl freergb_module_api::sdk::Module for LianLi {
     }
     fn initialize_with_zones(
         &mut self,
-        _: &InterfaceInfo,
+        i: &InterfaceInfo,
         _: Option<&[freergb_module_api::Zone]>,
-        _: &mut dyn Hid,
+        hid: &mut dyn Hid,
     ) -> Result<Capabilities, ModuleError> {
-        Err(err(
-            "the Lian Li protocol path is not ported; this device is unsupported",
-        ))
+        let id = table::identify(i);
+        if !id.supported {
+            return Err(err(
+                "the Lian Li protocol path is not ported; this device is unsupported",
+            ));
+        }
+        // Upstream GetControllerInfo: one firmware request, then two reads.
+        hid.write(&trinity::firmware_query())?;
+        let _ = hid.read(64, -1);
+        let _ = hid.read(64, -1);
+        self.trinity = true;
+        Ok(freergb_module_api::Capabilities {
+            name: id.model.unwrap_or_else(|| "Lian Li GA II Trinity".into()),
+            kind: freergb_module_api::DeviceKind::LightingController,
+            layout: freergb_core::LedLayout {
+                width: 2,
+                height: 1,
+                leds: vec![
+                    freergb_core::Led {
+                        name: "Inner Ring LEDs".into(),
+                        pos: (0, 0),
+                    },
+                    freergb_core::Led {
+                        name: "Outer Ring LEDs".into(),
+                        pos: (1, 0),
+                    },
+                ],
+            },
+            firmware: None,
+            restore: freergb_module_api::Restore::LastFrame,
+            zones: vec![freergb_module_api::Zone {
+                name: "Ring".into(),
+                leds: 2,
+            }],
+        })
     }
     fn initialize(
         &mut self,
@@ -52,8 +87,22 @@ impl freergb_module_api::sdk::Module for LianLi {
     ) -> Result<Capabilities, ModuleError> {
         self.initialize_with_zones(i, None, h)
     }
-    fn frame(&mut self, _: &[freergb_core::Rgb], _: &mut dyn Hid) -> Result<(), ModuleError> {
-        Err(err("Lian Li module is not initialized"))
+    fn frame(
+        &mut self,
+        colors: &[freergb_core::Rgb],
+        hid: &mut dyn Hid,
+    ) -> Result<(), ModuleError> {
+        if !self.trinity {
+            return Err(err("Lian Li module is not initialized"));
+        }
+        let [inner, outer] = colors else {
+            return Err(err("GA II Trinity needs two colours: inner and outer ring"));
+        };
+        hid.write(&trinity::static_colour(
+            (inner.r, inner.g, inner.b),
+            (outer.r, outer.g, outer.b),
+        ))?;
+        Ok(())
     }
     fn shutdown(
         &mut self,
