@@ -65,6 +65,7 @@ lenovo-motherboard-led
 lexip-mouse
 lianli
 logitech
+logitech-hidpp-mouse
 logitech-lightsync
 luxafor
 madcatz-cyborg
