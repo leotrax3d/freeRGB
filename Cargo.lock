@@ -2602,7 +2602,34 @@ dependencies = [
 ]
 
 [[package]]
+name = "freergb-module-coolermaster-argb-monitor"
+version = "0.1.0"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
+name = "freergb-module-coolermaster-gd160-desk"
+version = "0.1.0"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
 name = "freergb-module-coolermaster-keyboard-v1"
+version = "0.1.0"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
+name = "freergb-module-coolermaster-keyboard-v2"
 version = "0.1.0"
 dependencies = [
  "freergb-core",
@@ -2621,6 +2648,15 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-coolermaster-mouse"
+version = "0.1.0"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
+name = "freergb-module-coolermaster-mousemat"
 version = "0.1.0"
 dependencies = [
  "freergb-core",
