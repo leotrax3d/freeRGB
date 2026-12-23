@@ -12,7 +12,7 @@ lists the device but refuses the interface OpenRGB uses);
 have no static IDs.
 
 Total: **2142** device entries in **197** families —
-hardware-verified: 2, implemented: 781, blocked: 1, not-implemented: 1358.
+hardware-verified: 2, implemented: 784, blocked: 1, not-implemented: 1355.
 
 ## By transport
 
@@ -21,7 +21,7 @@ hardware-verified: 2, implemented: 781, blocked: 1, not-implemented: 1358.
 | I2C/PCI (GPU) | 903 | 0 | 0 | 0 | 903 |
 | SMBus DRAM | 7 | 0 | 0 | 0 | 7 |
 | SMBus/I2C | 9 | 0 | 0 | 1 | 8 |
-| USB HID | 1175 | 2 | 781 | 0 | 392 |
+| USB HID | 1175 | 2 | 784 | 0 | 389 |
 | USB serial | 7 | 0 | 0 | 0 | 7 |
 | other (network/serial/OS) | 41 | 0 | 0 | 0 | 41 |
 
@@ -143,7 +143,7 @@ hardware-verified: 2, implemented: 781, blocked: 1, not-implemented: 1358.
 | `LenovoMotherboardController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:lenovo-motherboard-led |
 | `LexipMouseController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:lexip-mouse |
 | `LGMonitorController` | USB HID | 1 | 0 | 0 | 0 | 1 | — |
-| `LianLiController` | USB HID, other (network/serial/OS) | 12 | 0 | 0 | 0 | 12 | — |
+| `LianLiController` | USB HID, other (network/serial/OS) | 12 | 0 | 2 | 0 | 10 | module:lianli |
 | `LIFXController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
 | `LightSaltController` | USB HID | 1 | 0 | 0 | 0 | 1 | — |
 | `LinuxLEDController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
@@ -1393,8 +1393,8 @@ hardware-verified: 2, implemented: 781, blocked: 1, not-implemented: 1358.
 | Lenovo | `LenovoMotherboardController` | USB HID | 17ef:c955 | module:lenovo-motherboard-led | direct colour | implemented |
 | Np93 ALPHA - Gaming Mouse | `LexipMouseController` | USB HID | 04d8:fd0a | module:lexip-mouse | direct colour | implemented |
 | LG 27GN950-B Monitor | `LGMonitorController` | USB HID | 043e:9a8a | — | — | not-implemented |
-| Lian Li GA II Trinity | `LianLiController` | USB HID | 0416:7373 | — | — | not-implemented |
-| Lian Li GA II Trinity Performance | `LianLiController` | USB HID | 0416:7371 | — | — | not-implemented |
+| Lian Li GA II Trinity | `LianLiController` | USB HID | 0416:7373 | module:lianli | direct colour | implemented |
+| Lian Li GA II Trinity Performance | `LianLiController` | USB HID | 0416:7371 | module:lianli | direct colour | implemented |
 | Lian Li Strimer L Connect | `LianLiController` | USB HID | 0cf2:a200 | — | — | not-implemented |
 | Lian Li Uni Hub | `LianLiController` | other (network/serial/OS) | dynamic | — | — | not-implemented |
 | Lian Li Uni Hub - AL | `LianLiController` | other (network/serial/OS) | dynamic | — | — | not-implemented |
