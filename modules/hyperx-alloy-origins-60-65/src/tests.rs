@@ -53,7 +53,7 @@ fn detector_rows_match_upstream_per_os() {
     assert!(!identify(&iface(0x1734, 1, 0x0951)).supported);
     assert!(!identify(&iface(0x038F, n, 0x0951)).supported);
     assert_eq!(
-        identify(&iface(0x038F, 0, 0x03F0)).model.as_deref(),
+        identify(&iface(0x038F, n, 0x03F0)).model.as_deref(),
         Some("HyperX Alloy Origins 65 (HP)")
     );
 }
