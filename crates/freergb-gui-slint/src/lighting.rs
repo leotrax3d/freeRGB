@@ -11,7 +11,7 @@ use freergb_effects::layers::{BlendMode, Layer};
 use freergb_effects::{Effect, EffectContext, EffectSpec};
 use freergb_session::queue::CallError;
 use serde_json::{json, Value};
-use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
+use slint::{ComponentHandle, Model, ModelExt, ModelRc, SharedString, VecModel};
 use std::cell::RefCell;
 use std::collections::BTreeMap;
 use std::rc::Rc;
@@ -22,6 +22,16 @@ use std::time::{Duration, Instant};
 const EDIT_GRACE: Duration = Duration::from_millis(1500);
 const FRAME: Duration = Duration::from_millis(50);
 pub const STAGE_ASPECT: f32 = 1.9;
+
+/// Effects that suit any device and need neither sound nor screen.
+const FIRST: [&str; 6] = [
+    "solid",
+    "rainbow_wave",
+    "breathing",
+    "gradient",
+    "color_cycle",
+    "twinkle",
+];
 
 struct Tile {
     name: &'static str,
@@ -130,6 +140,12 @@ pub fn init(ctx: &Ctx) {
     g.set_fields(state.borrow().fields.clone().into());
     g.set_glow_margin(scene::REACH);
     show_tiles(&mut state.borrow_mut());
+    // The first-run setup offers a few of them.
+    let tiles = state.borrow().tile_model.clone();
+    ui.global::<crate::ui::Onboarding>()
+        .set_effects(ModelRc::new(
+            tiles.filter(|tile| FIRST.contains(&tile.name.as_str())),
+        ));
     show_spec(ctx, &state);
 
     macro_rules! handler {

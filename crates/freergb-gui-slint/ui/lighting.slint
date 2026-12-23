@@ -310,7 +310,7 @@ component Tile inherits Rectangle {
 }
 
 // Tiles in equal columns that follow the available width.
-component TileGrid inherits Rectangle {
+export component TileGrid inherits Rectangle {
     in property <[EffectTile]> tiles;
     callback picked(string);
     property <int> columns: max(2, Math.floor((self.width + 10px) / 210px));

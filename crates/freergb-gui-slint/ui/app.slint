@@ -161,6 +161,9 @@ export component AppWindow inherits Window {
     if Onboarding.active: OnboardingPage {
         width: 100%;
         height: 100%;
+        blocked: Shell.banner;
+        held: Shell.hardware-held;
+        allow-hardware => { Shell.allow-hardware(); }
     }
 
     if Access.open && Access.devices != "": AccessDialog {

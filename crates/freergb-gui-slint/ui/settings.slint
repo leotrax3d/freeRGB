@@ -110,13 +110,13 @@ export component SettingsPage inherits VerticalLayout {
             title: Tr.t("settings.setup");
             HorizontalLayout {
                 spacing: 16px;
-                Muted { text: Tr.t("settings.setup.again"); wrap: word-wrap; horizontal-stretch: 1; }
+                Muted { text: Tr.t("setup.wizard.title"); wrap: word-wrap; horizontal-stretch: 1; }
                 VerticalLayout { alignment: center; Button { text: Tr.t("settings.setup.run"); clicked => { Onboarding.run-again(); } } }
             }
             Separator { }
             HorizontalLayout {
                 spacing: 16px;
-                Muted { text: Onboarding.acknowledged ? Tr.t("settings.setup.accepted") : Tr.t("settings.setup.locked"); wrap: word-wrap; horizontal-stretch: 1; }
+                Muted { text: Onboarding.acknowledged ? Tr.t("settings.setup.accepted") : Tr.t("onboarding.fansNote"); wrap: word-wrap; horizontal-stretch: 1; }
                 if Onboarding.acknowledged: VerticalLayout { alignment: center; Button { text: Tr.t("settings.setup.withdraw"); clicked => { Onboarding.revoke(); } } }
             }
         }
