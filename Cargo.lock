@@ -3398,7 +3398,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-net"
-version = "0.1.0-beta.8"
+version = "0.1.0-beta.9"
 dependencies = [
  "freergb-core",
  "freergb-device-api",

@@ -34,6 +34,10 @@ version therefore limits what freeRGB does at startup:
 - **New Setup window** to install, update, repair and remove freeRGB. An update keeps the
   chosen folder, and a failed update restores the previous version. If the motherboard
   service cannot be removed normally, removal works after a restart or in safe mode.
+- **Network lights:** WLED, LIFX, Yeelight, and strips over E1.31 or DDP. Only addresses
+  you enter yourself are contacted.
+- **Import from FanControl:** its settings can become a new cooling profile. You confirm
+  every fan, and nothing runs until you activate the profile.
 - **Fan curves** can be rounded, and the background service follows the same curve.
 - **GPU temperatures** are read directly from the NVIDIA driver and, on Windows, the AMD
   driver, so curves and manual GPU fan speeds can use them.
@@ -46,9 +50,12 @@ version therefore limits what freeRGB does at startup:
 - **Signed releases.** A release now goes public only after the updater's own check
   has accepted the installer signature.
 - **Linux packages:** `.deb` and AppImage, for Ubuntu 24.04, Debian 13 or newer.
-- **Different effects per device or zone,** for programs that use the local API; there is
-  no switch in the window yet.
-- **28 effects built in** instead of 3; they work offline.
+- **Different effects per device or zone.** The preview shows the colours the LEDs
+  really get.
+- **31 effects built in** instead of 3; they work offline. Three of them react to sound,
+  the screen or temperatures. Before you add one, the marketplace shows what it reads.
+- Fixed a likely crash of the background service on Windows when sound capture started a
+  second time.
 - **Fan guard:** an independent process hands Linux hwmon and GPU fans back when the
   background service crashes or hangs. SIGTERM now also returns them. Assigning GPU
   fans through the local API works again.
@@ -70,6 +77,9 @@ version therefore limits what freeRGB does at startup:
   machine-made.
 - The new Setup was tested on a Windows test machine only, without the motherboard driver
   and not in safe mode.
+- Network lights and the FanControl import were not tried with a real light, a real
+  user's file or real fans. The effects for sound, screen and temperatures were tested
+  with simulated input only.
 - Reading GPU temperatures was tested in simulation only.
 - The protection against freezes was not tested on real hardware. Freezes later than
   a few minutes after the start are not detected.
