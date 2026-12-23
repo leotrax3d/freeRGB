@@ -112,6 +112,7 @@ members = [
     "modules/coolermaster-keyboard-v1",
     "modules/coolermaster-keyboard-v2",
     "modules/coolermaster-argb-monitor",
+    "modules/coolermaster-gd160-desk",
     "modules/ionico",
     "modules/madcatz-cyborg",
     "modules/lexip-mouse",
