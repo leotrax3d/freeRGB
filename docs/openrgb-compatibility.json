@@ -7,10 +7,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "09da:fa10",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:a4tech: A4Tech detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:a4tech",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Bloody MP 50RS",
@@ -18,10 +18,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "09da:fa60",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:a4tech: A4Tech detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:a4tech",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Bloody W60 Pro",
@@ -29,10 +29,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "09da:37ea",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:a4tech: A4Tech detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:a4tech",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Bloody W70 Max",
@@ -40,10 +40,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "09da:79ef",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:a4tech: A4Tech detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:a4tech",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Bloody W90 Max",
@@ -51,10 +51,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "09da:3666",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:a4tech: A4Tech detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:a4tech",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Bloody W90 Pro",
@@ -62,10 +62,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "09da:39b6",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:a4tech: A4Tech detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:a4tech",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "AcerNitroHidKeyboardController",
@@ -3340,10 +3340,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "2516:1011",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:coolermaster: Cooler Master detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:coolermaster-argb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Cooler Master ARGB Gen 2 A1",
@@ -4517,10 +4517,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1b1c:1b7e",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "implementation": "module:corsair-peripheral-v2",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Corsair Dark Core RGB SE (Wired)",
@@ -4528,10 +4528,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1b1c:1b4b",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "implementation": "module:corsair-peripheral-v2",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Corsair Harpoon Wireless (Wired)",
@@ -4542,7 +4542,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its protocol is not ported"
   },
   {
    "name": "Corsair Ironclaw Wireless (Wired)",
@@ -4553,7 +4553,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its protocol is not ported"
   },
   {
    "name": "Corsair Ironclaw Wireless SE",
@@ -4564,7 +4564,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its protocol is not ported"
   },
   {
    "name": "Corsair Ironclaw Wireless SE (Wired)",
@@ -4575,7 +4575,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its protocol is not ported"
   },
   {
    "name": "Corsair K100 MX Red",
@@ -4586,7 +4586,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its protocol is not ported"
   },
   {
    "name": "Corsair K100 RGB Optical",
@@ -4597,7 +4597,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its protocol is not ported"
   },
   {
    "name": "Corsair K100 RGB Optical",
@@ -4608,7 +4608,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its protocol is not ported"
   },
   {
    "name": "Corsair K55 RGB PRO",
@@ -4616,10 +4616,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1b1c:1ba4",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "implementation": "module:corsair-peripheral-v2",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Corsair K57 RGB (Wired)",
@@ -4630,7 +4630,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its protocol is not ported"
   },
   {
    "name": "Corsair K60 RGB PRO",
@@ -4641,7 +4641,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its protocol is not ported"
   },
   {
    "name": "Corsair K60 RGB PRO Low Profile",
@@ -4652,7 +4652,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its protocol is not ported"
   },
   {
    "name": "Corsair K60 RGB PRO SE",
@@ -4663,7 +4663,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its protocol is not ported"
   },
   {
    "name": "Corsair K60 RGB PRO TKL Black",
@@ -4674,7 +4674,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its protocol is not ported"
   },
   {
    "name": "Corsair K60 RGB PRO TKL White",
@@ -4685,7 +4685,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its protocol is not ported"
   },
   {
    "name": "Corsair K70 Core RGB",
@@ -4715,10 +4715,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1b1c:1bc4",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "implementation": "module:corsair-peripheral-v2",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Corsair K70 RGB PRO V2",
@@ -4726,10 +4726,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1b1c:1bb3",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "implementation": "module:corsair-peripheral-v2",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Corsair K70 RGB TKL",
@@ -4737,10 +4737,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1b1c:1b73",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "implementation": "module:corsair-peripheral-v2",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Corsair K70 RGB TKL Champion Series",
@@ -4748,10 +4748,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1b1c:1bb9",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "implementation": "module:corsair-peripheral-v2",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Corsair K95 RGB PLATINUM XT",
@@ -4762,7 +4762,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its protocol is not ported"
   },
   {
    "name": "Corsair Katar Pro",
@@ -4770,10 +4770,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1b1c:1b93",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "implementation": "module:corsair-peripheral-v2",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Corsair Katar Pro V2",
@@ -4781,10 +4781,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1b1c:1bba",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "implementation": "module:corsair-peripheral-v2",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Corsair Katar Pro XT",
@@ -4792,10 +4792,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1b1c:1bac",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "implementation": "module:corsair-peripheral-v2",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Corsair M55 RGB PRO",
@@ -4806,7 +4806,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its protocol is not ported"
   },
   {
    "name": "Corsair M65 RGB Ultra Wired",
@@ -4817,7 +4817,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its protocol is not ported"
   },
   {
    "name": "Corsair M65 RGB Ultra Wireless (Wired)",
@@ -4825,10 +4825,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1b1c:1bb5",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "implementation": "module:corsair-peripheral-v2",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Corsair M75 Gaming Mouse",
@@ -4836,10 +4836,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1b1c:1bf0",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "implementation": "module:corsair-peripheral-v2",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Corsair M75 Wireless",
@@ -4850,7 +4850,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its protocol is not ported"
   },
   {
    "name": "Corsair M75 Wireless (Wired)",
@@ -4861,7 +4861,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its protocol is not ported"
   },
   {
    "name": "Corsair MM700",
@@ -4872,7 +4872,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its protocol is not ported"
   },
   {
    "name": "Corsair MM700 3XL",
@@ -4883,7 +4883,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its protocol is not ported"
   },
   {
    "name": "Corsair Scimitar Elite RGB",
@@ -4891,10 +4891,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1b1c:1be3",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "implementation": "module:corsair-peripheral-v2",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Corsair Slipstream Wireless Receiver HW",
@@ -4905,7 +4905,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its protocol is not ported"
   },
   {
    "name": "Corsair Slipstream Wireless Receiver HW",
@@ -4916,7 +4916,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its protocol is not ported"
   },
   {
    "name": "Corsair Slipstream Wireless Receiver SW",
@@ -4927,7 +4927,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its transaction protocol is not ported"
+   "evidence": "module:corsair-peripheral-v2: Corsair V2 detector is inventoried but its protocol is not ported"
   },
   {
    "name": "Corsair Vengeance RGB DRAM",
@@ -11843,10 +11843,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0951:1711",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:hyperx-keyboard: HyperX detector HyperX Alloy Elite 2 is inventoried but its elite2 protocol path is not fully ported (audit)"
+   "implementation": "module:hyperx-alloy-elite-2",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "HyperX Alloy Elite 2 (HP)",
@@ -11854,10 +11854,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "03f0:058f",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:hyperx-keyboard: HyperX detector HyperX Alloy Elite 2 (HP) is inventoried but its elite2 protocol path is not fully ported (audit)"
+   "implementation": "module:hyperx-alloy-elite-2",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "HyperX Alloy Elite RGB",
@@ -11909,10 +11909,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_I",
    "ids": "0951:1734",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:hyperx-keyboard: HyperX detector HyperX Alloy Origins 60 is inventoried but its origins protocol path is not fully ported (audit)"
+   "implementation": "module:hyperx-alloy-origins-60-65",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "HyperX Alloy Origins 60 (HP)",
@@ -11920,10 +11920,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_I",
    "ids": "03f0:0c8e",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:hyperx-keyboard: HyperX detector HyperX Alloy Origins 60 (HP) is inventoried but its origins protocol path is not fully ported (audit)"
+   "implementation": "module:hyperx-alloy-origins-60-65",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "HyperX Alloy Origins 65 (HP)",
@@ -11931,10 +11931,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_I",
    "ids": "03f0:038f",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:hyperx-keyboard: HyperX detector HyperX Alloy Origins 65 (HP) is inventoried but its origins protocol path is not fully ported (audit)"
+   "implementation": "module:hyperx-alloy-origins-60-65",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "HyperX Alloy Origins Core",
@@ -11964,10 +11964,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_I",
    "ids": "03f0:08c2",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:hyperx-keyboard: HyperX detector HyperX Eve 1800 (HP) is inventoried but its eve protocol path is not fully ported (audit)"
+   "implementation": "module:hyperx-eve-1800",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "HyperX Origins 2 65 (HP)",
@@ -11975,10 +11975,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_I",
    "ids": "03f0:0cc2",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:hyperx-keyboard: HyperX detector HyperX Origins 2 65 (HP) is inventoried but its origins2 protocol path is not fully ported (audit)"
+   "implementation": "module:hyperx-origins-2-65",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "HyperX DuoCast",

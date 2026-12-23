@@ -9,7 +9,9 @@ replaces only device and sensor lists, so nothing here can touch hardware.
   XDG_RUNTIME_DIR=/tmp/demo  freergb-gui
 
 DEMO_HEADERS=1 also simulates a motherboard RGB controller and a keyboard with
-reaction support, DEMO_FANS=1 motherboard fan headers. For the setup wizard, start freergbd with --no-state.
+reaction support, DEMO_FANS=1 motherboard fan headers,
+DEMO_NETWORK=1 the entered network strips as connected devices,
+DEMO_BOARD=1 the protected Windows cooling service. For the setup wizard, start freergbd with --no-state.
 """
 import json, math, os, socket, sys, threading, time
 
@@ -34,6 +36,7 @@ DEVICES = [
 BY_ID = {d["info"]["id"]: d for d in DEVICES}
 for d in DEVICES:
     d["hardware_verified"] = d["info"]["name"] in ("K70 CORE", "iCUE LINK Hub")
+FAN_ZONES = [{"name": f"Fan {i + 1}", "leds": list(range(i * 20, i * 20 + 20))} for i in range(3)]
 HEADERS = os.environ.get("DEMO_HEADERS") == "1"
 FANS = os.environ.get("DEMO_FANS") == "1"
 if HEADERS:
@@ -84,14 +87,83 @@ def forward(line):
         return s.makefile("rb").readline()
 
 
+def network_strips():
+    """The network strips on the service's list, shown as if they were driven."""
+    strips = []
+    for t in forward_call("network.get").get("devices", []) if os.environ.get("DEMO_NETWORK") == "1" else []:
+        id = f"net:{t['protocol']}:{t['address']}" + (f":{t.get('universe', 1)}" if t["protocol"] == "e131" else "")
+        strips.append(device(id, t["name"], t["protocol"].upper(), "LightingController", t.get("leds", 60), 0, 0, 1, 1)
+                      | {"hardware_verified": False})
+    return strips
+
+
+BOARD_BASE = "/lpc/nct6701d/0"
+BOARD_FANS = [("Fan #1", 46, 920), ("Fan #2", 38, 710), ("Fan #3", 41, 760)]
+
+
+def board(method, params):
+    """The protected Windows service with three fans, for DEMO_BOARD=1."""
+    if method == "cooling.sessions.status":
+        return {"available": True, "active": False, "state": "idle", "jobs": [], "result": None, "error": None}
+    if method == "cooling.background.get":
+        return {"available": True, "channels": [], "apply": {}}
+    if method == "cooling.channels.list":
+        rows = [("control", "control", i, n, duty) for i, (n, duty, _) in enumerate(BOARD_FANS)]
+        rows += [("fan", "fan", i, n, rpm) for i, (n, _, rpm) in enumerate(BOARD_FANS)]
+        return [{"provider": "mainboard.lhm", "kind": kind, "name": name, "device": BOARD_BASE,
+                 "control_available": kind == "control", "support": {"tier": "lhm_supported"},
+                 "reading": {"id": f"{BOARD_BASE}/{path}/{i}", "value": value, "age_ms": 100}}
+                for kind, path, i, name, value in rows]
+    if method == "monitoring.sensors.list":
+        return [{"provider": "mainboard.lhm", "device_id": "/amdcpu/0", "device_name": "CPU",
+                 "sensor": {"id": "/amdcpu/0/temperature/2", "name": "Tctl", "unit": "°C", "value": wave(52, 9, 11),
+                            "age_ms": 100}}]
+    if method == "cooling.fancontrol.preview":
+        # What the service answers for its own test file on this board.
+        def fan(i, name, problem=None, notes=(), here=True, temperatures=None):
+            control = f"{BOARD_BASE}/control/{i}"
+            return {"fan": control, "name": name, "mode": None if problem else "curve", "problem": problem,
+                    "notes": list(notes), "suggested_control_id": control if here else None,
+                    "suggested_rpm_id": f"{BOARD_BASE}/fan/{i}" if here else None,
+                    "temperatures": temperatures or {}, "curve": None}
+        return {"fans": [fan(0, "Front", notes=["Speeds below 40 % were raised to 40 %"]), fan(1, "Rear"),
+                         fan(7, "Side", "Temperature sensor /intelcpu/0/temperature/1 is not present here", here=False,
+                             temperatures={"/intelcpu/0/temperature/1": None}),
+                         fan(4, "AIO Pump", "Looks like a pump; pumps are not imported")],
+                "unknown": ["Section CustomSensors is not imported"]}
+    if method == "cooling.fancontrol.import":
+        chosen = [f["control_id"] for f in params["fans"]]
+        print(method, json.dumps({k: v for k, v in params.items() if k != "document"}), flush=True)
+        return {"name": params["name"], "imported": chosen, "skipped": [], "unknown": [],
+                "notes": ["Speeds below 40 % were raised to 40 %"], "not_ready": []}
+    return None
+
+
+def set_effect(device, change):
+    own = device.setdefault("effects", {"effect": None, "span": "target", "zones": []})
+    value = {"effect": change["effect"], "span": change.get("span", "target")}
+    if "zone" not in change:
+        own.update(value)
+    else:
+        own["zones"] = [z for z in own["zones"] if z["name"] != change["zone"]]
+        if change["effect"]:
+            own["zones"].append({"name": change["zone"], "leds": change["leds"]} | value)
+    if not own["effect"] and not own["zones"]:
+        del device["effects"]
+
+
 def handle(conn):
     with conn:
         line = conn.makefile("rb").readline()
         request = json.loads(line)
         method, params, result = request["method"], request.get("params") or {}, None
-        if method == "devices.list":
+        if os.environ.get("DEMO_BOARD") == "1":
+            result = board(method, params)
+        if result is not None:
+            pass
+        elif method == "devices.list":
             BY_ID["demo:fans"]["sensors"] = sensors()
-            result = DEVICES
+            result = DEVICES + network_strips()
         elif method == "monitoring.sensors.list":
             result = [{"provider": "devices", "device_id": "demo:fans", "device_name": "iCUE LINK Hub", "sensor": s}
                       for s in sensors()]
@@ -109,9 +181,16 @@ def handle(conn):
         elif method == "devices.set_orientation" and params["id"] in BY_ID:
             BY_ID[params["id"]]["orientation"] = {k: v for k, v in params.items() if k != "id"}
             result = True
+        elif method == "device_effects.zones":
+            result = FAN_ZONES if params["id"] == "demo:fans" else []
+        elif method == "device_effects.set" and params["id"] in BY_ID:
+            set_effect(BY_ID[params["id"]], params)
+            result = True
+        elif method == "device_effects.clear":
+            result = {"cleared": sum(d.pop("effects", None) is not None for d in DEVICES)}
         elif FANS and method == "cooling.hwmon.get":
             result = hwmon()
-        elif FANS and method == "onboarding.get":
+        elif (FANS or os.environ.get("DEMO_BOARD") == "1") and method == "onboarding.get":
             result = forward_call(method) | {"safety_acknowledged": True}
         elif HEADERS and method == "mainboard_rgb.get":
             result = MAINBOARD

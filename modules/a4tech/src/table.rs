@@ -22,20 +22,23 @@ pub fn identify(i: &InterfaceInfo) -> Identification {
             && d.usage == i.usage
     });
     Identification {
-        // Detector inventory is not a protocol implementation: the audited branch
-        // version used output writes instead of the required 64-byte feature
-        // reports, missed the Gain/Release control packets on both protocols and
-        // the mouse per-LED physical index encoding (RGBController_BloodyMouse
-        // DeviceUpdateLEDs packs the index into the RGBColor high byte).
-        supported: false,
+        supported: d.is_some_and(|x| x.protocol == "b820" || x.protocol == "mouse"),
         model: d.map(|x| x.name.into()),
-        kind: d.map(|_| DeviceKind::Mouse),
-        reason: Some(if d.is_some() {
-            "A4Tech detector is inventoried but its controller-specific protocol is not ported"
-                .into()
-        } else {
-            "no A4Tech HID detector for this interface".into()
+        kind: d.map(|x| match (x.protocol, x.pid) {
+            ("b820", _) => DeviceKind::Keyboard,
+            (_, 0xfa60) => DeviceKind::Mousemat,
+            _ => DeviceKind::Mouse,
         }),
+        reason: Some(
+            if d.is_some_and(|x| x.protocol == "b820" || x.protocol == "mouse") {
+                "A4Tech direct colour packets (simulated only)".into()
+            } else if d.is_some() {
+                "A4Tech detector is inventoried but its controller-specific protocol is not ported"
+                    .into()
+            } else {
+                "no A4Tech HID detector for this interface".into()
+            },
+        ),
     }
 }
 pub fn device(i: &InterfaceInfo) -> Option<&'static Detector> {

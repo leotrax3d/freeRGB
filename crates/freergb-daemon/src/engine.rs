@@ -7,7 +7,7 @@
 //! device skips stale frames instead of slowing the others down. Workers also
 //! handle connecting and retrying with a fixed back-off.
 
-use crate::device_effects::{self, Assignments, DeviceEffects, Running};
+use crate::device_effects::{self, Assignments, DeviceEffects, Needs, Running};
 use crate::state;
 use freergb_core::{Canvas, ColorCorrection, Frame, LedLayout, Orientation, Region};
 use freergb_device_api::{DeviceId, DeviceInfo, DeviceStatus, RgbDevice};
@@ -47,6 +47,8 @@ struct View {
     frames: u64,
     dropped: u64,
     last_error: Option<String>,
+    /// Last frame handed to the worker; kept only while someone subscribes.
+    shown: Option<Frame>,
 }
 
 /// Newest pending frame for a worker (`None` = nothing new).
@@ -135,6 +137,46 @@ pub struct CoolingSupportEntry {
     pub held_full: bool,
 }
 
+/// Hottest fresh reading per kind of hardware, for effects. Takes the same device
+/// list as the custom sensors; limits and distances are not temperatures.
+fn temperatures(devices: &Value) -> freergb_core::Temperatures {
+    use freergb_control::sensor_sources::{classify, SourceCategory};
+    const MAX_AGE_MS: u64 = 10_000;
+    let mut all = freergb_core::Temperatures::default();
+    for device in devices.as_array().into_iter().flatten() {
+        if device["status"] != "Connected" {
+            continue;
+        }
+        let id = device["info"]["id"].as_str().unwrap_or_default();
+        let provider = device["provider"].as_str().unwrap_or("device");
+        for sensor in device["sensors"].as_array().into_iter().flatten() {
+            let name = sensor["name"].as_str().unwrap_or_default();
+            let lower = name.to_ascii_lowercase();
+            let (Some(celsius), Some("°C" | "C")) =
+                (sensor["value"].as_f64(), sensor["unit"].as_str())
+            else {
+                continue;
+            };
+            if sensor["age_ms"].as_u64().is_none_or(|age| age > MAX_AGE_MS)
+                || ["distance", "critical", "warning", "limit", "resolution"]
+                    .iter()
+                    .any(|word| lower.contains(word))
+            {
+                continue;
+            }
+            let slot = match classify(provider, id, name) {
+                SourceCategory::Cpu => &mut all.cpu,
+                SourceCategory::Gpu => &mut all.gpu,
+                SourceCategory::Liquid => &mut all.liquid,
+                SourceCategory::Storage => &mut all.storage,
+                _ => continue,
+            };
+            freergb_core::Temperatures::raise(slot, celsius);
+        }
+    }
+    all
+}
+
 /// Pseudo-conflict while the user paused lighting (shown like other conflicts).
 pub const PAUSED_BY_USER: &str = "Paused by you";
 
@@ -146,6 +188,10 @@ struct PreviousEffect {
 }
 
 pub struct Engine {
+    /// Frames pushed by other programs through the API.
+    pub external: crate::external::External,
+    /// Open `events.subscribe` connections.
+    pub subscribers: Arc<std::sync::atomic::AtomicUsize>,
     pub marketplace: Option<Arc<freergb_effect_host::marketplace::Manager>>,
     effect_fault: freergb_effect_host::runtime::Fault,
     activation_error: Option<String>,
@@ -181,6 +227,7 @@ pub struct Engine {
     /// Hardware module setup service (absent with --no-modules).
     pub modules: Option<Arc<freergb_modules::setup::Manager>>,
     pub openrgb: crate::openrgb::OpenRgb,
+    pub network: crate::network::Network,
     pub openrgb_server: crate::openrgb_server::OpenRgbServer,
     light_test: Option<(std::collections::BTreeSet<String>, Instant)>,
     workers: Vec<Worker>,
@@ -204,6 +251,10 @@ pub struct Engine {
     device_effects: Assignments,
     /// The distinct effects of `device_effects` that present devices need.
     running: Vec<Running>,
+    /// Captures of the main effect.
+    effect_needs: Needs,
+    /// Refreshed with the sensors, read by effects.
+    temperatures: freergb_effects::TemperatureHandle,
     profiles_dir: Option<PathBuf>,
     retry_interval: Duration,
     conflicts: Vec<&'static str>,
@@ -384,6 +435,8 @@ impl Engine {
     pub fn new(spec: EffectSpec, target_fps: u32) -> Self {
         let now = Instant::now();
         let mut engine = Self {
+            external: Default::default(),
+            subscribers: Default::default(),
             marketplace: None,
             effect_fault: freergb_effect_host::runtime::WasmEffect::fault(),
             activation_error: None,
@@ -409,6 +462,7 @@ impl Engine {
             startup: Default::default(),
             mainboard_rgb: Default::default(),
             openrgb: Default::default(),
+            network: Default::default(),
             openrgb_server: Default::default(),
             cooling_assignments: Default::default(),
             recorded_test_job: None,
@@ -432,6 +486,8 @@ impl Engine {
             device_orientations: Default::default(),
             device_effects: Default::default(),
             running: Vec::new(),
+            effect_needs: Needs::default(),
+            temperatures: Default::default(),
             profiles_dir: None,
             retry_interval: RETRY_INTERVAL,
             conflicts: Vec::new(),
@@ -470,7 +526,10 @@ impl Engine {
         self.lighting_paused = paused;
         self.persist();
         if paused {
-            let released = self.release_hardware() + self.remove_devices(crate::openrgb::is_device);
+            let released = self.release_hardware()
+                + self.remove_devices(|id| {
+                    crate::openrgb::is_device(id) || crate::network::is_device(id)
+                });
             let mut conflicts = self.conflicts.clone();
             if !conflicts.contains(&PAUSED_BY_USER) {
                 conflicts.push(PAUSED_BY_USER);
@@ -733,6 +792,7 @@ impl Engine {
             frames: 0,
             dropped: 0,
             last_error: None,
+            shown: None,
         }));
         let slot: Slot = Arc::new((Mutex::new(None), Condvar::new()));
         let stop = Arc::new(AtomicBool::new(false));
@@ -814,6 +874,7 @@ impl Engine {
                 .with_file(parent.join("openrgb-server.json"));
             self.automation =
                 std::mem::take(&mut self.automation).with_directory(parent.to_path_buf());
+            self.network = std::mem::take(&mut self.network).with_file(parent.join("network.json"));
         }
         let s = state::load(&path);
         self.set_effect(s.effect);
@@ -934,18 +995,61 @@ impl Engine {
         }
     }
 
-    /// Starts or stops the audio capture to match the main effect `spec` and the
-    /// running device effects, and returns the context effects are built with.
-    fn audio_context(&mut self, spec: &EffectSpec) -> freergb_effects::EffectContext {
-        if !spec.needs_audio() && !self.running.iter().any(|r| r.spec.needs_audio()) {
+    /// Captures the effect reads. Packages declare theirs in their metadata.
+    fn needs_of(&self, spec: &EffectSpec) -> Needs {
+        use freergb_effect_host::inputs::Permission;
+        match (spec, &self.marketplace) {
+            (EffectSpec::Marketplace { id, version, .. }, Some(manager)) => {
+                let permissions = manager.permissions(id, version);
+                Needs {
+                    audio: permissions.contains(&Permission::Audio),
+                    screen: permissions.contains(&Permission::Screen),
+                }
+            }
+            _ => Needs {
+                audio: spec.needs_audio(),
+                screen: spec.needs_screen(),
+            },
+        }
+    }
+
+    /// Captures needed by the main effect and the running device effects.
+    fn needs(&self) -> Needs {
+        self.running
+            .iter()
+            .fold(self.effect_needs, |all, r| all.and(r.needs()))
+    }
+
+    /// Starts and stops the captures to match [`Self::needs`] and hands the
+    /// result to every running effect.
+    fn connect_inputs(&mut self) {
+        let needs = self.needs();
+        let context = freergb_effects::EffectContext {
+            audio: self.audio_handle(needs.audio),
+            screen: self.screen_handle(needs.screen),
+            temperatures: Some(self.temperatures.clone()),
+        };
+        self.effect.connect(&context);
+        for r in &mut self.running {
+            r.connect(&context);
+        }
+    }
+
+    /// Ends captures whose last effect stopped by itself.
+    fn stop_unused_captures(&mut self) {
+        let needs = self.needs();
+        if (self.audio.is_some() && !needs.audio) || (self.screen.is_some() && !needs.screen) {
+            self.connect_inputs();
+        }
+    }
+
+    fn audio_handle(&mut self, needed: bool) -> Option<freergb_effects::AudioHandle> {
+        if !needed {
             if self.audio.take().is_some() {
                 tracing::info!("audio capture stopped (no audio effect active)");
             }
             self.audio_error = None;
-            return freergb_effects::EffectContext {
-                audio: None,
-                screen: self.screen_handle(spec),
-            };
+            return None;
         }
         if self.audio.is_none() {
             match freergb_audio::AudioInput::start_system_audio() {
@@ -960,15 +1064,11 @@ impl Engine {
                 }
             }
         }
-        freergb_effects::EffectContext {
-            audio: self.audio.as_ref().map(freergb_audio::AudioInput::shared),
-            screen: self.screen_handle(spec),
-        }
+        self.audio.as_ref().map(freergb_audio::AudioInput::shared)
     }
 
-    /// Starts or stops the screen capture to match `spec` and the device effects.
-    fn screen_handle(&mut self, spec: &EffectSpec) -> Option<freergb_effects::ScreenHandle> {
-        if !spec.needs_screen() && !self.running.iter().any(|r| r.spec.needs_screen()) {
+    fn screen_handle(&mut self, needed: bool) -> Option<freergb_effects::ScreenHandle> {
+        if !needed {
             if self.screen.take().is_some() {
                 tracing::info!("screen capture stopped (no screen effect active)");
             }
@@ -1012,13 +1112,9 @@ impl Engine {
         }
         self.screen_settings = settings;
         self.screen = None;
-        // The next frame starts these again, on the new capture.
-        self.running.retain(|r| !r.spec.needs_screen());
         self.screen_error = None;
-        if self.spec.needs_screen() {
-            let spec = self.spec.clone();
-            let context = self.audio_context(&spec);
-            self.effect = spec.build_with(&context);
+        if self.needs().screen {
+            self.connect_inputs();
         }
         Ok(())
     }
@@ -1118,9 +1214,11 @@ impl Engine {
             {
                 let fault = freergb_effect_host::runtime::WasmEffect::fault();
                 if let Some(effect) = self.load_package(&spec, &fault).map_err(SetError::Failed)? {
+                    let needs = self.needs_of(&spec);
                     started = Some(Running::new(
                         spec,
                         effect,
+                        needs,
                         fault,
                         Canvas::new(CANVAS_W, CANVAS_H),
                     ));
@@ -1191,10 +1289,12 @@ impl Engine {
             .collect();
         let before = self.running.len();
         self.running.retain(|r| wanted.contains(&&r.spec));
-        if missing.is_empty() && self.running.len() == before {
+        if missing.is_empty()
+            && self.running.len() == before
+            && self.running.iter().all(Running::connected)
+        {
             return;
         }
-        let first = self.running.len();
         for spec in missing {
             let fault = freergb_effect_host::runtime::WasmEffect::fault();
             let effect = match self.load_package(&spec, &fault) {
@@ -1205,21 +1305,17 @@ impl Engine {
                     spec.build()
                 }
             };
+            let needs = self.needs_of(&spec);
             self.running.push(Running::new(
                 spec,
                 effect,
+                needs,
                 fault,
                 Canvas::new(CANVAS_W, CANVAS_H),
             ));
         }
         // With the new effects listed, this starts exactly the captures needed.
-        let main = self.spec.clone();
-        let context = self.audio_context(&main);
-        for r in &mut self.running[first..] {
-            if r.spec.needs_audio() || r.spec.needs_screen() {
-                r.effect = r.spec.build_with(&context);
-            }
-        }
+        self.connect_inputs();
     }
 
     /// Renders the device effects and returns, per worker, where each LED gets
@@ -1269,8 +1365,8 @@ impl Engine {
             state::save(path, &state)
                 .map_err(|e| format!("Effect was not activated: cannot save state ({e})"))?;
         }
-        let ctx = self.audio_context(&spec);
-        let next = prepared.unwrap_or_else(|| spec.build_with(&ctx));
+        self.effect_needs = self.needs_of(&spec);
+        let next = prepared.unwrap_or_else(|| spec.build());
         let previous = std::mem::replace(&mut self.effect, next);
         self.effect_fallback = if matches!(spec, EffectSpec::Marketplace { .. }) {
             Some(PreviousEffect {
@@ -1287,6 +1383,7 @@ impl Engine {
         self.activation_error = None;
         self.spec = spec;
         self.effect_start = Instant::now();
+        self.connect_inputs();
         // Choosing an effect takes back what OpenRGB programs had coloured.
         self.openrgb_server.release();
         Ok(())
@@ -1390,6 +1487,7 @@ impl Engine {
                     "status":"Connected", "provider":entry.provider, "info":{"id":entry.device_id,"name":entry.device_name}, "sensors":[entry.sensor]
                 }));
             }
+            *guard(&self.temperatures) = temperatures(&devices);
             self.controls.refresh_sensors(&devices);
             self.gpu.tick(&self.controls.composite_feed, now);
             self.cooling_plugins
@@ -1447,11 +1545,8 @@ impl Engine {
             self.runtime_fallback_error = error;
             self.activation_error = None;
             self.effect_fault = previous.fault;
-            if self.spec.needs_audio() || self.spec.needs_screen() {
-                let spec = self.spec.clone();
-                let context = self.audio_context(&spec);
-                self.effect = spec.build_with(&context);
-            }
+            self.effect_needs = self.needs_of(&self.spec);
+            self.connect_inputs();
             self.effect.render(
                 now.saturating_duration_since(self.effect_start),
                 &mut self.canvas,
@@ -1467,12 +1562,14 @@ impl Engine {
                     color: freergb_core::Rgb::BLACK,
                 };
                 self.effect = self.spec.build();
+                self.effect_needs = Needs::default();
                 self.effect_fault = freergb_effect_host::runtime::WasmEffect::fault();
                 self.canvas.fill(freergb_core::Rgb::BLACK);
             }
             self.persist();
         }
         let plans = self.render_device_effects(now);
+        self.stop_unused_captures();
         let brightness = self.brightness;
         if self
             .light_test
@@ -1488,6 +1585,8 @@ impl Engine {
             (ids, freergb_core::Rgb { r: v, g: v, b: v })
         });
 
+        self.external.expire(now);
+        let watched = self.subscribers.load(Ordering::Relaxed) > 0;
         for (index, w) in self.workers.iter().enumerate() {
             let (layout, key_map) = {
                 let v = guard(&w.view);
@@ -1511,6 +1610,13 @@ impl Engine {
             let plan = plans.get(index).and_then(Option::as_ref);
             if let Some(plan) = plan {
                 plan.apply(&self.running, &mut frame);
+            }
+            // Pushed frames also win over a device's own effects.
+            if let Some(pushed) = self
+                .external
+                .frame(&w.id.0, &layout, w.region, w.orientation)
+            {
+                frame = pushed;
             }
             self.keyboard.apply(&w.id.0, &key_map, &mut frame);
             if let Some((ids, color)) = &test_color {
@@ -1540,6 +1646,9 @@ impl Engine {
                 );
             }
             let frame = frame.corrected(&corr);
+            if watched {
+                guard(&w.view).shown = Some(frame.clone());
+            }
             let (lock, cv) = &*w.slot;
             if guard(lock).replace(frame).is_some() {
                 guard(&w.view).dropped += 1;
@@ -1554,6 +1663,32 @@ impl Engine {
             let fps = (self.ticks - ticks_then) as f64 / elapsed.as_secs_f64();
             self.fps_window = (now, self.ticks, fps);
         }
+    }
+
+    /// Colours last sent to each connected device (after brightness).
+    pub fn shown_frames(&self) -> Vec<(String, Frame)> {
+        self.workers
+            .iter()
+            .filter_map(|w| {
+                let v = guard(&w.view);
+                (v.status == DeviceStatus::Connected)
+                    .then(|| v.shown.clone())
+                    .flatten()
+                    .map(|frame| (w.id.0.clone(), frame))
+            })
+            .collect()
+    }
+
+    /// Where a device's LEDs are, for previews and `frames.push`.
+    pub fn device_layout(&self, id: &str) -> Option<LedLayout> {
+        self.workers
+            .iter()
+            .find(|w| w.id.0 == id)
+            .map(|w| guard(&w.view).layout.clone())
+    }
+
+    pub fn brightness(&self) -> f32 {
+        self.brightness
     }
 
     pub fn mainboard_rgb_view(&self) -> Value {
@@ -1965,6 +2100,100 @@ impl Engine {
             curve_set: Some(curve_set),
             sensors: Some(sensors),
         })
+    }
+
+    fn import_inventory(&self) -> crate::fancontrol_import::Inventory {
+        let channels = self.mainboard.channels();
+        let controls = channels
+            .iter()
+            .filter(|c| c.kind == "control" && c.control_available);
+        crate::fancontrol_import::Inventory {
+            pumps: controls
+                .clone()
+                .filter(|c| {
+                    self.channel_bindings.role(&c.id)
+                        == Some(freergb_control::channels::ChannelRole::Pump)
+                })
+                .map(|c| c.sensor_id.clone())
+                .collect(),
+            controls: controls
+                .map(|c| (c.sensor_id.clone(), c.name.clone()))
+                .collect(),
+            temperatures: self
+                .mainboard
+                .sensors()
+                .into_iter()
+                .filter(|s| s.sensor.id.contains("/temperature/"))
+                .map(|s| (s.sensor.id, s.device_id))
+                .collect(),
+        }
+    }
+
+    pub fn preview_fancontrol(
+        &self,
+        document: &str,
+    ) -> Result<crate::fancontrol_import::Preview, String> {
+        crate::fancontrol_import::preview(document, &self.import_inventory())
+    }
+
+    /// Saves the confirmed fans of a FanControl file as a new cooling profile.
+    /// Nothing is activated; running channels, background curves and the
+    /// composite set stay as they are and are carried into the profile.
+    pub fn import_fancontrol(
+        &mut self,
+        document: &str,
+        name: &str,
+        fans: &[crate::fancontrol_import::Confirmation],
+        temperatures: &std::collections::BTreeMap<String, String>,
+    ) -> Result<Value, String> {
+        // A name something already refers to could start without the user.
+        if self.cooling_profiles.get(name).is_some()
+            || self.cooling_service.config.boot_profile.as_deref() == Some(name)
+            || self.automation.refers_to_cooling(name)
+        {
+            return Err("This profile name is already in use; choose a new one".into());
+        }
+        let mut profile = self.capture_profile()?;
+        let mut set = profile.curve_set.take().unwrap_or_default();
+        let converted = crate::fancontrol_import::convert(
+            document,
+            fans,
+            temperatures,
+            &self.import_inventory(),
+            set.nodes.keys().cloned().collect(),
+        )?;
+        if converted.assignments.is_empty() {
+            return Ok(json!({
+                "name": null, "imported": [], "skipped": converted.skipped,
+                "notes": converted.notes, "unknown": converted.unknown, "not_ready": [],
+            }));
+        }
+        // Say now what activation would refuse.
+        let mut not_ready = Vec::new();
+        for request in &converted.assignments {
+            let result = self
+                .cooling_policy(&request.control_id)
+                .and_then(|policy| request.clone().plan(&policy).map(|_| ()));
+            if let Err(reason) = result {
+                not_ready.push(json!({"control_id": request.control_id, "reason": reason}));
+            }
+        }
+        let imported: Vec<_> = converted
+            .assignments
+            .iter()
+            .map(|a| a.control_id.clone())
+            .collect();
+        set.nodes.extend(converted.nodes.nodes);
+        profile.curve_set = Some(set);
+        let mut assignments = profile.assignments.take().unwrap_or_default();
+        assignments.retain(|a| !imported.contains(&a.control_id));
+        assignments.extend(converted.assignments);
+        profile.assignments = Some(assignments);
+        self.cooling_profiles.save(name, profile)?;
+        Ok(json!({
+            "name": name, "imported": imported, "skipped": converted.skipped,
+            "notes": converted.notes, "unknown": converted.unknown, "not_ready": not_ready,
+        }))
     }
 
     /// Switches to a saved profile. Every channel passes the normal policy
@@ -2558,6 +2787,38 @@ mod tests {
     }
 
     #[test]
+    fn temperatures_take_the_hottest_fresh_reading_per_kind() {
+        let sensor = |name: &str, value: f64, age_ms: u64| json!({"id":name,"name":name,"unit":"°C","value":value,"age_ms":age_ms});
+        let device = |id: &str, sensors: Vec<Value>| json!({"status":"Connected","provider":"x","info":{"id":id,"name":id},"sensors":sensors});
+        let mut gone = device("nvme-1", vec![sensor("Composite", 70.0, 0)]);
+        gone["status"] = json!("Disconnected");
+        let all = temperatures(&json!([
+            device(
+                "mainboard.lhm:/amdcpu/0",
+                vec![
+                    sensor("Tctl", 61.0, 0),
+                    sensor("CCD1", 58.0, 0),
+                    sensor("CPU Core Distance to TjMax", 99.0, 0),
+                    sensor("CCD2", 95.0, 60_000),
+                ],
+            ),
+            device("hwmon:amdgpu-0", vec![sensor("edge", 48.5, 0)]),
+            device("hub", vec![sensor("Liquid temperature", 33.0, 0)]),
+            device("hwmon:nct6798", vec![sensor("SYSTIN", 120.0, 0)]),
+            gone,
+        ]));
+        assert_eq!(
+            all,
+            freergb_core::Temperatures {
+                cpu: Some(61.0),
+                gpu: Some(48.5),
+                liquid: Some(33.0),
+                storage: None,
+            }
+        );
+    }
+
+    #[test]
     fn failed_effect_selection_preserves_current_effect() {
         let spec = EffectSpec::Solid { color: Rgb::RED };
         let mut engine = Engine::new(spec.clone(), 30);
@@ -2748,6 +3009,7 @@ mod tests {
         e.running.push(Running::new(
             ambience.clone(),
             ambience.build(),
+            e.needs_of(&ambience),
             freergb_effect_host::runtime::WasmEffect::fault(),
             Canvas::new(1, 1),
         ));
@@ -2756,7 +3018,8 @@ mod tests {
             ..e.screen_settings().clone()
         };
         e.set_screen_settings(settings).unwrap();
-        assert!(e.running.is_empty(), "nothing keeps the old capture");
+        assert!(e.running[0].connected(), "handed the new capture");
+        assert!(e.screen.is_some() || e.screen_error.is_some(), "restarted");
     }
 
     #[test]
