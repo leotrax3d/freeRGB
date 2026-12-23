@@ -174,8 +174,11 @@ impl freergb_module_api::sdk::Module for CorsairPeripheralV2 {
         Ok(())
     }
 
-    fn shutdown(&mut self, _: Option<Rgb>, _: &mut dyn Hid) -> Result<(), ModuleError> {
-        self.active = None;
+    fn shutdown(&mut self, _: Option<Rgb>, h: &mut dyn Hid) -> Result<(), ModuleError> {
+        // Return the device to hardware mode, as OpenRGB's destructor does.
+        if let Some(a) = self.active.take() {
+            session::restore_hardware_mode(h, a.write_cmd)?;
+        }
         Ok(())
     }
 }

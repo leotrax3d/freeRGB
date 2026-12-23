@@ -148,6 +148,32 @@ pub fn enter_software_mode(h: &mut dyn Hid, write_cmd: u8) -> Result<(), ModuleE
     Ok(())
 }
 
+/// Send the frame packets the way OpenRGB does: read after the start packet, read
+/// after the first block packet, wait 2 ms after each continuation packet, and
+/// read after the stop packet. Read timeouts are ignored, as upstream does.
+/// The wait uses the host's delay extension; a host without it skips the wait.
+fn send_frame(h: &mut dyn Hid, packets: &[Packet]) -> Result<(), ModuleError> {
+    let last = packets.len() - 1;
+    for (i, p) in packets.iter().enumerate() {
+        h.write(p).map_err(proto)?;
+        if i == 0 || i == 1 || i == last {
+            let _ = h.read(REPLY_LEN, READ_TIMEOUT_MS);
+        } else {
+            let _ = h.delay_ms(2);
+        }
+    }
+    Ok(())
+}
+
+/// Hardware-mode restore on shutdown (OpenRGB destructor: `SetRenderMode(HW)`).
+pub fn restore_hardware_mode(h: &mut dyn Hid, write_cmd: u8) -> Result<(), ModuleError> {
+    exchange(
+        h,
+        &protocol::set_render_mode(write_cmd, protocol::RENDER_MODE_HW),
+    )?;
+    Ok(())
+}
+
 /// `SetLedsDirect` for a mouse: colours in upstream zone order.
 pub fn frame(
     h: &mut dyn Hid,
@@ -164,10 +190,7 @@ pub fn frame(
         LIGHT_CTRL2 => protocol::triplets(colors),
         _ => return Err(proto("unknown light control endpoint")),
     };
-    for p in protocol::set_leds(write_cmd, light_ctrl, &data) {
-        h.write(&p).map_err(proto)?;
-    }
-    Ok(())
+    send_frame(h, &protocol::set_leds(write_cmd, light_ctrl, &data))
 }
 
 #[cfg(test)]
@@ -393,10 +416,10 @@ pub fn frame_software(
     if colors.len() != leds {
         return Err(proto("colour count does not match the device's LEDs"));
     }
-    for p in protocol::set_leds(write_cmd, light_ctrl, &protocol::colour_blocks(colors)) {
-        h.write(&p).map_err(proto)?;
-    }
-    Ok(())
+    send_frame(
+        h,
+        &protocol::set_leds(write_cmd, light_ctrl, &protocol::colour_blocks(colors)),
+    )
 }
 
 #[cfg(test)]
@@ -458,5 +481,71 @@ mod keyboard_tests {
         let mut h = Rec(vec![]);
         assert!(frame_software(&mut h, 6, 8, LIGHT_CTRL2, &[[0, 0, 0]]).is_err());
         assert!(h.0.is_empty());
+    }
+}
+
+#[cfg(test)]
+mod pacing_tests {
+    use super::*;
+
+    /// Counts writes, reads and delays, in call order.
+    #[derive(Default)]
+    struct Log {
+        events: Vec<&'static str>,
+        writes: Vec<Vec<u8>>,
+    }
+    impl Hid for Log {
+        fn write(&mut self, r: &[u8]) -> Result<usize, ModuleError> {
+            self.events.push("w");
+            self.writes.push(r.to_vec());
+            Ok(r.len())
+        }
+        fn read(&mut self, _: usize, _: i32) -> Result<Vec<u8>, ModuleError> {
+            self.events.push("r");
+            Err(proto("timeout"))
+        }
+        fn delay_ms(&mut self, ms: u64) -> Result<(), ModuleError> {
+            assert_eq!(ms, 2);
+            self.events.push("d");
+            Ok(())
+        }
+        fn send_feature(&mut self, _: &[u8]) -> Result<usize, ModuleError> {
+            panic!("unused")
+        }
+        fn get_feature(&mut self, _: &[u8], _: usize) -> Result<Vec<u8>, ModuleError> {
+            panic!("unused")
+        }
+    }
+
+    #[test]
+    fn single_block_frame_reads_after_start_block_and_stop() {
+        let mut h = Log::default();
+        let spec = MICE.iter().find(|m| m.pid == 0x1BF0).unwrap();
+        frame(
+            &mut h,
+            spec,
+            protocol::WRITE_WIRED_ID,
+            LIGHT_CTRL2,
+            &[[1, 2, 3], [4, 5, 6]],
+        )
+        .unwrap();
+        assert_eq!(h.events, vec!["w", "r", "w", "r", "w", "r"]);
+    }
+
+    #[test]
+    fn continuation_packets_are_paced_by_two_milliseconds() {
+        let mut h = Log::default();
+        // 18 bytes for the K55 plus a 70-byte payload: start, block 1, one continuation, stop.
+        let colors = vec![[0u8, 0, 0]; 30]; // 90 bytes of colour blocks, so continuations
+        frame_software(&mut h, 30, protocol::WRITE_WIRED_ID, LIGHT_CTRL1, &colors).unwrap();
+        // Start: write, read. Block 1: write, read. Continuation: write, delay. Stop: write, read.
+        assert_eq!(h.events, vec!["w", "r", "w", "r", "w", "d", "w", "r"]);
+    }
+
+    #[test]
+    fn shutdown_restores_hardware_mode_on_the_wire() {
+        let mut h = Log::default();
+        restore_hardware_mode(&mut h, protocol::WRITE_WIRED_ID).unwrap();
+        assert_eq!(&h.writes[0][..6], &[0, 8, 0x01, 0x03, 0, 0x01]);
     }
 }
