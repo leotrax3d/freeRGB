@@ -64,6 +64,7 @@ try {
         $result.status='restart_required';$result.message='Prerequisites require a restart. Restart Windows, then run freeRGB Setup again to install the protected sensor service.'
         exit 3010
     }
+    $result.step = 'service'
     $broker = Join-Path $root 'freergb-mainboard-service.exe'
     if (-not (Test-Path -LiteralPath $broker -PathType Leaf)) { throw 'Protected broker maintenance executable is missing. Rerun current freeRGB Setup.' }
     Step 85 'Installing the protected mainboard service' 'service'
