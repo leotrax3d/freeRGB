@@ -39,6 +39,19 @@ impl Matrix {
         }
     }
 
+    /// Share of every pixel inside the rounded corners of one LED.
+    fn led_shape(&self) -> Vec<f32> {
+        let radius = self.led as f32 * 0.28;
+        let half = self.led as f32 / 2.0;
+        let edge = |v: usize| ((v as f32 + 0.5 - half).abs() - half + radius).max(0.0);
+        (0..self.led * self.led)
+            .map(|i| {
+                let (x, y) = (edge(i % self.led), edge(i / self.led));
+                (radius + 0.5 - x.hypot(y)).clamp(0.0, 1.0)
+            })
+            .collect()
+    }
+
     /// The panel with one LED per pixel of `lights`.
     pub fn image(&self, lights: &Canvas) -> Image {
         let mut buffer = SharedPixelBuffer::<Rgb8Pixel>::new(self.width as u32, self.height as u32);
@@ -49,25 +62,20 @@ impl Matrix {
         let start = |size: usize, count: usize| (size - (count * self.pitch - gap)) / 2;
         let left = start(self.width, self.columns);
         let top = start(self.height, self.rows);
-        let radius = self.led as f32 * 0.28;
+        let shape = self.led_shape();
         for row in 0..self.rows {
             for column in 0..self.columns {
                 let light = lights.get(column, row).unwrap_or_default();
                 let light = light.to_array().map(f32::from);
-                for y in 0..self.led {
-                    for x in 0..self.led {
-                        // Share of the pixel inside the rounded corner.
-                        let edge = |v: usize| {
-                            let half = self.led as f32 / 2.0;
-                            ((v as f32 + 0.5 - half).abs() - half + radius).max(0.0)
-                        };
-                        let cover = (radius + 0.5 - edge(x).hypot(edge(y))).clamp(0.0, 1.0);
-                        let [r, g, b] = std::array::from_fn(|i| {
-                            let led = UNLIT[i] + light[i] * (255.0 - UNLIT[i]) / 255.0;
-                            (PANEL[i] + (led - PANEL[i]) * cover) as u8
-                        });
-                        let at = (top + row * self.pitch + y) * self.width;
-                        pixels[at + left + column * self.pitch + x] = Rgb8Pixel::new(r, g, b);
+                let led: [f32; 3] = std::array::from_fn(|i| {
+                    UNLIT[i] + light[i] * (255.0 - UNLIT[i]) / 255.0 - PANEL[i]
+                });
+                for (y, line) in shape.chunks_exact(self.led).enumerate() {
+                    let at = (top + row * self.pitch + y) * self.width + left + column * self.pitch;
+                    for (pixel, cover) in pixels[at..at + self.led].iter_mut().zip(line) {
+                        let [r, g, b] =
+                            std::array::from_fn(|i| (PANEL[i] + led[i] * cover).round() as u8);
+                        *pixel = Rgb8Pixel::new(r, g, b);
                     }
                 }
             }

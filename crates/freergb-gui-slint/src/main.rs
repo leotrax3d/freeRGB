@@ -55,7 +55,7 @@ fn open(software: bool) -> Result<(), slint::PlatformError> {
 
     let ctx = ctx::Ctx::new(&ui);
     settings::init(&ctx);
-    lighting::init(&ctx);
+    lighting::init(&ctx, software);
     devices::init(&ctx);
     strips::init(&ctx);
     profiles::init(&ctx);

@@ -21,9 +21,12 @@ use std::time::{Duration, Instant};
 
 /// Local edits win over polled values for this long.
 const EDIT_GRACE: Duration = Duration::from_millis(1500);
+/// The stage follows the service, which sends 20 pictures a second.
 const FRAME: Duration = Duration::from_millis(50);
-/// Effect tiles play with every this many frames of the stage.
-const TILE_FRAMES: u32 = 2;
+/// The effect tiles are far cheaper to draw than the stage and play smoothly.
+const TILE_FRAME: Duration = Duration::from_millis(16);
+/// The same without a graphics card.
+const TILE_FRAME_SOFTWARE: Duration = Duration::from_millis(33);
 /// Height of an effect tile as a share of its width.
 const TILE_SHAPE: f32 = 0.4;
 pub const STAGE_ASPECT: f32 = 1.9;
@@ -71,7 +74,6 @@ struct State {
     installed: Vec<[Rgb; 2]>,
     installed_model: Rc<VecModel<EffectTile>>,
     matrix: Matrix,
-    frame: u32,
     fields: Rc<VecModel<Field>>,
     context: EffectContext,
     audio: Arc<Mutex<AudioFeatures>>,
@@ -93,7 +95,7 @@ fn recent(at: Option<Instant>) -> bool {
     at.is_some_and(|at| at.elapsed() < EDIT_GRACE)
 }
 
-pub fn init(ctx: &Ctx) {
+pub fn init(ctx: &Ctx, software: bool) {
     let audio = Arc::new(Mutex::new(AudioFeatures::default()));
     let screen: ScreenHandle = Arc::default();
     let context = EffectContext {
@@ -135,7 +137,6 @@ pub fn init(ctx: &Ctx) {
         installed: Vec::new(),
         installed_model: Rc::default(),
         matrix: Matrix::new(164, 66, 1.0),
-        frame: 0,
         fields: Rc::default(),
         context,
         audio,
@@ -326,13 +327,22 @@ pub fn init(ctx: &Ctx) {
     let s = state.clone();
     ctx.on_slice(move |ctx, slice, value| on_slice(ctx, &s, slice, value));
 
-    let timer = slint::Timer::default();
-    let c = ctx.clone();
-    timer.start(slint::TimerMode::Repeated, FRAME, move || {
-        animate(&c, &state)
-    });
-    // Runs for the lifetime of the window.
-    std::mem::forget(timer);
+    let repeat = |every: Duration, step: fn(&Ctx, &Shared)| {
+        let timer = slint::Timer::default();
+        let (ctx, state) = (ctx.clone(), state.clone());
+        timer.start(slint::TimerMode::Repeated, every, move || {
+            step(&ctx, &state)
+        });
+        // Runs for the lifetime of the window.
+        std::mem::forget(timer);
+    };
+    repeat(FRAME, animate);
+    let tile_frame = if software {
+        TILE_FRAME_SOFTWARE
+    } else {
+        TILE_FRAME
+    };
+    repeat(tile_frame, animate_tiles);
 }
 
 fn ctx_pause(ctx: &Ctx, paused: bool) {
@@ -824,7 +834,7 @@ fn play_tiles(s: &mut State, at: Duration, matrix: Matrix) {
     }
 }
 
-/// One frame of the stage and of the effect tiles.
+/// One frame of the stage.
 fn animate(ctx: &Ctx, state: &Shared) {
     let ui = ctx.ui();
     let minimized = ui.window().is_minimized() || !ui.window().is_visible();
@@ -879,14 +889,26 @@ fn animate(ctx: &Ctx, state: &Shared) {
         g.set_glow(scene::glow(&s.scene, &colors));
         s.glowing = Some(colors);
     }
-    s.frame = s.frame.wrapping_add(1);
-    let scale = ui.window().scale_factor();
-    let width = g.get_tile_width() * scale;
-    if s.frame.is_multiple_of(TILE_FRAMES) && width >= 1.0 {
-        let height = (width * TILE_SHAPE).round();
-        let matrix = Matrix::new(width.round() as usize, height as usize, scale);
-        play_tiles(s, at, matrix);
+}
+
+/// One frame of the effect tiles.
+fn animate_tiles(ctx: &Ctx, state: &Shared) {
+    let ui = ctx.ui();
+    let window = ui.window();
+    if ctx.page() != 0 || window.is_minimized() || !window.is_visible() {
+        return;
     }
+    let scale = window.scale_factor();
+    let width = (ui.global::<Lighting>().get_tile_width() * scale).round();
+    if width < 1.0 {
+        return;
+    }
+    let height = (width * TILE_SHAPE).round();
+    let matrix = Matrix::new(width as usize, height as usize, scale);
+    let mut state = state.borrow_mut();
+    let at = state.started.elapsed();
+    demo_audio(&state.audio, at.as_secs_f32());
+    play_tiles(&mut state, at, matrix);
 }
 
 /// Sends a change of the effects; if it fails, the page returns to the state
