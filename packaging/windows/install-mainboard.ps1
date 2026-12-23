@@ -16,9 +16,9 @@ $CacheDirectory = [IO.Path]::GetFullPath($CacheDirectory)
 $manifest = Read-MainboardPackages (Join-Path $PSScriptRoot 'mainboard-packages.json')
 $lhmPin = Get-LhmPin $manifest
 $resultPath = Join-Path $root 'mainboard-install-result.json'
-$result = @{version=1;status='failed';restart_required=$false;message='Installation did not complete.'}
+$result = @{version=1;status='failed';step='check';restart_required=$false;message='Installation did not complete.'}
 # Machine-readable progress for the Setup progress page: PROGRESS:<percent>:<text>
-function Step([int]$Percent, [string]$Text) { Write-Host ("PROGRESS:{0}:{1}" -f $Percent,$Text); [Console]::Out.Flush() }
+function Step([int]$Percent, [string]$Text, [string]$Name) { if ($Name) { $result.step = $Name }; Write-Host ("PROGRESS:{0}:{1}" -f $Percent,$Text); [Console]::Out.Flush() }
 try {
     if (-not $DownloadOnly -and (Test-PortableComputer)) {
         throw 'Motherboard support is not available on laptops, tablets and computers of unknown type: looking for fan chips there can freeze Windows. No driver was installed. Lighting is not affected.'
@@ -30,7 +30,7 @@ try {
     if ($netKey) { $netRelease = [int]$netKey.Release }
     $pawn = Get-Service -Name PawnIO -ErrorAction SilentlyContinue
     $plan = Get-MainboardPlan $netRelease ($null -ne $pawn)
-    Step 15 'Verifying the bundled LibreHardwareMonitor runtime'
+    Step 15 'Verifying the bundled LibreHardwareMonitor runtime' 'download'
     $libraryArchive = Get-VerifiedPackage $manifest.packages.lhm $CacheDirectory
     foreach ($notice in $manifest.notices) { $null = Get-VerifiedPackage $notice $CacheDirectory }
     $pawnInstaller = $null; $netInstaller = $null
@@ -40,21 +40,23 @@ try {
     else { Step 35 '.NET Framework 4.8 already installed' }
     if ($DownloadOnly) { Write-Host 'PASS: Downloads und Signaturen geprüft. Keine Installation oder Treiberänderung.'; exit 0 }
     if ($plan.InstallDotNet) {
-        Step 45 'Installing .NET Framework 4.8'
-        $code = Invoke-VerifiedInstaller $netInstaller $manifest.packages.dotnet '/passive /norestart'
+        Step 45 'Installing .NET Framework 4.8' 'dotnet'
+        $code = Invoke-VerifiedInstaller $netInstaller $manifest.packages.dotnet '/q /norestart'
         if ($code -in @(3010,1641)) {
             $result.status='restart_required';$result.restart_required=$true;$result.message='.NET installed. Restart Windows, then run freeRGB Setup again to finish the motherboard components.'
             exit 3010
         }
     }
-    if ($plan.InstallPawnIO) { Step 55 'Installing the PawnIO driver (its own setup window may appear)'; $code = Invoke-VerifiedInstaller $pawnInstaller $manifest.packages.pawnio ''; if ($code -in @(3010,1641)) { $result.restart_required=$true } }
+    Step 55 'Installing the PawnIO driver' 'driver'
+    # Documented by its usage text: "-silent  Run in silent mode (no UI, even on error)".
+    if ($plan.InstallPawnIO) { $code = Invoke-VerifiedInstaller $pawnInstaller $manifest.packages.pawnio '-install -silent'; if ($code -in @(3010,1641)) { $result.restart_required=$true } }
     $pawn = Get-Service -Name PawnIO -ErrorAction SilentlyContinue
-    if (-not $pawn) { throw 'PawnIO installation was cancelled or the driver is unavailable.' }
+    if (-not $pawn) { throw 'The PawnIO driver is not available after its installation.' }
     if ($pawn.Status -ne 'Running' -and -not $result.restart_required) {
         $start = Start-Process -FilePath (Join-Path $env:WINDIR 'System32\sc.exe') -ArgumentList 'start PawnIO' -Verb RunAs -WindowStyle Hidden -Wait -PassThru
         if ($start.ExitCode -notin @(0,1056)) { throw 'PawnIO driver did not start. Restart Windows or check its installer.' }
     }
-    Step 70 'Installing the LibreHardwareMonitor runtime'
+    Step 70 'Installing the LibreHardwareMonitor runtime' 'runtime'
     $libraryRoot = Join-Path $root ($lhmPin.LibraryDirectory -replace '/','\')
     Install-LhmRuntime $libraryArchive $libraryRoot $manifest $CacheDirectory
     if ($result.restart_required) {
@@ -63,7 +65,7 @@ try {
     }
     $broker = Join-Path $root 'freergb-mainboard-service.exe'
     if (-not (Test-Path -LiteralPath $broker -PathType Leaf)) { throw 'Protected broker maintenance executable is missing. Rerun current freeRGB Setup.' }
-    Step 85 'Installing the protected mainboard service'
+    Step 85 'Installing the protected mainboard service' 'service'
     # The original user is captured by Setup before elevation (another admin may
     # have supplied credentials); standalone runs fall back to the current user.
     $ownerSid = if ($OwnerSid) { $OwnerSid } else { [Security.Principal.WindowsIdentity]::GetCurrent().User.Value }
