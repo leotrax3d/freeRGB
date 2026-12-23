@@ -12,7 +12,7 @@ lists the device but refuses the interface OpenRGB uses);
 have no static IDs.
 
 Total: **2142** device entries in **197** families —
-hardware-verified: 2, implemented: 852, blocked: 1, not-implemented: 1287.
+hardware-verified: 2, implemented: 859, blocked: 1, not-implemented: 1280.
 
 ## By transport
 
@@ -21,7 +21,7 @@ hardware-verified: 2, implemented: 852, blocked: 1, not-implemented: 1287.
 | I2C/PCI (GPU) | 903 | 0 | 0 | 0 | 903 |
 | SMBus DRAM | 7 | 0 | 0 | 0 | 7 |
 | SMBus/I2C | 9 | 0 | 0 | 1 | 8 |
-| USB HID | 1175 | 2 | 852 | 0 | 321 |
+| USB HID | 1175 | 2 | 859 | 0 | 314 |
 | USB serial | 7 | 0 | 0 | 0 | 7 |
 | other (network/serial/OS) | 41 | 0 | 0 | 0 | 41 |
 
@@ -143,7 +143,7 @@ hardware-verified: 2, implemented: 852, blocked: 1, not-implemented: 1287.
 | `LenovoMotherboardController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:lenovo-motherboard-led |
 | `LexipMouseController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:lexip-mouse |
 | `LGMonitorController` | USB HID | 1 | 0 | 0 | 0 | 1 | — |
-| `LianLiController` | USB HID, other (network/serial/OS) | 12 | 0 | 0 | 0 | 12 | — |
+| `LianLiController` | USB HID, other (network/serial/OS) | 12 | 0 | 7 | 0 | 5 | module:lianli |
 | `LIFXController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
 | `LightSaltController` | USB HID | 1 | 0 | 0 | 0 | 1 | — |
 | `LinuxLEDController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
@@ -1393,17 +1393,17 @@ hardware-verified: 2, implemented: 852, blocked: 1, not-implemented: 1287.
 | Lenovo | `LenovoMotherboardController` | USB HID | 17ef:c955 | module:lenovo-motherboard-led | direct colour | implemented |
 | Np93 ALPHA - Gaming Mouse | `LexipMouseController` | USB HID | 04d8:fd0a | module:lexip-mouse | direct colour | implemented |
 | LG 27GN950-B Monitor | `LGMonitorController` | USB HID | 043e:9a8a | — | — | not-implemented |
-| Lian Li GA II Trinity | `LianLiController` | USB HID | 0416:7373 | — | — | not-implemented |
-| Lian Li GA II Trinity Performance | `LianLiController` | USB HID | 0416:7371 | — | — | not-implemented |
+| Lian Li GA II Trinity | `LianLiController` | USB HID | 0416:7373 | module:lianli | direct colour | implemented |
+| Lian Li GA II Trinity Performance | `LianLiController` | USB HID | 0416:7371 | module:lianli | direct colour | implemented |
 | Lian Li Strimer L Connect | `LianLiController` | USB HID | 0cf2:a200 | — | — | not-implemented |
 | Lian Li Uni Hub | `LianLiController` | other (network/serial/OS) | dynamic | — | — | not-implemented |
 | Lian Li Uni Hub - AL | `LianLiController` | other (network/serial/OS) | dynamic | — | — | not-implemented |
-| Lian Li Uni Hub - AL | `LianLiController` | USB HID | 0cf2:a101 | — | — | not-implemented |
-| Lian Li Uni Hub - AL V2 | `LianLiController` | USB HID | 0cf2:a104 | — | — | not-implemented |
+| Lian Li Uni Hub - AL | `LianLiController` | USB HID | 0cf2:a101 | module:lianli | direct colour | implemented |
+| Lian Li Uni Hub - AL V2 | `LianLiController` | USB HID | 0cf2:a104 | module:lianli | direct colour | implemented |
 | Lian Li Uni Hub - SL | `LianLiController` | USB HID | 0cf2:a100 | — | — | not-implemented |
-| Lian Li Uni Hub - SL Infinity | `LianLiController` | USB HID | 0cf2:a102 | — | — | not-implemented |
-| Lian Li Uni Hub - SL V2 | `LianLiController` | USB HID | 0cf2:a103 | — | — | not-implemented |
-| Lian Li Uni Hub - SL V2 v0.5 | `LianLiController` | USB HID | 0cf2:a105 | — | — | not-implemented |
+| Lian Li Uni Hub - SL Infinity | `LianLiController` | USB HID | 0cf2:a102 | module:lianli | direct colour | implemented |
+| Lian Li Uni Hub - SL V2 | `LianLiController` | USB HID | 0cf2:a103 | module:lianli | direct colour | implemented |
+| Lian Li Uni Hub - SL V2 v0.5 | `LianLiController` | USB HID | 0cf2:a105 | module:lianli | direct colour | implemented |
 | Lian Li Universal Screen | `LianLiController` | other (network/serial/OS) | dynamic | — | — | not-implemented |
 | LIFX | `LIFXController` | other (network/serial/OS) | dynamic | — | — | not-implemented |
 | LightSalt Peripherals | `LightSaltController` | USB HID | 0483:5750 | — | — | not-implemented |

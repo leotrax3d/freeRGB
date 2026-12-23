@@ -12789,10 +12789,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_I",
    "ids": "0416:7373",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:lianli: Lian Li detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:lianli",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Lian Li GA II Trinity Performance",
@@ -12800,10 +12800,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_I",
    "ids": "0416:7371",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:lianli: Lian Li detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:lianli",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Lian Li Strimer L Connect",
@@ -12844,10 +12844,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "0cf2:a101",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:lianli: Lian Li detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:lianli",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Lian Li Uni Hub - AL V2",
@@ -12855,10 +12855,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "0cf2:a104",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:lianli: Lian Li detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:lianli",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Lian Li Uni Hub - SL",
@@ -12877,10 +12877,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "0cf2:a102",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:lianli: Lian Li detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:lianli",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Lian Li Uni Hub - SL V2",
@@ -12888,10 +12888,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "0cf2:a103",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:lianli: Lian Li detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:lianli",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Lian Li Uni Hub - SL V2 v0.5",
@@ -12899,10 +12899,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "0cf2:a105",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:lianli: Lian Li detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:lianli",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Lian Li Universal Screen",
