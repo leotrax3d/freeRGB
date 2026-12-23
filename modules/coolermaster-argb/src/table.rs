@@ -3,7 +3,7 @@ use crate::devices_table::DETECTORS;
 use freergb_module_api::{DeviceKind, Identification, InterfaceInfo};
 
 pub fn identify(i: &InterfaceInfo) -> Identification {
-    // Table lookup only. The firmware serial gate runs in `probe`.
+    // Table lookup. initialize refuses to write until `probe` has verified the firmware serial.
     let d = DETECTORS.iter().find(|d| {
         d.vid == i.vid
             && d.pid == i.pid
@@ -12,13 +12,11 @@ pub fn identify(i: &InterfaceInfo) -> Identification {
             && d.usage == i.usage
     });
     Identification {
-        supported: false,
+        supported: d.is_some(),
         model: d.map(|x| x.name.into()),
         kind: d.map(|_| DeviceKind::Accessory),
-        reason: Some(if d.is_some() {
-            "Cooler Master ARGB needs a firmware serial check before it can be used".into()
-        } else {
-            "no Cooler Master ARGB detector for this interface".into()
-        }),
+        reason: d
+            .is_none()
+            .then(|| "no Cooler Master ARGB detector for this interface".into()),
     }
 }
