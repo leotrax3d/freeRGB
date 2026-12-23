@@ -523,6 +523,7 @@ pub fn sources(devices: &Value) -> Vec<scene::Source> {
         .map(|d| scene::Source {
             id: d["info"]["id"].as_str().unwrap_or_default().to_owned(),
             name: d["info"]["name"].as_str().unwrap_or_default().to_owned(),
+            vendor: d["info"]["vendor"].as_str().unwrap_or_default().to_owned(),
             kind: d["info"]["kind"].as_str().unwrap_or("Other").to_owned(),
             leds: d["leds"].as_u64().unwrap_or(0) as usize,
             places: Vec::new(),
