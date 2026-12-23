@@ -44,10 +44,17 @@ reports `onboarding.get` as completed. Every step can be skipped, the cross ends
 the setup, and Settings opens it again.
 
 1. **Devices**: what was found. One click installs the modules of all chosen
-   devices. Devices nobody has confirmed on real hardware say so.
+   devices. Devices nobody has confirmed on real hardware are marked "Untested".
 2. **Light test**: each connected device glows once (`modules.light_test`) and the
    user says whether it did. "No" shows what to try and links a fault report.
 3. **Effect**: six effects that suit any device.
+
+Then the tour starts (`src/tour.rs`, `ui/tour.slint`): five one-line notes over the
+real pages, each next to the control it is about. Everything else is dimmed, the
+control itself can be used. Escape or the cross ends it, Settings starts it again.
+Ending the setup early with the cross skips the tour. Without devices it leaves out
+the two steps that need one. To add a step, put a `TourSpot` over the control and an
+entry into `STEPS`.
 
 Handled on the way: service not running or still starting, missing Linux access
 rights, other RGB software, lighting paused, hardware held by the start guard, no

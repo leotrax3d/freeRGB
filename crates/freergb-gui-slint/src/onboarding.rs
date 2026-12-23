@@ -1,11 +1,11 @@
 //! First-run setup in three short steps: find devices and install what they
 //! need, let each one light up once, pick an effect. It covers the window until
-//! the service reports it as done. Fans are left alone on purpose: the Cooling
+//! the service reports it as done, then the tour takes over. Fans are left alone on purpose: the Cooling
 //! page asks for the safety notice before anything there can be controlled.
 
 use crate::ctx::Ctx;
 use crate::devices::{report_url, setup_row};
-use crate::i18n::{t, tf};
+use crate::i18n::t;
 use crate::prefs;
 use crate::ui::{Access, Lighting, Onboarding, SetupState, Shell, WizardDevice};
 use freergb_session::queue::CallError;
@@ -147,7 +147,8 @@ fn found(devices: &Value, setup: &Value, skipped: &BTreeSet<String>) -> Found {
             // A new device says no more than that it is untested.
             hint: match state {
                 SetupState::Failed => row.hint,
-                SetupState::Working => row.phase,
+                // The progress bar already says that it is downloading.
+                SetupState::Working if row.progress < 0.0 => row.phase,
                 _ => "".into(),
             },
             untested: card["hardware_verified"] == false,
@@ -218,7 +219,7 @@ pub fn init(ctx: &Ctx) {
                 // Other software or the user keeps the light away from freeRGB.
                 let blocked = !c.ui().global::<Shell>().get_banner().is_empty();
                 if tests.is_empty() {
-                    close(&c, &s);
+                    finish(&c, &s);
                 } else if blocked {
                     show_effects(&c);
                 } else {
@@ -231,7 +232,7 @@ pub fn init(ctx: &Ctx) {
                 let next = s.borrow().test + 1;
                 show_test(&c, &s, next);
             }
-            _ => close(&c, &s),
+            _ => finish(&c, &s),
         }
     });
     let (c, s) = (ctx.clone(), state.clone());
@@ -321,6 +322,12 @@ fn be_patient(ctx: &Ctx, state: &Shared) {
         });
 }
 
+/// Goes on with the tour of the app after the last step.
+fn finish(ctx: &Ctx, state: &Shared) {
+    close(ctx, state);
+    crate::tour::start(ctx);
+}
+
 /// Ends the setup, finished or not. Works without the service too.
 fn close(ctx: &Ctx, state: &Shared) {
     state.borrow_mut().closed = true;
@@ -372,7 +379,6 @@ fn show_test(ctx: &Ctx, state: &Shared, index: usize) {
         show_effects(ctx);
         return;
     };
-    g.set_test_text(tf("onboarding.test.text", &[("name", &test.name)]).into());
     g.set_test_name(test.name.as_str().into());
     g.set_test_kind(test.kind.as_str().into());
     g.set_test_report(report_url(&test.name, test.usb).into());

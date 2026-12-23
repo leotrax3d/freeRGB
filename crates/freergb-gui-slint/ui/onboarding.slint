@@ -1,7 +1,7 @@
 // First-run setup: covers the whole window until the service reports it as done.
 import { Theme, Tr } from "@freergb/theme.slint";
 import { Icons } from "@freergb/icons.slint";
-import { Icon, IconMark, Txt, Muted, Button, ButtonVariant, Card, Scroll, FocusRing, Banner, Tone, Progress } from "@freergb/kit.slint";
+import { Icon, IconMark, Txt, Muted, Button, ButtonVariant, Card, Scroll, FocusRing, Banner, Tone, Progress, Badge, TipSpot } from "@freergb/kit.slint";
 import { Devices, KindIcon, Kinds } from "devices.slint";
 import { EffectTile, Lighting, TileGrid } from "lighting.slint";
 import { Access, AccessBanner, OfflinePage } from "service.slint";
@@ -40,7 +40,6 @@ export global Onboarding {
     callback reload();
 
     in property <string> test-name;
-    in property <string> test-text;
     in property <string> test-kind;
     in property <string> test-report;
     in property <int> test-index;
@@ -126,14 +125,17 @@ component Row inherits Rectangle {
             spacing: 2px;
             Txt { text: root.data.name; font-weight: Theme.medium; overflow: elide; }
             if root.data.hint != "": Muted { text: root.data.hint; wrap: word-wrap; color: root.data.state == SetupState.failed ? Theme.danger : Theme.muted-foreground; }
-            // A safety note, so always readable.
-            if root.data.untested: Muted { text: Tr.t("devices.untested"); wrap: word-wrap; }
             if root.data.progress >= 0: VerticalLayout { padding-top: 6px; Progress { value: root.data.progress; } }
         }
         VerticalLayout {
             alignment: center;
+            // A safety note, so always readable; hovering explains it.
+            if root.data.untested: Badge { text: Tr.t("devices.untestedShort"); TipSpot { text: Tr.t("devices.untested"); } }
+        }
+        VerticalLayout {
+            alignment: center;
             if root.data.state == SetupState.ready: IconMark { icon: Icons.circle-check; ink: Theme.success; label: Tr.t("setup.phase.ready"); size: 18px; }
-            if root.data.state == SetupState.working: IconMark { icon: Icons.download; label: root.data.hint; size: 18px; }
+            if root.data.state == SetupState.working: IconMark { icon: Icons.download; label: root.data.hint != "" ? root.data.hint : Tr.t("setup.phase.downloading"); size: 18px; }
             if root.data.state == SetupState.failed && root.data.key == "": IconMark { icon: Icons.triangle-alert; ink: Theme.danger; label: root.data.hint; size: 18px; }
             if root.data.key != "" && !Onboarding.working && (root.data.state == SetupState.new || root.data.state == SetupState.failed): Checkbox {
                 label: Tr.named("setup.card.setUp", root.data.name);
@@ -230,7 +232,7 @@ component TestStep inherits VerticalLayout {
         VerticalLayout {
             spacing: 8px;
             Title { text: Tr.t("onboarding.test.title"); horizontal-alignment: center; }
-            Muted { text: Onboarding.test-text; wrap: word-wrap; horizontal-alignment: center; accessible-role: text; }
+            Muted { text: Onboarding.test-name; wrap: word-wrap; horizontal-alignment: center; accessible-role: text; }
         }
         HorizontalLayout {
             alignment: center;
@@ -259,8 +261,6 @@ component EffectStep inherits VerticalLayout {
         vertical-stretch: 1;
         Title { text: Tr.t("tour.effects.title"); }
         TileGrid { tiles: Onboarding.effects; picked(name) => { Lighting.select-effect(name); } }
-        Rectangle { height: 8px; vertical-stretch: 0; }
-        Banner { icon: Icons.fan; text: Tr.t("onboarding.fansNote"); }
     }
     Footer {
         Button { variant: primary; text: Tr.t("onboarding.summary.open"); clicked => { Onboarding.next(); } }
