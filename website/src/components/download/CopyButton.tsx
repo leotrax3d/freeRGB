@@ -53,7 +53,7 @@ export function CopyButton({ text, label, className }: { text: string; label: st
         aria-label={label}
         className={cn("min-h-10 min-w-[6.5rem] shrink-0 sm:min-h-9", className)}
       >
-        {state === "copied" ? <Check aria-hidden /> : <Copy aria-hidden />}
+        {state === "copied" ? <Check aria-hidden className="text-brand" /> : <Copy aria-hidden />}
         <span aria-hidden>{state === "copied" ? "Copied" : state === "failed" ? "Failed" : "Copy"}</span>
       </Button>
       <span role="status" aria-live="polite" className="sr-only">

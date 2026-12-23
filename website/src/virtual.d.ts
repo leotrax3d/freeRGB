@@ -1,6 +1,6 @@
 declare module "virtual:devices" {
-  /** [name, family, transport, ids, status (s|m|u|b|n), module] */
-  const data: { rows: [string, string, string, string, "s" | "m" | "u" | "b" | "n", string][] }
+  /** [name, family, transport, ids, status (s|b|n), module] */
+  const data: { rows: [string, string, string, string, "s" | "b" | "n", string][] }
   export default data
 }
 

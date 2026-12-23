@@ -1,5 +1,39 @@
 @import "@fontsource-variable/inter";
 
+/* Text light (src/lib/motion.ts: initTextLight). The pointer paints an RGB spot into the
+   letters themselves via background-clip: text. No glow, no shadow. JS adds .lit and sets
+   --base to the element's own text colour; --la is the strength (hero 1, elsewhere softer).
+   --lr is the spot radius, registered so it can ease in and out. */
+@property --lr {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+.lit {
+  background-image:
+    radial-gradient(
+      var(--lr) circle at var(--mx, 50%) var(--my, 50%),
+      rgb(239 68 68 / var(--la, 1)),
+      rgb(245 158 11 / var(--la, 1)) 22%,
+      rgb(16 163 127 / var(--la, 1)) 44%,
+      rgb(59 130 246 / var(--la, 1)) 66%,
+      rgb(168 85 247 / var(--la, 1)) 84%,
+      transparent
+    ),
+    linear-gradient(var(--base), var(--base));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: --lr 320ms cubic-bezier(0.2, 0, 0, 1);
+}
+/* "RGB" in the hero: on hover each letter takes its channel colour. Colour only, no movement. */
+[data-rgb] > span {
+  transition: color 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+[data-rgb].rgb-on > span:nth-child(2) { color: #ef4444; }
+[data-rgb].rgb-on > span:nth-child(3) { color: #10a37f; }
+[data-rgb].rgb-on > span:nth-child(4) { color: #3b82f6; }
+
 /* Fallback with Inter's metrics, so text does not reflow when the web font arrives (no layout shift). */
 @font-face {
   font-family: "Inter Fallback";
@@ -14,58 +48,67 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Neutral zinc values, as in the app. Colour comes from the LEDs only. See docs/website/DESIGN.md */
+/* Graphite theme. Source of truth for values: docs/website/DESIGN_TOKENS.md */
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 4%;
+    --background: 0 0% 98%;
+    --foreground: 0 0% 9%;
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 4%;
+    --card-foreground: 0 0% 9%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 4%;
-    --primary: 240 6% 10%;
+    --popover-foreground: 0 0% 9%;
+    --primary: 0 0% 9%;
     --primary-foreground: 0 0% 98%;
-    --secondary: 240 5% 94%;
-    --secondary-foreground: 240 6% 10%;
-    --muted: 240 5% 94%;
-    --muted-foreground: 240 5% 36%;
-    --subtle-foreground: 240 4% 40%;
-    --accent: 240 5% 94%;
-    --accent-foreground: 240 6% 10%;
+    --secondary: 0 0% 94%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 32%;
+    --subtle-foreground: 0 0% 38%;
+    --accent: 0 0% 94%;
+    --accent-foreground: 0 0% 9%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
-    --warning: 32 95% 44%;
-    --border: 240 6% 90%;
-    --border-strong: 240 5% 78%;
-    --input: 240 4% 56%;
+    --warning: 26 90% 37%;
+    --brand: 165 82% 35%;
+    --brand-foreground: 165 83% 26%;
+    --border: 0 0% 90%;
+    --border-strong: 0 0% 83%;
+    --input: 0 0% 56%;
     --ring: 221 83% 53%;
     --radius: 10px;
+    --glow-opacity: 0.18;
+    --glow-blur: 96px;
+    --frame-shadow: 0.18;
     color-scheme: light;
   }
 
   .dark {
-    --background: 240 10% 4%;
-    --foreground: 0 0% 98%;
-    --card: 240 6% 7%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 6% 7%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 6% 10%;
-    --secondary: 240 4% 16%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 4% 14%;
-    --muted-foreground: 240 5% 68%;
-    --subtle-foreground: 240 5% 62%;
-    --accent: 240 4% 16%;
-    --accent-foreground: 0 0% 98%;
+    --background: 0 0% 0%;
+    --foreground: 0 0% 93%;
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 93%;
+    --popover: 0 0% 13%;
+    --popover-foreground: 0 0% 93%;
+    --primary: 0 0% 93%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 19%;
+    --secondary-foreground: 0 0% 93%;
+    --muted: 0 0% 13%;
+    --muted-foreground: 0 0% 71%;
+    --subtle-foreground: 0 0% 63%;
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 93%;
     --destructive: 0 91% 71%;
     --destructive-foreground: 0 0% 0%;
     --warning: 38 92% 50%;
-    --border: 240 4% 16%;
-    --border-strong: 240 5% 30%;
-    --input: 240 4% 42%;
+    --brand: 165 82% 35%;
+    --brand-foreground: 161 60% 52%;
+    --border: 0 0% 15%;
+    --border-strong: 0 0% 23%;
+    --input: 0 0% 42%;
     --ring: 217 91% 60%;
+    --glow-opacity: 0.3;
+    --frame-shadow: 0.55;
     color-scheme: dark;
   }
 
@@ -74,6 +117,8 @@
   }
 
   html {
+    overflow-x: clip;
+    scrollbar-width: none;
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 5rem;
   }
@@ -95,19 +140,24 @@
 }
 
 @layer components {
-  .link {
-    @apply rounded-sm text-foreground underline decoration-border-strong underline-offset-4 transition-colors duration-fast hover:decoration-foreground;
+  /* The RGB element: a slow hue cycle behind the hero frame. Text never sits on it. */
+  .rgb-glow {
+    position: absolute;
+    pointer-events: none;
+    opacity: var(--glow-opacity);
+    filter: blur(var(--glow-blur));
+    background:
+      radial-gradient(40% 50% at 22% 45%, #ef4444, transparent 70%),
+      radial-gradient(40% 50% at 50% 30%, #10a37f, transparent 70%),
+      radial-gradient(40% 50% at 78% 50%, #3b82f6, transparent 70%);
+    will-change: filter;
   }
 
-  /* The LED wall on the start page. The heights are 33 rows of 42 columns on a phone and
-     24 rows of 92 columns above that (wallPitch in components/home/LightWall.tsx). */
-  .led-wall {
-    height: calc(100vw / 42 * 33);
-  }
-  @screen md {
-    .led-wall {
-      height: min(calc(100vw / 92 * 24), 480px);
-    }
+  .hairline {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
+      linear-gradient(120deg, #ef444466, #f59e0b66, #10a37f66, #3b82f666, #a855f766) border-box;
   }
 
   /* Rendered markdown (user guide). */
@@ -130,7 +180,7 @@
     @apply list-decimal space-y-2 pl-6;
   }
   .prose-guide :where(a) {
-    @apply text-foreground underline decoration-border-strong underline-offset-4 hover:decoration-foreground;
+    @apply text-brand-foreground underline underline-offset-4 hover:text-foreground;
   }
   .prose-guide :where(strong) {
     @apply font-semibold text-foreground;
@@ -158,8 +208,31 @@
   }
 }
 
+/* Scroll motion (src/lib/motion.ts). Only applies while JS is starting; static HTML stays visible. */
+.motion-pending :is([data-hero] > *, [data-reveal] > *, [data-batch] > *, [data-feature] > *, [data-reveal-scale], [data-hero-shot], [data-stat]) {
+  opacity: 0;
+}
+html:not(.motion-pending) [data-header] {
+  transition: background-color 240ms cubic-bezier(0.2, 0, 0, 1), border-color 240ms cubic-bezier(0.2, 0, 0, 1);
+}
+[data-header]:not([data-scrolled]) {
+  background-color: transparent;
+  border-color: transparent;
+  backdrop-filter: none;
+}
+.motion-btn {
+  transition: transform 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+.motion-btn:hover {
+  transform: translateY(-1px);
+}
+.motion-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
+    overflow-x: clip;
     scroll-behavior: auto;
   }
   *,
@@ -169,4 +242,76 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .rgb-glow {
+    animation: none !important;
+    filter: blur(var(--glow-blur)) hue-rotate(40deg);
+  }
 }
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hero word drum (components/home/WordDrum.tsx): a cylinder that keeps turning. Words share one
+   grid cell; the drum clips them, so a word rolls away over the top while the next rolls up
+   from below, without ever crossing the text around it. */
+[data-drum] {
+  overflow: hidden;
+  padding-block: 0.1em;
+  margin-block: -0.1em;
+  perspective: 600px;
+  vertical-align: bottom;
+}
+[data-drum] > span {
+  grid-area: 1 / 1;
+  justify-self: center;
+  backface-visibility: hidden;
+  transform-origin: 50% 50% -0.5em;
+  transition: transform 800ms cubic-bezier(0.65, 0, 0.35, 1), opacity 800ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+[data-drum] > [data-state="in"] { transform: rotateX(0deg); opacity: 1; }
+[data-drum] > [data-state="out"] { transform: rotateX(90deg); opacity: 0; }
+[data-drum] > [data-state="wait"] { transform: rotateX(-90deg); opacity: 0; transition: none; }
+/* Each word has its own small effect while it is shown. */
+[data-fx="rgb"] > span:nth-child(1) { color: #ef4444; }
+[data-fx="rgb"] > span:nth-child(2) { color: #10a37f; }
+[data-fx="rgb"] > span:nth-child(3) { color: #3b82f6; }
+[data-fx="lighting"] {
+  background: linear-gradient(90deg, #ef4444, #f59e0b, #10a37f, #3b82f6, #a855f7, #ef4444) 0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: drum-light 3s linear infinite;
+}
+@keyframes drum-light { to { background-position: -200% 0; } }
+@keyframes drum-fan { to { transform: rotate(360deg); } }
+
+/* Custom cursor (src/lib/motion.ts: initCursor): a clean arrow that turns towards targets. */
+html.custom-cursor, html.custom-cursor * { cursor: none; }
+html.custom-cursor :is(input, textarea, select, [contenteditable]) { cursor: text; }
+[data-cursor] {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  pointer-events: none;
+  width: 24px;
+  height: 24px;
+  /* The arrow tip (2,2 in the viewBox) is the hotspot and the rotation centre. */
+  margin: -2px 0 0 -2px;
+  transform-origin: 2px 2px;
+  will-change: transform;
+  transition: opacity 120ms ease;
+}
+[data-cursor] svg { display: block; overflow: visible; transform-origin: 2px 2px; transition: transform 140ms cubic-bezier(0.2, 0, 0, 1); }
+[data-cursor] .cur-shadow { fill: rgb(0 0 0 / 0.3); filter: blur(1.2px); }
+[data-cursor] .cur-body { fill: #fff; stroke: #0b0d10; stroke-width: 1.4; stroke-linejoin: round; }
+[data-cursor].is-link .cur-body { fill: url(#cur-rgb); stroke: #fff; }
+[data-cursor].is-down svg { transform: scale(0.88); }
+[data-fx="fans"] { color: hsl(var(--brand-foreground)); }
+
+/* The rolling words are the hero focus: larger than the line above. */
+[data-drum] { font-size: 1.4em; line-height: 1; }
+
+/* background-clip: text only paints inside the box; give hero words room for descenders (y, p, g). */
+[data-hero] [data-word] { padding-block: 0.08em 0.16em; margin-block: -0.08em -0.16em; }

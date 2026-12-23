@@ -17,7 +17,7 @@ import {
   type StatusFilter,
 } from "./deviceData"
 
-const PAGE_SIZE = 20
+const PAGE_SIZE = 60
 
 // Page-local copy (rules: header of content/site.ts).
 const copy = {
@@ -49,7 +49,7 @@ export function StatusBadge({ status, className }: { status: DeviceStatus; class
   const key = STATUS_KEY[status]
   return (
     <Badge
-      variant={status === "s" ? "strong" : status === "b" ? "outline" : "muted"}
+      variant={status === "s" ? "brand" : status === "b" ? "outline" : "muted"}
       className={cn("whitespace-nowrap text-left", status === "n" && "text-subtle-foreground", className)}
     >
       {devicesPage.statusLabels[key]}
@@ -96,7 +96,7 @@ function FamilyModule({ device }: { device: Device }) {
 }
 
 function ResultsTable({ rows }: { rows: Device[] }) {
-  const th = "px-4 py-3 text-left text-caption font-medium text-subtle-foreground"
+  const th = "px-4 py-3 text-left text-caption font-medium uppercase tracking-wider text-subtle-foreground"
   return (
     <div className="hidden overflow-x-auto rounded-card border bg-card lg:block">
       <table className="w-full table-fixed border-collapse text-small">
@@ -179,13 +179,13 @@ export function StatusLegend() {
   return (
     <div className="mt-10">
       <h3 className="text-h3">{copy.legendTitle}</h3>
-      <dl className="mt-2">
+      <dl className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-5">
         {items.map((item) => (
-          <div key={item.status} className="grid gap-x-6 gap-y-2 border-b py-3 md:grid-cols-[14rem_minmax(0,1fr)]">
+          <div key={item.status} className="rounded-card border p-4">
             <dt>
               <StatusBadge status={item.status} />
             </dt>
-            <dd className="text-small text-muted-foreground">{item.help}</dd>
+            <dd className="mt-2 text-small text-muted-foreground">{item.help}</dd>
           </div>
         ))}
       </dl>
@@ -305,7 +305,7 @@ export function DeviceSearch() {
           ))}
         </div>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-3">
-          <span aria-hidden className="pt-2.5 text-caption text-subtle-foreground md:pt-2">
+          <span aria-hidden className="pt-2.5 text-caption uppercase tracking-wider text-subtle-foreground md:pt-2">
             {copy.transportGroup}
           </span>
           <div role="group" aria-label={copy.transportGroup} className="flex flex-wrap gap-2">
@@ -358,7 +358,7 @@ export function DeviceSearch() {
                 <button
                   type="button"
                   onClick={showAllStatuses}
-                  className="link font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="rounded-sm font-medium text-brand-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {copy.showAll}
                 </button>

@@ -1,4 +1,4 @@
-// All website copy in one place. Rules: docs/website/DESIGN.md.
+// All website copy in one place. Rules: docs/website/REDESIGN_NOTES.md §5.
 // Only state what is on main. Untested hardware is labelled "beta / not hardware-tested".
 // Never use: safe, certified, tested for board X, protects your hardware, guaranteed.
 
@@ -6,8 +6,10 @@ export const repo = "https://github.com/leotrax3d/freeRGB"
 export const blob = (path: string) => `${repo}/blob/main/${path}`
 
 export const nav = [
+  { href: "download/", label: "Download" },
   { href: "devices/", label: "Devices" },
-  { href: "docs/", label: "Guide" },
+  { href: "docs/", label: "Docs" },
+  { href: "privacy/", label: "Privacy" },
 ] as const
 
 // Legal notice and privacy policy of the site operator (shared with leotrax3d.dev for now).
@@ -17,114 +19,163 @@ export const legal = {
 }
 
 export const hero = {
-  title: "One app for your lights and fans",
-  lead: "freeRGB lights up devices from different vendors and runs your fan curves, on Windows and Linux.",
-  download: "Download",
-  downloadFor: { windows: "Download for Windows", linux: "Download for Linux" },
-  also: { windows: "Also for Windows", linux: "Also for Linux" },
-  free: "free and open source.",
-  betaTitle: "Beta: for testing only, at your own risk.",
-  betaText: "Most devices have only been tested in simulation, not on real hardware.",
+  badge: "Public beta · Windows and Linux",
+  title: "One app for your RGB lighting and fans",
+  lead:
+    "freeRGB runs lighting effects across devices from different vendors and sets fan curves from your temperature sensors. It is open source, runs on your PC and needs no account.",
+  primaryWindows: "Download for Windows",
+  primaryLinux: "Install on Linux",
+  note: "Beta for testing only, at your own risk. Most devices have not been tested on real hardware.",
+  shotNote: "Simulated devices.",
+  screenshotAlt:
+    "The freeRGB lighting view: a preview of the devices above a grid of effects, with speed and cycle controls on the right.",
 }
 
-// Screenshots: replace docs/screenshots/<id>.png, then run build/optimize-images.mjs.
-export const appViews = {
-  title: "The app",
-  note: "Screenshots show simulated devices.",
-  views: [
-    {
-      id: "lighting",
-      label: "Lighting",
-      text: "Pick an effect and it runs across every device, or give each one its own.",
-      alt: "Lighting page: a preview of the connected devices above a grid of effects, with speed and cycles on the right.",
-    },
-    {
-      id: "devices",
-      label: "Devices",
-      text: "Keyboards, mice, fans, strips and network lights in one list.",
-      alt: "Devices page with a list of simulated devices.",
-    },
-    {
-      id: "cooling",
-      label: "Cooling",
-      text: "Draw a fan curve, choose its sensor, assign it to a fan. FanControl settings can be imported.",
-      alt: "Cooling page with a rounded fan curve above the list of fans.",
-    },
-    {
-      id: "monitoring",
-      label: "Monitoring",
-      text: "Temperatures and fan speeds over time, with warnings at limits you set.",
-      alt: "Monitoring page with temperature and fan speed charts.",
-    },
+export const trust = [
+  { title: "MIT or Apache-2.0", text: "Core source on GitHub. Modules ported from OpenRGB are GPL-2.0-or-later." },
+  { title: "Runs locally", text: "No account. Online features stay off until you turn them on." },
+  { title: "Windows and Linux", text: "Setup for Windows 10 and 11. .deb and AppImage for Linux." },
+  { title: "No tracking by default", text: "No analytics or crash reporting. Download counting and ratings are opt-in." },
+]
+
+export const deviceTeaser = {
+  title: "Check your hardware first",
+  text: "Search by product name or USB ID. Each result shows whether the device works with the app today or needs a hardware module that you download in the app. All support is beta.",
+  placeholder: "e.g. K70, Aura, 1b1c:1bfd",
+  cta: "Open the device list",
+}
+
+export type Feature = {
+  id: string
+  eyebrow: string
+  title: string
+  text: string
+  points: string[]
+  screenshot: "lighting" | "layout" | "cooling" | "monitoring" | "profiles" | "macros" | "devices" | "marketplace" | "settings"
+  alt: string
+  maturity?: string
+}
+
+export const features: Feature[] = [
+  {
+    id: "devices",
+    eyebrow: "Devices",
+    title: "All your devices in one place",
+    text: "Arrange keyboards, fans and strips as they sit on your desk, and a wave moves across the whole setup. Single devices or zones can run their own effect.",
+    points: [
+      "Rotate, mirror and save layouts",
+      "Network lights: WLED, LIFX, Yeelight, E1.31 and DDP",
+      "Graphics cards and RAM only through a running OpenRGB (off by default)",
+    ],
+    screenshot: "devices",
+    alt: "Devices view listing simulated devices.",
+  },
+  {
+    id: "cooling",
+    eyebrow: "Cooling",
+    title: "Fan curves from the sensors you choose",
+    text: "Pick a temperature source, draw a curve and assign it to a fan or pump. Normal settings keep a minimum fan output and request full speed when a temperature is missing or critical. Unrestricted settings can bypass these limits.",
+    points: ["Straight or rounded curves", "Import settings from FanControl", "You confirm every fan channel"],
+    screenshot: "cooling",
+    alt: "Cooling view with fan curves.",
+  },
+  {
+    id: "monitoring",
+    eyebrow: "Monitoring",
+    title: "Temperatures and fan speeds over time",
+    text: "Watch sensor history, set warning thresholds and export a diagnostic report with personal data removed.",
+    points: ["Warning thresholds", "Custom sensors", "Redacted diagnostic export"],
+    screenshot: "monitoring",
+    alt: "Monitoring view with temperature and fan speed charts.",
+  },
+  {
+    id: "automation",
+    eyebrow: "Effects and profiles",
+    title: "31 effects, profiles and macros",
+    text: "Effects work offline. Some react to sound, the screen or temperatures, and that data stays on your PC.",
+    points: ["Per-app profiles and shortcuts (off by default)", "Sound and screen effects", "Macro editor"],
+    screenshot: "profiles",
+    alt: "Profiles view listing saved lighting profiles.",
+  },
+]
+
+export const platform = {
+  title: "Built to be extended",
+  text: "Other tools can read state and send commands through a local JSON-RPC API over a Windows named pipe or a Unix socket. By default no network port is opened.",
+  points: [
+    { title: "Local API", text: "JSON-RPC over named pipe or Unix socket." },
+    { title: "Hardware modules", text: "Most device support comes as signed modules that you download in the app." },
+    { title: "Effect plugins", text: "Effects run as sandboxed WebAssembly." },
   ],
-} as const
-
-// Memory: docs/PERFORMANCE.md, "Memory of the service and the window". Update both together.
-export const facts = {
-  label: "Good to know",
-  items: [
-    { title: "11 MB of memory", text: "That is all the background service uses. Measured on Linux with one simulated device." },
-    { title: "No account", text: "Everything runs on your PC, including effects that react to sound or your screen." },
-    { title: "No tracking", text: "No analytics and no crash reports. Online features stay off until you turn them on." },
-    { title: "Open source", text: "Written in Rust. The core is MIT or Apache-2.0, modules ported from OpenRGB are GPL." },
-  ],
 }
 
-export const hardwareCheck = {
-  title: "Is your hardware on the list?",
-  text: "Listed does not mean confirmed: most support has only been tested in simulation. RAM and graphics cards need a running OpenRGB.",
-  label: "Product name or USB ID",
-  examples: ["K70", "Viper Mini", "Aura", "Hue 2"],
-  list: "Open the full list",
-  showAll: (count: number) => `Show all ${count} matches`,
-}
+export const platforms = [
+  {
+    id: "windows",
+    title: "Windows 10 and 11",
+    text: "64-bit Setup. It installs for all users, so Windows asks for administrator approval once. No browser runtime is needed.",
+  },
+  {
+    id: "linux",
+    title: "Linux",
+    text: ".deb and AppImage for Ubuntu 24.04, Debian 13 or newer. Linux hardware support has not been tested.",
+  },
+] as const
 
-export const faq = {
-  title: "Questions",
-  guide: "Read the user guide",
-  items: [
-    {
-      q: "Do I have to remove my other RGB software?",
-      a: "No, but close it first. Two programs writing to the same device get in each other's way.",
-    },
-    {
-      q: "Can wrong fan settings damage my PC?",
-      a: "Yes. Fans or pumps that run too slowly can overheat components. Keep the minimum speed and the critical temperature switched on, and watch temperatures after every change. Fan control has not been confirmed on real hardware for most boards.",
-    },
-    {
-      q: "Why does Windows warn me about the installer?",
-      a: "It is not signed with a certificate that Windows knows yet. The download page shows how to check the file before you run it.",
-    },
-    {
-      q: "Does it control RAM and graphics cards?",
-      a: "Only through a running OpenRGB. That connection is off by default.",
-    },
-    {
-      q: "Does it work on Linux?",
-      a: "There is a .deb package and an AppImage. The app starts and the automated tests pass, but real devices have not been tested on Linux yet.",
-    },
-  ],
-}
+export const faq = [
+  {
+    q: "Do I need to uninstall my vendor RGB software?",
+    a: "Close it before you use freeRGB with real hardware. Two programs writing to the same device will fight over it. freeRGB detects common conflicts and leaves an affected device alone. The Windows installer can list installed vendor tools and start their uninstallers, but only if you select them.",
+  },
+  {
+    q: "Why does Windows show a SmartScreen warning?",
+    a: "The installer has no Authenticode certificate yet, so Windows does not know the publisher. Check the SHA-256 checksum first (see the download page). If it matches, choose More info, then Run anyway.",
+  },
+  {
+    q: "Will it work with my hardware?",
+    a: "Search the device list. Only a few devices are built into the app. Most need a hardware module, which you download in the app. Support was mostly implemented from protocol documentation and checked with simulated tests, so treat every device as beta.",
+  },
+  {
+    q: "Can it control RAM and graphics card lighting?",
+    a: "Not on its own. freeRGB has no drivers for them. It can drive them through a running OpenRGB, which is off by default.",
+  },
+  {
+    q: "Can wrong fan settings damage my PC?",
+    a: "Yes. freeRGB can lower fan and pump speeds, and low speeds can overheat components. Keep the minimum output and the critical-temperature fallback on and watch temperatures after every change. Motherboard fan control has not been confirmed on real hardware for most boards.",
+  },
+  {
+    q: "Does freeRGB send any data?",
+    a: "Not by default. You do not need an account. Community ratings and download counting are separate options that start switched off. Update checks and effect or module downloads from GitHub happen only when you start them.",
+  },
+  {
+    q: "What does freeRGB cost?",
+    a: "Nothing. It is a private, non-commercial open-source project. There is no paid tier.",
+  },
+  {
+    q: "Does it work on Linux?",
+    a: "There are .deb and AppImage packages. They are built and tested automatically, but Linux hardware support has not been tested.",
+  },
+  {
+    q: "Where do I start when something breaks?",
+    a: "The troubleshooting section of the user guide covers missing devices, connection errors and lighting that stays on after closing.",
+  },
+]
 
 export const download = {
-  title: "Download",
-  betaTitle: "Beta: for testing only, at your own risk.",
-  betaText: "It can lower fan and pump speeds, and faults can damage hardware.",
-  betaLink: "How cooling limits work",
-  noRelease: "No published release was found when this page was built.",
-  otherOs: "freeRGB runs on Windows and Linux PCs, not on this device.",
+  title: "Download freeRGB",
+  lead: "Public beta for Windows and Linux.",
+  betaTitle: "For testing only, at your own risk.",
+  betaText:
+    "This beta can change lighting and lower fan and pump speeds, and faults can damage hardware.",
+  betaLink: "Cooling limits",
+  noRelease:
+    "No published release was found when this page was built. You can still build freeRGB from source.",
 }
-
-/**
- * Install commands for Linux, shown above the downloads. Add an entry only once the command
- * works for everyone, for example { label: "Arch, CachyOS", command: "…" }.
- */
-export const linuxCommands: { label: string; command: string }[] = []
 
 export const devicesPage = {
   title: "Supported devices",
   lead:
-    "Most devices need a hardware module, which you download in the app. Listed does not mean confirmed on real hardware.",
+    "Search the devices freeRGB knows about. Only a few are built into the app. Most need a hardware module, which you download in the app.",
   searchLabel: "Search devices",
   placeholder: "Product name, vendor or USB ID (vid:pid)",
   empty: "No device matches your search. Try fewer words or the USB ID from Device Manager.",
@@ -146,18 +197,18 @@ export const devicesPage = {
   },
   fansTitle: "Fan controller chips",
   fansLead:
-    "On Windows, freeRGB controls motherboard fans through one of these chips. All checks so far are simulated.",
+    "Motherboard fan control on Windows works through the board's Super I/O chip. The checks so far are simulated; hardware confirmation is still open for every chip.",
   fanStatus: {
     "hardware-verified": "Beta · not hardware-confirmed",
     simulated: "Beta · not hardware-confirmed",
     unsupported: "Read-only / not supported",
   } as Record<string, string>,
-  note: "Tried freeRGB with your hardware? Tell us what works and what does not.",
+  note: "Supported in software does not mean confirmed on your hardware. Report what works and what does not on GitHub.",
 }
 
 export const docsPage = {
   title: "User guide",
-  lead: "Install freeRGB, set up lighting and fans, fix common problems.",
+  lead: "How to install freeRGB, set up lighting and fans, and fix common problems.",
   source: "This guide is docs/USER_GUIDE.md from the repository.",
   more: "More documentation on GitHub",
 }

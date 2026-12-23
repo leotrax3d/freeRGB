@@ -16,7 +16,7 @@ const badgeVariants = cva(
           "border-transparent bg-destructive text-destructive-foreground shadow hover:bg-destructive/80",
         outline: "text-foreground",
         warning: "border-warning/40 text-warning",
-        strong: "border-foreground/40 text-foreground",
+        brand: "border-brand/40 text-brand-foreground",
         muted: "border-border-strong text-muted-foreground",
       },
     },

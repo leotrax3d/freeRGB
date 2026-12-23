@@ -2,8 +2,8 @@
 
 The public website for freeRGB: Home, Download, Devices, Docs and Privacy. It is
 built with Vite, React, Tailwind CSS and shadcn/ui (Radix primitives,
-`components.json`). The design and the text rules are in
-[docs/website/DESIGN.md](../docs/website/DESIGN.md).
+`components.json`). Design notes and tokens are in
+[docs/website](../docs/website/).
 
 ```bash
 npm ci
@@ -48,8 +48,7 @@ never call a device or board confirmed or tested.
 ## Screenshots
 
 The app screenshots come from `docs/screenshots`. After refreshing them,
-regenerate the AVIF/WebP variants. Keep the names and the size of 1600 × 1000: phones show
-the content area to the right of the app's sidebar.
+regenerate the AVIF/WebP variants:
 
 ```bash
 npm install --no-save sharp

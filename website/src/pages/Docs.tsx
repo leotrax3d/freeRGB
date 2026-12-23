@@ -28,7 +28,7 @@ const articleExtras = cn(
 function SourceNote() {
   const [before, after] = docsPage.source.split(GUIDE_PATH)
   const linkClass =
-    "link"
+    "text-brand-foreground underline underline-offset-4 transition-colors duration-fast ease-out hover:text-foreground"
   return (
     <div className="mt-16 border-t pt-8 text-small text-muted-foreground">
       <p>
