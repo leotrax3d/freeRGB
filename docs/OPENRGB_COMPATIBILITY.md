@@ -12,7 +12,7 @@ lists the device but refuses the interface OpenRGB uses);
 have no static IDs.
 
 Total: **2142** device entries in **197** families —
-hardware-verified: 2, implemented: 859, blocked: 1, not-implemented: 1280.
+hardware-verified: 2, implemented: 865, blocked: 1, not-implemented: 1274.
 
 ## By transport
 
@@ -21,7 +21,7 @@ hardware-verified: 2, implemented: 859, blocked: 1, not-implemented: 1280.
 | I2C/PCI (GPU) | 903 | 0 | 0 | 0 | 903 |
 | SMBus DRAM | 7 | 0 | 0 | 0 | 7 |
 | SMBus/I2C | 9 | 0 | 0 | 1 | 8 |
-| USB HID | 1175 | 2 | 859 | 0 | 314 |
+| USB HID | 1175 | 2 | 865 | 0 | 308 |
 | USB serial | 7 | 0 | 0 | 0 | 7 |
 | other (network/serial/OS) | 41 | 0 | 0 | 0 | 41 |
 
@@ -166,7 +166,7 @@ hardware-verified: 2, implemented: 859, blocked: 1, not-implemented: 1280.
 | `MSIVigorController` | USB HID | 1 | 0 | 0 | 0 | 1 | — |
 | `N5312AController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:n5312a |
 | `NanoleafController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
-| `NollieController` | USB HID | 16 | 0 | 10 | 0 | 6 | module:nollie |
+| `NollieController` | USB HID | 16 | 0 | 16 | 0 | 0 | module:nollie |
 | `NvidiaESAController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:nvidia-esa |
 | `NVIDIAIlluminationController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
 | `NZXTHue1Controller` | USB HID | 1 | 0 | 1 | 0 | 0 | module:nzxt-hue1 |
@@ -1737,16 +1737,16 @@ hardware-verified: 2, implemented: 859, blocked: 1, not-implemented: 1280.
 | Nanoleaf | `NanoleafController` | other (network/serial/OS) | dynamic | — | — | not-implemented |
 | Nollie 1_OS2 | `NollieController` | USB HID | 16d5:1f11 | module:nollie | direct colour | implemented |
 | Nollie 1_OS2_1 | `NollieController` | USB HID | 16d5:2a01 | module:nollie | direct colour | implemented |
-| Nollie 16_OS2 | `NollieController` | USB HID | 16d5:4716 | — | — | not-implemented |
-| Nollie 16_OS2_1 | `NollieController` | USB HID | 16d5:2a16 | — | — | not-implemented |
-| Nollie 16CH | `NollieController` | USB HID | 3061:4716 | — | — | not-implemented |
+| Nollie 16_OS2 | `NollieController` | USB HID | 16d5:4716 | module:nollie | direct colour | implemented |
+| Nollie 16_OS2_1 | `NollieController` | USB HID | 16d5:2a16 | module:nollie | direct colour | implemented |
+| Nollie 16CH | `NollieController` | USB HID | 3061:4716 | module:nollie | direct colour | implemented |
 | Nollie 1CH | `NollieController` | USB HID | 16d2:1f11 | module:nollie | direct colour | implemented |
 | Nollie 28 12 | `NollieController` | USB HID | 16d2:1616 | module:nollie | direct colour | implemented |
 | Nollie 28 L1 | `NollieController` | USB HID | 16d2:1617 | module:nollie | direct colour | implemented |
 | Nollie 28 L2 | `NollieController` | USB HID | 16d2:1618 | module:nollie | direct colour | implemented |
-| Nollie 32_OS2 | `NollieController` | USB HID | 16d5:4714 | — | — | not-implemented |
-| Nollie 32_OS2_1 | `NollieController` | USB HID | 16d5:2a32 | — | — | not-implemented |
-| Nollie 32CH | `NollieController` | USB HID | 3061:4714 | — | — | not-implemented |
+| Nollie 32_OS2 | `NollieController` | USB HID | 16d5:4714 | module:nollie | direct colour | implemented |
+| Nollie 32_OS2_1 | `NollieController` | USB HID | 16d5:2a32 | module:nollie | direct colour | implemented |
+| Nollie 32CH | `NollieController` | USB HID | 3061:4714 | module:nollie | direct colour | implemented |
 | Nollie 8_OS2 | `NollieController` | USB HID | 16d5:1f01 | module:nollie | direct colour | implemented |
 | Nollie 8_OS2_1 | `NollieController` | USB HID | 16d5:2a08 | module:nollie | direct colour | implemented |
 | Nollie 8CH | `NollieController` | USB HID | 16d2:1f01 | module:nollie | direct colour | implemented |

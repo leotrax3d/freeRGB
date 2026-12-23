@@ -16573,10 +16573,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR",
    "ids": "16d5:4716",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:nollie: Nollie high-speed devices need the upstream channel_index maps, sorted channel order and flag-channel writes, which are not ported"
+   "implementation": "module:nollie",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Nollie 16_OS2_1",
@@ -16584,10 +16584,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_I",
    "ids": "16d5:2a16",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:nollie: Nollie high-speed devices need the upstream channel_index maps, sorted channel order and flag-channel writes, which are not ported"
+   "implementation": "module:nollie",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Nollie 16CH",
@@ -16595,10 +16595,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR",
    "ids": "3061:4716",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:nollie: Nollie high-speed devices need the upstream channel_index maps, sorted channel order and flag-channel writes, which are not ported"
+   "implementation": "module:nollie",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Nollie 1CH",
@@ -16650,10 +16650,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR",
    "ids": "16d5:4714",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:nollie: Nollie high-speed devices need the upstream channel_index maps, sorted channel order and flag-channel writes, which are not ported"
+   "implementation": "module:nollie",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Nollie 32_OS2_1",
@@ -16661,10 +16661,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_I",
    "ids": "16d5:2a32",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:nollie: Nollie high-speed devices need the upstream channel_index maps, sorted channel order and flag-channel writes, which are not ported"
+   "implementation": "module:nollie",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Nollie 32CH",
@@ -16672,10 +16672,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR",
    "ids": "3061:4714",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:nollie: Nollie high-speed devices need the upstream channel_index maps, sorted channel order and flag-channel writes, which are not ported"
+   "implementation": "module:nollie",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Nollie 8_OS2",
