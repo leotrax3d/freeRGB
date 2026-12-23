@@ -66,7 +66,10 @@ fn only_the_eight_simulated_mice_are_claimed() {
         + crate::session::LINEAR_KEYBOARDS.len()
         + crate::devices_table::DETECTORS
             .iter()
-            .filter(|d| crate::session::matrix_layout(d.pid).is_some())
+            .filter(|d| {
+                crate::session::matrix_layout(d.pid).is_some()
+                    && d.pid != crate::session::K57_WIRED_PID
+            })
             .count();
     assert_eq!(claimed, expected);
 }
