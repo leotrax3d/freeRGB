@@ -12,7 +12,7 @@ lists the device but refuses the interface OpenRGB uses);
 have no static IDs.
 
 Total: **2142** device entries in **197** families —
-hardware-verified: 2, implemented: 815, blocked: 1, not-implemented: 1324.
+hardware-verified: 2, implemented: 819, blocked: 1, not-implemented: 1320.
 
 ## By transport
 
@@ -21,7 +21,7 @@ hardware-verified: 2, implemented: 815, blocked: 1, not-implemented: 1324.
 | I2C/PCI (GPU) | 903 | 0 | 0 | 0 | 903 |
 | SMBus DRAM | 7 | 0 | 0 | 0 | 7 |
 | SMBus/I2C | 9 | 0 | 0 | 1 | 8 |
-| USB HID | 1175 | 2 | 815 | 0 | 358 |
+| USB HID | 1175 | 2 | 819 | 0 | 354 |
 | USB serial | 7 | 0 | 0 | 0 | 7 |
 | other (network/serial/OS) | 41 | 0 | 0 | 0 | 41 |
 
@@ -92,7 +92,7 @@ hardware-verified: 2, implemented: 815, blocked: 1, not-implemented: 1324.
 | `EVGAPascalGPUController` | I2C/PCI (GPU) | 5 | 0 | 0 | 0 | 5 | — |
 | `EVGASMBusController` | SMBus/I2C | 1 | 0 | 0 | 0 | 1 | — |
 | `EVGATuringGPUController` | I2C/PCI (GPU) | 26 | 0 | 0 | 0 | 26 | — |
-| `EVGAUSBController` | USB HID | 7 | 0 | 0 | 0 | 7 | — |
+| `EVGAUSBController` | USB HID | 7 | 0 | 4 | 0 | 3 | module:evga-usb |
 | `EVisionKeyboardController` | USB HID | 15 | 0 | 13 | 0 | 2 | module:evision-keyboard |
 | `FanBusController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
 | `FaustusController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
@@ -1016,10 +1016,10 @@ hardware-verified: 2, implemented: 815, blocked: 1, not-implemented: 1324.
 | EVGA X12 Gaming Mouse | `EVGAUSBController` | USB HID | 3842:2422 | — | — | not-implemented |
 | EVGA X20 Gaming Mouse | `EVGAUSBController` | USB HID | 3842:2420 | — | — | not-implemented |
 | EVGA X20 USB Receiver | `EVGAUSBController` | USB HID | 3842:2402 | — | — | not-implemented |
-| EVGA Z15 Keyboard | `EVGAUSBController` | USB HID | 3842:260e | — | — | not-implemented |
-| EVGA Z15 Keyboard | `EVGAUSBController` | USB HID | 3842:2608 | — | — | not-implemented |
-| EVGA Z20 Keyboard | `EVGAUSBController` | USB HID | 3842:260a | — | — | not-implemented |
-| EVGA Z20 Keyboard | `EVGAUSBController` | USB HID | 3842:2610 | — | — | not-implemented |
+| EVGA Z15 Keyboard | `EVGAUSBController` | USB HID | 3842:260e | module:evga-usb | direct colour | implemented |
+| EVGA Z15 Keyboard | `EVGAUSBController` | USB HID | 3842:2608 | module:evga-usb | direct colour | implemented |
+| EVGA Z20 Keyboard | `EVGAUSBController` | USB HID | 3842:260a | module:evga-usb | direct colour | implemented |
+| EVGA Z20 Keyboard | `EVGAUSBController` | USB HID | 3842:2610 | module:evga-usb | direct colour | implemented |
 | Endorfy Omnis | `EVisionKeyboardController` | USB HID | 3299:0012 | — | — | not-implemented |
 | EVision Keyboard 0C45:5004 | `EVisionKeyboardController` | USB HID | 0c45:5004 | module:evision-keyboard | direct colour | implemented |
 | EVision Keyboard 0C45:5104 | `EVisionKeyboardController` | USB HID | 0c45:5104 | module:evision-keyboard | direct colour | implemented |

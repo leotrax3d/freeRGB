@@ -8612,7 +8612,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:evga-usb: EVGA detector is inventoried but its controller-specific protocol is not ported"
+   "evidence": "module:evga-usb: the EVGA mouse protocols are not ported"
   },
   {
    "name": "EVGA X20 Gaming Mouse",
@@ -8623,7 +8623,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:evga-usb: EVGA detector is inventoried but its controller-specific protocol is not ported"
+   "evidence": "module:evga-usb: the EVGA mouse protocols are not ported"
   },
   {
    "name": "EVGA X20 USB Receiver",
@@ -8634,7 +8634,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:evga-usb: EVGA detector is inventoried but its controller-specific protocol is not ported"
+   "evidence": "module:evga-usb: the EVGA mouse protocols are not ported"
   },
   {
    "name": "EVGA Z15 Keyboard",
@@ -8642,10 +8642,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "3842:260e",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:evga-usb: EVGA detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:evga-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "EVGA Z15 Keyboard",
@@ -8653,10 +8653,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "3842:2608",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:evga-usb: EVGA detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:evga-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "EVGA Z20 Keyboard",
@@ -8664,10 +8664,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "3842:260a",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:evga-usb: EVGA detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:evga-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "EVGA Z20 Keyboard",
@@ -8675,10 +8675,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "3842:2610",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:evga-usb: EVGA detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:evga-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Endorfy Omnis",
