@@ -46,13 +46,16 @@ fn keys() -> Vec<Rgb> {
 }
 
 #[test]
-fn only_the_b820_protocol_is_supported_and_mice_are_not() {
+fn b820_and_mice_are_supported_and_other_pids_are_not() {
     assert!(crate::table::identify(&b820()).supported);
     let mut mouse = b820();
     mouse.pid = 0x37ea;
     mouse.usage_page = 0xff33;
     mouse.usage = 0x0529;
-    assert!(!crate::table::identify(&mouse).supported);
+    assert!(crate::table::identify(&mouse).supported);
+    let mut other = b820();
+    other.pid = 0x9999;
+    assert!(!crate::table::identify(&other).supported);
 }
 
 #[test]
@@ -130,9 +133,86 @@ fn shutdown_sends_release_control() {
 fn unsupported_initialize_fails_without_io() {
     let mut m = crate::A4Tech::default();
     let mut i = b820();
-    i.pid = 0x37ea;
-    i.usage_page = 0xff33;
-    i.usage = 0x0529;
+    i.pid = 0x9999;
     let e = m.initialize(&i, &mut Rec::default()).unwrap_err();
     assert_eq!(e.code, ErrorCode::Unsupported);
+}
+
+fn mouse(pid: u16, usage_page: u16, usage: u16) -> InterfaceInfo {
+    InterfaceInfo {
+        vid: 0x09da,
+        pid,
+        interface: 2,
+        usage_page,
+        usage,
+        product: None,
+    }
+}
+
+/// Each mouse's LED i must land at byte 3 * index + 8, index taken from the
+/// upstream layout for that model, and nowhere else.
+#[test]
+fn mouse_leds_land_at_upstream_offsets() {
+    let cases = [
+        (mouse(0x37ea, 0xff33, 0x0529), 15usize),
+        (mouse(0x79ef, 0xff33, 0x0518), 15),
+        (mouse(0x3666, 0xff33, 0x053d), 15),
+        (mouse(0x39b6, 0xff33, 0x054d), 15),
+        (mouse(0xfa60, 0xfff2, 0x6009), 10),
+    ];
+    for (info, n) in cases {
+        assert!(crate::table::identify(&info).supported, "{:x}", info.pid);
+        let mut m = crate::A4Tech::default();
+        let mut h = Rec::default();
+        let caps = m.initialize(&info, &mut h).unwrap();
+        assert_eq!(caps.layout.leds.len(), n, "{:x}", info.pid);
+        h.feature.clear();
+        // Distinct colour per slot so every byte is traceable.
+        let colours: Vec<Rgb> = (0..n)
+            .map(|k| Rgb {
+                r: (k + 1) as u8,
+                g: (k + 17) as u8,
+                b: (k + 33) as u8,
+            })
+            .collect();
+        m.frame(&colours, &mut h).unwrap();
+        assert_eq!(h.feature.len(), 1);
+        let p = &h.feature[0];
+        assert_eq!(p.len(), 64);
+        assert_eq!(&p[..4], &[0x07, 0x03, 0x06, 0x02]);
+        let idx = crate::mouse::led_indices(crate::mouse::layout(info.pid).unwrap());
+        let mut written = std::collections::BTreeSet::new();
+        for (k, ix) in idx.iter().enumerate() {
+            let off = 3 * (*ix as usize) + 8;
+            assert_eq!(p[off], colours[k].r, "pid {:x} led {k}", info.pid);
+            assert_eq!(p[off + 1], colours[k].g);
+            assert_eq!(p[off + 2], colours[k].b);
+            written.insert(off);
+        }
+        // No other byte after the header is touched.
+        for (b, v) in p.iter().enumerate().skip(8) {
+            if !written.contains(&(b - 2)) && !written.contains(&(b - 1)) && !written.contains(&b) {
+                assert_eq!(*v, 0, "pid {:x} byte {b}", info.pid);
+            }
+        }
+    }
+}
+
+#[test]
+fn w60_layout_matches_upstream_zones() {
+    let z = crate::mouse::layout(0x37ea).unwrap();
+    assert_eq!(z[0], ("Scroll Wheel", &[14u8][..]));
+    assert_eq!(z[1].1, &[0u8, 1, 2, 9, 3, 4, 5, 6][..]);
+    assert_eq!(z[3].1, &[8u8, 7, 13, 12, 11][..]);
+}
+
+#[test]
+fn mouse_shutdown_sends_no_release_packet() {
+    let mut m = crate::A4Tech::default();
+    let mut h = Rec::default();
+    m.initialize(&mouse(0x37ea, 0xff33, 0x0529), &mut h)
+        .unwrap();
+    h.feature.clear();
+    m.shutdown(None, &mut h).unwrap();
+    assert!(h.feature.is_empty());
 }

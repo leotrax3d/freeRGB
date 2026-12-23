@@ -3,6 +3,7 @@
 //! `BloodyB820RController` at bbc77470a7cba56af60989e54ba910d5ac66a3ac. The mice
 //! stay inventoried: their per-LED index encoding is not ported.
 pub mod devices_table;
+pub mod mouse;
 pub mod table;
 
 use freergb_core::{LedLayout, Rgb};
@@ -60,9 +61,25 @@ pub fn direct_packets(rgb: &[Rgb]) -> Vec<Vec<u8>> {
     out
 }
 
+/// One 64-byte feature report for the mouse direct protocol: header
+/// `07 03 06 02`, then 3 bytes per LED at `3 * index + 8`.
+pub fn mouse_packet(indices: &[u8], rgb: &[Rgb]) -> Vec<u8> {
+    let mut p = vec![0u8; PACKET_SIZE];
+    p[..8].copy_from_slice(&[0x07, 0x03, 0x06, 0x02, 0x00, 0x00, 0x00, 0x00]);
+    for (idx, c) in indices.iter().zip(rgb) {
+        let off = 3 * (*idx as usize) + DATA_BYTE;
+        p[off] = c.r;
+        p[off + 1] = c.g;
+        p[off + 2] = c.b;
+    }
+    p
+}
+
 #[derive(Default)]
 pub struct A4Tech {
     active: bool,
+    /// Layout indices for mice; empty for the B820R keyboard.
+    mouse_indices: Vec<u8>,
 }
 
 impl Module for A4Tech {
@@ -96,6 +113,41 @@ impl Module for A4Tech {
             hid.send_feature(&p)?;
         }
         self.active = true;
+        if table::device(i).is_some_and(|d| d.protocol == "mouse") {
+            // Mouse and mousemat: layout from upstream RGBController_BloodyMouse.
+            let zones =
+                mouse::layout(i.pid).ok_or_else(|| err("no Bloody mouse layout for this PID"))?;
+            self.mouse_indices = mouse::led_indices(zones);
+            let n = self.mouse_indices.len();
+            return Ok(Capabilities {
+                name: id.model.unwrap_or_else(|| "Bloody mouse".into()),
+                kind: if i.pid == 0xfa60 {
+                    DeviceKind::Mousemat
+                } else {
+                    DeviceKind::Mouse
+                },
+                layout: LedLayout {
+                    width: n as u16,
+                    height: 1,
+                    leds: (0..n)
+                        .map(|k| freergb_core::Led {
+                            name: format!("LED {}", k + 1),
+                            pos: (k as u16, 0),
+                        })
+                        .collect(),
+                },
+                firmware: None,
+                restore: Restore::Firmware,
+                zones: zones
+                    .iter()
+                    .map(|(name, idx)| Zone {
+                        name: (*name).into(),
+                        leds: idx.len(),
+                    })
+                    .collect(),
+            });
+        }
+        self.mouse_indices.clear();
         Ok(Capabilities {
             name: id.model.unwrap_or_else(|| "Bloody B820R".into()),
             kind: DeviceKind::Keyboard,
@@ -130,6 +182,17 @@ impl Module for A4Tech {
         if !self.active {
             return Err(err("A4Tech module is not initialized"));
         }
+        if !self.mouse_indices.is_empty() {
+            if colors.len() != self.mouse_indices.len() {
+                return Err(err(format!(
+                    "Bloody mouse needs {} LED colours, got {}",
+                    self.mouse_indices.len(),
+                    colors.len()
+                )));
+            }
+            hid.send_feature(&mouse_packet(&self.mouse_indices, colors))?;
+            return Ok(());
+        }
         if colors.len() != B820_KEYS {
             return Err(err(format!(
                 "Bloody B820R needs {B820_KEYS} key colours, got {}",
@@ -146,8 +209,11 @@ impl Module for A4Tech {
     fn shutdown(&mut self, _: Option<Rgb>, hid: &mut dyn Hid) -> Result<(), ModuleError> {
         if self.active {
             self.active = false;
-            for p in control_packets(RELEASE_CONTROL) {
-                hid.send_feature(&p)?;
+            // Upstream mice have no release packet; only the B820R keyboard gets one.
+            if self.mouse_indices.is_empty() {
+                for p in control_packets(RELEASE_CONTROL) {
+                    hid.send_feature(&p)?;
+                }
             }
         }
         Ok(())
