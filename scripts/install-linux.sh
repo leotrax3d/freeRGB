@@ -87,7 +87,8 @@ install_deb() {
     download "freergb-$version-amd64.deb"
     # apt reads the file as the user _apt.
     chmod 755 . && chmod 644 ./*.deb
-    as_root apt-get install ${FREERGB_YES:+-y} "./freergb-$version-amd64.deb"
+    # Releases up to beta.10 do not name the X11 keyboard library themselves.
+    as_root apt-get install ${FREERGB_YES:+-y} "./freergb-$version-amd64.deb" libxkbcommon-x11-0
 }
 
 install_appimage() {
@@ -115,6 +116,9 @@ Icon=freergb
 Categories=Settings;HardwareSettings;
 Terminal=false
 ENTRY_END
+    if ! { ldconfig -p 2>/dev/null || /sbin/ldconfig -p; } | grep -q 'libxkbcommon-x11\.so'; then
+        say 'on X11 freeRGB also needs libxkbcommon-x11; install it with your package manager'
+    fi
 }
 
 uninstall() {
