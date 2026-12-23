@@ -131,6 +131,7 @@ members = [
     "modules/hyperx-alloy-elite-2",
     "modules/hyperx-origins-2-65",
     "modules/wooting-v2",
+    "modules/wooting-v1",
     "modules/hyperx-eve-1800",
     "modules/hyperx-microphone",
     "modules/hyperx-microphone-v2",
