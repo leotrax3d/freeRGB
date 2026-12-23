@@ -4146,7 +4146,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; K55/K95/K70 Pro/K68 keyboard paths remain unported"
+   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; this keyboard is not ported or this is not its lighting interface"
   },
   {
    "name": "Corsair K55 RGB PRO XT",
@@ -4165,10 +4165,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1b1c:1b37",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; K55/K95/K70 Pro/K68 keyboard paths remain unported"
+   "implementation": "module:corsair-peripheral",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Corsair K65 Mini",
@@ -4187,10 +4187,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1b1c:1b17",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; K55/K95/K70 Pro/K68 keyboard paths remain unported"
+   "implementation": "module:corsair-peripheral",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Corsair K65 RGB RAPIDFIRE",
@@ -4198,10 +4198,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1b1c:1b39",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; K55/K95/K70 Pro/K68 keyboard paths remain unported"
+   "implementation": "module:corsair-peripheral",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Corsair K68 RED",
@@ -4209,10 +4209,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1b1c:1b3f",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; K55/K95/K70 Pro/K68 keyboard paths remain unported"
+   "implementation": "module:corsair-peripheral",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Corsair K68 RED SHADOW",
@@ -4220,10 +4220,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1b1c:1ba5",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; K55/K95/K70 Pro/K68 keyboard paths remain unported"
+   "implementation": "module:corsair-peripheral",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Corsair K68 RGB",
@@ -4234,7 +4234,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; K55/K95/K70 Pro/K68 keyboard paths remain unported"
+   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; this keyboard is not ported or this is not its lighting interface"
   },
   {
    "name": "Corsair K70 LUX",
@@ -4242,10 +4242,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1b1c:1b36",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; K55/K95/K70 Pro/K68 keyboard paths remain unported"
+   "implementation": "module:corsair-peripheral",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Corsair K70 LUX RGB",
@@ -4253,10 +4253,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1b1c:1b33",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; K55/K95/K70 Pro/K68 keyboard paths remain unported"
+   "implementation": "module:corsair-peripheral",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Corsair K70 RGB",
@@ -4264,10 +4264,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1b1c:1b13",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; K55/K95/K70 Pro/K68 keyboard paths remain unported"
+   "implementation": "module:corsair-peripheral",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Corsair K70 RGB MK.2",
@@ -4278,7 +4278,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; K55/K95/K70 Pro/K68 keyboard paths remain unported"
+   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; this keyboard is not ported or this is not its lighting interface"
   },
   {
    "name": "Corsair K70 RGB MK.2 Low Profile",
@@ -4289,7 +4289,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; K55/K95/K70 Pro/K68 keyboard paths remain unported"
+   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; this keyboard is not ported or this is not its lighting interface"
   },
   {
    "name": "Corsair K70 RGB MK.2 SE",
@@ -4300,7 +4300,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; K55/K95/K70 Pro/K68 keyboard paths remain unported"
+   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; this keyboard is not ported or this is not its lighting interface"
   },
   {
    "name": "Corsair K70 RGB PRO Optomechanical",
@@ -4308,10 +4308,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1b1c:1bc6",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; K55/K95/K70 Pro/K68 keyboard paths remain unported"
+   "implementation": "module:corsair-peripheral",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Corsair K70 RGB RAPIDFIRE",
@@ -4322,7 +4322,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; K55/K95/K70 Pro/K68 keyboard paths remain unported"
+   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; this keyboard is not ported or this is not its lighting interface"
   },
   {
    "name": "Corsair K95 RGB",
@@ -4330,10 +4330,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1b1c:1b11",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; K55/K95/K70 Pro/K68 keyboard paths remain unported"
+   "implementation": "module:corsair-peripheral",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Corsair K95 RGB PLATINUM",
@@ -4344,7 +4344,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; K55/K95/K70 Pro/K68 keyboard paths remain unported"
+   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; this keyboard is not ported or this is not its lighting interface"
   },
   {
    "name": "Corsair K95 RGB PLATINUM SE",
@@ -4355,7 +4355,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; K55/K95/K70 Pro/K68 keyboard paths remain unported"
+   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; this keyboard is not ported or this is not its lighting interface"
   },
   {
    "name": "Corsair M65",
@@ -4484,10 +4484,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1b1c:1b20",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; K55/K95/K70 Pro/K68 keyboard paths remain unported"
+   "implementation": "module:corsair-peripheral",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Corsair Strafe MK.2",
@@ -4498,7 +4498,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; K55/K95/K70 Pro/K68 keyboard paths remain unported"
+   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; this keyboard is not ported or this is not its lighting interface"
   },
   {
    "name": "Corsair Strafe Red",
@@ -4506,10 +4506,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "1b1c:1b44",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:corsair-peripheral: Corsair peripheral detector is inventoried; K55/K95/K70 Pro/K68 keyboard paths remain unported"
+   "implementation": "module:corsair-peripheral",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Corsair Dark Core RGB Pro SE (Wired)",

@@ -83,31 +83,20 @@ fn submit(channel: u8, packet_count: u8, finish: u8) -> Vec<u8> {
     p[5] = finish;
     p
 }
-pub fn keyboard_normal(colors: &[freergb_core::Rgb]) -> Vec<Vec<u8>> {
-    let mut r = [0u8; 168];
-    let mut g = [0u8; 168];
-    let mut b = [0u8; 168];
-    for i in 0..colors.len().min(113) {
-        r[i] = colors[i].r;
-        g[i] = colors[i].g;
-        b[i] = colors[i].b;
+pub fn keyboard(colors: &[freergb_core::Rgb], layout: &crate::layouts::Layout) -> Vec<Vec<u8>> {
+    let mut banks = [[0u8; 168]; 3];
+    for (c, &key) in colors.iter().zip(layout.keys) {
+        banks[0][key as usize] = c.r;
+        banks[1][key as usize] = c.g;
+        banks[2][key as usize] = c.b;
     }
-    let out = vec![
-        // red
-        stream_packet(1, 60, &r[..60]),
-        stream_packet(2, 60, &r[60..120]),
-        stream_packet(3, 24, &r[120..144]),
-        submit(1, 3, 1),
-        // green
-        stream_packet(1, 60, &g[..60]),
-        stream_packet(2, 60, &g[60..120]),
-        stream_packet(3, 24, &g[120..144]),
-        submit(2, 3, 1),
-        // blue
-        stream_packet(1, 60, &b[..60]),
-        stream_packet(2, 60, &b[60..120]),
-        stream_packet(3, 24, &b[120..144]),
-        submit(3, 3, 2),
-    ];
+    let mut out = Vec::new();
+    for (channel, bank) in (1u8..).zip(&banks) {
+        out.push(stream_packet(1, 60, &bank[..60]));
+        out.push(stream_packet(2, 60, &bank[60..120]));
+        out.push(stream_packet(3, layout.tail, &bank[120..]));
+        // The last channel carries the "finished" value 2.
+        out.push(submit(channel, 3, if channel == 3 { 2 } else { 1 }));
+    }
     out
 }
