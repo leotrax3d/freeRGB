@@ -12,7 +12,7 @@ function srcSet(name: string, format: "avif" | "webp") {
 type Props = {
   name: Feature["screenshot"]
   alt: string
-  /** CSS sizes attribute: the rendered width of the image. */
+  /** CSS sizes attribute: the rendered width of the image from 768 px up. */
   sizes: string
   priority?: boolean
   className?: string
@@ -21,10 +21,11 @@ type Props = {
 /** App screenshot (1600 × 1000 source) in a framed panel. Width/height are fixed to avoid layout shift.
     Phones show the content next to the app's sidebar, larger. */
 export function Screenshot({ name, alt, sizes, priority, className }: Props) {
+  const allSizes = `(max-width: 767px) 160vw, ${sizes}`
   return (
     <picture className={cn("block overflow-hidden rounded-card bg-black max-md:aspect-[5/4]", className)}>
-      <source type="image/avif" srcSet={srcSet(name, "avif")} sizes={sizes} />
-      <source type="image/webp" srcSet={srcSet(name, "webp")} sizes={sizes} />
+      <source type="image/avif" srcSet={srcSet(name, "avif")} sizes={allSizes} />
+      <source type="image/webp" srcSet={srcSet(name, "webp")} sizes={allSizes} />
       <img
         src={files[`../../assets/screens/${name}-960.webp`]}
         alt={alt}
