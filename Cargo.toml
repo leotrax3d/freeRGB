@@ -110,6 +110,7 @@ members = [
     "modules/coolermaster-mouse",
     "modules/coolermaster-mousemat",
     "modules/coolermaster-keyboard-v1",
+    "modules/coolermaster-keyboard-v2",
     "modules/ionico",
     "modules/madcatz-cyborg",
     "modules/lexip-mouse",
