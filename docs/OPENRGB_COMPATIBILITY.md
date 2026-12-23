@@ -12,7 +12,7 @@ lists the device but refuses the interface OpenRGB uses);
 have no static IDs.
 
 Total: **2142** device entries in **197** families —
-hardware-verified: 2, implemented: 793, blocked: 1, not-implemented: 1346.
+hardware-verified: 2, implemented: 796, blocked: 1, not-implemented: 1343.
 
 ## By transport
 
@@ -21,7 +21,7 @@ hardware-verified: 2, implemented: 793, blocked: 1, not-implemented: 1346.
 | I2C/PCI (GPU) | 903 | 0 | 0 | 0 | 903 |
 | SMBus DRAM | 7 | 0 | 0 | 0 | 7 |
 | SMBus/I2C | 9 | 0 | 0 | 1 | 8 |
-| USB HID | 1175 | 2 | 793 | 0 | 380 |
+| USB HID | 1175 | 2 | 796 | 0 | 377 |
 | USB serial | 7 | 0 | 0 | 0 | 7 |
 | other (network/serial/OS) | 41 | 0 | 0 | 0 | 41 |
 
@@ -56,7 +56,7 @@ hardware-verified: 2, implemented: 793, blocked: 1, not-implemented: 1346.
 | `ClevoLightbarController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:clevo-lightbar |
 | `ColorfulGPUController` | I2C/PCI (GPU) | 40 | 0 | 0 | 0 | 40 | — |
 | `ColorfulTuringGPUController` | I2C/PCI (GPU) | 2 | 0 | 0 | 0 | 2 | — |
-| `CoolerMasterController` | USB HID | 37 | 0 | 2 | 0 | 35 | module:coolermaster-argb, module:coolermaster-mm712 |
+| `CoolerMasterController` | USB HID | 37 | 0 | 5 | 0 | 32 | module:coolermaster-argb, module:coolermaster-mm712, module:coolermaster-mousemat |
 | `CorsairCommanderCoreController` | USB HID | 7 | 0 | 7 | 0 | 0 | module:corsair-commander-core |
 | `CorsairDRAMController` | SMBus/I2C | 1 | 0 | 0 | 1 | 0 | — |
 | `CorsairHydro2Controller` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
@@ -556,9 +556,9 @@ hardware-verified: 2, implemented: 793, blocked: 1, not-implemented: 1346.
 | Cooler Master MM712 | `CoolerMasterController` | USB HID | 2516:0169 | module:coolermaster-mm712 | direct colour | implemented |
 | Cooler Master MM720 | `CoolerMasterController` | USB HID | 2516:0141 | — | — | not-implemented |
 | Cooler Master MM730 | `CoolerMasterController` | USB HID | 2516:0165 | — | — | not-implemented |
-| Cooler Master MP750 Large | `CoolerMasterController` | USB HID | 2516:0107 | — | — | not-implemented |
-| Cooler Master MP750 Medium | `CoolerMasterController` | USB HID | 2516:0105 | — | — | not-implemented |
-| Cooler Master MP750 XL | `CoolerMasterController` | USB HID | 2516:0109 | — | — | not-implemented |
+| Cooler Master MP750 Large | `CoolerMasterController` | USB HID | 2516:0107 | module:coolermaster-mousemat | direct colour | implemented |
+| Cooler Master MP750 Medium | `CoolerMasterController` | USB HID | 2516:0105 | module:coolermaster-mousemat | direct colour | implemented |
+| Cooler Master MP750 XL | `CoolerMasterController` | USB HID | 2516:0109 | module:coolermaster-mousemat | direct colour | implemented |
 | Cooler Master Radeon RX 6000 GPU | `CoolerMasterController` | USB HID | 2516:014d | — | — | not-implemented |
 | Cooler Master Radeon RX 6900 GPU | `CoolerMasterController` | USB HID | 2516:015b | — | — | not-implemented |
 | Cooler Master RGB | `CoolerMasterController` | USB HID | 2516:004f | — | — | not-implemented |
