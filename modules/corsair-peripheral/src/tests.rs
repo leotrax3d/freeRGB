@@ -125,9 +125,12 @@ fn mouse_full_sequence_is_byte_exact() {
     };
     let caps = m.initialize(&i, &mut h).unwrap();
     assert_eq!(caps.layout.leds.len(), 15);
-    // firmware read write + LightingControl write = at least 2
-    assert!(h.writes.len() >= 2);
+    // Query, special function control, then lighting control.
+    assert_eq!(h.writes.len(), 3);
+    assert_eq!(&h.writes[1][..4], &[0, 0x07, 0x04, 0x02]);
+    assert_eq!(&h.writes[2][1..3], &[0x07, 0x05]);
     m.shutdown(None, &mut h).unwrap();
+    assert_eq!(&h.writes[3][..4], &[0, 0x07, 0x04, 0x01]);
 }
 
 struct Keyboard(Vec<Vec<u8>>);

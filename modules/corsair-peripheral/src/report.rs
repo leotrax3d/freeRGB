@@ -9,6 +9,12 @@ pub fn lighting_control_header_bytes(device_type_byte: u8) -> Vec<u8> {
     p[5] = device_type_byte;
     p
 }
+/// `07 04`: software (02) or hardware (01) control of the special buttons.
+pub fn special_function(software: bool) -> [u8; REPORT_LEN] {
+    let mut p = [0u8; REPORT_LEN];
+    p[1..4].copy_from_slice(&[0x07, 0x04, if software { 2 } else { 1 }]);
+    p
+}
 pub fn mouse_direct(colors: &[freergb_core::Rgb]) -> Vec<u8> {
     let mut p = vec![0u8; REPORT_LEN];
     p[0] = 0;

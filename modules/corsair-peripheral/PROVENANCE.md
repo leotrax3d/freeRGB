@@ -21,6 +21,13 @@ Deshalb meldet `identify()` für kein Gerät `supported = true` (siehe Test
 `no_device_is_claimed_as_supported`). Keine erfundenen Bytes bleiben im Modul;
 die früheren Paketbauer (`mouse`, `strip`, `keyboard`, `k65`, `init`) wurden entfernt.
 
+## Special function control
+
+Mice, mousemats and the stand get `07 04 02` before the lighting control write,
+as upstream does on detection, and `07 04 01` on exit. ckb-next describes the
+field as software or hardware control of the DPI and sniper buttons, so those
+buttons may not act while the module runs. Not tested on hardware.
+
 ## Keyboards (2026-12-23)
 
 This replaces the audit row above for keyboards. Twelve keyboards are ported:

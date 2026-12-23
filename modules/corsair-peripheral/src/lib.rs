@@ -136,6 +136,10 @@ impl Module for CorsairPeripheral {
             }
             _ => return Err(err("unknown device type")),
         };
+        // Upstream's SpecialFunctionControl, for everything but keyboards.
+        if k != 4 {
+            h.write(&report::special_function(true)).map_err(err)?;
+        }
         // LightingControl software
         h.write(&report::lighting_control_header_bytes(kind_byte))
             .map_err(err)?;
@@ -188,8 +192,12 @@ impl Module for CorsairPeripheral {
     fn shutdown(
         &mut self,
         _: Option<freergb_core::Rgb>,
-        _: &mut dyn Hid,
+        h: &mut dyn Hid,
     ) -> Result<(), ModuleError> {
+        // Hand the special buttons back to the device, as SwitchMode(false) does.
+        if self.active && self.kind != 4 {
+            h.write(&report::special_function(false)).map_err(err)?;
+        }
         self.active = false;
         Ok(())
     }
