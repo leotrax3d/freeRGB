@@ -3439,10 +3439,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "2516:01bb",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:coolermaster: Cooler Master detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:coolermaster-argb-monitor",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Cooler Master GM34-CWQ ARGB Monitor",
@@ -3450,10 +3450,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "2516:01bf",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:coolermaster: Cooler Master detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:coolermaster-argb-monitor",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Cooler Master MasterKeys Pro L",
