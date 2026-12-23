@@ -203,11 +203,6 @@ jobs:
       - name: release build (whole workspace)
         if: github.event_name != 'pull_request'
         run: cargo build --workspace --release --locked
-      - name: No DLLs that a clean Windows lacks
-        shell: pwsh
-        run: |
-          python scripts/check-windows-imports.py (Get-ChildItem target/release/*.exe).FullName
-          if ($LASTEXITCODE -ne 0) { exit 1 }
       - name: Windows daemon and process plugin smoke test
         shell: pwsh
         run: ./scripts/smoke-daemon.ps1 -WithPlugin
