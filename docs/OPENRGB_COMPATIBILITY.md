@@ -12,7 +12,7 @@ lists the device but refuses the interface OpenRGB uses);
 have no static IDs.
 
 Total: **2142** device entries in **197** families —
-hardware-verified: 2, implemented: 928, blocked: 1, not-implemented: 1211.
+hardware-verified: 2, implemented: 919, blocked: 1, not-implemented: 1220.
 
 ## By transport
 
@@ -21,7 +21,7 @@ hardware-verified: 2, implemented: 928, blocked: 1, not-implemented: 1211.
 | I2C/PCI (GPU) | 903 | 0 | 0 | 0 | 903 |
 | SMBus DRAM | 7 | 0 | 0 | 0 | 7 |
 | SMBus/I2C | 9 | 0 | 0 | 1 | 8 |
-| USB HID | 1175 | 2 | 928 | 0 | 245 |
+| USB HID | 1175 | 2 | 919 | 0 | 254 |
 | USB serial | 7 | 0 | 0 | 0 | 7 |
 | other (network/serial/OS) | 41 | 0 | 0 | 0 | 41 |
 
@@ -72,7 +72,7 @@ hardware-verified: 2, implemented: 928, blocked: 1, not-implemented: 1211.
 | `CrucialController` | SMBus/I2C | 1 | 0 | 0 | 0 | 1 | — |
 | `CryorigH7QuadLumiController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:cryorig-h7-quad-lumi |
 | `DarkProject` | USB HID | 1 | 0 | 1 | 0 | 0 | module:dark-project |
-| `DasKeyboardController` | USB HID | 3 | 0 | 0 | 0 | 3 | — |
+| `DasKeyboardController` | USB HID | 3 | 0 | 3 | 0 | 0 | module:das-keyboard |
 | `DDPController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
 | `DebugController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
 | `DMXController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
@@ -96,7 +96,7 @@ hardware-verified: 2, implemented: 928, blocked: 1, not-implemented: 1211.
 | `EVisionKeyboardController` | USB HID | 15 | 0 | 13 | 0 | 2 | module:evision-keyboard |
 | `FanBusController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
 | `FaustusController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
-| `FnaticStreakController` | USB HID | 3 | 0 | 0 | 0 | 3 | — |
+| `FnaticStreakController` | USB HID | 3 | 0 | 2 | 0 | 1 | module:fnatic-streak |
 | `FrameworkDesktopController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
 | `GaiZongGaiKeyboardController` | USB HID | 9 | 0 | 5 | 0 | 4 | module:gaizonggai |
 | `GalaxGPUController` | I2C/PCI (GPU) | 10 | 0 | 0 | 0 | 10 | — |
@@ -202,7 +202,7 @@ hardware-verified: 2, implemented: 928, blocked: 1, not-implemented: 1211.
 | `SkyloongController` | USB HID | 1 | 0 | 0 | 0 | 1 | — |
 | `SonyGamepadController` | USB HID | 5 | 0 | 5 | 0 | 0 | module:sony-gamepad |
 | `SRGBmodsController` | USB HID | 2 | 0 | 0 | 0 | 2 | — |
-| `SteelSeriesController` | USB HID | 76 | 0 | 76 | 0 | 0 | module:steelseries |
+| `SteelSeriesController` | USB HID | 76 | 0 | 62 | 0 | 14 | module:steelseries |
 | `StreamDeckController` | USB HID | 1 | 0 | 0 | 0 | 1 | — |
 | `TecknetController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:tecknet |
 | `TForceXtreemController` | SMBus DRAM | 1 | 0 | 0 | 0 | 1 | — |
@@ -687,9 +687,9 @@ hardware-verified: 2, implemented: 928, blocked: 1, not-implemented: 1211.
 | Crucial Ballistix | `CrucialController` | SMBus/I2C | dynamic | — | — | not-implemented |
 | CRYORIG H7 Quad Lumi | `CryorigH7QuadLumiController` | USB HID | 1e71:1712 | module:cryorig-h7-quad-lumi | direct colour | implemented |
 | Dark Project KD3B V2 | `DarkProject` | USB HID | 195d:2061 | module:dark-project | direct colour | implemented |
-| Das Keyboard Q4 RGB | `DasKeyboardController` | USB HID | 24f0:2037 | — | — | not-implemented |
-| Das Keyboard Q5 RGB | `DasKeyboardController` | USB HID | 24f0:2020 | — | — | not-implemented |
-| Das Keyboard Q5S RGB | `DasKeyboardController` | USB HID | 24f0:209a | — | — | not-implemented |
+| Das Keyboard Q4 RGB | `DasKeyboardController` | USB HID | 24f0:2037 | module:das-keyboard | direct colour | implemented |
+| Das Keyboard Q5 RGB | `DasKeyboardController` | USB HID | 24f0:2020 | module:das-keyboard | direct colour | implemented |
+| Das Keyboard Q5S RGB | `DasKeyboardController` | USB HID | 24f0:209a | module:das-keyboard | direct colour | implemented |
 | DDP | `DDPController` | other (network/serial/OS) | dynamic | — | — | not-implemented |
 | Debug Controllers | `DebugController` | other (network/serial/OS) | dynamic | — | — | not-implemented |
 | DMX | `DMXController` | other (network/serial/OS) | dynamic | — | — | not-implemented |
@@ -1037,8 +1037,8 @@ hardware-verified: 2, implemented: 928, blocked: 1, not-implemented: 1211.
 | EVision Keyboard 320F:5084 | `EVisionKeyboardController` | USB HID | 320f:5084 | module:evision-keyboard | direct colour | implemented |
 | FanBus | `FanBusController` | other (network/serial/OS) | dynamic | — | — | not-implemented |
 | Faustus | `FaustusController` | other (network/serial/OS) | dynamic | — | — | not-implemented |
-| Fnatic miniStreak | `FnaticStreakController` | USB HID | 2f0e:0102 | — | — | not-implemented |
-| Fnatic Streak | `FnaticStreakController` | USB HID | 2f0e:0101 | — | — | not-implemented |
+| Fnatic miniStreak | `FnaticStreakController` | USB HID | 2f0e:0102 | module:fnatic-streak | direct colour | implemented |
+| Fnatic Streak | `FnaticStreakController` | USB HID | 2f0e:0101 | module:fnatic-streak | direct colour | implemented |
 | Fnatic Streak65 | `FnaticStreakController` | USB HID | 2f0e:0105 | — | — | not-implemented |
 | Framework Desktop | `FrameworkDesktopController` | other (network/serial/OS) | dynamic | — | — | not-implemented |
 | GaiZhongGai 17 PRO | `GaiZongGaiKeyboardController` | USB HID | 3061:4771 | module:gaizonggai | direct colour | implemented |
@@ -2207,21 +2207,21 @@ hardware-verified: 2, implemented: 928, blocked: 1, not-implemented: 1211.
 | SteelSeries Apex 3 | `SteelSeriesController` | USB HID | 1038:161a | module:steelseries | direct colour | implemented |
 | SteelSeries Apex 3 TKL | `SteelSeriesController` | USB HID | 1038:1622 | module:steelseries | direct colour | implemented |
 | SteelSeries Apex 350 | `SteelSeriesController` | USB HID | 1038:1206 | module:steelseries | direct colour | implemented |
-| SteelSeries Apex 5 | `SteelSeriesController` | USB HID | 1038:161c | module:steelseries | direct colour | implemented |
-| SteelSeries Apex 7 | `SteelSeriesController` | USB HID | 1038:1612 | module:steelseries | direct colour | implemented |
-| SteelSeries Apex 7 TKL | `SteelSeriesController` | USB HID | 1038:1618 | module:steelseries | direct colour | implemented |
-| SteelSeries Apex 9 Mini | `SteelSeriesController` | USB HID | 1038:1620 | module:steelseries | direct colour | implemented |
-| SteelSeries Apex 9 TKL | `SteelSeriesController` | USB HID | 1038:1634 | module:steelseries | direct colour | implemented |
+| SteelSeries Apex 5 | `SteelSeriesController` | USB HID | 1038:161c | — | — | not-implemented |
+| SteelSeries Apex 7 | `SteelSeriesController` | USB HID | 1038:1612 | — | — | not-implemented |
+| SteelSeries Apex 7 TKL | `SteelSeriesController` | USB HID | 1038:1618 | — | — | not-implemented |
+| SteelSeries Apex 9 Mini | `SteelSeriesController` | USB HID | 1038:1620 | — | — | not-implemented |
+| SteelSeries Apex 9 TKL | `SteelSeriesController` | USB HID | 1038:1634 | — | — | not-implemented |
 | SteelSeries Apex M750 | `SteelSeriesController` | USB HID | 1038:0616 | module:steelseries | direct colour | implemented |
-| SteelSeries Apex Pro | `SteelSeriesController` | USB HID | 1038:1610 | module:steelseries | direct colour | implemented |
-| SteelSeries Apex Pro 3 | `SteelSeriesController` | USB HID | 1038:1640 | module:steelseries | direct colour | implemented |
-| SteelSeries Apex Pro TKL | `SteelSeriesController` | USB HID | 1038:1614 | module:steelseries | direct colour | implemented |
-| SteelSeries Apex Pro TKL 2023 Wired | `SteelSeriesController` | USB HID | 1038:1628 | module:steelseries | direct colour | implemented |
-| SteelSeries Apex Pro TKL 2023 Wireless | `SteelSeriesController` | USB HID | 1038:1630 | module:steelseries | direct colour | implemented |
-| SteelSeries Apex Pro TKL 2023 Wireless | `SteelSeriesController` | USB HID | 1038:1632 | module:steelseries | direct colour | implemented |
-| SteelSeries Apex Pro TKL Gen 3 Wired | `SteelSeriesController` | USB HID | 1038:1642 | module:steelseries | direct colour | implemented |
-| SteelSeries Apex Pro TKL Gen 3 Wireless | `SteelSeriesController` | USB HID | 1038:1644 | module:steelseries | direct colour | implemented |
-| SteelSeries Apex Pro TKL Gen 3 Wireless | `SteelSeriesController` | USB HID | 1038:1646 | module:steelseries | direct colour | implemented |
+| SteelSeries Apex Pro | `SteelSeriesController` | USB HID | 1038:1610 | — | — | not-implemented |
+| SteelSeries Apex Pro 3 | `SteelSeriesController` | USB HID | 1038:1640 | — | — | not-implemented |
+| SteelSeries Apex Pro TKL | `SteelSeriesController` | USB HID | 1038:1614 | — | — | not-implemented |
+| SteelSeries Apex Pro TKL 2023 Wired | `SteelSeriesController` | USB HID | 1038:1628 | — | — | not-implemented |
+| SteelSeries Apex Pro TKL 2023 Wireless | `SteelSeriesController` | USB HID | 1038:1630 | — | — | not-implemented |
+| SteelSeries Apex Pro TKL 2023 Wireless | `SteelSeriesController` | USB HID | 1038:1632 | — | — | not-implemented |
+| SteelSeries Apex Pro TKL Gen 3 Wired | `SteelSeriesController` | USB HID | 1038:1642 | — | — | not-implemented |
+| SteelSeries Apex Pro TKL Gen 3 Wireless | `SteelSeriesController` | USB HID | 1038:1644 | — | — | not-implemented |
+| SteelSeries Apex Pro TKL Gen 3 Wireless | `SteelSeriesController` | USB HID | 1038:1646 | — | — | not-implemented |
 | SteelSeries Arctis 5 | `SteelSeriesController` | USB HID | 1038:1250 | module:steelseries | direct colour | implemented |
 | SteelSeries Arctis 5 | `SteelSeriesController` | USB HID | 1038:12aa | module:steelseries | direct colour | implemented |
 | SteelSeries Arctis Nova 3 | `SteelSeriesController` | USB HID | 1038:12ec | module:steelseries | direct colour | implemented |
