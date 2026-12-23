@@ -1,0 +1,12 @@
+post_install() {
+  udevadm control --reload-rules && udevadm trigger || true
+  cat <<'MSG'
+==> freeRGB is beta software: for testing only, at your own risk.
+==> Start the service once:  systemctl --user enable --now freergbd
+==> Motherboard fan control: sudo usermod -aG freergb "$USER", then reboot.
+MSG
+}
+
+post_upgrade() {
+  udevadm control --reload-rules && udevadm trigger || true
+}

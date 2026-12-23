@@ -102,6 +102,55 @@ cargo install --path crates/freergb-gui-slint
 cargo install --path crates/freergb-gui
 ```
 
+### AUR (Arch Linux)
+
+`packaging/aur/freergb-bin` installs the binaries of the published release,
+including the udev rules and the user unit. It is not on the AUR yet. Build it
+yourself:
+
+```bash
+git clone https://github.com/leotrax3d/freeRGB.git
+cd freeRGB/packaging/aur/freergb-bin
+makepkg -si
+systemctl --user enable --now freergbd
+```
+
+To publish it (needs an AUR account with your SSH key; registration was closed
+on 2026-12-22): `git clone ssh://aur@aur.archlinux.org/freergb-bin.git`, copy
+`PKGBUILD`, `.SRCINFO` and `freergb-bin.install` into it, commit and push. After
+each release run `scripts/update-aur.sh <version>`.
+
+### Flatpak
+
+Releases made after this file was added carry `freeRGB-<version>-x86_64.flatpak`:
+
+```bash
+flatpak install --user ./freeRGB-*-x86_64.flatpak
+flatpak run io.github.leotrax3d.freeRGB
+```
+
+The sandbox cannot install udev rules. Do it once on the host (the Devices page
+copies this command):
+
+```bash
+flatpak run --command=cat io.github.leotrax3d.freeRGB /app/share/freergb/60-freergb.rules | sudo tee /etc/udev/rules.d/60-freergb.rules >/dev/null && sudo udevadm control --reload-rules && sudo udevadm trigger
+```
+
+What the Flatpak cannot do, unlike the .deb and AUR packages:
+
+- Control fans. `/sys` is read-only in the sandbox.
+- Detect other RGB programs, or switch profiles by the program in the foreground.
+  Close OpenRGB and similar yourself.
+- Start by itself at login. `flatpak run io.github.leotrax3d.freeRGB --daemon-only`
+  starts only the service.
+
+Do not run the Flatpak and a natively installed freeRGB at the same time: both
+services would write to the same devices. The service keeps running after the
+window closes; stop it with `flatpak kill io.github.leotrax3d.freeRGB`.
+
+The Flatpak is not on Flathub. Flathub does not accept manifests written with AI
+help, and this one was.
+
 ### Device permissions (udev)
 
 The daemon runs as your user and needs read/write access to the devices' `hidraw` nodes.
@@ -131,6 +180,9 @@ journalctl --user -u freergbd -f      # logs
 
 The unit stops the service with SIGINT, which hands every device back to its hardware
 lighting before exit.
+
+These rules cover the built-in adapters only. Devices driven by downloaded
+modules may need their own rule.
 
 State and profiles: `$XDG_CONFIG_HOME/freergb/` (usually `~/.config/freergb/`).
 API socket: `$XDG_RUNTIME_DIR/freergb.sock`.
