@@ -9,6 +9,7 @@ use freergb_module_api::{InterfaceInfo, ModuleError};
 #[derive(Default)]
 struct Rec {
     writes: Vec<Vec<u8>>,
+    features: Vec<Vec<u8>>,
 }
 impl Hid for Rec {
     fn write(&mut self, b: &[u8]) -> Result<usize, ModuleError> {
@@ -18,8 +19,9 @@ impl Hid for Rec {
     fn read(&mut self, _: usize, _: i32) -> Result<Vec<u8>, ModuleError> {
         panic!("no reads")
     }
-    fn send_feature(&mut self, _: &[u8]) -> Result<usize, ModuleError> {
-        panic!("upstream V2 uses hid_write only")
+    fn send_feature(&mut self, b: &[u8]) -> Result<usize, ModuleError> {
+        self.features.push(b.to_vec());
+        Ok(b.len())
     }
     fn get_feature(&mut self, _: &[u8], _: usize) -> Result<Vec<u8>, ModuleError> {
         panic!("no reads")
@@ -111,12 +113,17 @@ fn frame_puts_each_key_at_its_framebuffer_slot_little_endian() {
 }
 
 #[test]
-fn module_initialize_sends_no_init_and_one_report_per_frame() {
+fn module_initialize_sends_the_init_feature_then_one_write_per_frame() {
     let mut m = crate::WootingV2::default();
     let mut rec = Rec::default();
     let caps = m.initialize(&iface(0x1200, 0x1337), &mut rec).unwrap();
     assert_eq!(caps.layout.leds.len(), 110);
-    assert!(rec.writes.is_empty(), "V2 sends no init command");
+    assert_eq!(
+        rec.features,
+        vec![vec![0x00, 0xD0, 0xDA, 33, 0, 0, 0, 0]],
+        "one init feature report, as upstream SendInitialize"
+    );
+    assert!(rec.writes.is_empty());
     m.frame(&vec![Rgb { r: 1, g: 2, b: 3 }; 110], &mut rec)
         .unwrap();
     assert_eq!(rec.writes.len(), 1);

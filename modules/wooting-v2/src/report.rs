@@ -2,6 +2,11 @@
 use crate::matrix_table::{MATRIX_3PAD, MATRIX_60, MATRIX_80HE, MATRIX_FULL, MATRIX_TKL};
 use freergb_core::Rgb;
 
+/// upstream `wooting_usb_send_feature(WOOTING_COLOR_INIT_COMMAND, 0, 0, 0, 0)`, 8 bytes.
+pub fn init_feature() -> [u8; 8] {
+    [0x00, 0xD0, 0xDA, 33, 0, 0, 0, 0]
+}
+
 /// Framebuffer slots, upstream `WOOTING_RGB_ROWS * WOOTING_RGB_COLUMNS` (6 x 21).
 pub const FRAMEBUFFER: usize = 126;
 /// Report length, upstream `WOOTING_TWO_REPORT_SIZE`.

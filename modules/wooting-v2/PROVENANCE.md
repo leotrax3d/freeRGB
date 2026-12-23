@@ -14,7 +14,9 @@ Upstream: OpenRGB, https://gitlab.com/CalcProgrammer1/OpenRGB, commit
 | Layout by `pid & 0xFFF0` (upstream switch) | `report::cells` | 0x11xx TKL, 0x12xx full, 0x13xx 60%, 0x14xx 80%, 0x15xx 3-pad |
 | `RGB32ToRGBcolor16` | `report::rgb565` | R5 G6 B5 |
 | `WootingV2KeyboardController::SendDirect` (buffer `00 D0 DA 0B`, 2 bytes per slot, 257 bytes) | `report::frame` | one hid_write per frame, unused slots black |
-| No init command for V2 (`SendInitialize` is called only by V1 and V3) | `initialize` | nothing sent at start |
+| `WootingV2KeyboardController` constructor calls the base `SendInitialize()`: feature report `[00 D0 DA 33 00 00 00 00]`, then 50 ms | `initialize` | one 8-byte feature report at start |
+
+Device split (upstream `DetectWootingControllers`, by usage page): VID 03EB with page 0x1337 goes to V1; VID 31E3 with page 0x1337 goes to V2; page 0xFF55 goes to V3. This module claims only VID 31E3 with page 0x1337, so no device is claimed by two variants and V3 devices are refused.
 
 Not ported: V1 (legacy VID 03EB, CRC16 and multi-part buffers), V3 (usage page 0xFF55), keepalive and brightness.
 Test status: simulated only. Nothing was tested on hardware.

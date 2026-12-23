@@ -41,7 +41,7 @@ impl Module for WootingV2 {
     fn initialize(
         &mut self,
         i: &InterfaceInfo,
-        _: &mut dyn Hid,
+        h: &mut dyn Hid,
     ) -> Result<Capabilities, ModuleError> {
         let id = table::identify(i);
         if !id.supported {
@@ -52,6 +52,10 @@ impl Module for WootingV2 {
         }
         let (cells, width, height) =
             report::cells(i.pid).ok_or_else(|| err("no Wooting V2 layout for this PID"))?;
+        // upstream WootingV2KeyboardController constructor -> SendInitialize(): one 8-byte
+        // feature report with command 33 (WOOTING_COLOR_INIT_COMMAND), then 50 ms.
+        h.send_feature(&report::init_feature())?;
+        std::thread::sleep(std::time::Duration::from_millis(50));
         self.slots = cells.iter().map(|c| c.0).collect();
         let leds: Vec<Led> = cells
             .iter()
