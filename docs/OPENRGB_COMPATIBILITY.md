@@ -12,7 +12,7 @@ lists the device but refuses the interface OpenRGB uses);
 have no static IDs.
 
 Total: **2142** device entries in **197** families —
-hardware-verified: 2, implemented: 761, blocked: 1, not-implemented: 1378.
+hardware-verified: 2, implemented: 762, blocked: 1, not-implemented: 1377.
 
 ## By transport
 
@@ -21,7 +21,7 @@ hardware-verified: 2, implemented: 761, blocked: 1, not-implemented: 1378.
 | I2C/PCI (GPU) | 903 | 0 | 0 | 0 | 903 |
 | SMBus DRAM | 7 | 0 | 0 | 0 | 7 |
 | SMBus/I2C | 9 | 0 | 0 | 1 | 8 |
-| USB HID | 1175 | 2 | 761 | 0 | 412 |
+| USB HID | 1175 | 2 | 762 | 0 | 411 |
 | USB serial | 7 | 0 | 0 | 0 | 7 |
 | other (network/serial/OS) | 41 | 0 | 0 | 0 | 41 |
 
@@ -29,7 +29,7 @@ hardware-verified: 2, implemented: 761, blocked: 1, not-implemented: 1378.
 
 | Family | Transport | Entries | Verified | Implemented | Blocked | Not implemented | freeRGB implementation |
 |---|---|---:|---:|---:|---:|---:|---|
-| `A4TechController` | USB HID | 6 | 0 | 0 | 0 | 6 | — |
+| `A4TechController` | USB HID | 6 | 0 | 1 | 0 | 5 | module:a4tech |
 | `AcerNitroHidKeyboardController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:acer-nitro-hid-keyboard |
 | `AlienwareController` | USB HID | 2 | 0 | 0 | 0 | 2 | — |
 | `AlienwareKeyboardController` | USB HID | 2 | 0 | 0 | 0 | 2 | — |
@@ -231,7 +231,7 @@ hardware-verified: 2, implemented: 761, blocked: 1, not-implemented: 1378.
 
 | Device | Family | Transport | IDs | freeRGB | Functions | Status |
 |---|---|---|---|---|---|---|
-| Bloody B820R | `A4TechController` | USB HID | 09da:fa10 | — | — | not-implemented |
+| Bloody B820R | `A4TechController` | USB HID | 09da:fa10 | module:a4tech | direct colour | implemented |
 | Bloody MP 50RS | `A4TechController` | USB HID | 09da:fa60 | — | — | not-implemented |
 | Bloody W60 Pro | `A4TechController` | USB HID | 09da:37ea | — | — | not-implemented |
 | Bloody W70 Max | `A4TechController` | USB HID | 09da:79ef | — | — | not-implemented |
