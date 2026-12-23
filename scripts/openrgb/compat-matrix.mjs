@@ -56,8 +56,11 @@ const probesFor = (macro, args, ids, value) => {
   const suffix = macro.match(/DETECTOR_([IBPU]+)$/)?.[1] ?? "";
   const given = Object.fromEntries([...suffix].map((c, i) => [c, value(args[4 + i] ?? "")]));
   const out = [];
+  // REGISTER_WOOTING_DETECTOR leaves the usage page open, but DetectWootingControllers
+  // selects the V2 protocol by usage page 0x1337 (WOOTING_CONFIG_USAGE_PAGE_V2), so probe it.
+  const pages = given.P !== undefined ? [given.P] : [0, 1, 0xff00, ...(macro === "REGISTER_WOOTING_DETECTOR" ? [0x1337] : [])];
   for (const i of given.I !== undefined ? [given.I] : [0, 1, 2, 3])
-    for (const page of given.P !== undefined ? [given.P] : [0, 1, 0xff00])
+    for (const page of pages)
       for (const usage of given.U !== undefined ? [given.U] : [0, 1])
         out.push({ vid, pid, interface: i, usage_page: page, usage });
   return out;
