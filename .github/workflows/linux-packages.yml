@@ -3,7 +3,7 @@
 name: Linux packages
 on:
   pull_request:
-    paths: ['packaging/flatpak/**', 'packaging/aur/**', 'packaging/linux/**', '.github/workflows/linux-packages.yml']
+    paths: ['scripts/install-linux.sh', 'packaging/flatpak/**', 'packaging/aur/**', 'packaging/linux/**', '.github/workflows/linux-packages.yml']
   workflow_dispatch:
   workflow_run:
     workflows: [Release]
@@ -91,6 +91,16 @@ jobs:
           if ldd /usr/bin/freergb* | grep 'not found'; then exit 1; fi
           command -v pactl parec
           freergbd --version
+      - name: One-command script (remove, install, update)
+        run: |
+          set -euo pipefail
+          cp -r scripts/install-linux.sh packaging/aur/freergb-bin /tmp/
+          run() { su build -c "FREERGB_YES=1 FREERGB_PKGBUILD_DIR=/tmp/freergb-bin sh /tmp/install-linux.sh $1"; }
+          run uninstall
+          ! pacman -Q freergb-bin
+          run install
+          pacman -Q freergb-bin
+          run update | grep 'already installed'
 
   attach:
     if: github.event_name == 'workflow_run'

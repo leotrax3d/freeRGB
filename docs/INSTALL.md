@@ -77,6 +77,16 @@ State and profiles: `%APPDATA%\freeRGB\` (`state.json`, `profiles\`).
 
 ## Linux
 
+One command, also in fish. It installs the Arch package, the .deb or the AppImage,
+whichever fits, checks the download against the release checksum, and updates
+when run again:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/leotrax3d/freeRGB/main/scripts/install-linux.sh | sh
+```
+
+Add `-s -- uninstall` after `sh` to remove it.
+
 Status: Linux hardware is untested. CI builds and tests the workspace on Ubuntu.
 
 ### AppImage and packages
