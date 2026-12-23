@@ -81,9 +81,9 @@ Debian 13 or newer) from [Releases](https://github.com/leotrax3d/freeRGB/release
 On Linux, open freeRGB and it starts its background service itself; if Linux does not
 let it use your devices yet, it offers to set that up.
 
-- The Windows setup is about 39 MB. On Linux the app starts its background service itself.
+- The Windows setup is about 49 MB.
 - **Coming from beta.5 to beta.8?** Run the new installer once by hand over the old
-  version. Your profiles are kept.
+  version. Your profiles are kept; automatic updates work again afterwards.
 - The Windows installer is not signed yet, so SmartScreen may warn you.
 
 Details: [installation](docs/INSTALL.md) · [updates and checksums](docs/UPDATES.md).
@@ -94,11 +94,11 @@ Details: [installation](docs/INSTALL.md) · [updates and checksums](docs/UPDATES
 | --- | --- |
 | **Tested on real hardware** | Corsair K70 CORE RGB, and selected Corsair iCUE LINK parts (experimental, opt-in) |
 | **Built in, simulated tests only** | Mainboard RGB headers (ASUS, Gigabyte, ASRock), mainboard fans, network lights |
-| **Hardware modules, downloaded in the app** | 608 entries of the compatibility list, simulated tests only |
+| **Hardware modules, downloaded in the app** | 717 entries of the compatibility list, simulated tests only |
 | **Only through OpenRGB** | RAM and graphics card lighting |
 
 The [compatibility matrix](docs/OPENRGB_COMPATIBILITY.md) lists every OpenRGB
-device and its state in freeRGB: 897 of 2142 entries are implemented so far,
+device and its state in freeRGB: 930 of 2142 entries are implemented so far,
 mostly as modules. "Implemented" does not mean tested on the real device.
 AIO display content is not supported. Exact models and limits:
 [devices](docs/DEVICES.md) · [mainboards](docs/MAINBOARD_SUPPORT.md).
