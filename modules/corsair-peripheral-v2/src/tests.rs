@@ -187,3 +187,55 @@ fn keepalive_resends_the_last_keyboard_frame_at_thirty_seconds() {
     m.tick(&mut h).unwrap();
     assert_eq!(h.0.borrow().len(), after_frame + 3); // start, block, stop
 }
+
+#[test]
+fn k70_keepalive_resends_the_same_mapped_frame_as_the_first_frame() {
+    use freergb_core::Rgb;
+    use freergb_module_api::sdk::Module;
+    use std::cell::RefCell;
+    struct Rec(RefCell<Vec<Vec<u8>>>);
+    impl Hid for Rec {
+        fn write(&mut self, r: &[u8]) -> Result<usize, ModuleError> {
+            self.0.borrow_mut().push(r.to_vec());
+            Ok(r.len())
+        }
+        fn read(&mut self, _: usize, _: i32) -> Result<Vec<u8>, ModuleError> {
+            Err(ModuleError::new(
+                freergb_module_api::ErrorCode::Protocol,
+                "no reply",
+            ))
+        }
+        fn send_feature(&mut self, _: &[u8]) -> Result<usize, ModuleError> {
+            panic!("unused")
+        }
+        fn get_feature(&mut self, _: &[u8], _: usize) -> Result<Vec<u8>, ModuleError> {
+            panic!("unused")
+        }
+    }
+    // K70 TKL on the hardware endpoint 2 (triplets), 97 key colours.
+    let mut m = crate::CorsairPeripheralV2 {
+        active: Some(crate::Active {
+            pid: 0x1B73,
+            leds: 97,
+            is_keyboard: true,
+            write_cmd: 8,
+            light_ctrl: 34,
+            last_frame: None,
+            ticks_since_frame: 0,
+        }),
+    };
+    let colors = vec![Rgb { r: 9, g: 8, b: 7 }; 97];
+    let mut h = Rec(RefCell::new(vec![]));
+    m.frame(&colors, &mut h).unwrap();
+    let first: Vec<Vec<u8>> = h.0.borrow().clone();
+    for _ in 0..6 {
+        m.tick(&mut h).unwrap();
+    }
+    let all = h.0.borrow().clone();
+    assert_eq!(all.len(), first.len() * 2);
+    assert_eq!(
+        &all[first.len()..],
+        &first[..],
+        "keepalive must match the mapped frame"
+    );
+}

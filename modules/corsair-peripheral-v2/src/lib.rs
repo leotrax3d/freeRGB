@@ -170,7 +170,12 @@ impl freergb_module_api::sdk::Module for CorsairPeripheralV2 {
         a.ticks_since_frame += 1;
         if let Some(last) = a.last_frame.clone() {
             if session::keepalive_due(a.ticks_since_frame * TICK_MS) {
-                session::frame_software(h, a.leds, a.write_cmd, a.light_ctrl, &last)?;
+                match session::matrix_layout(a.pid) {
+                    Some(layout) => {
+                        session::frame_matrix(h, layout, a.write_cmd, a.light_ctrl, &last)?
+                    }
+                    None => session::frame_software(h, a.leds, a.write_cmd, a.light_ctrl, &last)?,
+                }
                 a.ticks_since_frame = 0;
             }
         }
