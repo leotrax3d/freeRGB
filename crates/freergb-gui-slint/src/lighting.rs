@@ -57,6 +57,8 @@ struct State {
     places: BTreeMap<String, Vec<(f32, f32)>>,
     scene: scene::Scene,
     colors: Vec<Rc<VecModel<slint::Color>>>,
+    /// Colours of the current glow image; none after the scene changed.
+    glowing: Option<Vec<Vec<Rgb>>>,
     tiles: Vec<Tile>,
     tile_model: Rc<VecModel<EffectTile>>,
     hovered: String,
@@ -113,6 +115,7 @@ pub fn init(ctx: &Ctx) {
         places: BTreeMap::new(),
         scene: scene::Scene::default(),
         colors: Vec::new(),
+        glowing: None,
         tiles,
         tile_model: Rc::default(),
         hovered: String::new(),
@@ -668,6 +671,7 @@ fn show_devices(ctx: &Ctx, state: &Shared, devices: &Value) {
     }
     s.scene = scene::arrange(&next, STAGE_ASPECT);
     s.sources = next;
+    s.glowing = None;
     let shape = |s: &scene::Shape| Shape {
         x: s.x,
         y: s.y,
@@ -886,7 +890,11 @@ fn animate(ctx: &Ctx, state: &Shared) {
             }
         }
     }
-    g.set_glow(scene::glow(&s.scene, &colors));
+    // Steady light keeps its glow image.
+    if s.glowing.as_ref() != Some(&colors) {
+        g.set_glow(scene::glow(&s.scene, &colors));
+        s.glowing = Some(colors);
+    }
     if let Some(i) = s.tiles.iter().position(|tile| tile.name == s.hovered) {
         if let Some(mut row) = s.tile_model.row_data(i) {
             row.preview = tile_preview(&mut s.tiles[i], at, &s.audio, false);

@@ -454,29 +454,44 @@ pub const REACH: f32 = 40.0;
 /// Three box blurs in a row, close to a Gaussian of about `radius` pixels.
 fn blur(light: &mut [[f32; 3]], w: usize, h: usize, radius: usize) {
     let mut other = vec![[0.0f32; 3]; light.len()];
-    let size = (2 * radius + 1) as f32;
-    let pass = |from: &[[f32; 3]], to: &mut [[f32; 3]], step: usize, line: usize, n: usize| {
-        for l in 0..from.len() / n {
-            let start = l * line;
+    let share = 1.0 / (2 * radius + 1) as f32;
+    let mut sums = vec![[0.0f32; 3]; w];
+    for _ in 0..3 {
+        for (from, to) in light.chunks_exact(w).zip(other.chunks_exact_mut(w)) {
             let mut sum = [0.0f32; 3];
-            for i in 0..n + radius {
-                for c in 0..3 {
-                    if i < n {
-                        sum[c] += from[start + i * step][c];
-                    }
-                    if i > 2 * radius {
-                        sum[c] -= from[start + (i - 2 * radius - 1) * step][c];
-                    }
-                    if i >= radius {
-                        to[start + (i - radius) * step][c] = sum[c] / size;
-                    }
+            for x in 0..w + radius {
+                if x < w {
+                    sum = std::array::from_fn(|c| sum[c] + from[x][c]);
+                }
+                if x > 2 * radius {
+                    let gone = from[x - 2 * radius - 1];
+                    sum = std::array::from_fn(|c| sum[c] - gone[c]);
+                }
+                if x >= radius {
+                    to[x - radius] = sum.map(|v| v * share);
                 }
             }
         }
-    };
-    for _ in 0..3 {
-        pass(light, &mut other, 1, w, w);
-        pass(&other, light, w, 1, h);
+        // Down the columns, but a whole row at a time: that is much faster.
+        sums.fill([0.0; 3]);
+        let row = |y: usize| y * w..(y + 1) * w;
+        for y in 0..h + radius {
+            if y < h {
+                for (sum, new) in sums.iter_mut().zip(&other[row(y)]) {
+                    *sum = std::array::from_fn(|c| sum[c] + new[c]);
+                }
+            }
+            if y > 2 * radius {
+                for (sum, gone) in sums.iter_mut().zip(&other[row(y - 2 * radius - 1)]) {
+                    *sum = std::array::from_fn(|c| sum[c] - gone[c]);
+                }
+            }
+            if y >= radius {
+                for (out, sum) in light[row(y - radius)].iter_mut().zip(&sums) {
+                    *out = sum.map(|v| v * share);
+                }
+            }
+        }
     }
 }
 
@@ -611,6 +626,25 @@ mod tests {
                 assert!(apart, "{} overlaps {}", a.id, b.id);
             }
         }
+    }
+
+    #[test]
+    fn blur_spreads_light_evenly_and_keeps_its_amount() {
+        let (w, h) = (31, 27);
+        let mut light = vec![[0.0f32; 3]; w * h];
+        light[13 * w + 15] = [900.0, 90.0, 0.0];
+        blur(&mut light, w, h, 2);
+        let at = |x: usize, y: usize| light[y * w + x];
+        let total: f32 = light.iter().map(|c| c[0]).sum();
+        assert!((total - 900.0).abs() < 0.1, "{total}");
+        for d in 1..=6 {
+            let sides = [at(15 - d, 13), at(15, 13 - d), at(15, 13 + d)];
+            for side in sides {
+                assert!((side[0] - at(15 + d, 13)[0]).abs() < 0.01, "{d}");
+            }
+            assert!(at(15 + d, 13)[0] < at(14 + d, 13)[0], "{d}");
+        }
+        assert!(at(15 + 7, 13)[0].abs() < 0.01);
     }
 
     #[test]
