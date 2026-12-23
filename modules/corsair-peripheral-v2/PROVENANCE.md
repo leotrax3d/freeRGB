@@ -85,3 +85,10 @@ tables but no detector row in OpenRGB's device table, so it is not claimed.
 Layout query: `CorsairPeripheralV2Controller::GetKeyboardLayout` (GetAddress 0x41) and
 `RGBController_CorsairV2Hardware::SetupZones` (1 ANSI, 2 ISO, 3 ABNT treated as ANSI,
 4 JIS, unknown or error as ANSI). The module reads it on open and sizes the keyboard by it.
+
+## Update: K95 RGB PLATINUM XT key tables
+
+Added PID 0x1B89 (ANSI, ISO, JIS) to `src/matrix_layouts.rs`, extracted the same way as
+the K70 tables (OpenRGB commit bbc77470, harness not committed). The keyboard is claimed
+on the hardware path, like the K70, and reads its layout with GetAddress 0x41 on open.
+Status: simulated only, not verified on hardware.

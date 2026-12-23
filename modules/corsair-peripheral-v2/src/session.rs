@@ -8,7 +8,7 @@
 //! This session is not yet connected to `identify()`: the device is not claimed as
 //! supported. Its bytes are checked only by the simulation tests below.
 
-use crate::matrix_layouts::{MatrixLayout, K70_LAYOUTS};
+use crate::matrix_layouts::{MatrixLayout, MATRIX_LAYOUTS};
 use crate::protocol::{self, Packet, ADDR_LIGHTING_HW, LIGHT_CTRL1, LIGHT_CTRL2, WRITE_WIRED_ID};
 use freergb_module_api::sdk::Hid;
 use freergb_module_api::{ErrorCode, ModuleError};
@@ -133,7 +133,7 @@ pub fn matrix_layout(pid: u16) -> Option<&'static MatrixLayout> {
 
 /// The table for one PID and layout name ("ANSI", "ISO" or "JIS").
 pub fn matrix_layout_named(pid: u16, layout: &str) -> Option<&'static MatrixLayout> {
-    K70_LAYOUTS
+    MATRIX_LAYOUTS
         .iter()
         .find(|l| l.pid == pid && l.layout == layout)
 }
