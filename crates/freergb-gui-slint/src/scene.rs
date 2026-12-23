@@ -452,7 +452,7 @@ const LIGHT_SCALE: f32 = 0.4;
 pub const REACH: f32 = 40.0;
 
 /// Three box blurs in a row, close to a Gaussian of about `radius` pixels.
-fn blur(light: &mut Vec<[f32; 3]>, w: usize, h: usize, radius: usize) {
+fn blur(light: &mut [[f32; 3]], w: usize, h: usize, radius: usize) {
     let mut other = vec![[0.0f32; 3]; light.len()];
     let size = (2 * radius + 1) as f32;
     let pass = |from: &[[f32; 3]], to: &mut [[f32; 3]], step: usize, line: usize, n: usize| {

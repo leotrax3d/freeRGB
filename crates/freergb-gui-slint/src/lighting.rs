@@ -21,7 +21,7 @@ use std::time::{Duration, Instant};
 /// Local edits win over polled values for this long.
 const EDIT_GRACE: Duration = Duration::from_millis(1500);
 const FRAME: Duration = Duration::from_millis(50);
-const STAGE_ASPECT: f32 = 1.9;
+pub const STAGE_ASPECT: f32 = 1.9;
 
 struct Tile {
     name: &'static str,
@@ -459,7 +459,7 @@ fn show_installed(ctx: &Ctx, state: &Shared, status: &Value) {
         .set_installed(ModelRc::new(VecModel::from(tiles)));
 }
 
-fn sources(devices: &Value) -> Vec<scene::Source> {
+pub fn sources(devices: &Value) -> Vec<scene::Source> {
     devices
         .as_array()
         .into_iter()
@@ -759,7 +759,12 @@ fn time_axis(effect: &str) -> Option<f32> {
     }
 }
 
-fn tile_preview(tile: &mut Tile, at: Duration, audio: &Mutex<AudioFeatures>, quiet: bool) -> slint::Image {
+fn tile_preview(
+    tile: &mut Tile,
+    at: Duration,
+    audio: &Mutex<AudioFeatures>,
+    quiet: bool,
+) -> slint::Image {
     let (w, h) = TILE;
     let mut canvas = Canvas::new(w, h);
     if tile.name == "screen_ambience" {
@@ -812,7 +817,12 @@ fn show_tiles(s: &mut State) {
             name: tile.name.into(),
             label: label(tile.name).into(),
             hint: "".into(),
-            preview: tile_preview(tile, Duration::from_millis(1500), &s.audio, tile.name != active),
+            preview: tile_preview(
+                tile,
+                Duration::from_millis(1500),
+                &s.audio,
+                tile.name != active,
+            ),
             active: tile.name == active,
         })
         .collect();
