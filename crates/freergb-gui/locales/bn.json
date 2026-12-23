@@ -1415,5 +1415,14 @@
   "network.white": "স্ট্রিপে সাদা LED আছে",
   "network.error.address": "আপনার নিজের নেটওয়ার্কের একটি ঠিকানা লিখুন, যেমন 192.168.1.50।",
   "network.error.taken": "এই লাইটটি ইতিমধ্যে তালিকায় আছে।",
-  "network.yeelight": "প্রথমে Yeelight অ্যাপে ল্যাম্পটির জন্য “LAN Control” চালু করুন।"
+  "network.yeelight": "প্রথমে Yeelight অ্যাপে ল্যাম্পটির জন্য “LAN Control” চালু করুন।",
+  "cooling.quiet.start": "এক ঘণ্টা নীরব",
+  "cooling.quiet.stop": "নীরব মোড শেষ করুন",
+  "cooling.quiet.dismiss": "লুকান",
+  "cooling.quiet.active": "নীরব মোড: ফ্যানগুলো সর্বনিম্ন নিরাপদ গতিতে চলে। এটি এক ঘণ্টা পরে নিজে থেকেই শেষ হয়, বা বেশি গরম হলে তার আগেই।",
+  "cooling.quiet.background": "ব্যাকগ্রাউন্ড সেবার ফ্যানগুলো স্বাভাবিক গতিতেই থাকে।",
+  "cooling.quiet.tooWarm": "নীরব মোডের জন্য বেশি গরম: {sensor}, {value} °C। ফ্যানগুলো স্বাভাবিকভাবে চলছে।",
+  "cooling.quiet.sensorLost": "{sensor} এর মান ছাড়া নীরব মোড সম্ভব নয়। ফ্যানগুলো স্বাভাবিকভাবে চলছে।",
+  "cooling.quiet.fansChanged": "ফ্যান নিয়ন্ত্রণ বদলে যাওয়ায় নীরব মোড শেষ হয়েছে।",
+  "cooling.quiet.interrupted": "কিছুক্ষণ তাপমাত্রা পরীক্ষা না হওয়ায় নীরব মোড শেষ হয়েছে।"
 }

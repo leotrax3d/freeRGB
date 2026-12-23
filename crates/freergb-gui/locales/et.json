@@ -1415,5 +1415,14 @@
   "network.white": "Ribal on valged LED-id",
   "network.error.address": "Sisesta oma võrgu aadress, näiteks 192.168.1.50.",
   "network.error.taken": "See valgusti on juba loendis.",
-  "network.yeelight": "Lülita esmalt Yeelighti rakenduses lambi jaoks sisse „LAN Control“."
+  "network.yeelight": "Lülita esmalt Yeelighti rakenduses lambi jaoks sisse „LAN Control“.",
+  "cooling.quiet.start": "Tund aega vaikselt",
+  "cooling.quiet.stop": "Lõpeta vaikne režiim",
+  "cooling.quiet.dismiss": "Peida",
+  "cooling.quiet.active": "Vaikne režiim: ventilaatorid töötavad madalaimal ohutul kiirusel. See lõpeb tunni pärast ise või varem, kui läheb liiga soojaks.",
+  "cooling.quiet.background": "Taustateenuse ventilaatorid hoiavad tavalist kiirust.",
+  "cooling.quiet.tooWarm": "Vaikse režiimi jaoks liiga soe: {sensor}, {value} °C. Ventilaatorid töötavad tavapäraselt.",
+  "cooling.quiet.sensorLost": "Vaikset režiimi pole ilma anduri {sensor} näiduta. Ventilaatorid töötavad tavapäraselt.",
+  "cooling.quiet.fansChanged": "Vaikne režiim lõppes, sest ventilaatorite juhtimine muutus.",
+  "cooling.quiet.interrupted": "Vaikne režiim lõppes, sest temperatuure ei kontrollitud mõnda aega."
 }

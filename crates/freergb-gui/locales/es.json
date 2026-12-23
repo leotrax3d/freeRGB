@@ -1420,5 +1420,14 @@
   "network.white": "La tira tiene LED blancos",
   "network.error.address": "Introduce una dirección de tu propia red, por ejemplo 192.168.1.50.",
   "network.error.taken": "Esta luz ya está en la lista.",
-  "network.yeelight": "Primero activa «LAN Control» para la lámpara en la aplicación Yeelight."
+  "network.yeelight": "Primero activa «LAN Control» para la lámpara en la aplicación Yeelight.",
+  "cooling.quiet.start": "Silencio durante una hora",
+  "cooling.quiet.stop": "Terminar el modo silencioso",
+  "cooling.quiet.dismiss": "Ocultar",
+  "cooling.quiet.active": "Modo silencioso: los ventiladores giran a su velocidad segura más baja. Termina solo al cabo de una hora, o antes si se calienta demasiado.",
+  "cooling.quiet.background": "Los ventiladores del servicio en segundo plano mantienen su velocidad normal.",
+  "cooling.quiet.tooWarm": "Demasiado calor para el modo silencioso: {sensor}, {value} °C. Los ventiladores funcionan con normalidad.",
+  "cooling.quiet.sensorLost": "No hay modo silencioso sin lectura de {sensor}. Los ventiladores funcionan con normalidad.",
+  "cooling.quiet.fansChanged": "El modo silencioso ha terminado porque ha cambiado el control de los ventiladores.",
+  "cooling.quiet.interrupted": "El modo silencioso ha terminado porque las temperaturas no se comprobaron durante un rato."
 }

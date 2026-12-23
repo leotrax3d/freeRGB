@@ -1415,5 +1415,14 @@
   "network.white": "Stripen har hvite LED-er",
   "network.error.address": "Skriv inn en adresse i ditt eget nettverk, for eksempel 192.168.1.50.",
   "network.error.taken": "Dette lyset er allerede på listen.",
-  "network.yeelight": "Slå først på «LAN Control» for lampen i Yeelight-appen."
+  "network.yeelight": "Slå først på «LAN Control» for lampen i Yeelight-appen.",
+  "cooling.quiet.start": "Stille i en time",
+  "cooling.quiet.stop": "Avslutt stille modus",
+  "cooling.quiet.dismiss": "Skjul",
+  "cooling.quiet.active": "Stille modus: Viftene går på laveste trygge hastighet. Den avsluttes av seg selv etter en time, eller før hvis det blir for varmt.",
+  "cooling.quiet.background": "Vifter i bakgrunnstjenesten beholder normal hastighet.",
+  "cooling.quiet.tooWarm": "For varmt for stille modus: {sensor}, {value} °C. Viftene går normalt.",
+  "cooling.quiet.sensorLost": "Ingen stille modus uten måling fra {sensor}. Viftene går normalt.",
+  "cooling.quiet.fansChanged": "Stille modus er avsluttet fordi viftestyringen ble endret.",
+  "cooling.quiet.interrupted": "Stille modus er avsluttet fordi temperaturene ikke ble kontrollert på en stund."
 }

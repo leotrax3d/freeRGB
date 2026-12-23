@@ -1420,5 +1420,14 @@
   "network.white": "ברצועה יש נורות LED לבנות",
   "network.error.address": "יש להזין כתובת מהרשת שלך, למשל 192.168.1.50.",
   "network.error.taken": "התאורה הזו כבר ברשימה.",
-  "network.yeelight": "תחילה יש להפעיל את \"LAN Control\" עבור המנורה באפליקציית Yeelight."
+  "network.yeelight": "תחילה יש להפעיל את \"LAN Control\" עבור המנורה באפליקציית Yeelight.",
+  "cooling.quiet.start": "שקט לשעה אחת",
+  "cooling.quiet.stop": "סיום המצב השקט",
+  "cooling.quiet.dismiss": "הסתרה",
+  "cooling.quiet.active": "מצב שקט: המאווררים פועלים במהירות הבטוחה הנמוכה ביותר. הוא מסתיים מעצמו אחרי שעה, או מוקדם יותר אם מתחמם מדי.",
+  "cooling.quiet.background": "המאווררים של שירות הרקע שומרים על המהירות הרגילה.",
+  "cooling.quiet.tooWarm": "חם מדי למצב שקט: {sensor}, {value} °C. המאווררים פועלים כרגיל.",
+  "cooling.quiet.sensorLost": "אין מצב שקט ללא מדידה מ-{sensor}. המאווררים פועלים כרגיל.",
+  "cooling.quiet.fansChanged": "המצב השקט הסתיים כי בקרת המאווררים השתנתה.",
+  "cooling.quiet.interrupted": "המצב השקט הסתיים כי הטמפרטורות לא נבדקו במשך זמן מה."
 }

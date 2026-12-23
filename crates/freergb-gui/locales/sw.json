@@ -1415,5 +1415,14 @@
   "network.white": "Utepe una LED nyeupe",
   "network.error.address": "Weka anwani ya mtandao wako mwenyewe, kwa mfano 192.168.1.50.",
   "network.error.taken": "Taa hii tayari iko kwenye orodha.",
-  "network.yeelight": "Kwanza washa “LAN Control” ya taa katika programu ya Yeelight."
+  "network.yeelight": "Kwanza washa “LAN Control” ya taa katika programu ya Yeelight.",
+  "cooling.quiet.start": "Kimya kwa saa moja",
+  "cooling.quiet.stop": "Maliza hali ya kimya",
+  "cooling.quiet.dismiss": "Ficha",
+  "cooling.quiet.active": "Hali ya kimya: feni huzunguka kwa kasi ya chini kabisa iliyo salama. Huisha yenyewe baada ya saa moja, au mapema zaidi joto likizidi.",
+  "cooling.quiet.background": "Feni za huduma ya chinichini hubaki na kasi yao ya kawaida.",
+  "cooling.quiet.tooWarm": "Kuna joto sana kwa hali ya kimya: {sensor}, {value} °C. Feni zinafanya kazi kama kawaida.",
+  "cooling.quiet.sensorLost": "Hakuna hali ya kimya bila kipimo cha {sensor}. Feni zinafanya kazi kama kawaida.",
+  "cooling.quiet.fansChanged": "Hali ya kimya imeisha kwa sababu udhibiti wa feni umebadilika.",
+  "cooling.quiet.interrupted": "Hali ya kimya imeisha kwa sababu halijoto haikukaguliwa kwa muda."
 }

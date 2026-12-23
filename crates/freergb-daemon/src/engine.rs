@@ -137,6 +137,14 @@ pub struct CoolingSupportEntry {
     pub held_full: bool,
 }
 
+/// Monitoring tools list limits and distances next to real temperatures.
+pub(crate) fn is_temperature_limit(name: &str) -> bool {
+    let name = name.to_ascii_lowercase();
+    ["distance", "critical", "warning", "limit", "resolution"]
+        .iter()
+        .any(|word| name.contains(word))
+}
+
 /// Hottest fresh reading per kind of hardware, for effects. Takes the same device
 /// list as the custom sensors; limits and distances are not temperatures.
 fn temperatures(devices: &Value) -> freergb_core::Temperatures {
@@ -151,16 +159,13 @@ fn temperatures(devices: &Value) -> freergb_core::Temperatures {
         let provider = device["provider"].as_str().unwrap_or("device");
         for sensor in device["sensors"].as_array().into_iter().flatten() {
             let name = sensor["name"].as_str().unwrap_or_default();
-            let lower = name.to_ascii_lowercase();
             let (Some(celsius), Some("°C" | "C")) =
                 (sensor["value"].as_f64(), sensor["unit"].as_str())
             else {
                 continue;
             };
             if sensor["age_ms"].as_u64().is_none_or(|age| age > MAX_AGE_MS)
-                || ["distance", "critical", "warning", "limit", "resolution"]
-                    .iter()
-                    .any(|word| lower.contains(word))
+                || is_temperature_limit(name)
             {
                 continue;
             }
@@ -221,6 +226,7 @@ pub struct Engine {
     pub storage_temps: crate::storage_temps::StorageTemps,
     /// GPU fans (NVML); started only with hardware access.
     pub gpu: crate::gpu_cooling::GpuCooling,
+    pub quiet: crate::quiet::Quiet,
     pub cooling_plugins: crate::cooling_plugins::CoolingPlugins,
     sensor_refresh_at: Option<Instant>,
     plugins: std::collections::BTreeMap<String, PluginEntry>,
@@ -451,6 +457,7 @@ impl Engine {
             hwmon: Default::default(),
             storage_temps: Default::default(),
             gpu: Default::default(),
+            quiet: Default::default(),
             cooling_plugins: Default::default(),
             cooling_sessions: Default::default(),
             background: Default::default(),
@@ -1489,6 +1496,8 @@ impl Engine {
             }
             *guard(&self.temperatures) = temperatures(&devices);
             self.controls.refresh_sensors(&devices);
+            self.quiet
+                .check(&devices, &self.controls.composite_feed, self.quiet_fans());
             self.gpu.tick(&self.controls.composite_feed, now);
             self.cooling_plugins
                 .feed(&self.controls.composite_feed, now);
@@ -1878,6 +1887,25 @@ impl Engine {
         Ok(())
     }
 
+    fn quiet_fans(&self) -> crate::quiet::Fans {
+        let mut fans = self.hwmon.quiet_fans();
+        fans.add(self.gpu.quiet_fans());
+        fans.add(self.cooling_plugins.quiet_fans());
+        fans.add(self.cooling_sessions.quiet_fans());
+        fans
+    }
+
+    /// One hour of quiet fans (docs/COOLING_SAFETY.md, "Quiet mode").
+    pub fn start_quiet(&mut self) -> Result<(), String> {
+        self.onboarding.require_safety()?;
+        self.hwmon.set_quiet(self.quiet.clone());
+        self.gpu.set_quiet(self.quiet.clone());
+        self.cooling_plugins.set_quiet(self.quiet.clone());
+        self.quiet
+            .start(&self.quiet_fans().key)
+            .map_err(|reason| crate::quiet::describe(&reason))
+    }
+
     /// Starts a live cooling job through the normal policy and remembers
     /// continuous assignments for the next daemon start.
     pub fn start_cooling(
@@ -1901,6 +1929,7 @@ impl Engine {
         }
         let remembered = crate::cooling_assignments::persistable(&request)
             .then(|| (asked, self.cooling_identity(&request.control_id)));
+        self.cooling_sessions.set_quiet(self.quiet.clone());
         let job = self.cooling_sessions.start(request, &policy)?;
         if let Some((request, Some(identity))) = remembered {
             self.cooling_assignments.remember(request, identity);
@@ -1953,6 +1982,7 @@ impl Engine {
             .cooling_assignments
             .take_resumable(|id| identities.get(id).cloned(), ready);
         let mut resumed = Vec::new();
+        self.cooling_sessions.set_quiet(self.quiet.clone());
         for mut request in requests {
             request.origin = Some("resume");
             request.composite_feed = Some(self.controls.composite_feed.clone());

@@ -1415,5 +1415,14 @@
   "network.white": "白色LED付きのテープ",
   "network.error.address": "自分のネットワーク内のアドレスを入力してください(例: 192.168.1.50)。",
   "network.error.taken": "このライトはすでにリストにあります。",
-  "network.yeelight": "先にYeelightアプリでランプの「LAN Control」をオンにしてください。"
+  "network.yeelight": "先にYeelightアプリでランプの「LAN Control」をオンにしてください。",
+  "cooling.quiet.start": "1時間静かにする",
+  "cooling.quiet.stop": "静音モードを終了",
+  "cooling.quiet.dismiss": "閉じる",
+  "cooling.quiet.active": "静音モード：ファンは安全な最低速度で回ります。1時間後に自動で終了し、温度が上がりすぎた場合はその前に終了します。",
+  "cooling.quiet.background": "バックグラウンドサービスのファンは通常の速度のままです。",
+  "cooling.quiet.tooWarm": "静音モードには温度が高すぎます：{sensor}、{value} °C。ファンは通常どおり動作しています。",
+  "cooling.quiet.sensorLost": "{sensor} の測定値がないため静音モードは使えません。ファンは通常どおり動作しています。",
+  "cooling.quiet.fansChanged": "ファン制御が変更されたため、静音モードを終了しました。",
+  "cooling.quiet.interrupted": "しばらく温度を確認できなかったため、静音モードを終了しました。"
 }

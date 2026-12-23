@@ -1415,5 +1415,14 @@
   "network.white": "پٹی میں سفید LED ہیں",
   "network.error.address": "اپنے نیٹ ورک کا پتہ درج کریں، مثلاً 192.168.1.50۔",
   "network.error.taken": "یہ لائٹ پہلے سے فہرست میں ہے۔",
-  "network.yeelight": "پہلے Yeelight ایپ میں لیمپ کے لیے “LAN Control” آن کریں۔"
+  "network.yeelight": "پہلے Yeelight ایپ میں لیمپ کے لیے “LAN Control” آن کریں۔",
+  "cooling.quiet.start": "ایک گھنٹہ خاموشی",
+  "cooling.quiet.stop": "خاموش موڈ ختم کریں",
+  "cooling.quiet.dismiss": "چھپائیں",
+  "cooling.quiet.active": "خاموش موڈ: پنکھے اپنی کم ترین محفوظ رفتار پر چلتے ہیں۔ یہ ایک گھنٹے بعد خود ختم ہو جاتا ہے، یا زیادہ گرم ہونے پر پہلے۔",
+  "cooling.quiet.background": "پس منظر سروس کے پنکھے اپنی معمول کی رفتار برقرار رکھتے ہیں۔",
+  "cooling.quiet.tooWarm": "خاموش موڈ کے لیے بہت گرم ہے: {sensor}، {value} °C۔ پنکھے معمول کے مطابق چل رہے ہیں۔",
+  "cooling.quiet.sensorLost": "{sensor} کی ریڈنگ کے بغیر خاموش موڈ ممکن نہیں۔ پنکھے معمول کے مطابق چل رہے ہیں۔",
+  "cooling.quiet.fansChanged": "پنکھوں کا کنٹرول بدلنے کی وجہ سے خاموش موڈ ختم ہو گیا۔",
+  "cooling.quiet.interrupted": "کچھ دیر درجہ حرارت کی جانچ نہ ہونے کی وجہ سے خاموش موڈ ختم ہو گیا۔"
 }

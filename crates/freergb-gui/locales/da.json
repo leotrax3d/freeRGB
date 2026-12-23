@@ -1415,5 +1415,14 @@
   "network.white": "Båndet har hvide LED'er",
   "network.error.address": "Angiv en adresse på dit eget netværk, f.eks. 192.168.1.50.",
   "network.error.taken": "Dette lys er allerede på listen.",
-  "network.yeelight": "Slå først \"LAN Control\" til for lampen i Yeelight-appen."
+  "network.yeelight": "Slå først \"LAN Control\" til for lampen i Yeelight-appen.",
+  "cooling.quiet.start": "Stille i en time",
+  "cooling.quiet.stop": "Afslut stille tilstand",
+  "cooling.quiet.dismiss": "Skjul",
+  "cooling.quiet.active": "Stille tilstand: Blæserne kører ved deres laveste sikre hastighed. Den slutter af sig selv efter en time, eller før hvis det bliver for varmt.",
+  "cooling.quiet.background": "Blæsere i baggrundstjenesten beholder deres normale hastighed.",
+  "cooling.quiet.tooWarm": "For varmt til stille tilstand: {sensor}, {value} °C. Blæserne kører normalt.",
+  "cooling.quiet.sensorLost": "Ingen stille tilstand uden en måling fra {sensor}. Blæserne kører normalt.",
+  "cooling.quiet.fansChanged": "Stille tilstand er slut, fordi blæserstyringen blev ændret.",
+  "cooling.quiet.interrupted": "Stille tilstand er slut, fordi temperaturerne ikke blev kontrolleret i et stykke tid."
 }

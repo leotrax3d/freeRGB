@@ -1415,5 +1415,14 @@
   "network.white": "De strip heeft witte leds",
   "network.error.address": "Voer een adres in je eigen netwerk in, bijvoorbeeld 192.168.1.50.",
   "network.error.taken": "Deze lamp staat al in de lijst.",
-  "network.yeelight": "Zet eerst 'LAN Control' voor de lamp aan in de Yeelight-app."
+  "network.yeelight": "Zet eerst 'LAN Control' voor de lamp aan in de Yeelight-app.",
+  "cooling.quiet.start": "Een uur stil",
+  "cooling.quiet.stop": "Stille modus beëindigen",
+  "cooling.quiet.dismiss": "Verbergen",
+  "cooling.quiet.active": "Stille modus: de ventilatoren draaien op hun laagste veilige snelheid. De modus stopt vanzelf na een uur, of eerder als het te warm wordt.",
+  "cooling.quiet.background": "Ventilatoren van de achtergrondservice houden hun normale snelheid.",
+  "cooling.quiet.tooWarm": "Te warm voor de stille modus: {sensor}, {value} °C. De ventilatoren draaien normaal.",
+  "cooling.quiet.sensorLost": "Geen stille modus zonder meetwaarde van {sensor}. De ventilatoren draaien normaal.",
+  "cooling.quiet.fansChanged": "De stille modus is beëindigd omdat de ventilatorregeling is gewijzigd.",
+  "cooling.quiet.interrupted": "De stille modus is beëindigd omdat de temperaturen een tijdje niet zijn gecontroleerd."
 }

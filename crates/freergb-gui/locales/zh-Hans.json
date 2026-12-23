@@ -1415,5 +1415,14 @@
   "network.white": "灯带带有白色 LED",
   "network.error.address": "请输入您自己网络中的地址,例如 192.168.1.50。",
   "network.error.taken": "此灯光已在列表中。",
-  "network.yeelight": "请先在 Yeelight 应用中为该灯开启“LAN Control”(局域网控制)。"
+  "network.yeelight": "请先在 Yeelight 应用中为该灯开启“LAN Control”(局域网控制)。",
+  "cooling.quiet.start": "安静一小时",
+  "cooling.quiet.stop": "结束静音模式",
+  "cooling.quiet.dismiss": "隐藏",
+  "cooling.quiet.active": "静音模式：风扇以最低安全转速运行。一小时后自动结束，温度过高时会提前结束。",
+  "cooling.quiet.background": "后台服务控制的风扇保持正常转速。",
+  "cooling.quiet.tooWarm": "温度过高，无法使用静音模式：{sensor}，{value} °C。风扇正常运行。",
+  "cooling.quiet.sensorLost": "没有 {sensor} 的读数，无法使用静音模式。风扇正常运行。",
+  "cooling.quiet.fansChanged": "风扇控制已更改，静音模式已结束。",
+  "cooling.quiet.interrupted": "有一段时间未能检查温度，静音模式已结束。"
 }

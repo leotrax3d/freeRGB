@@ -1415,5 +1415,14 @@
   "network.white": "पट्टीमध्ये पांढरे LED आहेत",
   "network.error.address": "तुमच्या स्वतःच्या नेटवर्कमधील पत्ता टाका, जसे 192.168.1.50.",
   "network.error.taken": "ही लाइट आधीच यादीत आहे.",
-  "network.yeelight": "आधी Yeelight अ‍ॅपमध्ये दिव्यासाठी “LAN Control” चालू करा."
+  "network.yeelight": "आधी Yeelight अ‍ॅपमध्ये दिव्यासाठी “LAN Control” चालू करा.",
+  "cooling.quiet.start": "एक तास शांत",
+  "cooling.quiet.stop": "शांत मोड बंद करा",
+  "cooling.quiet.dismiss": "लपवा",
+  "cooling.quiet.active": "शांत मोड: पंखे त्यांच्या सर्वात कमी सुरक्षित वेगाने फिरतात. तो एका तासाने आपोआप संपतो, किंवा खूप गरम झाल्यास आधी.",
+  "cooling.quiet.background": "पार्श्वभूमी सेवेतील पंखे त्यांचा नेहमीचा वेग ठेवतात.",
+  "cooling.quiet.tooWarm": "शांत मोडसाठी खूप गरम आहे: {sensor}, {value} °C. पंखे नेहमीप्रमाणे चालू आहेत.",
+  "cooling.quiet.sensorLost": "{sensor} च्या मोजमापाशिवाय शांत मोड शक्य नाही. पंखे नेहमीप्रमाणे चालू आहेत.",
+  "cooling.quiet.fansChanged": "पंख्यांचे नियंत्रण बदलल्यामुळे शांत मोड संपला.",
+  "cooling.quiet.interrupted": "काही काळ तापमान तपासले न गेल्यामुळे शांत मोड संपला."
 }

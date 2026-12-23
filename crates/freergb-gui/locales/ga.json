@@ -1430,5 +1430,14 @@
   "network.white": "Tá LEDanna bána ar an stiall",
   "network.error.address": "Cuir isteach seoladh ar do líonra féin, mar shampla 192.168.1.50.",
   "network.error.taken": "Tá an solas seo ar an liosta cheana.",
-  "network.yeelight": "Cuir “LAN Control” ar siúl don lampa san aip Yeelight ar dtús."
+  "network.yeelight": "Cuir “LAN Control” ar siúl don lampa san aip Yeelight ar dtús.",
+  "cooling.quiet.start": "Ciúin ar feadh uair an chloig",
+  "cooling.quiet.stop": "Cuir deireadh leis an mód ciúin",
+  "cooling.quiet.dismiss": "Folaigh",
+  "cooling.quiet.active": "Mód ciúin: ritheann na feananna ar an luas sábháilte is ísle. Críochnaíonn sé uaidh féin tar éis uair an chloig, nó níos luaithe má éiríonn sé róthe.",
+  "cooling.quiet.background": "Coinníonn feananna na seirbhíse cúlra a ngnáthluas.",
+  "cooling.quiet.tooWarm": "Róthe don mhód ciúin: {sensor}, {value} °C. Tá na feananna ag rith mar is gnách.",
+  "cooling.quiet.sensorLost": "Níl mód ciúin ann gan léamh ó {sensor}. Tá na feananna ag rith mar is gnách.",
+  "cooling.quiet.fansChanged": "Tá deireadh leis an mód ciúin mar gur athraíodh rialú na bhfeananna.",
+  "cooling.quiet.interrupted": "Tá deireadh leis an mód ciúin mar nár seiceáladh na teochtaí ar feadh tamaill."
 }

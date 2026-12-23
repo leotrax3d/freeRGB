@@ -1425,5 +1425,14 @@
   "network.white": "Taśma ma białe diody LED",
   "network.error.address": "Podaj adres z własnej sieci, na przykład 192.168.1.50.",
   "network.error.taken": "To światło jest już na liście.",
-  "network.yeelight": "Najpierw włącz „LAN Control” dla lampy w aplikacji Yeelight."
+  "network.yeelight": "Najpierw włącz „LAN Control” dla lampy w aplikacji Yeelight.",
+  "cooling.quiet.start": "Cisza przez godzinę",
+  "cooling.quiet.stop": "Zakończ tryb cichy",
+  "cooling.quiet.dismiss": "Ukryj",
+  "cooling.quiet.active": "Tryb cichy: wentylatory pracują z najniższą bezpieczną prędkością. Kończy się sam po godzinie albo wcześniej, gdy zrobi się zbyt ciepło.",
+  "cooling.quiet.background": "Wentylatory usługi w tle zachowują zwykłą prędkość.",
+  "cooling.quiet.tooWarm": "Za ciepło na tryb cichy: {sensor}, {value} °C. Wentylatory pracują normalnie.",
+  "cooling.quiet.sensorLost": "Brak trybu cichego bez odczytu z {sensor}. Wentylatory pracują normalnie.",
+  "cooling.quiet.fansChanged": "Tryb cichy zakończył się, ponieważ zmieniło się sterowanie wentylatorami.",
+  "cooling.quiet.interrupted": "Tryb cichy zakończył się, ponieważ temperatury przez chwilę nie były sprawdzane."
 }

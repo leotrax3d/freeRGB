@@ -1420,5 +1420,14 @@
   "network.white": "Banda are LED-uri albe",
   "network.error.address": "Introdu o adresă din propria rețea, de exemplu 192.168.1.50.",
   "network.error.taken": "Această lumină este deja în listă.",
-  "network.yeelight": "Activează mai întâi „LAN Control” pentru lampă în aplicația Yeelight."
+  "network.yeelight": "Activează mai întâi „LAN Control” pentru lampă în aplicația Yeelight.",
+  "cooling.quiet.start": "Silențios timp de o oră",
+  "cooling.quiet.stop": "Încheie modul silențios",
+  "cooling.quiet.dismiss": "Ascunde",
+  "cooling.quiet.active": "Mod silențios: ventilatoarele merg la cea mai mică turație sigură. Se încheie singur după o oră sau mai devreme, dacă se încălzește prea tare.",
+  "cooling.quiet.background": "Ventilatoarele din serviciul de fundal își păstrează turația normală.",
+  "cooling.quiet.tooWarm": "Prea cald pentru modul silențios: {sensor}, {value} °C. Ventilatoarele merg normal.",
+  "cooling.quiet.sensorLost": "Fără mod silențios dacă lipsește valoarea de la {sensor}. Ventilatoarele merg normal.",
+  "cooling.quiet.fansChanged": "Modul silențios s-a încheiat deoarece s-a schimbat controlul ventilatoarelor.",
+  "cooling.quiet.interrupted": "Modul silențios s-a încheiat deoarece temperaturile nu au fost verificate o vreme."
 }

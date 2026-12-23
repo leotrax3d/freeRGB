@@ -1415,5 +1415,14 @@
   "network.white": "Listen har vita lysdioder",
   "network.error.address": "Ange en adress i ditt eget nätverk, till exempel 192.168.1.50.",
   "network.error.taken": "Den här lampan finns redan i listan.",
-  "network.yeelight": "Slå först på ”LAN Control” för lampan i Yeelight-appen."
+  "network.yeelight": "Slå först på ”LAN Control” för lampan i Yeelight-appen.",
+  "cooling.quiet.start": "Tyst i en timme",
+  "cooling.quiet.stop": "Avsluta tyst läge",
+  "cooling.quiet.dismiss": "Dölj",
+  "cooling.quiet.active": "Tyst läge: Fläktarna går på sin lägsta säkra hastighet. Det avslutas av sig självt efter en timme, eller tidigare om det blir för varmt.",
+  "cooling.quiet.background": "Fläktar i bakgrundstjänsten behåller sin normala hastighet.",
+  "cooling.quiet.tooWarm": "För varmt för tyst läge: {sensor}, {value} °C. Fläktarna går normalt.",
+  "cooling.quiet.sensorLost": "Inget tyst läge utan mätvärde från {sensor}. Fläktarna går normalt.",
+  "cooling.quiet.fansChanged": "Tyst läge har avslutats eftersom fläktstyrningen ändrades.",
+  "cooling.quiet.interrupted": "Tyst läge har avslutats eftersom temperaturerna inte kontrollerades på ett tag."
 }

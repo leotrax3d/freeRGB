@@ -1420,5 +1420,14 @@
   "network.white": "Lentei ir baltas LED",
   "network.error.address": "Ievadiet adresi savā tīklā, piemēram, 192.168.1.50.",
   "network.error.taken": "Šī gaisma jau ir sarakstā.",
-  "network.yeelight": "Vispirms lietotnē Yeelight ieslēdziet lampai “LAN Control”."
+  "network.yeelight": "Vispirms lietotnē Yeelight ieslēdziet lampai “LAN Control”.",
+  "cooling.quiet.start": "Klusums uz stundu",
+  "cooling.quiet.stop": "Beigt kluso režīmu",
+  "cooling.quiet.dismiss": "Paslēpt",
+  "cooling.quiet.active": "Klusais režīms: ventilatori griežas ar mazāko drošo ātrumu. Tas beidzas pats pēc stundas vai agrāk, ja kļūst pārāk silts.",
+  "cooling.quiet.background": "Fona pakalpojuma ventilatori saglabā parasto ātrumu.",
+  "cooling.quiet.tooWarm": "Klusajam režīmam ir pārāk silts: {sensor}, {value} °C. Ventilatori darbojas kā parasti.",
+  "cooling.quiet.sensorLost": "Klusais režīms nav iespējams bez {sensor} rādījuma. Ventilatori darbojas kā parasti.",
+  "cooling.quiet.fansChanged": "Klusais režīms ir beidzies, jo mainījās ventilatoru vadība.",
+  "cooling.quiet.interrupted": "Klusais režīms ir beidzies, jo temperatūra kādu laiku netika pārbaudīta."
 }

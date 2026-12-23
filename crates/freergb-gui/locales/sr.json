@@ -1420,5 +1420,14 @@
   "network.white": "Трака има беле LED диоде",
   "network.error.address": "Унесите адресу из сопствене мреже, на пример 192.168.1.50.",
   "network.error.taken": "Ово светло је већ на листи.",
-  "network.yeelight": "Прво у апликацији Yeelight укључите „LAN Control“ за лампу."
+  "network.yeelight": "Прво у апликацији Yeelight укључите „LAN Control“ за лампу.",
+  "cooling.quiet.start": "Тихо један сат",
+  "cooling.quiet.stop": "Заврши тихи режим",
+  "cooling.quiet.dismiss": "Сакриј",
+  "cooling.quiet.active": "Тихи режим: вентилатори раде најнижом безбедном брзином. Завршава се сам после сат времена или раније ако постане претопло.",
+  "cooling.quiet.background": "Вентилатори позадинске услуге задржавају уобичајену брзину.",
+  "cooling.quiet.tooWarm": "Претопло за тихи режим: {sensor}, {value} °C. Вентилатори раде нормално.",
+  "cooling.quiet.sensorLost": "Нема тихог режима без очитавања сензора {sensor}. Вентилатори раде нормално.",
+  "cooling.quiet.fansChanged": "Тихи режим је завршен јер се променило управљање вентилаторима.",
+  "cooling.quiet.interrupted": "Тихи режим је завршен јер се температуре неко време нису проверавале."
 }

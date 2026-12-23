@@ -1415,5 +1415,14 @@
   "network.white": "نوار LED سفید دارد",
   "network.error.address": "یک نشانی از شبکهٔ خودتان وارد کنید، مانند 192.168.1.50.",
   "network.error.taken": "این چراغ از قبل در فهرست است.",
-  "network.yeelight": "ابتدا در برنامهٔ Yeelight گزینهٔ «LAN Control» را برای چراغ روشن کنید."
+  "network.yeelight": "ابتدا در برنامهٔ Yeelight گزینهٔ «LAN Control» را برای چراغ روشن کنید.",
+  "cooling.quiet.start": "یک ساعت بی‌صدا",
+  "cooling.quiet.stop": "پایان حالت بی‌صدا",
+  "cooling.quiet.dismiss": "پنهان کردن",
+  "cooling.quiet.active": "حالت بی‌صدا: فن‌ها با کمترین سرعت ایمن می‌چرخند. پس از یک ساعت خودبه‌خود پایان می‌یابد، یا زودتر اگر خیلی گرم شود.",
+  "cooling.quiet.background": "فن‌های سرویس پس‌زمینه سرعت عادی خود را حفظ می‌کنند.",
+  "cooling.quiet.tooWarm": "برای حالت بی‌صدا خیلی گرم است: {sensor}، {value} °C. فن‌ها عادی کار می‌کنند.",
+  "cooling.quiet.sensorLost": "بدون مقدار {sensor} حالت بی‌صدا ممکن نیست. فن‌ها عادی کار می‌کنند.",
+  "cooling.quiet.fansChanged": "حالت بی‌صدا پایان یافت، چون کنترل فن‌ها تغییر کرد.",
+  "cooling.quiet.interrupted": "حالت بی‌صدا پایان یافت، چون دماها مدتی بررسی نشدند."
 }

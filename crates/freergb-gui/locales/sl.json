@@ -1425,5 +1425,14 @@
   "network.white": "Trak ima bele LED-diode",
   "network.error.address": "Vnesite naslov iz svojega omrežja, na primer 192.168.1.50.",
   "network.error.taken": "Ta luč je že na seznamu.",
-  "network.yeelight": "Najprej v aplikaciji Yeelight za svetilko vklopite »LAN Control«."
+  "network.yeelight": "Najprej v aplikaciji Yeelight za svetilko vklopite »LAN Control«.",
+  "cooling.quiet.start": "Eno uro tiho",
+  "cooling.quiet.stop": "Končaj tihi način",
+  "cooling.quiet.dismiss": "Skrij",
+  "cooling.quiet.active": "Tihi način: ventilatorji delujejo z najnižjo varno hitrostjo. Po eni uri se konča sam ali prej, če postane pretoplo.",
+  "cooling.quiet.background": "Ventilatorji storitve v ozadju ohranijo običajno hitrost.",
+  "cooling.quiet.tooWarm": "Pretoplo za tihi način: {sensor}, {value} °C. Ventilatorji delujejo običajno.",
+  "cooling.quiet.sensorLost": "Brez odčitka {sensor} tihi način ni mogoč. Ventilatorji delujejo običajno.",
+  "cooling.quiet.fansChanged": "Tihi način se je končal, ker se je spremenilo upravljanje ventilatorjev.",
+  "cooling.quiet.interrupted": "Tihi način se je končal, ker se temperature nekaj časa niso preverjale."
 }

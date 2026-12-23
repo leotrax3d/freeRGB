@@ -1430,5 +1430,14 @@
   "network.white": "L-istrixxa għandha LEDs bojod",
   "network.error.address": "Daħħal indirizz fin-network tiegħek, pereżempju 192.168.1.50.",
   "network.error.taken": "Dan id-dawl diġà qiegħed fil-lista.",
-  "network.yeelight": "L-ewwel ixgħel “LAN Control” għal-lampa fl-app Yeelight."
+  "network.yeelight": "L-ewwel ixgħel “LAN Control” għal-lampa fl-app Yeelight.",
+  "cooling.quiet.start": "Skiet għal siegħa",
+  "cooling.quiet.stop": "Temm il-modalità siekta",
+  "cooling.quiet.dismiss": "Aħbi",
+  "cooling.quiet.active": "Modalità siekta: il-fannijiet iduru bl-inqas veloċità sigura. Tintemm waħedha wara siegħa, jew qabel jekk tisħon iżżejjed.",
+  "cooling.quiet.background": "Il-fannijiet tas-servizz fl-isfond iżommu l-veloċità normali tagħhom.",
+  "cooling.quiet.tooWarm": "Sħun iżżejjed għall-modalità siekta: {sensor}, {value} °C. Il-fannijiet qed jaħdmu b’mod normali.",
+  "cooling.quiet.sensorLost": "M’hemmx modalità siekta mingħajr qari minn {sensor}. Il-fannijiet qed jaħdmu b’mod normali.",
+  "cooling.quiet.fansChanged": "Il-modalità siekta ntemmet għax inbidel il-kontroll tal-fannijiet.",
+  "cooling.quiet.interrupted": "Il-modalità siekta ntemmet għax it-temperaturi ma ġewx iċċekkjati għal ftit ħin."
 }

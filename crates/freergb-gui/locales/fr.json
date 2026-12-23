@@ -1420,5 +1420,14 @@
   "network.white": "Le ruban a des LED blanches",
   "network.error.address": "Saisissez une adresse de votre propre réseau, par exemple 192.168.1.50.",
   "network.error.taken": "Cet éclairage est déjà dans la liste.",
-  "network.yeelight": "Activez d'abord « LAN Control » pour la lampe dans l'application Yeelight."
+  "network.yeelight": "Activez d'abord « LAN Control » pour la lampe dans l'application Yeelight.",
+  "cooling.quiet.start": "Silencieux pendant une heure",
+  "cooling.quiet.stop": "Quitter le mode silencieux",
+  "cooling.quiet.dismiss": "Masquer",
+  "cooling.quiet.active": "Mode silencieux : les ventilateurs tournent à leur vitesse sûre la plus basse. Il se termine tout seul au bout d’une heure, ou plus tôt s’il fait trop chaud.",
+  "cooling.quiet.background": "Les ventilateurs du service en arrière-plan gardent leur vitesse normale.",
+  "cooling.quiet.tooWarm": "Trop chaud pour le mode silencieux : {sensor}, {value} °C. Les ventilateurs tournent normalement.",
+  "cooling.quiet.sensorLost": "Pas de mode silencieux sans mesure de {sensor}. Les ventilateurs tournent normalement.",
+  "cooling.quiet.fansChanged": "Le mode silencieux est terminé, car la commande des ventilateurs a changé.",
+  "cooling.quiet.interrupted": "Le mode silencieux est terminé, car les températures n’ont pas été vérifiées pendant un moment."
 }

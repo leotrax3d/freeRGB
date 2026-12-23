@@ -1420,5 +1420,14 @@
   "network.white": "La striscia ha LED bianchi",
   "network.error.address": "Inserisci un indirizzo della tua rete, ad esempio 192.168.1.50.",
   "network.error.taken": "Questa luce è già nell'elenco.",
-  "network.yeelight": "Attiva prima \"LAN Control\" per la lampada nell'app Yeelight."
+  "network.yeelight": "Attiva prima \"LAN Control\" per la lampada nell'app Yeelight.",
+  "cooling.quiet.start": "Silenzioso per un’ora",
+  "cooling.quiet.stop": "Termina la modalità silenziosa",
+  "cooling.quiet.dismiss": "Nascondi",
+  "cooling.quiet.active": "Modalità silenziosa: le ventole girano alla velocità sicura più bassa. Termina da sola dopo un’ora, o prima se fa troppo caldo.",
+  "cooling.quiet.background": "Le ventole del servizio in background mantengono la velocità normale.",
+  "cooling.quiet.tooWarm": "Troppo caldo per la modalità silenziosa: {sensor}, {value} °C. Le ventole funzionano normalmente.",
+  "cooling.quiet.sensorLost": "Nessuna modalità silenziosa senza la lettura di {sensor}. Le ventole funzionano normalmente.",
+  "cooling.quiet.fansChanged": "La modalità silenziosa è terminata perché il controllo delle ventole è cambiato.",
+  "cooling.quiet.interrupted": "La modalità silenziosa è terminata perché le temperature non sono state controllate per un po’."
 }

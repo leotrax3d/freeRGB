@@ -125,3 +125,9 @@
     live reload cannot add any. Guests get band energies, a 64 x 36 picture and the
     hottest value per kind of hardware, never recordings, full screenshots or device
     names. API 1 packages are unchanged. See EFFECT_PLUGINS.md.
+26. **Quiet mode (2026-12-23).** One press, one hour, no settings. The daemon caps
+    what the curves ask for instead of switching to another curve, so every existing
+    fail-safe stays in force, and a cap that is not renewed expires. It ends for good
+    on the first doubt and is never saved. Background curves of the Windows service
+    are left alone, because their protected configuration needs administrator
+    consent. See COOLING_SAFETY.md, "Quiet mode".

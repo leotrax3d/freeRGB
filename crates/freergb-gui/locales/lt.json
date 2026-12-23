@@ -1425,5 +1425,14 @@
   "network.white": "Juostoje yra baltų LED",
   "network.error.address": "Įveskite savo tinklo adresą, pavyzdžiui, 192.168.1.50.",
   "network.error.taken": "Šis šviestuvas jau yra sąraše.",
-  "network.yeelight": "Pirmiausia „Yeelight“ programėlėje įjunkite lempos „LAN Control“."
+  "network.yeelight": "Pirmiausia „Yeelight“ programėlėje įjunkite lempos „LAN Control“.",
+  "cooling.quiet.start": "Tylu vieną valandą",
+  "cooling.quiet.stop": "Baigti tylųjį režimą",
+  "cooling.quiet.dismiss": "Slėpti",
+  "cooling.quiet.active": "Tylusis režimas: ventiliatoriai sukasi mažiausiu saugiu greičiu. Jis baigiasi pats po valandos arba anksčiau, jei tampa per šilta.",
+  "cooling.quiet.background": "Foninės tarnybos ventiliatoriai išlaiko įprastą greitį.",
+  "cooling.quiet.tooWarm": "Per šilta tyliajam režimui: {sensor}, {value} °C. Ventiliatoriai veikia įprastai.",
+  "cooling.quiet.sensorLost": "Tylusis režimas neveikia be {sensor} rodmens. Ventiliatoriai veikia įprastai.",
+  "cooling.quiet.fansChanged": "Tylusis režimas baigėsi, nes pasikeitė ventiliatorių valdymas.",
+  "cooling.quiet.interrupted": "Tylusis režimas baigėsi, nes temperatūra kurį laiką nebuvo tikrinama."
 }

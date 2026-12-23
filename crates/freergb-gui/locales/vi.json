@@ -1415,5 +1415,14 @@
   "network.white": "Dải LED có đèn LED trắng",
   "network.error.address": "Nhập một địa chỉ trong mạng của bạn, ví dụ 192.168.1.50.",
   "network.error.taken": "Đèn này đã có trong danh sách.",
-  "network.yeelight": "Trước tiên, hãy bật “LAN Control” cho đèn trong ứng dụng Yeelight."
+  "network.yeelight": "Trước tiên, hãy bật “LAN Control” cho đèn trong ứng dụng Yeelight.",
+  "cooling.quiet.start": "Yên tĩnh trong một giờ",
+  "cooling.quiet.stop": "Kết thúc chế độ yên tĩnh",
+  "cooling.quiet.dismiss": "Ẩn",
+  "cooling.quiet.active": "Chế độ yên tĩnh: quạt chạy ở tốc độ an toàn thấp nhất. Chế độ tự kết thúc sau một giờ, hoặc sớm hơn nếu quá nóng.",
+  "cooling.quiet.background": "Quạt trong dịch vụ nền giữ tốc độ bình thường.",
+  "cooling.quiet.tooWarm": "Quá nóng cho chế độ yên tĩnh: {sensor}, {value} °C. Quạt chạy bình thường.",
+  "cooling.quiet.sensorLost": "Không có chế độ yên tĩnh khi thiếu số đo từ {sensor}. Quạt chạy bình thường.",
+  "cooling.quiet.fansChanged": "Chế độ yên tĩnh đã kết thúc vì điều khiển quạt thay đổi.",
+  "cooling.quiet.interrupted": "Chế độ yên tĩnh đã kết thúc vì nhiệt độ không được kiểm tra trong một lúc."
 }
