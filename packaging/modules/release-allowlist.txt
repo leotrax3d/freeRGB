@@ -25,7 +25,6 @@ corsair-k55-pro-xt
 corsair-k65-mini
 corsair-lighting-node
 corsair-peripheral
-corsair-peripheral-v2
 creative-soundblaster-xg6
 cryorig-h7-quad-lumi
 dark-project
@@ -37,7 +36,9 @@ gamesir
 gigabyte-aorus-laptop
 gigabyte-aorus-mouse
 hp-omen-30l
+hyperx-alloy-elite-2
 hyperx-alloy-origins
+hyperx-alloy-origins-60-65
 hyperx-alloy-origins-core
 hyperx-eve-1800
 hyperx-keyboard

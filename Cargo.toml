@@ -125,6 +125,7 @@ members = [
     "modules/amd-wraith-prism",
     "modules/creative-soundblaster-xg6",
     "modules/coolermaster-argb",
+    "modules/coolermaster-argb-gen2",
     "modules/hyperx-alloy-origins",
     "modules/hyperx-alloy-origins-core",
     "modules/hyperx-alloy-origins-60-65",
@@ -141,7 +142,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.1.0-beta.8"
+version = "0.1.0-beta.9"
 edition = "2021"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/leotrax3d/freeRGB"
