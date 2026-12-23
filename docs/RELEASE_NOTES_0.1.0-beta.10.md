@@ -26,6 +26,11 @@ Profiles and settings are kept.
 
 ## Highlights since beta.9
 
+- **Setup and app start on every Windows PC.** beta.9 needed the Visual C++ runtime and
+  stopped with "VCRUNTIME140.dll is missing" where it was not installed.
+- **Linux:** the app starts the background service itself. The beta.9 AppImage only opened
+  the window, without any devices or lighting.
+- **Smaller download:** the Windows installer is compressed now.
 - **Reworked interface:** a calmer lighting page with recognisable devices, compact effect
   tiles, and a tooltip on every icon button. Safety texts and warnings stay visible.
 - **Clear layout page:** devices no longer cover each other, and "Arrange automatically"
