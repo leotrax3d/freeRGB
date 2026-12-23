@@ -37,15 +37,20 @@ method() {
     fi
 }
 
-# Newest released file whose name matches $1 (a pattern with the version as \1).
+# Sets version to the newest release that has the file $1, with @ for the
+# version. The release feed, unlike the API, has no hourly request limit.
 newest() {
-    fetch "https://api.github.com/repos/$REPO/releases?per_page=100" releases.json ||
-        die 'cannot read the list of releases (offline, or GitHub limits requests: try later)'
+    fetch "https://github.com/$REPO/releases.atom" releases.atom ||
+        die 'cannot read the list of releases (are you offline?)'
     # A tilde sorts "1.0.0~beta.2" before "1.0.0".
-    version=$(grep -o "\"browser_download_url\": *\"[^\"]*/$(printf %s "$1" | sed 's/\\1/[^"\/]*/')\"" releases.json |
-        sed "s|.*/$(printf %s "$1" | sed 's/\\1/\\(.*\\)/')\"|\\1|" |
-        sed 's/-/~/' | sort -V | tail -n1 | sed 's/~/-/')
-    [ -n "$version" ] || die 'no release with a Linux download found'
+    for version in $(grep -o 'releases/tag/v[0-9][^"]*' releases.atom |
+        sed 's|.*/v||; s/-/~/' | sort -rV | sed 's/~/-/'); do
+        file=$(echo "$1" | sed "s/@/$version/")
+        if fetch "https://github.com/$REPO/releases/download/v$version/$file.sha256" latest.sha256 2>/dev/null; then
+            return
+        fi
+    done
+    die 'no release with a Linux download found'
 }
 
 # The checksum is published next to the file; it catches damaged downloads.
@@ -59,7 +64,7 @@ download() {
 
 install_arch() {
     [ "$(id -u)" != 0 ] || die 'run this as your normal user, not with sudo'
-    newest 'freergb-\1-amd64.deb'
+    newest 'freergb-@-amd64.deb'
     if [ "$(pacman -Q freergb-bin 2>/dev/null | cut -d' ' -f2)" = "$(echo "$version" | tr -d -)-1" ]; then
         say "$version is already installed"
         return
@@ -79,7 +84,7 @@ install_arch() {
 }
 
 install_deb() {
-    newest 'freergb-\1-amd64.deb'
+    newest 'freergb-@-amd64.deb'
     if [ "$(dpkg-query -W -f='${Version}' freergb 2>/dev/null)" = "$(echo "$version" | sed 's/-/~/')" ]; then
         say "$version is already installed"
         return
@@ -92,9 +97,9 @@ install_deb() {
 }
 
 install_appimage() {
-    newest 'freeRGB-\1-x86_64.AppImage'
+    newest 'freeRGB-@-x86_64.AppImage'
     file=freeRGB-$version-x86_64.AppImage
-    if [ -x "$BIN" ] && fetch "https://github.com/$REPO/releases/download/v$version/$file.sha256" latest.sha256 &&
+    if [ -x "$BIN" ] &&
         [ "$(sha256sum <"$BIN" | cut -d' ' -f1)" = "$(cut -d' ' -f1 latest.sha256)" ]; then
         say "$version is already installed"
         return
