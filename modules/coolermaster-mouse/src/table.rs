@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //! Upstream `CoolerMasterControllerDetect.cpp` at bbc77470: `REGISTER_HID_DETECTOR_IPU` rows for
-//! `DetectCoolerMasterMouse` (interface 1, usage page 0xFF00, usage 1). MM531 (0x0097) is commented out upstream.
+//! `DetectCoolerMasterMouse` and `DetectCoolerMasterMouse711` (interface 1, usage page 0xFF00, usage 1).
+//! MM531 (0x0097) is commented out upstream.
 use freergb_module_api::{DeviceKind, Identification, InterfaceInfo};
 
 pub const VID: u16 = 0x2516;
@@ -15,6 +16,8 @@ pub enum Model {
     Mm530,
     /// MM720 and MM730 (the 7xx branch): buttons at red/green/blue, wheel at mode/speed/NFI_1, logo as MM530.
     Mm7xx,
+    /// MM711 (upstream `CMMM711Controller`): wheel at mode/speed/NFI_1, logo at NFI_2/NFI_3/brightness, no buttons.
+    Mm711,
 }
 
 pub fn model(pid: u16) -> Option<(&'static str, Model)> {
@@ -22,6 +25,7 @@ pub fn model(pid: u16) -> Option<(&'static str, Model)> {
         0x0065 => Some(("Cooler Master MM530", Model::Mm530)),
         0x0141 => Some(("Cooler Master MM720", Model::Mm7xx)),
         0x0165 => Some(("Cooler Master MM730", Model::Mm7xx)),
+        0x0101 => Some(("Cooler Master MM711", Model::Mm711)),
         _ => None,
     }
 }

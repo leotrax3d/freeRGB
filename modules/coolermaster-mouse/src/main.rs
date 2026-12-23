@@ -8,6 +8,7 @@ fn main() {
             ("Cooler Master MM530", 0x0065u16),
             ("Cooler Master MM720", 0x0141),
             ("Cooler Master MM730", 0x0165),
+            ("Cooler Master MM711", 0x0101),
         ];
         let devices: Vec<_> = rows
             .iter()

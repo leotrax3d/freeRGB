@@ -59,17 +59,20 @@ impl Module for CoolerMasterMouse {
         self.model = Some(model);
         self.has_buttons = has_buttons;
 
-        let (width, leds) = if has_buttons {
-            (
+        let (width, leds) = match model {
+            Model::Mm530 => (
                 1,
                 vec![
                     led("Scroll Wheel", 0, 0),
                     led("Buttons", 0, 1),
                     led("Logo", 0, 2),
                 ],
-            )
-        } else {
-            (1, vec![led("Scroll Wheel", 0, 0), led("Logo", 0, 1)])
+            ),
+            Model::Mm7xx => (1, vec![led("Scroll Wheel", 0, 0), led("Logo", 0, 1)]),
+            Model::Mm711 => (
+                1,
+                vec![led("Scroll Wheel LED", 0, 0), led("Logo LED", 0, 1)],
+            ),
         };
         let height = leds.len() as u16;
         Ok(Capabilities {

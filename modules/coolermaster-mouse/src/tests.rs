@@ -45,7 +45,7 @@ fn detected(pid: u16) -> InterfaceInfo {
 
 #[test]
 fn identify_takes_the_three_upstream_pids_on_interface_1() {
-    for pid in [0x0065, 0x0141, 0x0165] {
+    for pid in [0x0065, 0x0141, 0x0165, 0x0101] {
         assert!(identify(&detected(pid)).supported, "{pid:04X}");
     }
     assert!(model(0x0065).is_some());
@@ -113,6 +113,24 @@ fn initialize_writes_init_then_reads_and_never_sends_the_save_packet() {
         "save packet is never sent"
     );
     assert_eq!(rec.writes.len(), 2);
+}
+
+#[test]
+fn mm711_uses_its_own_led_names_and_the_7xx_byte_positions() {
+    let mut m = CoolerMasterMouse::default();
+    let mut rec = Rec::default();
+    let caps = m.initialize(&detected(0x0101), &mut rec).unwrap();
+    let names: Vec<_> = caps.layout.leds.iter().map(|l| l.name.as_str()).collect();
+    assert_eq!(names, ["Scroll Wheel LED", "Logo LED"]);
+    m.frame(
+        &[Rgb { r: 1, g: 2, b: 3 }, Rgb { r: 7, g: 8, b: 9 }],
+        &mut rec,
+    )
+    .unwrap();
+    let p = rec.writes.last().unwrap();
+    assert_eq!(&p[5..8], &[1, 2, 3]);
+    assert_eq!(&p[8..11], &[7, 8, 9]);
+    assert_eq!(&p[11..14], &[0, 0, 0]);
 }
 
 #[test]

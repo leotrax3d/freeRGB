@@ -45,6 +45,12 @@ pub fn positions(model: Model) -> Positions {
             wheel: [MODE, SPEED, NFI_1],
             logo,
         },
+        // MM711 has no buttons; upstream leaves the RGB bytes at zero, as a black buttons write does
+        Model::Mm711 => Positions {
+            buttons: [RED, GREEN, BLUE],
+            wheel: [MODE, SPEED, NFI_1],
+            logo,
+        },
     }
 }
 
