@@ -1415,5 +1415,11 @@
   "network.white": "স্ট্রিপে সাদা LED আছে",
   "network.error.address": "আপনার নিজের নেটওয়ার্কের একটি ঠিকানা লিখুন, যেমন 192.168.1.50।",
   "network.error.taken": "এই লাইটটি ইতিমধ্যে তালিকায় আছে।",
-  "network.yeelight": "প্রথমে Yeelight অ্যাপে ল্যাম্পটির জন্য “LAN Control” চালু করুন।"
+  "network.yeelight": "প্রথমে Yeelight অ্যাপে ল্যাম্পটির জন্য “LAN Control” চালু করুন।",
+  "match.title": "রং মেলান",
+  "match.hint": "সব ডিভাইস সাদা দেখাচ্ছে। একটিকে ঠিক করুন যতক্ষণ না সেটি অন্যগুলোর মতো দেখায়।",
+  "match.warmth": "উষ্ণতা",
+  "match.tint": "সবুজ – গোলাপি",
+  "match.reset": "এই ডিভাইস রিসেট করুন",
+  "match.done": "সম্পন্ন"
 }

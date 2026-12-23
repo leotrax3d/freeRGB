@@ -1420,5 +1420,11 @@
   "network.white": "Traka ima bijele LED diode",
   "network.error.address": "Unesite adresu iz vlastite mreže, na primjer 192.168.1.50.",
   "network.error.taken": "Ovo je svjetlo već na popisu.",
-  "network.yeelight": "Najprije u aplikaciji Yeelight uključite „LAN Control” za svjetiljku."
+  "network.yeelight": "Najprije u aplikaciji Yeelight uključite „LAN Control” za svjetiljku.",
+  "match.title": "Uskladi boje",
+  "match.hint": "Svi uređaji svijetle bijelo. Prilagodite jedan dok ne izgleda kao ostali.",
+  "match.warmth": "Toplina",
+  "match.tint": "Zelena – ružičasta",
+  "match.reset": "Poništi za ovaj uređaj",
+  "match.done": "Gotovo"
 }

@@ -1415,5 +1415,11 @@
   "network.white": "نوار LED سفید دارد",
   "network.error.address": "یک نشانی از شبکهٔ خودتان وارد کنید، مانند 192.168.1.50.",
   "network.error.taken": "این چراغ از قبل در فهرست است.",
-  "network.yeelight": "ابتدا در برنامهٔ Yeelight گزینهٔ «LAN Control» را برای چراغ روشن کنید."
+  "network.yeelight": "ابتدا در برنامهٔ Yeelight گزینهٔ «LAN Control» را برای چراغ روشن کنید.",
+  "match.title": "هماهنگ‌سازی رنگ‌ها",
+  "match.hint": "همهٔ دستگاه‌ها سفید را نشان می‌دهند. یکی را تنظیم کنید تا مانند بقیه شود.",
+  "match.warmth": "گرمی",
+  "match.tint": "سبز – صورتی",
+  "match.reset": "بازنشانی این دستگاه",
+  "match.done": "انجام شد"
 }

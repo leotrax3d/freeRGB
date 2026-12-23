@@ -1415,5 +1415,11 @@
   "network.white": "Ribal on valged LED-id",
   "network.error.address": "Sisesta oma võrgu aadress, näiteks 192.168.1.50.",
   "network.error.taken": "See valgusti on juba loendis.",
-  "network.yeelight": "Lülita esmalt Yeelighti rakenduses lambi jaoks sisse „LAN Control“."
+  "network.yeelight": "Lülita esmalt Yeelighti rakenduses lambi jaoks sisse „LAN Control“.",
+  "match.title": "Ühtlusta värvid",
+  "match.hint": "Kõik seadmed näitavad valget. Reguleeri üht, kuni see on teistega sarnane.",
+  "match.warmth": "Soojus",
+  "match.tint": "Roheline – roosa",
+  "match.reset": "Lähtesta see seade",
+  "match.done": "Valmis"
 }

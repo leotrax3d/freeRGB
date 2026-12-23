@@ -1415,5 +1415,11 @@
   "network.white": "A szalagon fehér LED-ek is vannak",
   "network.error.address": "Adj meg egy címet a saját hálózatodból, például: 192.168.1.50.",
   "network.error.taken": "Ez a fény már szerepel a listán.",
-  "network.yeelight": "Először kapcsold be a lámpához a „LAN Control” funkciót a Yeelight alkalmazásban."
+  "network.yeelight": "Először kapcsold be a lámpához a „LAN Control” funkciót a Yeelight alkalmazásban.",
+  "match.title": "Színek egyeztetése",
+  "match.hint": "Minden eszköz fehéren világít. Állítson be egyet, amíg olyan nem lesz, mint a többi.",
+  "match.warmth": "Melegség",
+  "match.tint": "Zöld – rózsaszín",
+  "match.reset": "Eszköz visszaállítása",
+  "match.done": "Kész"
 }

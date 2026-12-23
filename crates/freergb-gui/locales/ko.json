@@ -1415,5 +1415,11 @@
   "network.white": "스트립에 흰색 LED가 있음",
   "network.error.address": "내 네트워크의 주소를 입력하세요(예: 192.168.1.50).",
   "network.error.taken": "이 조명은 이미 목록에 있습니다.",
-  "network.yeelight": "먼저 Yeelight 앱에서 램프의 ‘LAN Control’을 켜세요."
+  "network.yeelight": "먼저 Yeelight 앱에서 램프의 ‘LAN Control’을 켜세요.",
+  "match.title": "색상 맞추기",
+  "match.hint": "모든 장치가 흰색으로 켜집니다. 하나를 다른 장치와 같아 보일 때까지 조정하세요.",
+  "match.warmth": "색온도",
+  "match.tint": "녹색 – 분홍",
+  "match.reset": "이 장치 초기화",
+  "match.done": "완료"
 }

@@ -1430,5 +1430,11 @@
   "network.white": "L-istrixxa għandha LEDs bojod",
   "network.error.address": "Daħħal indirizz fin-network tiegħek, pereżempju 192.168.1.50.",
   "network.error.taken": "Dan id-dawl diġà qiegħed fil-lista.",
-  "network.yeelight": "L-ewwel ixgħel “LAN Control” għal-lampa fl-app Yeelight."
+  "network.yeelight": "L-ewwel ixgħel “LAN Control” għal-lampa fl-app Yeelight.",
+  "match.title": "Qabbel il-kuluri",
+  "match.hint": "L-apparati kollha juru abjad. Aġġusta wieħed sakemm jidher bħall-oħrajn.",
+  "match.warmth": "Sħana",
+  "match.tint": "Aħdar – roża",
+  "match.reset": "Irrisettja dan l-apparat",
+  "match.done": "Lest"
 }

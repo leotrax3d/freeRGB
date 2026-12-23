@@ -1415,5 +1415,11 @@
   "network.white": "白色LED付きのテープ",
   "network.error.address": "自分のネットワーク内のアドレスを入力してください(例: 192.168.1.50)。",
   "network.error.taken": "このライトはすでにリストにあります。",
-  "network.yeelight": "先にYeelightアプリでランプの「LAN Control」をオンにしてください。"
+  "network.yeelight": "先にYeelightアプリでランプの「LAN Control」をオンにしてください。",
+  "match.title": "色を合わせる",
+  "match.hint": "すべてのデバイスが白く光ります。1台ずつ、ほかと同じ見た目になるまで調整してください。",
+  "match.warmth": "色温度",
+  "match.tint": "緑 – ピンク",
+  "match.reset": "このデバイスを元に戻す",
+  "match.done": "完了"
 }

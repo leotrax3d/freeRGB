@@ -1415,5 +1415,11 @@
   "network.white": "Båndet har hvide LED'er",
   "network.error.address": "Angiv en adresse på dit eget netværk, f.eks. 192.168.1.50.",
   "network.error.taken": "Dette lys er allerede på listen.",
-  "network.yeelight": "Slå først \"LAN Control\" til for lampen i Yeelight-appen."
+  "network.yeelight": "Slå først \"LAN Control\" til for lampen i Yeelight-appen.",
+  "match.title": "Afstem farver",
+  "match.hint": "Alle enheder viser hvidt. Justér én, til den ligner de andre.",
+  "match.warmth": "Varme",
+  "match.tint": "Grøn – pink",
+  "match.reset": "Nulstil denne enhed",
+  "match.done": "Færdig"
 }

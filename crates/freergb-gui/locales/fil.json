@@ -1415,5 +1415,11 @@
   "network.white": "May mga puting LED ang strip",
   "network.error.address": "Maglagay ng address sa sarili mong network, gaya ng 192.168.1.50.",
   "network.error.taken": "Nasa listahan na ang ilaw na ito.",
-  "network.yeelight": "I-on muna ang “LAN Control” para sa ilaw sa Yeelight app."
+  "network.yeelight": "I-on muna ang “LAN Control” para sa ilaw sa Yeelight app.",
+  "match.title": "Itugma ang mga kulay",
+  "match.hint": "Puti ang ipinapakita ng lahat ng device. Ayusin ang isa hanggang maging katulad ng iba.",
+  "match.warmth": "Init",
+  "match.tint": "Berde – rosas",
+  "match.reset": "I-reset ang device na ito",
+  "match.done": "Tapos"
 }

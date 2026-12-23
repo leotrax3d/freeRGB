@@ -1420,5 +1420,11 @@
   "network.white": "Le ruban a des LED blanches",
   "network.error.address": "Saisissez une adresse de votre propre réseau, par exemple 192.168.1.50.",
   "network.error.taken": "Cet éclairage est déjà dans la liste.",
-  "network.yeelight": "Activez d'abord « LAN Control » pour la lampe dans l'application Yeelight."
+  "network.yeelight": "Activez d'abord « LAN Control » pour la lampe dans l'application Yeelight.",
+  "match.title": "Harmoniser les couleurs",
+  "match.hint": "Tous les appareils affichent du blanc. Réglez-en un jusqu’à ce qu’il ressemble aux autres.",
+  "match.warmth": "Chaleur",
+  "match.tint": "Vert – rose",
+  "match.reset": "Réinitialiser cet appareil",
+  "match.done": "Terminé"
 }

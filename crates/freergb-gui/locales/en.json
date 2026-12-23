@@ -1415,5 +1415,11 @@
   "network.white": "The strip has white LEDs",
   "network.error.address": "Enter an address in your own network, such as 192.168.1.50.",
   "network.error.taken": "This light is already on the list.",
-  "network.yeelight": "First turn on “LAN Control” for the lamp in the Yeelight app."
+  "network.yeelight": "First turn on “LAN Control” for the lamp in the Yeelight app.",
+  "match.title": "Match colours",
+  "match.hint": "All devices show white. Adjust one until it looks like the others.",
+  "match.warmth": "Warmth",
+  "match.tint": "Green – pink",
+  "match.reset": "Undo for this device",
+  "match.done": "Done"
 }

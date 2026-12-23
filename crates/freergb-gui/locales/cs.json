@@ -1425,5 +1425,11 @@
   "network.white": "Pásek má bílé LED",
   "network.error.address": "Zadejte adresu z vlastní sítě, například 192.168.1.50.",
   "network.error.taken": "Toto světlo už je v seznamu.",
-  "network.yeelight": "Nejprve v aplikaci Yeelight zapněte pro lampu „LAN Control“."
+  "network.yeelight": "Nejprve v aplikaci Yeelight zapněte pro lampu „LAN Control“.",
+  "match.title": "Sladit barvy",
+  "match.hint": "Všechna zařízení svítí bíle. Upravte jedno, až bude vypadat jako ostatní.",
+  "match.warmth": "Teplota",
+  "match.tint": "Zelená – růžová",
+  "match.reset": "Obnovit toto zařízení",
+  "match.done": "Hotovo"
 }

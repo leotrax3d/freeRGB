@@ -1435,5 +1435,11 @@
   "network.white": "يحتوي الشريط على مصابيح LED بيضاء",
   "network.error.address": "أدخل عنوانًا من شبكتك، مثل 192.168.1.50.",
   "network.error.taken": "هذا الضوء موجود بالفعل في القائمة.",
-  "network.yeelight": "فعّل أولاً خيار \"LAN Control\" للمصباح في تطبيق Yeelight."
+  "network.yeelight": "فعّل أولاً خيار \"LAN Control\" للمصباح في تطبيق Yeelight.",
+  "match.title": "مطابقة الألوان",
+  "match.hint": "تعرض كل الأجهزة اللون الأبيض. اضبط أحدها حتى يبدو مثل الباقي.",
+  "match.warmth": "الدفء",
+  "match.tint": "أخضر – وردي",
+  "match.reset": "إعادة ضبط هذا الجهاز",
+  "match.done": "تم"
 }

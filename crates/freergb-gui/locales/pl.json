@@ -1425,5 +1425,11 @@
   "network.white": "Taśma ma białe diody LED",
   "network.error.address": "Podaj adres z własnej sieci, na przykład 192.168.1.50.",
   "network.error.taken": "To światło jest już na liście.",
-  "network.yeelight": "Najpierw włącz „LAN Control” dla lampy w aplikacji Yeelight."
+  "network.yeelight": "Najpierw włącz „LAN Control” dla lampy w aplikacji Yeelight.",
+  "match.title": "Dopasuj kolory",
+  "match.hint": "Wszystkie urządzenia świecą na biało. Dostrój jedno, aż będzie wyglądać jak pozostałe.",
+  "match.warmth": "Ciepło",
+  "match.tint": "Zielony – różowy",
+  "match.reset": "Przywróć to urządzenie",
+  "match.done": "Gotowe"
 }

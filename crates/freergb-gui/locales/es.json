@@ -1420,5 +1420,11 @@
   "network.white": "La tira tiene LED blancos",
   "network.error.address": "Introduce una dirección de tu propia red, por ejemplo 192.168.1.50.",
   "network.error.taken": "Esta luz ya está en la lista.",
-  "network.yeelight": "Primero activa «LAN Control» para la lámpara en la aplicación Yeelight."
+  "network.yeelight": "Primero activa «LAN Control» para la lámpara en la aplicación Yeelight.",
+  "match.title": "Igualar colores",
+  "match.hint": "Todos los dispositivos muestran blanco. Ajusta uno hasta que se parezca a los demás.",
+  "match.warmth": "Calidez",
+  "match.tint": "Verde – rosa",
+  "match.reset": "Restablecer este dispositivo",
+  "match.done": "Listo"
 }

@@ -1430,5 +1430,11 @@
   "network.white": "Tá LEDanna bána ar an stiall",
   "network.error.address": "Cuir isteach seoladh ar do líonra féin, mar shampla 192.168.1.50.",
   "network.error.taken": "Tá an solas seo ar an liosta cheana.",
-  "network.yeelight": "Cuir “LAN Control” ar siúl don lampa san aip Yeelight ar dtús."
+  "network.yeelight": "Cuir “LAN Control” ar siúl don lampa san aip Yeelight ar dtús.",
+  "match.title": "Meaitseáil dathanna",
+  "match.hint": "Taispeánann gach gléas bán. Coigeartaigh ceann go dtí go mbeidh sé cosúil leis na cinn eile.",
+  "match.warmth": "Teas",
+  "match.tint": "Glas – bándearg",
+  "match.reset": "Athshocraigh an gléas seo",
+  "match.done": "Déanta"
 }

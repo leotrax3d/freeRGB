@@ -1420,5 +1420,11 @@
   "network.white": "Banda are LED-uri albe",
   "network.error.address": "Introdu o adresă din propria rețea, de exemplu 192.168.1.50.",
   "network.error.taken": "Această lumină este deja în listă.",
-  "network.yeelight": "Activează mai întâi „LAN Control” pentru lampă în aplicația Yeelight."
+  "network.yeelight": "Activează mai întâi „LAN Control” pentru lampă în aplicația Yeelight.",
+  "match.title": "Potrivește culorile",
+  "match.hint": "Toate dispozitivele afișează alb. Ajustează unul până arată ca celelalte.",
+  "match.warmth": "Căldură",
+  "match.tint": "Verde – roz",
+  "match.reset": "Resetează acest dispozitiv",
+  "match.done": "Gata"
 }

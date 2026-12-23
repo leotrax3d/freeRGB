@@ -1415,5 +1415,11 @@
   "network.white": "Listen har vita lysdioder",
   "network.error.address": "Ange en adress i ditt eget nätverk, till exempel 192.168.1.50.",
   "network.error.taken": "Den här lampan finns redan i listan.",
-  "network.yeelight": "Slå först på ”LAN Control” för lampan i Yeelight-appen."
+  "network.yeelight": "Slå först på ”LAN Control” för lampan i Yeelight-appen.",
+  "match.title": "Matcha färger",
+  "match.hint": "Alla enheter visar vitt. Justera en tills den ser ut som de andra.",
+  "match.warmth": "Värme",
+  "match.tint": "Grönt – rosa",
+  "match.reset": "Återställ den här enheten",
+  "match.done": "Klar"
 }

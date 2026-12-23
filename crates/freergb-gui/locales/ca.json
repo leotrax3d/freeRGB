@@ -1420,5 +1420,11 @@
   "network.white": "La tira té LED blancs",
   "network.error.address": "Introdueix una adreça de la teva xarxa, com ara 192.168.1.50.",
   "network.error.taken": "Aquest llum ja és a la llista.",
-  "network.yeelight": "Primer activa «LAN Control» per al llum a l'aplicació Yeelight."
+  "network.yeelight": "Primer activa «LAN Control» per al llum a l'aplicació Yeelight.",
+  "match.title": "Iguala els colors",
+  "match.hint": "Tots els dispositius mostren blanc. Ajusta’n un fins que sigui com els altres.",
+  "match.warmth": "Calidesa",
+  "match.tint": "Verd – rosa",
+  "match.reset": "Restableix aquest dispositiu",
+  "match.done": "Fet"
 }

@@ -1415,5 +1415,11 @@
   "network.white": "پٹی میں سفید LED ہیں",
   "network.error.address": "اپنے نیٹ ورک کا پتہ درج کریں، مثلاً 192.168.1.50۔",
   "network.error.taken": "یہ لائٹ پہلے سے فہرست میں ہے۔",
-  "network.yeelight": "پہلے Yeelight ایپ میں لیمپ کے لیے “LAN Control” آن کریں۔"
+  "network.yeelight": "پہلے Yeelight ایپ میں لیمپ کے لیے “LAN Control” آن کریں۔",
+  "match.title": "رنگ ملائیں",
+  "match.hint": "تمام آلات سفید دکھا رہے ہیں۔ ایک کو ایڈجسٹ کریں یہاں تک کہ وہ باقیوں جیسا لگے۔",
+  "match.warmth": "گرمائش",
+  "match.tint": "سبز – گلابی",
+  "match.reset": "اس آلے کو ری سیٹ کریں",
+  "match.done": "ہو گیا"
 }

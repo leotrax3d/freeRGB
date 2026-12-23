@@ -1415,5 +1415,11 @@
   "network.white": "पट्टीमध्ये पांढरे LED आहेत",
   "network.error.address": "तुमच्या स्वतःच्या नेटवर्कमधील पत्ता टाका, जसे 192.168.1.50.",
   "network.error.taken": "ही लाइट आधीच यादीत आहे.",
-  "network.yeelight": "आधी Yeelight अ‍ॅपमध्ये दिव्यासाठी “LAN Control” चालू करा."
+  "network.yeelight": "आधी Yeelight अ‍ॅपमध्ये दिव्यासाठी “LAN Control” चालू करा.",
+  "match.title": "रंग जुळवा",
+  "match.hint": "सर्व उपकरणे पांढरा रंग दाखवत आहेत. एक उपकरण इतरांसारखे दिसेपर्यंत समायोजित करा.",
+  "match.warmth": "उबदारपणा",
+  "match.tint": "हिरवा – गुलाबी",
+  "match.reset": "हे उपकरण रीसेट करा",
+  "match.done": "झाले"
 }

@@ -1415,5 +1415,11 @@
   "network.white": "Nauhassa on valkoiset LEDit",
   "network.error.address": "Anna oman verkkosi osoite, esimerkiksi 192.168.1.50.",
   "network.error.taken": "Tämä valo on jo luettelossa.",
-  "network.yeelight": "Ota ensin Yeelight-sovelluksessa lampun ”LAN Control” käyttöön."
+  "network.yeelight": "Ota ensin Yeelight-sovelluksessa lampun ”LAN Control” käyttöön.",
+  "match.title": "Sovita värit",
+  "match.hint": "Kaikki laitteet näyttävät valkoista. Säädä yhtä, kunnes se näyttää muilta.",
+  "match.warmth": "Lämpö",
+  "match.tint": "Vihreä – pinkki",
+  "match.reset": "Palauta tämä laite",
+  "match.done": "Valmis"
 }

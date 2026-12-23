@@ -1415,5 +1415,11 @@
   "network.white": "แถบไฟมี LED สีขาว",
   "network.error.address": "ป้อนที่อยู่ในเครือข่ายของคุณเอง เช่น 192.168.1.50",
   "network.error.taken": "ไฟนี้อยู่ในรายการแล้ว",
-  "network.yeelight": "เปิด “LAN Control” ของหลอดไฟในแอป Yeelight ก่อน"
+  "network.yeelight": "เปิด “LAN Control” ของหลอดไฟในแอป Yeelight ก่อน",
+  "match.title": "ปรับสีให้ตรงกัน",
+  "match.hint": "อุปกรณ์ทั้งหมดแสดงสีขาว ปรับทีละเครื่องจนดูเหมือนเครื่องอื่น",
+  "match.warmth": "ความอุ่น",
+  "match.tint": "เขียว – ชมพู",
+  "match.reset": "รีเซ็ตอุปกรณ์นี้",
+  "match.done": "เสร็จสิ้น"
 }
