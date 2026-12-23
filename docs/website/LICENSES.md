@@ -34,8 +34,7 @@ All are bundled into the site's own JavaScript files.
 | Package | Licence |
 |---|---|
 | react, react-dom, scheduler | MIT |
-| @radix-ui/* (accordion, dialog, tabs, tooltip, slot, separator and their internals) | MIT |
-| @floating-ui/* | MIT |
+| @radix-ui/* (accordion, dialog, tabs, slot and their internals) | MIT |
 | class-variance-authority | Apache-2.0 |
 | clsx, tailwind-merge | MIT |
 | aria-hidden, react-remove-scroll, react-remove-scroll-bar, react-style-singleton, detect-node-es, get-nonce, use-callback-ref, use-sidecar | MIT |

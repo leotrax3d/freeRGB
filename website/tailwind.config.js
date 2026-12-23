@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 import animate from "tailwindcss-animate"
-// Tokens: docs/website/DESIGN_TOKENS.md (graphite). Values live in src/index.css.
+// Tokens: docs/website/DESIGN.md. Values live in src/index.css.
 export default {
   darkMode: ["class"],
   content: ["./index.html", "./*/index.html", "./src/**/*.{ts,tsx}"],
@@ -19,7 +19,7 @@ export default {
         h3: ["20px", { lineHeight: "28px", letterSpacing: "-0.015em", fontWeight: "600" }],
         h2: ["clamp(26px, 3vw, 36px)", { lineHeight: "1.15", letterSpacing: "-0.03em", fontWeight: "600" }],
         h1: ["clamp(32px, 4vw, 48px)", { lineHeight: "1.1", letterSpacing: "-0.035em", fontWeight: "600" }],
-        display: ["clamp(40px, 6vw, 68px)", { lineHeight: "1.04", letterSpacing: "-0.045em", fontWeight: "600" }],
+        display: ["clamp(38px, 5vw, 60px)", { lineHeight: "1.04", letterSpacing: "-0.045em", fontWeight: "600" }],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -35,7 +35,8 @@ export default {
         accent: { DEFAULT: "hsl(var(--accent))", foreground: "hsl(var(--accent-foreground))" },
         destructive: { DEFAULT: "hsl(var(--destructive))", foreground: "hsl(var(--destructive-foreground))" },
         warning: { DEFAULT: "hsl(var(--warning))" },
-        brand: { DEFAULT: "hsl(var(--brand))", foreground: "hsl(var(--brand-foreground))" },
+        // The LED panel of the app (src/lib/leds.ts). Dark in both themes.
+        panel: "rgb(13 13 16 / <alpha-value>)",
         card: { DEFAULT: "hsl(var(--card))", foreground: "hsl(var(--card-foreground))" },
         popover: { DEFAULT: "hsl(var(--popover))", foreground: "hsl(var(--popover-foreground))" },
       },
@@ -48,19 +49,16 @@ export default {
       },
       boxShadow: {
         popover: "0 8px 24px rgb(0 0 0 / .5), 0 0 0 1px rgb(255 255 255 / .08)",
-        frame: "0 40px 80px -24px rgb(0 0 0 / var(--frame-shadow))",
       },
       transitionTimingFunction: { out: "cubic-bezier(0.2, 0, 0, 1)" },
       transitionDuration: { fast: "120ms", base: "180ms", slow: "240ms" },
       keyframes: {
         "accordion-down": { from: { height: "0" }, to: { height: "var(--radix-accordion-content-height)" } },
         "accordion-up": { from: { height: "var(--radix-accordion-content-height)" }, to: { height: "0" } },
-        "glow-hue": { to: { filter: "blur(var(--glow-blur)) hue-rotate(360deg)" } },
       },
       animation: {
         "accordion-down": "accordion-down 180ms cubic-bezier(0.2, 0, 0, 1)",
         "accordion-up": "accordion-up 180ms cubic-bezier(0.2, 0, 0, 1)",
-        "glow-hue": "glow-hue 40s linear infinite",
       },
     },
   },

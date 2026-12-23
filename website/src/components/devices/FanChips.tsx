@@ -10,7 +10,6 @@ type Chip = (typeof fansData.chips)[number]
 const copy = {
   controllable: "With fan speed control",
   readOnly: "Read-only or not supported",
-  chipsTotal: "Chips listed",
   controlTableCaption: "Fan controller chips with fan speed control",
   readOnlyTableCaption: "Fan controller chips without fan speed control",
   columns: { chip: "Chip", vendor: "Vendor", boards: "Typical boards", headers: "Fan headers", status: "Status" },
@@ -29,7 +28,7 @@ const readOnly = fansData.chips.filter((c) => !isControllable(c)).sort(byVendorN
 function FanStatus({ chip }: { chip: Chip }) {
   const unsupported = chip.status === "unsupported"
   return (
-    <Badge variant={unsupported ? "muted" : "brand"} className={cn("whitespace-nowrap text-left", unsupported && "text-subtle-foreground")}>
+    <Badge variant={unsupported ? "muted" : "strong"} className={cn("whitespace-nowrap text-left", unsupported && "text-subtle-foreground")}>
       {devicesPage.fanStatus[chip.status] ?? devicesPage.fanStatus.unsupported}
     </Badge>
   )
@@ -38,7 +37,7 @@ function FanStatus({ chip }: { chip: Chip }) {
 const boardsText = (chip: Chip) => (chip.boards.length ? chip.boards.join(", ") : copy.notListed)
 
 function ChipTable({ chips, caption }: { chips: Chip[]; caption: string }) {
-  const th = "px-4 py-3 text-left text-caption font-medium uppercase tracking-wider text-subtle-foreground"
+  const th = "px-4 py-3 text-left text-caption font-medium text-subtle-foreground"
   return (
     <>
       <div className="hidden overflow-x-auto rounded-card border bg-card lg:block">
@@ -100,46 +99,33 @@ function ChipTable({ chips, caption }: { chips: Chip[]; caption: string }) {
 }
 
 export function FanChips() {
-  const stats = [
-    { label: copy.controllable, value: controllable.length },
-    { label: copy.readOnly, value: readOnly.length },
-    { label: copy.chipsTotal, value: fansData.chips.length },
-  ]
   return (
     <div>
       <h2 id="fans-title" className="text-h2">
         {devicesPage.fansTitle}
       </h2>
-      <p className="mt-4 max-w-2xl text-lead text-muted-foreground">{devicesPage.fansLead}</p>
+      <p className="mt-4 max-w-2xl text-body text-muted-foreground">{devicesPage.fansLead}</p>
 
-      <dl className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        {stats.map((s) => (
-          <div key={s.label} className="rounded-card border bg-card p-5">
-            <dt className="text-small text-muted-foreground">{s.label}</dt>
-            <dd className="mt-1 text-h2 tabular-nums text-foreground">{s.value}</dd>
-          </div>
-        ))}
-      </dl>
-
-      <h3 className="mt-12 text-h3">
-        {copy.controllable} <span className="font-normal text-subtle-foreground">({controllable.length})</span>
-      </h3>
-      <div className="mt-4">
-        <ChipTable chips={controllable} caption={copy.controlTableCaption} />
-      </div>
-
-      {readOnly.length > 0 && (
-        <Accordion type="single" collapsible className="mt-10 border-t">
+      <Accordion type="multiple" className="mt-8 border-t">
+        <AccordionItem value="control">
+          <AccordionTrigger className="min-h-14 text-body">
+            {copy.controllable} ({controllable.length})
+          </AccordionTrigger>
+          <AccordionContent>
+            <ChipTable chips={controllable} caption={copy.controlTableCaption} />
+          </AccordionContent>
+        </AccordionItem>
+        {readOnly.length > 0 && (
           <AccordionItem value="read-only">
-            <AccordionTrigger className="min-h-11 text-body">
+            <AccordionTrigger className="min-h-14 text-body">
               {copy.readOnly} ({readOnly.length})
             </AccordionTrigger>
             <AccordionContent>
               <ChipTable chips={readOnly} caption={copy.readOnlyTableCaption} />
             </AccordionContent>
           </AccordionItem>
-        </Accordion>
-      )}
+        )}
+      </Accordion>
 
       <p className="mt-6 text-small text-subtle-foreground">{copy.source(fansData.lhmVersion)}</p>
     </div>

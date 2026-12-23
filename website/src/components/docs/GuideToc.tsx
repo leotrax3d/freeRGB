@@ -58,7 +58,7 @@ function TocList({ toc, active }: { toc: TocEntry[]; active: string | null }) {
               className={cn(
                 "-ml-px block border-l py-2 pr-2 text-muted-foreground transition-colors duration-fast ease-out hover:text-foreground lg:py-1.5",
                 entry.level >= 3 ? "pl-7" : "pl-4",
-                current ? "border-brand font-medium text-foreground" : "border-transparent",
+                current ? "border-foreground font-medium text-foreground" : "border-transparent",
               )}
             >
               {entry.text}
@@ -74,7 +74,7 @@ function TocList({ toc, active }: { toc: TocEntry[]; active: string | null }) {
 export function GuideTocDesktop({ toc, active }: { toc: TocEntry[]; active: string | null }) {
   return (
     <nav aria-label={TOC_LABEL} className="sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto pb-8">
-      <p className="mb-3 text-caption uppercase tracking-wider text-subtle-foreground">{TOC_LABEL}</p>
+      <p className="mb-3 text-caption text-subtle-foreground">{TOC_LABEL}</p>
       <TocList toc={toc} active={active} />
     </nav>
   )

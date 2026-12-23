@@ -3,7 +3,7 @@ import { Github, Menu, Moon, Sun } from "lucide-react"
 import ring from "../../../../assets/brand/ring-dark.svg"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
-import { blob, footer, legal, nav, repo } from "@/content/site"
+import { footer, legal, nav, repo } from "@/content/site"
 import { cn } from "@/lib/utils"
 import { href } from "@/lib/paths"
 
@@ -42,7 +42,7 @@ function Logo() {
 function Header({ page }: { page: PageId }) {
   const current = (path: string) => (path === `${page}/` ? "page" : undefined)
   return (
-    <header data-header="" className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/70">
+    <header className="sticky top-0 z-40 border-b bg-background">
       <div className="container flex h-16 items-center gap-6">
         <Logo />
         <nav aria-label="Main" className="ml-4 hidden md:block">
@@ -53,7 +53,7 @@ function Header({ page }: { page: PageId }) {
                   href={href(item.href)}
                   aria-current={current(item.href)}
                   className={cn(
-                    "rounded-md px-3 py-2 text-small text-muted-foreground transition-colors duration-fast hover:text-foreground",
+                    "rounded-md px-3 py-2 text-small font-medium text-muted-foreground transition-colors duration-fast hover:text-foreground",
                     current(item.href) && "text-foreground",
                   )}
                 >
@@ -64,13 +64,13 @@ function Header({ page }: { page: PageId }) {
           </ul>
         </nav>
         <div className="ml-auto flex items-center gap-1">
-          <Button variant="ghost" size="icon" asChild>
+          <Button variant="ghost" size="icon" className="max-[359px]:hidden" asChild>
             <a href={repo} aria-label="freeRGB source code on GitHub">
               <Github aria-hidden />
             </a>
           </Button>
           <ThemeToggle />
-          <Button size="sm" className="ml-2 hidden sm:inline-flex" asChild>
+          <Button size="sm" className="ml-2" asChild>
             <a href={href("download/")}>Download</a>
           </Button>
           <Sheet>
@@ -84,7 +84,7 @@ function Header({ page }: { page: PageId }) {
               <SheetDescription className="sr-only">Site navigation</SheetDescription>
               <nav aria-label="Mobile" className="mt-6">
                 <ul className="flex flex-col gap-1">
-                  {[{ href: "", label: "Home" }, ...nav].map((item) => (
+                  {[{ href: "", label: "Home" }, { href: "download/", label: "Download" }, ...nav, { href: "privacy/", label: "Privacy and legal" }].map((item) => (
                     <li key={item.href}>
                       <a
                         href={href(item.href)}
@@ -111,38 +111,29 @@ function Header({ page }: { page: PageId }) {
 }
 
 function Footer() {
-  const columns = [
-    { title: "Product", links: [{ label: "Download", url: href("download/") }, { label: "Devices", url: href("devices/") }] },
-    { title: "Docs", links: [{ label: "User guide", url: href("docs/") }, { label: "Install guide", url: blob("docs/INSTALL.md") }, { label: "Project status", url: blob("docs/STATUS.md") }] },
-    { title: "Project", links: [{ label: "Source code", url: repo }, { label: "Report a bug", url: `${repo}/issues` }, { label: "Privacy and legal", url: href("privacy/") }, { label: "Impressum", url: legal.imprint }, { label: "Datenschutzerklärung", url: legal.privacy }] },
+  const links = [
+    { label: "Source code", url: repo },
+    { label: "Report a bug", url: `${repo}/issues` },
+    { label: "Privacy and legal", url: href("privacy/") },
+    { label: "Impressum", url: legal.imprint },
+    { label: "Datenschutzerklärung", url: legal.privacy },
   ]
   return (
-    <footer className="mt-24 border-t">
-      <div className="container grid gap-10 py-14 md:grid-cols-[1.4fr_repeat(3,1fr)]">
-        <div className="space-y-4">
-          <Logo />
-          <p className="max-w-xs text-small text-muted-foreground">{footer.line}</p>
-        </div>
-        {columns.map((column) => (
-          <div key={column.title}>
-            <h2 className="text-caption uppercase tracking-wider text-subtle-foreground">{column.title}</h2>
-            <ul className="mt-4 space-y-3">
-              {column.links.map((link) => (
-                <li key={link.label}>
-                  <a href={link.url} className="text-small text-muted-foreground transition-colors duration-fast hover:text-foreground">
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-      <div className="border-t">
-        <div className="container flex flex-col gap-2 py-6 text-small text-subtle-foreground sm:flex-row sm:justify-between">
-          <p>Core MIT or Apache-2.0 · modules have their own licences</p>
+    <footer className="mt-12 border-t">
+      <div className="container flex flex-col gap-6 py-10 text-small text-muted-foreground lg:flex-row lg:justify-between">
+        <div className="max-w-md space-y-1">
+          <p>{footer.line}</p>
           <p>{footer.affiliation}</p>
         </div>
+        <ul className="flex flex-wrap items-start gap-x-6 gap-y-1">
+          {links.map((link) => (
+            <li key={link.label}>
+              <a href={link.url} className="inline-flex min-h-11 items-center transition-colors duration-fast hover:text-foreground lg:min-h-0">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   )

@@ -16,7 +16,7 @@ const sectionId = (title: string) =>
     .replace(/\s+/g, "-")
 
 const linkClass =
-  "inline-flex min-h-11 items-center gap-1 text-small text-brand-foreground underline-offset-4 transition-colors duration-fast ease-out hover:text-foreground hover:underline lg:min-h-0 lg:py-1"
+  "inline-flex min-h-11 items-center gap-1 link text-small lg:min-h-0 lg:py-1"
 
 export function PrivacyPage() {
   return (
@@ -44,7 +44,7 @@ export function PrivacyPage() {
 
           <aside aria-labelledby="privacy-links" className="mt-6 lg:mt-0">
             <div className="rounded-card border bg-card p-5 lg:sticky lg:top-24">
-              <h2 id="privacy-links" className="text-caption uppercase tracking-wider text-subtle-foreground">
+              <h2 id="privacy-links" className="text-caption text-subtle-foreground">
                 {LINKS_TITLE}
               </h2>
               <ul className="mt-3 space-y-1 lg:space-y-0.5">
