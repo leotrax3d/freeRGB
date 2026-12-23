@@ -130,4 +130,4 @@ described, upstream project plus URL or commit, license stated.
 | coolermaster | 112 | - |
 | corsair-peripheral-v2 | 117 | - |
 | razer-chroma | 118 | - |
-| steelseries | 282 | - |
+| steelseries | 293 | - |

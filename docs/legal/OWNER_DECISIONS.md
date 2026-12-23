@@ -80,4 +80,7 @@ Recorded as an owner decision; not legal approval.
 - State: requests for module source go to the GitHub issue tracker
   (`SOURCE_OFFER.md`). This was an engineering choice so that no private contact data is
   published; the owner can name another contact.
+- Engineering decision (project coordinator, not the owner; can be reverted): the
+  SteelSeries Apex part that goes back to unlicensed SignalRGB plugins was removed from
+  `modules/steelseries`. The module stays locked.
 - Current overview: [STATUS_2026-12-23.md](STATUS_2026-12-23.md).
