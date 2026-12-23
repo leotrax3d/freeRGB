@@ -56,7 +56,7 @@ jobs:
           # The runner has no RGB hardware.
           xvfb-run -a dbus-run-session -- bash -euc '
             sleep 2
-            flatpak run --env=FREERGB_SOFTWARE_RENDERER=1 "$APP" &
+            flatpak run --socket=x11 --env=FREERGB_SOFTWARE_RENDERER=1 "$APP" &
             answers() { flatpak run --command=freergb "$APP" ctl daemon.version; }
             diagnose() { pgrep -af freergb; cat "$HOME/.var/app/$APP/cache/freergb/service.log"; false; }
             for i in $(seq 40); do answers && break; sleep 1; test "$i" -lt 40 || diagnose; done
