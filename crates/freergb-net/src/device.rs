@@ -1,12 +1,15 @@
 //! One network target as a freeRGB device.
-use crate::{channels, ddp, e131, wled};
+use crate::{channels, ddp, e131, lifx, wled, yeelight};
 use freergb_core::layout::LedLayout;
 use freergb_core::{Frame, Rgb};
 use freergb_device_api::{
     check_frame, DeviceError, DeviceId, DeviceInfo, DeviceKind, DeviceStatus, RgbDevice,
 };
 use serde::{Deserialize, Serialize};
+use std::io::{Read, Write};
+use std::net::TcpStream;
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr, UdpSocket};
+use std::time::Duration;
 
 pub const MAX_LEDS: usize = 4096;
 const SOURCE: &str = "freeRGB";
@@ -18,6 +21,10 @@ pub enum Protocol {
     E131,
     /// DDP, with the LED count read from the controller.
     Wled,
+    /// One LIFX light, unicast over the LAN protocol (port 56700).
+    Lifx,
+    /// One Yeelight light, JSON lines over TCP port 55443.
+    Yeelight,
 }
 
 /// What the user entered for one strip.
@@ -51,6 +58,10 @@ pub enum TargetError {
     Universe,
     #[error("wled reads leds and rgbw from the controller; do not set them")]
     Wled,
+    #[error("lifx is one light: leds, universe and rgbw must not be set")]
+    Lifx,
+    #[error("yeelight is one light: leds, universe and rgbw must not be set")]
+    Yeelight,
 }
 
 /// Private, link-local or loopback unicast.
@@ -75,6 +86,18 @@ impl Target {
         }
         if !local(self.address) {
             return Err(TargetError::Address);
+        }
+        if self.protocol == Protocol::Lifx {
+            if self.leds.is_some() || self.rgbw || self.universe.is_some() {
+                return Err(TargetError::Lifx);
+            }
+            return Ok(());
+        }
+        if self.protocol == Protocol::Yeelight {
+            if self.leds.is_some() || self.rgbw || self.universe.is_some() {
+                return Err(TargetError::Yeelight);
+            }
+            return Ok(());
         }
         if self.protocol == Protocol::Wled {
             if self.leds.is_some() || self.rgbw || self.universe.is_some() {
@@ -120,6 +143,8 @@ impl Target {
             Protocol::Ddp => format!("net:ddp:{address}"),
             Protocol::Wled => format!("net:wled:{address}"),
             Protocol::E131 => format!("net:e131:{address}:{}", self.universe.unwrap_or(1)),
+            Protocol::Lifx => format!("net:lifx:{address}"),
+            Protocol::Yeelight => format!("net:yeelight:{address}"),
         })
     }
 }
@@ -138,6 +163,11 @@ pub struct NetDevice {
     /// DDP counts packets, E1.31 counts per universe.
     ddp_sequence: u8,
     sequences: Vec<u8>,
+    /// LIFX and Yeelight: the colour last sent, so unchanged frames send nothing.
+    last_color: Option<Rgb>,
+    /// Yeelight: the TCP connection and its message id.
+    tcp: Option<TcpStream>,
+    tcp_id: u32,
 }
 
 impl NetDevice {
@@ -146,6 +176,8 @@ impl NetDevice {
     pub fn new(target: Target, cid: [u8; 16]) -> Self {
         let port = match target.protocol {
             Protocol::E131 => e131::PORT,
+            Protocol::Lifx => lifx::PORT,
+            Protocol::Yeelight => yeelight::PORT,
             Protocol::Ddp | Protocol::Wled => ddp::PORT,
         };
         let data = SocketAddr::new(target.address, port);
@@ -162,6 +194,8 @@ impl NetDevice {
                     Protocol::Ddp => "DDP",
                     Protocol::E131 => "E1.31",
                     Protocol::Wled => "WLED",
+                    Protocol::Lifx => "LIFX",
+                    Protocol::Yeelight => "Yeelight",
                 }
                 .into(),
                 kind: DeviceKind::LightingController,
@@ -179,13 +213,34 @@ impl NetDevice {
             socket: None,
             ddp_sequence: 0,
             sequences: Vec::new(),
+            last_color: None,
+            tcp: None,
+            tcp_id: 0,
         }
     }
 
     fn send(&mut self, colors: &[Rgb], terminated: bool) -> Result<(), DeviceError> {
+        if self.target.protocol == Protocol::Yeelight {
+            let color = colors.first().copied().unwrap_or(Rgb::BLACK);
+            if self.last_color == Some(color) {
+                return Ok(());
+            }
+            self.last_color = Some(color);
+            self.tcp_id = self.tcp_id.wrapping_add(1);
+            let line = yeelight::set_rgb(self.tcp_id, color);
+            return self.send_tcp(&line);
+        }
         let socket = self.socket.as_ref().ok_or(DeviceError::NotConnected)?;
         let data = channels(colors, self.rgbw);
-        let packets = if self.target.protocol == Protocol::E131 {
+        let packets = if self.target.protocol == Protocol::Lifx {
+            // A single light: the colour is the first (only) LED.
+            let color = colors.first().copied().unwrap_or(Rgb::BLACK);
+            if self.last_color == Some(color) {
+                return Ok(());
+            }
+            self.last_color = Some(color);
+            vec![lifx::set_color([0; 6], lifx::hsbk(color), 0)]
+        } else if self.target.protocol == Protocol::E131 {
             let size = e131::pixels_per_universe(self.rgbw) * if self.rgbw { 4 } else { 3 };
             let first = self.target.universe.unwrap_or(1);
             self.sequences.resize(data.len().div_ceil(size), 0);
@@ -210,6 +265,39 @@ impl NetDevice {
     }
 }
 
+impl NetDevice {
+    fn connect_yeelight(&mut self) -> Result<(), DeviceError> {
+        if self.tcp.is_some() {
+            return Ok(());
+        }
+        let io = |e: std::io::Error| DeviceError::Protocol(format!("yeelight {}: {e}", self.data));
+        let stream =
+            TcpStream::connect_timeout(&self.data, Duration::from_millis(1500)).map_err(io)?;
+        stream
+            .set_write_timeout(Some(Duration::from_millis(500)))
+            .map_err(io)?;
+        self.tcp = Some(stream);
+        self.layout = LedLayout::strip(1);
+        // A light that is off ignores colour changes, so switch it on once.
+        self.tcp_id = self.tcp_id.wrapping_add(1);
+        let line = yeelight::set_power(self.tcp_id, true);
+        self.send_tcp(&line)
+    }
+
+    /// Writes one JSON line. Replies and "props" pushes from the light are read
+    /// and dropped first, so the receive buffer never fills up.
+    fn send_tcp(&mut self, line: &str) -> Result<(), DeviceError> {
+        let data = self.data;
+        let stream = self.tcp.as_mut().ok_or(DeviceError::NotConnected)?;
+        let io = |e: std::io::Error| DeviceError::Protocol(format!("yeelight {data}: {e}"));
+        stream.set_nonblocking(true).map_err(io)?;
+        let mut sink = [0u8; 1024];
+        while matches!(stream.read(&mut sink), Ok(n) if n > 0) {}
+        stream.set_nonblocking(false).map_err(io)?;
+        stream.write_all(line.as_bytes()).map_err(io)
+    }
+}
+
 impl RgbDevice for NetDevice {
     fn info(&self) -> &DeviceInfo {
         &self.info
@@ -218,6 +306,9 @@ impl RgbDevice for NetDevice {
     fn connect(&mut self) -> Result<(), DeviceError> {
         if self.socket.is_some() {
             return Ok(());
+        }
+        if self.target.protocol == Protocol::Yeelight {
+            return self.connect_yeelight();
         }
         if self.target.protocol == Protocol::Wled {
             let info = wled::info(self.http).map_err(DeviceError::Protocol)?;
@@ -231,6 +322,9 @@ impl RgbDevice for NetDevice {
             self.rgbw = info.leds.rgbw;
             self.info.firmware = (!info.ver.is_empty()).then_some(info.ver);
         }
+        if self.target.protocol == Protocol::Lifx {
+            self.layout = LedLayout::strip(1);
+        }
         let any: IpAddr = if self.data.is_ipv4() {
             Ipv4Addr::UNSPECIFIED.into()
         } else {
@@ -242,6 +336,10 @@ impl RgbDevice for NetDevice {
         socket.set_nonblocking(true).map_err(io)?;
         socket.connect(self.data).map_err(io)?;
         self.socket = Some(socket);
+        if self.target.protocol == Protocol::Lifx {
+            // A light that is off ignores colour changes, so switch it on once.
+            self.send_raw(&lifx::set_light_power([0; 6], u16::MAX, 0))?;
+        }
         Ok(())
     }
 
@@ -256,7 +354,7 @@ impl RgbDevice for NetDevice {
 
     /// UDP has no connection: "connected" means ready to send.
     fn status(&self) -> DeviceStatus {
-        if self.socket.is_some() {
+        if self.socket.is_some() || self.tcp.is_some() {
             DeviceStatus::Connected
         } else {
             DeviceStatus::Disconnected
@@ -266,6 +364,17 @@ impl RgbDevice for NetDevice {
     /// WLED and most DDP receivers return to their own effect after a short
     /// silence; E1.31 receivers are told that the stream ends.
     fn disconnect(&mut self, final_color: Option<Rgb>) -> Result<(), DeviceError> {
+        if self.tcp.is_some() {
+            let result = match final_color {
+                Some(color) => {
+                    self.last_color = None;
+                    self.send(&[color], false)
+                }
+                None => Ok(()),
+            };
+            self.tcp = None;
+            return result;
+        }
         if self.socket.is_none() {
             return Ok(());
         }
@@ -281,7 +390,18 @@ impl RgbDevice for NetDevice {
             }
         }
         self.socket = None;
+        self.last_color = None;
         result
+    }
+}
+
+impl NetDevice {
+    fn send_raw(&self, packet: &[u8]) -> Result<(), DeviceError> {
+        let socket = self.socket.as_ref().ok_or(DeviceError::NotConnected)?;
+        socket
+            .send(packet)
+            .map(|_| ())
+            .map_err(|e| DeviceError::Protocol(format!("send to {}: {e}", self.data)))
     }
 }
 
@@ -416,5 +536,95 @@ mod tests {
             .push_frame(&Frame::solid(2, Rgb::new(10, 30, 20)))
             .unwrap();
         assert_eq!(receive(&socket)[10..], [0, 20, 10, 10, 0, 20, 10, 10]);
+    }
+
+    #[test]
+    fn lifx_powers_on_once_and_sends_only_changes() {
+        let (socket, address) = receiver();
+        let mut device =
+            NetDevice::with_endpoints(target(Protocol::Lifx, None), [0; 16], address, address);
+        device.connect().unwrap();
+        let power = receive(&socket);
+        assert_eq!((power.len(), power[32]), (42, 117));
+        device
+            .push_frame(&Frame::solid(1, Rgb::new(0, 255, 0)))
+            .unwrap();
+        device
+            .push_frame(&Frame::solid(1, Rgb::new(0, 255, 0)))
+            .unwrap();
+        let color = receive(&socket);
+        assert_eq!((color.len(), color[32]), (49, 102));
+        assert_eq!(color[37..39], [0x55, 0x55]); // hue 21845
+        socket.set_nonblocking(true).unwrap();
+        let mut spare = [0; 200];
+        assert!(socket.recv(&mut spare).is_err(), "unchanged frame was sent");
+        assert_eq!(device.layout().len(), 1);
+    }
+}
+
+#[cfg(test)]
+mod yeelight_tests {
+    use super::*;
+    use std::io::BufRead;
+    use std::net::{Ipv4Addr, TcpListener};
+
+    #[test]
+    fn yeelight_turns_on_once_and_sends_changed_colours_as_json_lines() {
+        let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).unwrap();
+        let address = listener.local_addr().unwrap();
+        let server = std::thread::spawn(move || {
+            let (stream, _) = listener.accept().unwrap();
+            stream
+                .set_read_timeout(Some(Duration::from_millis(300)))
+                .unwrap();
+            let mut reader = std::io::BufReader::new(stream);
+            let mut lines = Vec::new();
+            loop {
+                let mut line = String::new();
+                match reader.read_line(&mut line) {
+                    Ok(0) | Err(_) => break,
+                    Ok(_) => lines.push(line),
+                }
+            }
+            lines
+        });
+        let target = Target {
+            name: "Lamp".into(),
+            address: Ipv4Addr::LOCALHOST.into(),
+            protocol: Protocol::Yeelight,
+            leds: None,
+            universe: None,
+            rgbw: false,
+        };
+        let mut device = NetDevice::with_endpoints(target, [0; 16], address, address);
+        device.connect().unwrap();
+        device
+            .push_frame(&Frame::solid(1, Rgb::new(0, 255, 0)))
+            .unwrap();
+        device
+            .push_frame(&Frame::solid(1, Rgb::new(0, 255, 0)))
+            .unwrap();
+        device.disconnect(None).unwrap();
+        let lines = server.join().unwrap();
+        assert_eq!(
+            lines,
+            vec![
+                "{\"id\":1,\"method\":\"set_power\",\"params\":[\"on\",\"sudden\",0]}\r\n",
+                "{\"id\":2,\"method\":\"set_rgb\",\"params\":[65280,\"sudden\",0]}\r\n",
+            ]
+        );
+    }
+
+    #[test]
+    fn yeelight_refuses_strip_settings() {
+        let target = Target {
+            name: "Lamp".into(),
+            address: Ipv4Addr::LOCALHOST.into(),
+            protocol: Protocol::Yeelight,
+            leds: Some(3),
+            universe: None,
+            rgbw: false,
+        };
+        assert_eq!(target.check(), Err(TargetError::Yeelight));
     }
 }
