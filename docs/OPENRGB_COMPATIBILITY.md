@@ -12,7 +12,7 @@ lists the device but refuses the interface OpenRGB uses);
 have no static IDs.
 
 Total: **2142** device entries in **197** families —
-hardware-verified: 2, implemented: 878, blocked: 1, not-implemented: 1261.
+hardware-verified: 2, implemented: 881, blocked: 1, not-implemented: 1258.
 
 ## By transport
 
@@ -21,7 +21,7 @@ hardware-verified: 2, implemented: 878, blocked: 1, not-implemented: 1261.
 | I2C/PCI (GPU) | 903 | 0 | 0 | 0 | 903 |
 | SMBus DRAM | 7 | 0 | 0 | 0 | 7 |
 | SMBus/I2C | 9 | 0 | 0 | 1 | 8 |
-| USB HID | 1175 | 2 | 878 | 0 | 295 |
+| USB HID | 1175 | 2 | 881 | 0 | 292 |
 | USB serial | 7 | 0 | 0 | 0 | 7 |
 | other (network/serial/OS) | 41 | 0 | 0 | 0 | 41 |
 
@@ -56,7 +56,7 @@ hardware-verified: 2, implemented: 878, blocked: 1, not-implemented: 1261.
 | `ClevoLightbarController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:clevo-lightbar |
 | `ColorfulGPUController` | I2C/PCI (GPU) | 40 | 0 | 0 | 0 | 40 | — |
 | `ColorfulTuringGPUController` | I2C/PCI (GPU) | 2 | 0 | 0 | 0 | 2 | — |
-| `CoolerMasterController` | USB HID | 37 | 0 | 2 | 0 | 35 | module:coolermaster-argb, module:coolermaster-mm712 |
+| `CoolerMasterController` | USB HID | 37 | 0 | 5 | 0 | 32 | module:coolermaster-argb, module:coolermaster-argb-gen2, module:coolermaster-mm712 |
 | `CorsairCommanderCoreController` | USB HID | 7 | 0 | 7 | 0 | 0 | module:corsair-commander-core |
 | `CorsairDRAMController` | SMBus/I2C | 1 | 0 | 0 | 1 | 0 | — |
 | `CorsairHydro2Controller` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
@@ -535,9 +535,9 @@ hardware-verified: 2, implemented: 878, blocked: 1, not-implemented: 1261.
 | iGame GeForce RTX 2070 SUPER Advanced OC-V | `ColorfulTuringGPUController` | I2C/PCI (GPU) | 10de:1e84:7377:1401 | — | — | not-implemented |
 | iGame GeForce RTX 2070 SUPER Advanced OC-V | `ColorfulTuringGPUController` | I2C/PCI (GPU) | 10de:1e84:7377:140a | — | — | not-implemented |
 | Cooler Master ARGB | `CoolerMasterController` | USB HID | 2516:1011 | module:coolermaster-argb | direct colour | implemented |
-| Cooler Master ARGB Gen 2 A1 | `CoolerMasterController` | USB HID | 2516:0173 | — | — | not-implemented |
-| Cooler Master ARGB Gen 2 A1 Mini | `CoolerMasterController` | USB HID | 2516:01cb | — | — | not-implemented |
-| Cooler Master ARGB Gen 2 A1 V2 | `CoolerMasterController` | USB HID | 2516:01c9 | — | — | not-implemented |
+| Cooler Master ARGB Gen 2 A1 | `CoolerMasterController` | USB HID | 2516:0173 | module:coolermaster-argb-gen2 | direct colour | implemented |
+| Cooler Master ARGB Gen 2 A1 Mini | `CoolerMasterController` | USB HID | 2516:01cb | module:coolermaster-argb-gen2 | direct colour | implemented |
+| Cooler Master ARGB Gen 2 A1 V2 | `CoolerMasterController` | USB HID | 2516:01c9 | module:coolermaster-argb-gen2 | direct colour | implemented |
 | Cooler Master CK530 | `CoolerMasterController` | USB HID | 2516:009f | — | — | not-implemented |
 | Cooler Master CK530 V2 | `CoolerMasterController` | USB HID | 2516:0147 | — | — | not-implemented |
 | Cooler Master CK550 V1 / CK552 | `CoolerMasterController` | USB HID | 2516:007f | — | — | not-implemented |

@@ -3351,10 +3351,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "2516:0173",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:coolermaster: Cooler Master detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:coolermaster-argb-gen2",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Cooler Master ARGB Gen 2 A1 Mini",
@@ -3362,10 +3362,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "2516:01cb",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:coolermaster: Cooler Master detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:coolermaster-argb-gen2",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Cooler Master ARGB Gen 2 A1 V2",
@@ -3373,10 +3373,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "2516:01c9",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:coolermaster: Cooler Master detector is inventoried but its controller-specific protocol is not ported"
+   "implementation": "module:coolermaster-argb-gen2",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Cooler Master CK530",
