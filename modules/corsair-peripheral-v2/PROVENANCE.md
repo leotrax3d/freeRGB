@@ -92,3 +92,11 @@ Added PID 0x1B89 (ANSI, ISO, JIS) to `src/matrix_layouts.rs`, extracted the same
 the K70 tables (OpenRGB commit bbc77470, harness not committed). The keyboard is claimed
 on the hardware path, like the K70, and reads its layout with GetAddress 0x41 on open.
 Status: simulated only, not verified on hardware.
+
+## Update: K100 and K60 PRO TKL key tables
+
+Added PIDs 0x1B7C, 0x1BC5 and 0x1B7D (K100 RGB Optical, K100 RGB Optical, K100 MX Red)
+and 0x1BC7 and 0x1BED (K60 RGB PRO TKL Black and White), ANSI, ISO and JIS. Extracted
+the same way as before (OpenRGB commit bbc77470, harness not committed). All five are
+hardware-path keyboards in OpenRGB's detector table and read their layout on open.
+Status: simulated only, not verified on hardware.

@@ -74,7 +74,9 @@ fn only_the_eight_simulated_mice_are_claimed() {
 fn every_k70_pid_has_a_claimed_hardware_detector_row() {
     // 0x2B01 has key tables but no detector row in OpenRGB's device table,
     // so nothing can claim it yet.
-    for pid in [0x1B73u16, 0x1BC4, 0x1BB3, 0x1BB9, 0x1B89] {
+    for pid in [
+        0x1B73u16, 0x1BC4, 0x1BB3, 0x1BB9, 0x1B89, 0x1B7C, 0x1BC5, 0x1B7D, 0x1BC7, 0x1BED,
+    ] {
         let rows = (0..crate::devices_table::DETECTORS.len())
             .filter(|r| crate::devices_table::DETECTORS[*r].pid == pid)
             .collect::<Vec<_>>();
