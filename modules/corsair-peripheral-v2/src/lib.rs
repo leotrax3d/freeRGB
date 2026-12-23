@@ -135,7 +135,9 @@ impl freergb_module_api::sdk::Module for CorsairPeripheralV2 {
             .as_mut()
             .ok_or_else(|| err("Corsair V2 module is not initialized"))?;
         let rgb: Vec<[u8; 3]> = colors.iter().map(|c| [c.r, c.g, c.b]).collect();
-        if a.is_keyboard {
+        if let Some(layout) = session::matrix_layout(a.pid) {
+            session::frame_matrix(h, layout, a.write_cmd, a.light_ctrl, &rgb)?;
+        } else if a.is_keyboard {
             session::frame_software(h, a.leds, a.write_cmd, a.light_ctrl, &rgb)?;
         } else {
             let spec = session::MICE

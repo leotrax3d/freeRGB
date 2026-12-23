@@ -79,3 +79,6 @@ with a stub for OpenRGB's logging. The harness is not committed. Only its output
 The K70 CORE (1BFD) and 1BFF are not included.
 Status: data only. No frame path uses these tables yet, no device is claimed, and
 nothing is verified on hardware.
+K70 frames go out on the hardware path (`DetectCorsairV2HardwareControllers`), as in
+OpenRGB. Claimed PIDs: 1B73, 1BC4, 1BB3, 1BB9 (ANSI layout by default). 2B01 has key
+tables but no detector row in OpenRGB's device table, so it is not claimed.

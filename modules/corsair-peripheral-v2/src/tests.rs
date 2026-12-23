@@ -35,7 +35,8 @@ fn info_for(row: usize) -> InterfaceInfo {
 fn is_claimed_mouse(row: usize) -> bool {
     let d = &crate::devices_table::DETECTORS[row];
     (d.handler == "DetectCorsairV2HardwareControllers"
-        && crate::session::MICE.iter().any(|m| m.pid == d.pid))
+        && (crate::session::MICE.iter().any(|m| m.pid == d.pid)
+            || crate::session::matrix_layout(d.pid).is_some()))
         || (d.handler == "DetectCorsairV2SoftwareControllers"
             && crate::session::is_keyboard_pid(d.pid))
 }
@@ -60,10 +61,31 @@ fn only_the_eight_simulated_mice_are_claimed() {
             assert!(id.reason.is_some());
         }
     }
-    assert_eq!(
-        claimed,
-        crate::session::MICE.len() + crate::session::LINEAR_KEYBOARDS.len()
-    );
+    let expected = crate::session::MICE.len()
+        + crate::session::LINEAR_KEYBOARDS.len()
+        + crate::devices_table::DETECTORS
+            .iter()
+            .filter(|d| crate::session::matrix_layout(d.pid).is_some())
+            .count();
+    assert_eq!(claimed, expected);
+}
+
+#[test]
+fn every_k70_pid_has_a_claimed_hardware_detector_row() {
+    // 0x2B01 has key tables but no detector row in OpenRGB's device table,
+    // so nothing can claim it yet.
+    for pid in [0x1B73u16, 0x1BC4, 0x1BB3, 0x1BB9] {
+        let rows = (0..crate::devices_table::DETECTORS.len())
+            .filter(|r| crate::devices_table::DETECTORS[*r].pid == pid)
+            .collect::<Vec<_>>();
+        assert!(!rows.is_empty(), "{pid:04X} has no detector row");
+        for r in rows {
+            assert!(
+                crate::table::identify(&info_for(r)).supported,
+                "{pid:04X} row {r}"
+            );
+        }
+    }
 }
 
 #[test]
