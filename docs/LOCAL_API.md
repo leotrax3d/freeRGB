@@ -36,7 +36,7 @@ CLI client: `freergb ctl <method> [params-json]`.
 | `daemon.version` | – | `{api_version, daemon_version}` |
 | `daemon.shutdown` | – | `true`; daemon releases devices and exits |
 | `daemon.shutdown_if` | `{expected_executable:absolute_path}` | `true` and shutdown only for a canonical executable-path match; `false` leaves another copy running; malformed relative/missing paths produce `-32602` |
-| `devices.list` | – | `[{info, status, brightness, region, leds, frames, dropped, last_error}]` |
+| `devices.list` | – | `[{info, status, brightness, region, orientation, hardware_verified, leds, frames, dropped, last_error}]`; `hardware_verified` is `false` when the device was only tested with simulated hardware, `null` for virtual devices and those driven by OpenRGB |
 | `cooling.status` | – | Hardware-control availability and reason (currently preview only) |
 | `cooling.sensors.get` / `cooling.sensors.save` | – / `{graph:{version:1,nodes:{...}}}` | Read/validate/save the custom Celsius source graph; evaluation and bounded history run in the daemon. See `CUSTOM_SENSORS.md`. |
 | `cooling.curves.list` | – | Map of curve names to definitions |
@@ -82,6 +82,10 @@ CLI client: `freergb ctl <method> [params-json]`.
 | `brightness.set` | `{"value": 0.0..=1.0}` | `true` |
 | `devices.set_region` | `{"id": "…", "x": 0.0, "y": 0.0, "w": 0.5, "h": 1.0}` | `true`; places the device on the effect canvas (normalised, persisted) |
 | `devices.set_orientation` | `{"id": "…", "rotation": 90, "flip_x": false, "flip_y": false}` | `true`; turns (0, 90, 180, 270 degrees clockwise) or mirrors the device inside its region, mirroring first. Omitted fields mean no rotation/mirroring (persisted) |
+| `device_effects.list` | none | effects of single devices and zones by device id, see [Effects per device and zone](#effects-per-device-and-zone) |
+| `device_effects.zones` | `{"id": "…"}` | `[{name, leds}]`; zones suggested by the LED names, often empty |
+| `device_effects.set` | `{"id": "…", "zone"?: "Fan 1", "leds"?: [0,1], "effect": EffectSpec or null, "span"?: "target" or "canvas"}` | `true`; gives the device or zone its own effect, `null` takes it away (persisted) |
+| `device_effects.clear` | `{"id"?: "…"}` | `{cleared}`; returns one device, or all of them, to the main effect |
 | `layouts.list` | none | names of saved layouts |
 | `layouts.save` / `layouts.load` / `layouts.delete` | `{"name": "…"}` | `true`; a layout is the region and orientation of every device, without effect or brightness. Loading replaces all placements |
 | `devices.set_brightness` | `{"id": "hid:1b1c:1bfd:…", "value": 0.0..=1.0}` | `true`; per-device brightness, multiplied with the global one, persisted |
@@ -90,16 +94,41 @@ CLI client: `freergb ctl <method> [params-json]`.
 | `automation.hotkeys.save` | `{bindings:[{function_key,alt,shift,macro_name,cooling_profile?}]}` | `true`; Ctrl plus Alt and/or Shift with F6–F10 |
 | `automation.app_rules.enable` / `automation.hotkeys.enable` | `{enabled}` | `true`; consent is persisted; enabling fails if unsupported or a referenced profile/macro is missing |
 | `profiles.list` | – | sorted profile names |
-| `profiles.save` | `{"name": "…"}` | `true`; saves current effect + brightness |
+| `profiles.save` | `{"name": "…"}` | `true`; saves the current lighting: main effect, device and zone effects, brightness and placement |
 | `profiles.load` | `{"name": "…"}` | `true`; applies and persists the profile |
 | `profiles.delete` | `{"name": "…"}` | `true` |
+
+### Effects per device and zone
+
+`effects.set` chooses the main effect, which every device shows. That stays the
+normal case. A device can have an effect of its own, and so can a zone, a named
+group of its LEDs. The most specific one wins: zone, device, main effect. A new
+main effect does not touch devices that have their own; `device_effects.clear`
+returns everything to one effect.
+
+- **Zones.** `device_effects.zones` suggests groups from the LED names, for
+  example one per fan. Any other group works too: pass a name and `leds`, the
+  indices in layout order. `leds` can be left out for a suggested or existing
+  zone. A LED belongs to at most one zone (`-32602` otherwise).
+- **`span`.** `target` (default) stretches the whole effect over the device or
+  zone. `canvas` lets it flow over the shared canvas using the device's place
+  there, as the main effect does.
+- **In step.** Devices and zones with exactly the same effect share one instance.
+- **Where to read it.** `devices.list` adds `effects`
+  (`{effect, span, zones:[{name, leds, effect, span}]}`) to devices that have any,
+  and `effect_error` when one cannot run, for example because its marketplace
+  package was removed. Those LEDs show the main effect meanwhile.
+- **Saved** in the state and in profiles. A profile without this information,
+  such as one from an older version, uses the main effect everywhere.
+- **Limits.** 32 zones per device, 64 different effects and 4 different
+  marketplace effects over all devices.
 
 ## Errors
 
 `modules.*` returns -32006 when the service runs with `--no-modules`.
 
 `-32700` parse error, `-32600` missing method, `-32601` unknown method,
-`-32602` invalid params (also invalid profile names), `-32004` profile not found,
+`-32602` invalid params (also invalid profile names), `-32004` profile, device or zone not found,
 `-32003` profiles disabled (`--no-state`), `-32000` storage I/O error,
 `-32005` plugin missing from allowlist or hardware start disabled.
 
@@ -549,8 +578,10 @@ keeps lease, tier floor, critical-temperature override and fail-safe return.
   runs a FanControl linear curve as a validated two-point graph (`mode:"curve"`
   rules and floors). Remembered like curves.
 * Curves (`curve`, background channels, composite `graph` nodes) accept 2..64
-  points and `interpolation:"linear"|"step"` (omitted = linear; `step` holds the
-  lower point's duty up to the next point).
+  points and `interpolation:"linear"|"step"|"smooth"` (omitted = linear; `step` holds the
+  lower point's duty up to the next point; `smooth` is a monotone cubic that never
+  leaves the range between two points). Background channels run a smooth curve as
+  up to 16 straight pieces.
 * `mode:"rpm"` with `closed_loop:true` (optional `pi:{kp,ki,max_correction_percent}`,
   defaults 0.01 / 0.02 / 20): PI correction on top of the measured duty/RPM map.
   The integral is bounded and does not wind up against 0/100 %. Missing, stale
@@ -618,6 +649,35 @@ profile holds `channels` (background curves, at most 8), optional `assignments`
   ones (`{"/lpc/it8689e/0":"/lpc/nct6701d/0"}`, automatic with one device on
   each side). On another board or after a remap every `confirmed_fan` is
   cleared.
+
+### FanControl import
+
+Takes a FanControl `userConfig.json` (`document`, as text or object). It only
+ever writes a new cooling profile; it never activates one or starts a fan.
+
+* `cooling.fancontrol.preview {document}` ->
+  `{fans:[{fan, name, mode:"curve"|"manual"|"composite"|null, problem, notes,
+  suggested_control_id, suggested_rpm_id, temperatures:{"<id in file>":
+  "<id here>"|null}, curve}], unknown}`. Writes nothing. Disabled controls are
+  not listed. Suggestions are not confirmations.
+* `cooling.fancontrol.import {document, name, fans:[{fan, control_id, rpm_id,
+  confirmed_fan}], temperatures?:{"<id in file>":"<id here>"}}` ->
+  `{name, imported:[control_id], skipped:[{fan,name,reason}], notes, unknown,
+  not_ready:[{control_id,reason}]}`. Only fans listed with `confirmed_fan:true`
+  are imported; the user must confirm each one. `name` must be unused, also by
+  the boot profile, application rules and shortcuts. `name` is `null` and nothing
+  is saved when no fan could be imported. `not_ready` lists channels that
+  activation would refuse today (safety notice, channel test). The profile also
+  holds the current live channels, background curves and composite curves, so
+  activating it does not drop them.
+
+Imported: graph, linear, flat, trigger, mix (maximum, average, named minimum or
+sum) and sync curves, manual speeds, offsets and the down hysteresis. Speeds are
+at least 40 %, falling curves hold the higher speed, and 85 C requests 100 %.
+Not imported, and reported: pumps, graphics card fans, auto and RPM curves,
+custom sensors, mix numbers 1 and 3 (their meaning is not documented), fan stop,
+start speed. Response times and step rates are ignored. Tested only with our
+own example files.
 
 ## Cooling service (additive, 2026-11-04)
 

@@ -207,6 +207,15 @@ fn custom_effect_call(
     }
 }
 
+/// The `userConfig.json` of FanControl, as text or as an object.
+fn fancontrol_document(params: &Value) -> Result<String, (i64, String)> {
+    match &params["document"] {
+        Value::String(text) => Ok(text.clone()),
+        Value::Null => Err(invalid_params("document required")),
+        document => Ok(document.to_string()),
+    }
+}
+
 /// `profiles.*` methods. Errors: -32602 bad name, -32004 not found,
 /// -32003 profiles disabled (`--no-state`), -32000 I/O.
 fn profile_call(
@@ -256,6 +265,58 @@ fn profile_call(
         _ => profiles::delete(&dir, name()?)
             .map(|()| json!(true))
             .map_err(map_err),
+    }
+}
+
+/// `device_effects.*`: effects for single devices and zones. Errors: -32602 bad
+/// params, -32004 unknown device or zone, -32000 effect or storage failure.
+fn device_effect_call(
+    engine: &SharedEngine,
+    method: &str,
+    params: &Value,
+) -> Result<Value, (i64, String)> {
+    use crate::device_effects::SetError;
+
+    let map_err = |e: SetError| match e {
+        SetError::Invalid(m) => invalid_params(m),
+        SetError::NotFound(m) => (-32004, m),
+        SetError::Failed(m) => (-32000, m),
+    };
+    match method {
+        "device_effects.list" => Ok(json!(lock(engine).device_effects())),
+        "device_effects.zones" => {
+            let id = params["id"]
+                .as_str()
+                .ok_or_else(|| invalid_params("expected device id"))?;
+            lock(engine)
+                .suggested_zones(id)
+                .map(|zones| json!(zones))
+                .ok_or_else(|| (-32004, format!("no device with id {id:?}")))
+        }
+        "device_effects.set" => {
+            if params.get("effect").is_none() {
+                return Err(invalid_params(
+                    "effect required (null returns to the effect below)",
+                ));
+            }
+            let change = serde_json::from_value(params.clone()).map_err(invalid_params)?;
+            lock(engine)
+                .set_device_effect(change)
+                .map(|()| json!(true))
+                .map_err(map_err)
+        }
+        "device_effects.clear" => {
+            let id = match params.get("id") {
+                None => None,
+                Some(Value::String(id)) => Some(id.as_str()),
+                Some(_) => return Err(invalid_params("id must be a device id")),
+            };
+            lock(engine)
+                .clear_device_effects(id)
+                .map(|n| json!({ "cleared": n }))
+                .map_err(map_err)
+        }
+        _ => Err((-32601, format!("method not found: {method}"))),
     }
 }
 
@@ -823,6 +884,27 @@ pub fn handle_line(engine: &SharedEngine, line: &str) -> Reply {
                 .map_err(invalid_params)?;
             Ok(json!({"name": name, "report": report}))
         })(),
+        "cooling.fancontrol.preview" => fancontrol_document(&params).and_then(|document| {
+            lock(engine)
+                .preview_fancontrol(&document)
+                .map(|preview| json!(preview))
+                .map_err(invalid_params)
+        }),
+        "cooling.fancontrol.import" => (|| -> Result<Value, (i64, String)> {
+            let document = fancontrol_document(&params)?;
+            let name = params["name"]
+                .as_str()
+                .ok_or_else(|| invalid_params("name required"))?;
+            let fans: Vec<crate::fancontrol_import::Confirmation> =
+                serde_json::from_value(params["fans"].clone()).map_err(invalid_params)?;
+            let temperatures = match &params["temperatures"] {
+                Value::Null => Default::default(),
+                map => serde_json::from_value(map.clone()).map_err(invalid_params)?,
+            };
+            lock(engine)
+                .import_fancontrol(&document, name, &fans, &temperatures)
+                .map_err(invalid_params)
+        })(),
         "cooling.support.get" => {
             let engine = lock(engine);
             Ok(engine.fan_support.view(
@@ -1020,6 +1102,7 @@ pub fn handle_line(engine: &SharedEngine, line: &str) -> Reply {
                 )),
             }
         }
+        m if m.starts_with("device_effects.") => device_effect_call(engine, m, &params),
         "layouts.list" | "layouts.save" | "layouts.load" | "layouts.delete" => {
             layout_call(engine, method, &params)
         }
@@ -1153,6 +1236,47 @@ pub fn handle_line(engine: &SharedEngine, line: &str) -> Reply {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn fancontrol_import_saves_a_profile_but_starts_nothing() {
+        let mut engine = Engine::new(EffectSpec::Solid { color: Rgb::BLACK }, 30);
+        let base = "/lpc/nct6701d/0";
+        engine.mainboard.load_for_test(&serde_json::json!({
+            "version":1,"status":"ready","message":"fixture","hardware":[{"id":base,"name":"Fixture","sensors":[
+                {"id":format!("{base}/control/0"),"name":"Fan #1","kind":"control","value":40.0,"age_ms":0,"control_available":true},
+                {"id":format!("{base}/fan/0"),"name":"Fan #1","kind":"fan","value":900.0,"age_ms":0,"control_available":false},
+                {"id":"/amdcpu/0/temperature/2","name":"Tctl","kind":"temperature","value":40.0,"age_ms":0,"control_available":false}]}]
+        }));
+        let engine = Arc::new(Mutex::new(engine));
+        let document = include_str!("../tests/fixtures/fancontrol.json");
+        let request = serde_json::json!({"id":1,"method":"cooling.fancontrol.import","params":{
+            "document":document,"name":"FanControl","fans":[{"fan":format!("{base}/control/0"),
+            "control_id":format!("{base}/control/0"),"rpm_id":format!("{base}/fan/0"),"confirmed_fan":true}]}})
+        .to_string();
+        let reply = call(&engine, &request);
+        assert_eq!(reply["result"]["name"], "FanControl", "{reply}");
+        // The safety notice is not acknowledged: activation would refuse.
+        assert_eq!(reply["result"]["not_ready"].as_array().unwrap().len(), 1);
+        {
+            let engine = lock(&engine);
+            assert!(engine.cooling_sessions.active().is_empty());
+            assert!(engine.cooling_assignments.requests().is_empty());
+            assert_eq!(engine.cooling_profiles.active(), None);
+            let saved = engine.cooling_profiles.get("FanControl").unwrap();
+            assert_eq!(saved.assignments.as_ref().unwrap().len(), 1);
+        }
+        // An existing profile is never replaced.
+        assert_eq!(call(&engine, &request)["error"]["code"], -32602);
+        // Without confirmed fans nothing is saved, and a document is required.
+        let empty = call(&engine, r#"{"id":2,"method":"cooling.fancontrol.preview"}"#);
+        assert_eq!(empty["error"]["code"], -32602);
+        let mut unconfirmed: serde_json::Value = serde_json::from_str(&request).unwrap();
+        unconfirmed["params"]["name"] = "Other".into();
+        unconfirmed["params"]["fans"] = serde_json::json!([]);
+        let reply = call(&engine, &unconfirmed.to_string());
+        assert!(reply["result"]["name"].is_null(), "{reply}");
+        assert!(lock(&engine).cooling_profiles.get("Other").is_none());
+    }
+
     #[test]
     fn safety_revoke_reports_persistence_failure_but_still_releases() {
         use crate::gpu_cooling::{simulated::SimulatedGpu, GpuAssignment, GpuCooling, GpuMode};
@@ -1769,6 +1893,95 @@ mod tests {
             std::thread::sleep(std::time::Duration::from_millis(5));
         }
         assert_eq!(log.last().unwrap().colors()[0], Rgb::new(64, 64, 64));
+    }
+
+    #[test]
+    fn device_effects_over_api_survive_profiles_and_restarts() {
+        let root =
+            std::env::temp_dir().join(format!("freergb-api-device-fx-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let start = || -> SharedEngine {
+            let mut engine = Engine::new(EffectSpec::Solid { color: Rgb::BLACK }, 30)
+                .with_state_file(root.join("state.json"));
+            engine.add_device(Box::new(VirtualDevice::new("strip", LedLayout::strip(4))));
+            Arc::new(Mutex::new(engine))
+        };
+        let e = start();
+        let rpc = |e: &SharedEngine, method: &str, params: Value| {
+            call(
+                e,
+                &json!({"id":1,"method":method,"params":params}).to_string(),
+            )
+        };
+        // A profile as older versions wrote it.
+        std::fs::create_dir_all(root.join("profiles")).unwrap();
+        std::fs::write(
+            root.join("profiles/Alt.json"),
+            r#"{"effect":{"type":"solid","color":{"r":9,"g":9,"b":9}},"brightness":0.5}"#,
+        )
+        .unwrap();
+
+        let id = "virtual:strip";
+        let red = json!({"type":"solid","color":{"r":255,"g":0,"b":0}});
+        assert!(rpc(&e, "devices.list", json!({}))["result"][0]
+            .get("effects")
+            .is_none());
+        for params in [
+            json!({"id":id,"effect":red}),
+            json!({"id":id,"zone":"Ende","leds":[3,2],"effect":{"type":"color_cycle","period_ms":5000},"span":"canvas"}),
+        ] {
+            assert_eq!(rpc(&e, "device_effects.set", params)["result"], true);
+        }
+        let both = rpc(&e, "device_effects.list", json!({}))["result"].clone();
+        assert_eq!(both[id]["effect"], red);
+        assert_eq!(both[id]["zones"][0]["leds"], json!([2, 3]));
+        assert_eq!(
+            rpc(&e, "devices.list", json!({}))["result"][0]["effects"],
+            both[id]
+        );
+        for (params, code) in [
+            (json!({"id":"nope","effect":red}), -32004),
+            (json!({"id":id,"zone":"Unbekannt","effect":red}), -32004),
+            (json!({"id":id}), -32602),
+            (json!({"id":id,"effect":red,"zones":"typo"}), -32602),
+            (
+                json!({"id":id,"effect":{"type":"color_cycle","period_ms":0}}),
+                -32602,
+            ),
+            (
+                json!({"id":id,"zone":"Neu","leds":[3],"effect":red}),
+                -32602,
+            ),
+        ] {
+            let reply = rpc(&e, "device_effects.set", params.clone());
+            assert_eq!(reply["error"]["code"], code, "{params}");
+        }
+        assert_eq!(rpc(&e, "device_effects.list", json!({}))["result"], both);
+
+        rpc(&e, "profiles.save", json!({"name":"Bunt"}));
+        assert_eq!(
+            rpc(&e, "profiles.load", json!({"name":"Alt"}))["result"],
+            true
+        );
+        assert_eq!(
+            rpc(&e, "device_effects.list", json!({}))["result"],
+            json!({})
+        );
+        rpc(&e, "profiles.load", json!({"name":"Bunt"}));
+        assert_eq!(rpc(&e, "device_effects.list", json!({}))["result"], both);
+        drop(e);
+
+        let e = start();
+        assert_eq!(rpc(&e, "device_effects.list", json!({}))["result"], both);
+        assert_eq!(
+            rpc(&e, "device_effects.clear", json!({}))["result"]["cleared"],
+            1
+        );
+        drop(e);
+        assert!(!std::fs::read_to_string(root.join("state.json"))
+            .unwrap()
+            .contains("device_effects"));
+        let _ = std::fs::remove_dir_all(root);
     }
 
     #[test]
