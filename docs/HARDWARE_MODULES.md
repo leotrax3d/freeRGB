@@ -455,7 +455,10 @@ First publication, step by step:
 Later runs continue the published catalog: other modules stay, the sequence
 rises, and a published module version is never replaced (`all` skips it, a single
 id stops with an error), so raise the version in `modules/<id>/Cargo.toml` first. A later run with `publish: true`
-updates the published release directly, without another draft.
+updates the published release directly, without another draft. Modules that left the
+allowlist leave the catalog. `scripts/publish-modules.sh` uploads the new packages first
+and then exchanges the catalog by renaming, so apps always get a matching pair or keep
+their cached catalog.
 
 Uploads stop at 450 files in the release. freeRGB up to `0.1.0-beta.9` no longer finds
 app updates once the list of all releases exceeds 1 MiB (about 570 module files, fewer
@@ -594,7 +597,9 @@ collection (interface 0, usage 1/2) through hidapi from the daemon.
 * The release signing key exists (public key in `keys/release-keys.txt`); until
   the `modules` release is published, the default source reports "catalog unavailable".
 * Only Windows and Linux x86_64 packages; Linux needs udev access to the
-  hidraw node (not yet in `packaging/linux` rules for Razer).
+  hidraw node. `scripts/udev-rules.py` writes the devices of all modules on the
+  release list into `packaging/linux/60-freergb.rules`; run it after changing the
+  list or `docs/openrgb-compatibility.json` (CI checks it).
 * Razer: no keyboard-layout devices, no custom/ARGB matrix devices, no
   receiver-paired devices, no hardware effect modes; Blade 14 keep-alive not
   ported.
