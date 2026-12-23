@@ -20,7 +20,8 @@ finish-args:
   # Module and update downloads, network lamps.
   - --share=network
 build-options:
-  append-path: /usr/lib/sdk/rust-stable/bin
+  append-path: /usr/lib/sdk/rust-stable/bin:/usr/lib/sdk/llvm20/bin
+  prepend-ld-library-path: /usr/lib/sdk/llvm20/lib
   env:
     CARGO_HOME: /run/build/freergb/cargo
     LIBCLANG_PATH: /usr/lib/sdk/llvm20/lib
