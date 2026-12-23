@@ -14,6 +14,7 @@ mod lighting;
 mod live;
 mod macros;
 mod marketplace;
+mod matrix;
 mod models;
 mod monitoring;
 mod onboarding;

@@ -550,64 +550,6 @@ pub fn canvas_image(canvas: &Canvas) -> Image {
     Image::from_rgb8(buffer)
 }
 
-/// Keys of the small keyboard on an effect tile: columns and rows.
-pub const KEYS: (usize, usize) = (12, 5);
-/// Columns that the space bar in the last row covers.
-const SPACE: std::ops::RangeInclusive<usize> = 3..=8;
-
-/// A small keyboard that shows `canvas`, one pixel per key. The ground between
-/// the keys stays transparent. Large enough for a sharp HiDPI screen.
-pub fn keys_image(canvas: &Canvas) -> Image {
-    const SIZE: (u32, u32) = (400, 160);
-    const PAD: f32 = 16.0;
-    const GAP: f32 = 6.0;
-    const RADIUS: f32 = 5.0;
-    /// An unlit key.
-    const CAP: f32 = 44.0;
-    let (columns, rows) = KEYS;
-    let pitch_x = (SIZE.0 as f32 - 2.0 * PAD + GAP) / columns as f32;
-    let pitch_y = (SIZE.1 as f32 - 2.0 * PAD + GAP) / rows as f32;
-    let mut buffer = SharedPixelBuffer::<Rgba8Pixel>::new(SIZE.0, SIZE.1);
-    let pixels = buffer.make_mut_slice();
-    for row in 0..rows {
-        for column in 0..columns {
-            let space = row + 1 == rows && SPACE.contains(&column);
-            if space && column != *SPACE.start() {
-                continue;
-            }
-            let (wide, at) = if space {
-                (
-                    SPACE.end() - SPACE.start() + 1,
-                    (SPACE.start() + SPACE.end()) / 2,
-                )
-            } else {
-                (1, column)
-            };
-            let light = canvas.get(at, row).unwrap_or_default().to_array();
-            // Light fills the cap, so that even dark colours leave a visible key.
-            let [r, g, b] = light.map(|v| (CAP + f32::from(v) * (255.0 - CAP) / 255.0) as u8);
-            let (left, top) = (PAD + column as f32 * pitch_x, PAD + row as f32 * pitch_y);
-            let (w, h) = (wide as f32 * pitch_x - GAP, pitch_y - GAP);
-            for y in top as usize..=(top + h) as usize {
-                for x in left as usize..=(left + w) as usize {
-                    // Distance to the rounded edge, for smooth corners.
-                    let from_middle = |v: usize, start: f32, size: f32| {
-                        (v as f32 + 0.5 - start - size / 2.0).abs() - size / 2.0 + RADIUS
-                    };
-                    let (dx, dy) = (from_middle(x, left, w), from_middle(y, top, h));
-                    let outside = dx.max(0.0).hypot(dy.max(0.0)) + dx.max(dy).min(0.0) - RADIUS;
-                    let cover = (0.5 - outside).clamp(0.0, 1.0);
-                    if cover > 0.0 {
-                        pixels[y * SIZE.0 as usize + x] =
-                            Rgba8Pixel::new(r, g, b, (cover * 255.0) as u8);
-                    }
-                }
-            }
-        }
-    }
-    Image::from_rgba8(buffer)
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -670,20 +612,6 @@ mod tests {
             assert!(at(15 + d, 13)[0] < at(14 + d, 13)[0], "{d}");
         }
         assert!(at(15 + 7, 13)[0].abs() < 0.01);
-    }
-
-    #[test]
-    fn effect_tiles_show_one_key_per_pixel_and_a_space_bar() {
-        let mut canvas = Canvas::new(KEYS.0, KEYS.1);
-        canvas.set(0, 0, Rgb::new(255, 0, 0));
-        let picture = keys_image(&canvas).to_rgba8().unwrap();
-        let at = |x: usize, y: usize| picture.as_slice()[y * picture.width() as usize + x];
-        assert_eq!(at(28, 28), Rgba8Pixel::new(255, 44, 44, 255), "lit key");
-        assert_eq!(at(60, 28), Rgba8Pixel::new(44, 44, 44, 255), "dark key");
-        assert_eq!(at(44, 28).a, 0, "gap between two keys");
-        let last_row = 130;
-        assert_eq!(at(137, last_row).a, 255, "no gap inside the space bar");
-        assert_eq!(at(106, last_row).a, 0, "gap in front of the space bar");
     }
 
     #[test]

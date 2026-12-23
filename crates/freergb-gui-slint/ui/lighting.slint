@@ -34,6 +34,10 @@ export global Lighting {
     in property <image> glow;
     in property <[EffectTile]> effects;
     in property <[EffectTile]> installed;
+    // Height of a tile's picture as a share of its width.
+    in property <float> tile-shape: 0.4;
+    // Reported by the page, so that the pictures have exactly this size.
+    in-out property <length> tile-width;
     in property <[string]> saved;
     in property <string> current-label;
     in property <string> note;
@@ -81,7 +85,6 @@ export global Lighting {
     callback set-color(string, color);
     callback set-brightness(float);
     callback set-on(bool);
-    callback hovered(string);
     callback layer-select(int);
     callback layer-add();
     callback layer-remove(int);
@@ -260,7 +263,7 @@ export component Stage inherits Rectangle {
     }
 }
 
-// A small keyboard that plays the effect while pointed at, and its name.
+// An LED panel that plays the effect, and its name.
 component Tile inherits Rectangle {
     in property <EffectTile> data;
     callback clicked;
@@ -282,14 +285,19 @@ component Tile inherits Rectangle {
     }
     plate := Rectangle {
         y: 0;
-        height: self.width * 0.4;
+        height: Math.round(self.width * Lighting.tile-shape / 1px) * 1px;
         border-radius: Theme.radius;
-        // Dark in both designs, like the devices above.
-        background: touch.has-hover ? #232327 : #18181b;
-        border-width: Theme.dark ? 1px : 0;
-        border-color: touch.has-hover ? #3f3f46 : #27272a;
-        animate background { duration: Theme.fast; }
+        clip: true;
         Image { width: 100%; height: 100%; source: root.data.preview; image-fit: fill; image-rendering: smooth; }
+    }
+    // Keeps the dark picture apart from the dark page.
+    Rectangle {
+        y: 0;
+        height: plate.height;
+        border-radius: Theme.radius;
+        border-width: Theme.dark ? 1px : 0;
+        border-color: touch.has-hover ? #ffffff40 : #ffffff1a;
+        animate border-color { duration: Theme.fast; }
     }
     Text {
         x: 2px;
@@ -305,7 +313,6 @@ component Tile inherits Rectangle {
     touch := TouchArea {
         mouse-cursor: pointer;
         clicked => { root.clicked(); }
-        changed has-hover => { Lighting.hovered(self.has-hover ? root.data.name : ""); }
     }
     scope := FocusScope {
         focus-on-click: false;
@@ -322,8 +329,10 @@ component TileGrid inherits Rectangle {
     in property <[EffectTile]> tiles;
     callback picked(string);
     property <int> columns: max(2, Math.floor((self.width + 12px) / 162px));
-    property <length> cell: (self.width - (columns - 1) * 12px) / columns;
-    property <length> pitch: cell * 0.4 + 36px;
+    property <length> cell: Math.floor((self.width - (columns - 1) * 12px) / columns / 1px) * 1px;
+    init => { Lighting.tile-width = root.cell; }
+    changed cell => { Lighting.tile-width = root.cell; }
+    property <length> pitch: Math.round(cell * Lighting.tile-shape / 1px) * 1px + 36px;
     height: Math.ceil(tiles.length / columns) * pitch - 8px;
     vertical-stretch: 0;
     for tile[i] in tiles: Tile {
