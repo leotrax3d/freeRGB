@@ -5,9 +5,13 @@ use crate::i18n::{t, tf};
 use crate::live;
 use crate::scene;
 use crate::targets::{self, Owns, Span, Target, ZoneLeds};
-use crate::ui::{EffectTile, Field, LayerRow, Lighting, Part, Shape, StageDevice};
+use crate::timeline::{Board, Rows};
+use crate::ui::{
+    DrawnPoint, DrawnRow, EffectTile, Field, LayerRow, Lighting, Part, Shape, StageDevice,
+};
 use freergb_core::{AudioFeatures, Canvas, LedLayout, Region, Rgb};
 use freergb_effects::layers::{BlendMode, Layer};
+use freergb_effects::timeline::{color_at, Direction};
 use freergb_effects::{Effect, EffectContext, EffectSpec};
 use freergb_session::queue::CallError;
 use serde_json::{json, Value};
@@ -24,8 +28,20 @@ const FRAME: Duration = Duration::from_millis(50);
 pub const STAGE_ASPECT: f32 = 1.9;
 
 struct Tile {
-    name: &'static str,
+    /// API name of a built-in effect, or the name the user saved it under.
+    name: String,
+    spec: EffectSpec,
     effect: Box<dyn Effect>,
+}
+
+impl Tile {
+    fn new(name: &str, spec: EffectSpec, context: &EffectContext) -> Self {
+        Self {
+            name: name.into(),
+            effect: spec.build_with(context),
+            spec,
+        }
+    }
 }
 
 /// A running preview of an effect that single devices or zones have.
@@ -62,6 +78,12 @@ struct State {
     tiles: Vec<Tile>,
     tile_model: Rc<VecModel<EffectTile>>,
     hovered: String,
+    /// The user's saved effects.
+    saved: Vec<Tile>,
+    saved_model: Rc<VecModel<EffectTile>>,
+    saved_hovered: String,
+    board: Board,
+    drawn_rows: Rc<VecModel<DrawnRow>>,
     fields: Rc<VecModel<Field>>,
     context: EffectContext,
     audio: Arc<Mutex<AudioFeatures>>,
@@ -92,10 +114,8 @@ pub fn init(ctx: &Ctx) {
     let tiles = EffectSpec::NAMES
         .iter()
         .filter_map(|name| {
-            Some(Tile {
-                name,
-                effect: EffectSpec::default_for(name)?.build_with(&context),
-            })
+            let spec = EffectSpec::default_for(name)?;
+            Some(Tile::new(name, spec, &context))
         })
         .collect();
     let state: Shared = Rc::new(RefCell::new(State {
@@ -119,6 +139,11 @@ pub fn init(ctx: &Ctx) {
         tiles,
         tile_model: Rc::default(),
         hovered: String::new(),
+        saved: Vec::new(),
+        saved_model: Rc::default(),
+        saved_hovered: String::new(),
+        board: Board::default(),
+        drawn_rows: Rc::default(),
         fields: Rc::default(),
         context,
         audio,
@@ -128,6 +153,8 @@ pub fn init(ctx: &Ctx) {
     let g = ui.global::<Lighting>();
     g.set_effects(state.borrow().tile_model.clone().into());
     g.set_fields(state.borrow().fields.clone().into());
+    g.set_saved(state.borrow().saved_model.clone().into());
+    g.set_drawn_rows(state.borrow().drawn_rows.clone().into());
     g.set_glow_margin(scene::REACH);
     show_tiles(&mut state.borrow_mut());
     show_spec(ctx, &state);
@@ -146,7 +173,13 @@ pub fn init(ctx: &Ctx) {
             let own = targets::shown(&s.owns, &s.main, s.target.as_ref()).2;
             s.spec.name() != name.as_str() || (s.target.is_some() && !own)
         };
-        if let (true, Some(spec)) = (new, EffectSpec::default_for(&name)) {
+        // The last drawing comes back, a new one starts with the example.
+        let spec = {
+            let s = state.borrow();
+            let tile = s.tiles.iter().find(|tile| tile.name == name.as_str());
+            tile.map(|tile| tile.spec.clone())
+        };
+        if let (true, Some(spec)) = (new, spec) {
             pick(ctx, state, spec);
         }
     }));
@@ -176,6 +209,7 @@ pub fn init(ctx: &Ctx) {
             if let Some(target) = &mut s.target {
                 target.zone = zone;
             }
+            s.board.reset();
         }
         show_target_change(ctx, state);
     }));
@@ -220,18 +254,24 @@ pub fn init(ctx: &Ctx) {
         }
         s.hovered = name.into();
     });
+    let s = state.clone();
+    g.on_saved_hovered(move |name| {
+        let mut s = s.borrow_mut();
+        if !s.saved_hovered.is_empty() {
+            show_saved(&mut s);
+        }
+        s.saved_hovered = name.into();
+    });
 
     g.on_apply_saved(handler!(|ctx, state, name| {
-        let state = state.clone();
-        ctx.call(
-            "custom_effects.get",
-            json!({ "name": name.as_str() }),
-            move |ctx, reply| match reply.map(serde_json::from_value) {
-                Ok(Ok(spec)) => pick(ctx, &state, spec),
-                Ok(Err(error)) => ctx.toast_error(&error.to_string()),
-                Err(error) => ctx.fail(&error),
-            },
-        );
+        let spec = {
+            let s = state.borrow();
+            let tile = s.saved.iter().find(|tile| tile.name == name.as_str());
+            tile.map(|tile| tile.spec.clone())
+        };
+        if let Some(spec) = spec {
+            pick(ctx, state, spec);
+        }
     }));
     let c = ctx.clone();
     g.on_delete_saved(move |name| {
@@ -246,13 +286,79 @@ pub fn init(ctx: &Ctx) {
         let name = name.trim().to_owned();
         if !name.is_empty() {
             let done = tf("lighting.custom.saved", &[("name", &name)]);
-            let params = json!({ "name": name, "effect": state.borrow().spec });
-            ctx.act("custom_effects.save", params, done);
+            let spec = state.borrow().spec.clone();
+            let params = json!({ "name": name, "effect": spec });
+            let state = state.clone();
+            ctx.call(
+                "custom_effects.save",
+                params,
+                move |ctx, reply| match reply {
+                    Ok(_) => {
+                        keep_saved(&mut state.borrow_mut(), &name, spec);
+                        ctx.toast(&done);
+                    }
+                    Err(error) => ctx.fail(&error),
+                },
+            );
         }
     }));
 
+    macro_rules! draw {
+        (|$board:ident, $rows:ident, $smooth:ident $(, $arg:ident)*| $body:expr) => {
+            handler!(|ctx, state $(, $arg)*| {
+                draw(ctx, state, |$board, $rows, $smooth| $body)
+            })
+        };
+    }
+    g.on_draw_press(draw!(|board, rows, _smooth, row, at, reach| {
+        board.press(rows, row as usize, at, reach)
+    }));
+    g.on_draw_move(draw!(|board, rows, smooth, at, away| {
+        board.drag(rows, at, away, smooth)
+    }));
+    g.on_draw_release(draw!(|board, rows, _smooth| board.release(rows)));
+    g.on_draw_color(draw!(|board, rows, _smooth, c| {
+        board.set_brush(rows, Rgb::new(c.red(), c.green(), c.blue()))
+    }));
+    g.on_draw_step(draw!(|board, rows, _smooth, row, by| {
+        board.step(rows, row as usize, by)
+    }));
+    g.on_draw_nudge(draw!(|board, rows, _smooth, by| board.nudge(rows, by)));
+    g.on_draw_add(draw!(|board, rows, _smooth, row, at| {
+        board.add(rows, row as usize, at)
+    }));
+    g.on_draw_remove(draw!(|board, rows, _smooth| board.remove(rows)));
+    g.on_draw_undo(draw!(|board, rows, _smooth| board.undo(rows)));
+    g.on_draw_clear(draw!(|board, rows, _smooth| board.clear(rows)));
+    g.on_draw_add_row(draw!(|board, rows, _smooth| board.add_row(rows)));
+    g.on_draw_remove_row(draw!(|board, rows, _smooth, row| {
+        board.remove_row(rows, row as usize)
+    }));
+    g.on_draw_set_smooth(handler!(|ctx, state, on| {
+        edit_drawing(ctx, state, |spec| {
+            if let EffectSpec::Timeline { smooth, .. } = spec {
+                *smooth = on;
+            }
+        });
+    }));
+    g.on_draw_set_direction(handler!(|ctx, state, i| {
+        edit_drawing(ctx, state, |spec| {
+            if let EffectSpec::Timeline { direction, .. } = spec {
+                *direction = if i == 0 {
+                    Direction::Across
+                } else {
+                    Direction::Down
+                };
+            }
+        });
+    }));
+
     g.on_layer_select(handler!(|ctx, state, i| {
-        state.borrow_mut().layer = i as usize;
+        {
+            let mut s = state.borrow_mut();
+            s.layer = i as usize;
+            s.board.reset();
+        }
         show_spec(ctx, state);
     }));
     g.on_layer_add(handler!(|ctx, state| {
@@ -345,6 +451,9 @@ fn on_slice(ctx: &Ctx, state: &Shared, slice: &str, value: &Value) {
             show_target_change(ctx, state);
         }
         "diagnostics" => {
+            if let Some(up) = value["uptime_s"].as_f64() {
+                state.borrow_mut().follow_clock(up);
+            }
             if let (Some(b), false) = (
                 value["brightness"].as_f64(),
                 recent(state.borrow().brightness_edited),
@@ -361,13 +470,13 @@ fn on_slice(ctx: &Ctx, state: &Shared, slice: &str, value: &Value) {
             read_owns(ctx, state, value);
         }
         "custom_effects" => {
-            let names: Vec<SharedString> = value
+            let names: Vec<&str> = value
                 .as_array()
                 .into_iter()
                 .flatten()
-                .filter_map(|n| Some(n.as_str()?.into()))
+                .filter_map(Value::as_str)
                 .collect();
-            g.set_saved(ModelRc::new(VecModel::from(names)));
+            read_saved(ctx, state, &names);
         }
         "marketplace" => show_installed(ctx, state, value),
         _ => {}
@@ -482,6 +591,23 @@ pub fn sources(devices: &Value) -> Vec<scene::Source> {
 }
 
 impl State {
+    /// Runs the preview on the clock of the service, so that the line on a
+    /// drawing is where the devices are.
+    fn follow_clock(&mut self, uptime_s: f64) {
+        let Ok(up) = Duration::try_from_secs_f64(uptime_s) else {
+            return;
+        };
+        let Some(start) = Instant::now().checked_sub(up) else {
+            return;
+        };
+        let off = start
+            .saturating_duration_since(self.started)
+            .max(self.started.saturating_duration_since(start));
+        if off > Duration::from_millis(100) {
+            self.started = start;
+        }
+    }
+
     fn set_main(&mut self, spec: EffectSpec) {
         if spec != self.main {
             self.effect = spec.build_with(&self.context);
@@ -548,6 +674,7 @@ fn select_device(ctx: &Ctx, state: &Shared, device: Option<String>) {
     {
         let mut s = state.borrow_mut();
         s.suggested.clear();
+        s.board.reset();
         s.target = device.clone().map(|device| Target { device, zone: None });
     }
     show_target_change(ctx, state);
@@ -577,7 +704,9 @@ fn show_target_change(ctx: &Ctx, state: &Shared) {
     {
         let mut s = state.borrow_mut();
         s.spec = targets::shown(&s.owns, &s.main, s.target.as_ref()).0;
+        remember_drawing(&mut s);
         show_tiles(&mut s);
+        show_saved(&mut s);
     }
     show_spec(ctx, state);
     show_installed(ctx, state, &ctx.slice("marketplace"));
@@ -771,7 +900,29 @@ fn tile_preview(
 ) -> slint::Image {
     let (w, h) = TILE;
     let mut canvas = Canvas::new(w, h);
-    if tile.name == "screen_ambience" {
+    let kind = tile.spec.name();
+    if let EffectSpec::Timeline {
+        rows,
+        duration_ms,
+        smooth,
+        ..
+    } = &tile.spec
+    {
+        // The drawing itself, passing by like a film.
+        let now = at.as_secs_f32() * 1000.0 / *duration_ms as f32;
+        for x in 0..w {
+            let phase = (now + x as f32 / w as f32).fract();
+            for (i, row) in rows.iter().enumerate() {
+                let color = color_at(row, phase, *smooth);
+                for y in i * h / rows.len()..(i + 1) * h / rows.len() {
+                    canvas.set(x, y, color);
+                }
+            }
+        }
+    } else if kind == "marketplace" {
+        // Only the service can run it.
+        canvas.fill(Rgb::new(70, 70, 78));
+    } else if kind == "screen_ambience" {
         // Needs the live screen; show a sunset instead of a black tile.
         canvas.paint(|x, y| {
             let (r, g, b) = (
@@ -781,11 +932,11 @@ fn tile_preview(
             );
             Rgb::new(r as u8, g as u8, b as u8)
         });
-    } else if let Some(span) = time_axis(tile.name) {
+    } else if let Some(span) = time_axis(kind) {
         let mut moment = Canvas::new(1, 1);
         for x in 0..w {
             // The colour cycle shows one colour after the other, not a rainbow.
-            let step = if tile.name == "color_cycle" {
+            let step = if kind == "color_cycle" {
                 x * 4 / w * w / 4
             } else {
                 x
@@ -799,7 +950,7 @@ fn tile_preview(
             }
         }
         demo_audio(audio, at.as_secs_f32());
-    } else if tile.name == "twinkle" {
+    } else if kind == "twinkle" {
         // Single LEDs would be too small to see.
         const PITCH: usize = 8;
         let mut leds = Canvas::new(w / PITCH, h / PITCH);
@@ -811,33 +962,198 @@ fn tile_preview(
     scene::tile_image(&canvas, quiet)
 }
 
+/// The moment that a tile at rest shows.
+fn still(tile: &Tile) -> Duration {
+    Duration::from_millis(match tile.spec {
+        // From the start, like on the drawing board.
+        EffectSpec::Timeline { .. } => 0,
+        _ => 1500,
+    })
+}
+
 fn show_tiles(s: &mut State) {
     demo_audio(&s.audio, 0.6);
     let active = s.spec.name();
-    let rows: Vec<_> = s
-        .tiles
-        .iter_mut()
-        .map(|tile| EffectTile {
-            name: tile.name.into(),
-            label: label(tile.name).into(),
+    let rows = s.tiles.iter_mut().map(|tile| {
+        let used = tile.name == active;
+        EffectTile {
+            name: tile.name.as_str().into(),
+            label: label(&tile.name).into(),
             hint: "".into(),
-            preview: tile_preview(
-                tile,
-                Duration::from_millis(1500),
-                &s.audio,
-                tile.name != active,
-            ),
-            active: tile.name == active,
-        })
-        .collect();
-    if s.tile_model.row_count() != rows.len() {
-        s.tile_model.set_vec(rows);
+            preview: tile_preview(tile, still(tile), &s.audio, !used),
+            active: used,
+        }
+    });
+    set_tiles(&s.tile_model, rows.collect());
+}
+
+fn show_saved(s: &mut State) {
+    demo_audio(&s.audio, 0.6);
+    let rows = s.saved.iter_mut().map(|tile| {
+        let used = tile.spec == s.spec;
+        EffectTile {
+            name: tile.name.as_str().into(),
+            label: tile.name.as_str().into(),
+            hint: "".into(),
+            preview: tile_preview(tile, still(tile), &s.audio, !used),
+            active: used,
+        }
+    });
+    set_tiles(&s.saved_model, rows.collect());
+}
+
+fn set_tiles(model: &VecModel<EffectTile>, rows: Vec<EffectTile>) {
+    if model.row_count() != rows.len() {
+        model.set_vec(rows);
         return;
     }
     // In place, so the tile below the pointer stays the same element.
     for (i, row) in rows.into_iter().enumerate() {
-        s.tile_model.set_row_data(i, row);
+        model.set_row_data(i, row);
     }
+}
+
+/// Shows a saved effect as a tile, sorted by name.
+fn keep_saved(s: &mut State, name: &str, spec: EffectSpec) {
+    s.saved.retain(|tile| tile.name != name);
+    let at = s.saved.partition_point(|tile| tile.name.as_str() < name);
+    let tile = Tile::new(name, spec, &s.context);
+    s.saved.insert(at, tile);
+    show_saved(s);
+}
+
+/// Follows the names of the saved effects and loads those that are new.
+fn read_saved(ctx: &Ctx, state: &Shared, names: &[&str]) {
+    let unknown: Vec<String> = {
+        let mut s = state.borrow_mut();
+        let before = s.saved.len();
+        s.saved.retain(|tile| names.contains(&tile.name.as_str()));
+        if s.saved.len() != before {
+            show_saved(&mut s);
+        }
+        let known = |name: &&&str| s.saved.iter().any(|tile| tile.name == **name);
+        let unknown = names.iter().filter(|name| !known(name));
+        unknown.map(|name| (*name).to_owned()).collect()
+    };
+    for name in unknown {
+        let state = state.clone();
+        let params = json!({ "name": name });
+        ctx.call("custom_effects.get", params, move |ctx, reply| match reply
+            .map(serde_json::from_value)
+        {
+            Ok(Ok(spec)) => keep_saved(&mut state.borrow_mut(), &name, spec),
+            Ok(Err(error)) => ctx.toast_error(&error.to_string()),
+            Err(error) => ctx.fail(&error),
+        });
+    }
+}
+
+/// Keeps the drawing on its tile, so that another effect does not lose it.
+fn remember_drawing(s: &mut State) {
+    if let EffectSpec::Timeline { .. } = s.spec {
+        if let Some(i) = s.tiles.iter().position(|tile| tile.name == "timeline") {
+            if s.tiles[i].spec != s.spec {
+                s.tiles[i] = Tile::new("timeline", s.spec.clone(), &s.context);
+                if let Some(mut row) = s.tile_model.row_data(i) {
+                    row.preview = tile_preview(&mut s.tiles[i], Duration::ZERO, &s.audio, false);
+                    s.tile_model.set_row_data(i, row);
+                }
+            }
+        }
+    }
+}
+
+/// The drawing that the page edits: the effect itself or the chosen layer.
+fn drawing(spec: &mut EffectSpec, layer: usize) -> Option<&mut EffectSpec> {
+    let spec = match spec {
+        EffectSpec::Layers { layers } => &mut layers.get_mut(layer)?.effect,
+        spec => spec,
+    };
+    matches!(spec, EffectSpec::Timeline { .. }).then_some(spec)
+}
+
+fn edit_drawing(ctx: &Ctx, state: &Shared, change: impl FnOnce(&mut EffectSpec)) {
+    let layer = state.borrow().layer;
+    edit(ctx, state, |spec| {
+        if let Some(spec) = drawing(spec, layer) {
+            change(spec);
+        }
+    });
+}
+
+/// Something happened on the drawing board. The devices are only told when it
+/// changed the drawing.
+fn draw(ctx: &Ctx, state: &Shared, act: impl FnOnce(&mut Board, &mut Rows, bool)) {
+    let next = {
+        let mut guard = state.borrow_mut();
+        let s = &mut *guard;
+        let Some(EffectSpec::Timeline { rows, smooth, .. }) = drawing(&mut s.spec, s.layer) else {
+            return;
+        };
+        let mut next = rows.clone();
+        s.board.check(&next);
+        act(&mut s.board, &mut next, *smooth);
+        (next != *rows).then_some(next)
+    };
+    match next {
+        Some(next) => edit_drawing(ctx, state, |spec| {
+            if let EffectSpec::Timeline { rows, .. } = spec {
+                *rows = next;
+            }
+        }),
+        None => show_drawing(ctx, &mut state.borrow_mut()),
+    }
+}
+
+/// Pixels along the time axis of a row.
+const TIME_PIXELS: usize = 1024;
+
+fn show_drawing(ctx: &Ctx, s: &mut State) {
+    let ui = ctx.ui();
+    let g = ui.global::<Lighting>();
+    let Some(EffectSpec::Timeline {
+        rows,
+        duration_ms,
+        smooth,
+        direction,
+    }) = drawing(&mut s.spec, s.layer)
+    else {
+        g.set_drawing(false);
+        return;
+    };
+    s.board.check(rows);
+    let shown: Vec<DrawnRow> = rows
+        .iter()
+        .enumerate()
+        .map(|(i, row)| {
+            let mut canvas = Canvas::new(TIME_PIXELS, 1);
+            canvas.paint(|x, _| color_at(row, x, *smooth));
+            let points = row.iter().enumerate().map(|(j, p)| DrawnPoint {
+                at: p.at,
+                color: color(p.color),
+                selected: s.board.selected == Some((i, j)),
+            });
+            DrawnRow {
+                image: scene::canvas_image(&canvas),
+                points: self::rows(points),
+            }
+        })
+        .collect();
+    if s.drawn_rows.row_count() == shown.len() {
+        // In place, so a row keeps the pointer while it is painted on.
+        for (i, row) in shown.into_iter().enumerate() {
+            s.drawn_rows.set_row_data(i, row);
+        }
+    } else {
+        s.drawn_rows.set_vec(shown);
+    }
+    g.set_draw_brush(color(s.board.brush));
+    g.set_draw_selected(s.board.selected.is_some());
+    g.set_draw_can_undo(s.board.can_undo());
+    g.set_draw_smooth(*smooth);
+    g.set_draw_direction(i32::from(*direction == Direction::Down));
+    g.set_draw_seconds(*duration_ms as f32 / 1000.0);
+    g.set_drawing(true);
 }
 
 /// One frame of the stage and of the tile under the pointer.
@@ -890,6 +1206,10 @@ fn animate(ctx: &Ctx, state: &Shared) {
             }
         }
     }
+    if g.get_drawing() {
+        let seconds = f64::from(g.get_draw_seconds()).max(0.1);
+        g.set_draw_now((at.as_secs_f64() / seconds).fract() as f32);
+    }
     // Steady light keeps its glow image.
     if s.glowing.as_ref() != Some(&colors) {
         g.set_glow(scene::glow(&s.scene, &colors));
@@ -899,6 +1219,12 @@ fn animate(ctx: &Ctx, state: &Shared) {
         if let Some(mut row) = s.tile_model.row_data(i) {
             row.preview = tile_preview(&mut s.tiles[i], at, &s.audio, false);
             s.tile_model.set_row_data(i, row);
+        }
+    }
+    if let Some(i) = s.saved.iter().position(|t| t.name == s.saved_hovered) {
+        if let Some(mut row) = s.saved_model.row_data(i) {
+            row.preview = tile_preview(&mut s.saved[i], at, &s.audio, false);
+            s.saved_model.set_row_data(i, row);
         }
     }
 }
@@ -955,6 +1281,7 @@ fn pick(ctx: &Ctx, state: &Shared, spec: EffectSpec) {
     let span = {
         let mut s = state.borrow_mut();
         s.layer = 0;
+        s.board.reset();
         match targets::shown(&s.owns, &s.main, s.target.as_ref()) {
             (_, span, true) => span,
             _ => Span::Target,
@@ -970,6 +1297,14 @@ fn edit(ctx: &Ctx, state: &Shared, change: impl FnOnce(&mut EffectSpec)) {
     let (spec, span) = {
         let mut s = state.borrow_mut();
         change(&mut s.spec);
+        remember_drawing(&mut s);
+        let differs = |(i, tile): (usize, &Tile)| {
+            let row = s.saved_model.row_data(i);
+            row.is_some_and(|row| row.active != (tile.spec == s.spec))
+        };
+        if s.saved.iter().enumerate().any(differs) {
+            show_saved(&mut s);
+        }
         let span = targets::shown(&s.owns, &s.main, s.target.as_ref()).1;
         (s.spec.clone(), span)
     };
@@ -1047,6 +1382,7 @@ fn range(effect: &str, key: &str) -> Option<(&'static str, f32, f32, f32)> {
         (_, "speed") => ("lighting.f.speed", -2.0, 2.0, 0.05),
         (_, "scale") => ("lighting.f.cycles", 0.1, 5.0, 0.1),
         ("breathing", "period_ms") => ("lighting.f.breath", 500.0, 10_000.0, 100.0),
+        (_, "duration_ms") => ("lighting.f.duration", 500.0, 30_000.0, 500.0),
         ("color_cycle", "period_ms") => ("lighting.f.cycle", 1000.0, 60_000.0, 500.0),
         ("scanner", "period_ms") => ("lighting.f.sweep", 300.0, 10_000.0, 100.0),
         (_, "period_ms") => ("lighting.f.sparkle", 200.0, 5000.0, 100.0),
@@ -1061,7 +1397,7 @@ fn range(effect: &str, key: &str) -> Option<(&'static str, f32, f32, f32)> {
 
 fn number_text(key: &str, v: f32) -> String {
     match key {
-        "period_ms" => format!("{:.1} s", v / 1000.0),
+        "period_ms" | "duration_ms" => format!("{:.1} s", v / 1000.0),
         "angle_deg" => format!("{v:.0}°"),
         "width" | "density" => format!("{:.0} %", v * 100.0),
         "sensitivity" | "saturation" => format!("{v:.1}×"),
@@ -1074,7 +1410,7 @@ pub(crate) fn fields(spec: &EffectSpec) -> Vec<Field> {
         return Vec::new();
     };
     // Fixed order, colours first.
-    const KEYS: [&str; 15] = [
+    const KEYS: [&str; 16] = [
         "color",
         "from",
         "to",
@@ -1084,6 +1420,7 @@ pub(crate) fn fields(spec: &EffectSpec) -> Vec<Field> {
         "speed",
         "scale",
         "period_ms",
+        "duration_ms",
         "angle_deg",
         "width",
         "density",
@@ -1178,6 +1515,7 @@ fn show_spec(ctx: &Ctx, state: &Shared) {
     } else {
         t(note).into()
     });
+    show_drawing(ctx, &mut s);
     let EffectSpec::Layers { layers } = &s.spec else {
         g.set_layered(false);
         update_fields(&s.fields, fields(&s.spec));
@@ -1303,7 +1641,9 @@ mod tests {
 
     #[test]
     fn every_effect_parameter_has_a_control_inside_the_daemon_limits() {
-        for name in EffectSpec::NAMES.iter().filter(|n| **n != "layers") {
+        // These two have an editor of their own.
+        let edited = ["layers", "timeline"];
+        for name in EffectSpec::NAMES.iter().filter(|n| !edited.contains(n)) {
             let spec = EffectSpec::default_for(name).unwrap();
             let object = serde_json::to_value(&spec).unwrap();
             let shown = fields(&spec);
@@ -1315,6 +1655,25 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn a_drawing_is_edited_alone_or_as_a_layer() {
+        let mut spec = EffectSpec::default_for("timeline").unwrap();
+        let shown = fields(&spec);
+        assert_eq!(shown.len(), 1);
+        for v in [shown[0].minimum, shown[0].maximum] {
+            let next = with_field(&spec, "duration_ms", json!(v)).unwrap();
+            next.validate().unwrap();
+        }
+        assert!(drawing(&mut spec, 3).is_some());
+        let solid = EffectSpec::default_for("solid").unwrap();
+        let mut stack = EffectSpec::Layers {
+            layers: vec![Layer::new(solid), Layer::new(spec)],
+        };
+        assert!(drawing(&mut stack, 0).is_none());
+        assert!(drawing(&mut stack, 1).is_some());
+        assert!(drawing(&mut stack, 2).is_none());
     }
 
     #[test]

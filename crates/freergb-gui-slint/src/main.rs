@@ -26,6 +26,7 @@ mod settings;
 mod startup;
 mod strips;
 mod targets;
+mod timeline;
 
 #[allow(unsafe_code, clippy::all)]
 mod ui {
