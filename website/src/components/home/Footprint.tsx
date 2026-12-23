@@ -46,8 +46,8 @@ export function Footprint() {
         ))}
       </dl>
       <p className="mt-4 max-w-2xl text-small text-subtle-foreground">
-        Service measured with beta.9 and one simulated device. The open window needs more: one Windows PC with beta.10 showed
-        about 140 MB.
+        Service measured with beta.9 and one simulated device. On one Windows PC, beta.10 took about 134 MB for the open
+        window and 103 MB for everything in the background, including motherboard sensors.
       </p>
     </section>
   )

@@ -42,8 +42,23 @@ The last row mostly measures the emulated graphics driver. The default renderer
 on a real GPU was not measured. Most users get that renderer, so do not quote the
 44 MiB of the software renderer as what the window needs.
 
-Windows: one reading of about 140 MB with beta.10 on a desktop PC (2026-12-23). It
-is not known whether that is the window alone or all freeRGB processes together.
+### One Windows PC
+
+One reading of beta.10 on a desktop PC with an ASUS PRIME X870-P WIFI, 2026-12-23:
+the memory column of Task Manager, window open.
+
+| Process | Memory (MiB) |
+|---|---:|
+| `freergb-gui` | 133.9 |
+| `freergb-mainboard` (as SYSTEM) | 39.8 |
+| `freergbd` | 33.8 |
+| `freergb-mainboard-service` | 12.3 |
+| `freergb-mainboard` (as the user) | 9.7 |
+| five `conhost` | 4.2 |
+| `freergb-tray` | 1.6 |
+| second `freergbd` | 1.1 |
+| two hardware modules | 0.8 |
+| **All together** | **237.2** |
 
 ## What this does not cover
 
