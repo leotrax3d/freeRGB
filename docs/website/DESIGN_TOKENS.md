@@ -130,10 +130,11 @@ transitions.
 
 ## Theme variants
 
-Three variants were built on this token set for the owner to choose from:
+Three variants were built on this token set for the owner to choose from
+(`docs/website/themes/`):
 
 - **graphite**: the values above, closest to the app.
 - **midnight**: blue-tinted near-black base, slate cards.
 - **aurora**: graphite base with a stronger, wider glow and gradient hairlines.
 
-The owner chose **graphite**.
+The chosen variant is recorded here once decided.
