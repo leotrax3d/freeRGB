@@ -125,6 +125,7 @@ members = [
     "modules/amd-wraith-prism",
     "modules/creative-soundblaster-xg6",
     "modules/coolermaster-argb",
+    "modules/coolermaster-argb-gen2",
     "modules/hyperx-alloy-origins",
     "modules/hyperx-alloy-origins-core",
     "modules/hyperx-alloy-origins-60-65",
@@ -193,4 +194,16 @@ opt-level = 3
 [profile.dev.package.wasmi_collections]
 opt-level = 3
 [profile.dev.package.wasmparser-nostd]
+opt-level = 3
+
+# Effect tests render many frames in a WASM sandbox and verify signed packages.
+# Optimizing these crates more than halves their run time; debug assertions and
+# overflow checks stay on.
+[profile.dev.package.freergb-core]
+opt-level = 2
+[profile.dev.package.freergb-effect-host]
+opt-level = 2
+[profile.dev.package.sha2]
+opt-level = 3
+[profile.dev.package.curve25519-dalek]
 opt-level = 3
