@@ -17,7 +17,10 @@ async function get(path) {
 
 try {
   const [releases, info] = await Promise.all([get(`repos/${repo}/releases?per_page=20`), get(`repos/${repo}`)])
-  const latest = releases.find((r) => !r.draft && /^v\d/.test(r.tag_name)) ?? null
+  // GitHub does not list releases by date (beta.10 came after beta.9), so sort them.
+  const latest = releases
+    .filter((r) => !r.draft && /^v\d/.test(r.tag_name))
+    .sort((x, y) => y.published_at.localeCompare(x.published_at))[0] ?? null
   // Hardware modules the app can download today, from the published catalog.
   const published = await get(`repos/${repo}/releases/tags/modules`)
   const asset = published.assets.find((a) => a.name === "catalog.json")
