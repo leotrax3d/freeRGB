@@ -3359,6 +3359,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "freergb-module-wooting-v1"
+version = "0.1.0"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
 name = "freergb-module-wooting-v2"
 version = "0.1.0"
 dependencies = [

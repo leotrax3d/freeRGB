@@ -23173,10 +23173,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_P",
    "ids": "03eb:ff01",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": ""
+   "implementation": "module:wooting-v1",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Wooting Two",
@@ -23195,10 +23195,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_P",
    "ids": "03eb:ff02",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": ""
+   "implementation": "module:wooting-v1",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Wooting Two HE",

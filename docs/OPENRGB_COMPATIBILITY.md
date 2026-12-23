@@ -12,7 +12,7 @@ lists the device but refuses the interface OpenRGB uses);
 have no static IDs.
 
 Total: **2142** device entries in **197** families —
-hardware-verified: 2, implemented: 804, blocked: 1, not-implemented: 1335.
+hardware-verified: 2, implemented: 806, blocked: 1, not-implemented: 1333.
 
 ## By transport
 
@@ -21,7 +21,7 @@ hardware-verified: 2, implemented: 804, blocked: 1, not-implemented: 1335.
 | I2C/PCI (GPU) | 903 | 0 | 0 | 0 | 903 |
 | SMBus DRAM | 7 | 0 | 0 | 0 | 7 |
 | SMBus/I2C | 9 | 0 | 0 | 1 | 8 |
-| USB HID | 1175 | 2 | 804 | 0 | 369 |
+| USB HID | 1175 | 2 | 806 | 0 | 367 |
 | USB serial | 7 | 0 | 0 | 0 | 7 |
 | other (network/serial/OS) | 41 | 0 | 0 | 0 | 41 |
 
@@ -217,7 +217,7 @@ hardware-verified: 2, implemented: 804, blocked: 1, not-implemented: 1335.
 | `ViewSonicController` | USB HID | 3 | 0 | 0 | 0 | 3 | — |
 | `WinbondGamingKeyboardController` | USB HID | 1 | 0 | 0 | 0 | 1 | — |
 | `WitmodKeyboardController` | USB HID | 1 | 0 | 0 | 0 | 1 | — |
-| `WootingKeyboardController` | USB HID | 13 | 0 | 11 | 0 | 2 | module:wooting-v2 |
+| `WootingKeyboardController` | USB HID | 13 | 0 | 13 | 0 | 0 | module:wooting-v2, module:wooting-v1 |
 | `WushiController` | USB HID | 1 | 0 | 0 | 0 | 1 | — |
 | `XPGSummonerKeyboardController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:xpg-summoner-keyboard |
 | `YeelightController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
@@ -2337,9 +2337,9 @@ hardware-verified: 2, implemented: 804, blocked: 1, not-implemented: 1335.
 | Wooting 60HEv2 | `WootingKeyboardController` | USB HID | 31e3:1340 | module:wooting-v2 | direct colour | implemented |
 | Wooting 80HE | `WootingKeyboardController` | USB HID | 31e3:1400 | module:wooting-v2 | direct colour | implemented |
 | Wooting One | `WootingKeyboardController` | USB HID | 31e3:1100 | module:wooting-v2 | direct colour | implemented |
-| Wooting One (Legacy) | `WootingKeyboardController` | USB HID | 03eb:ff01 | — | — | not-implemented |
+| Wooting One (Legacy) | `WootingKeyboardController` | USB HID | 03eb:ff01 | module:wooting-v1 | direct colour | implemented |
 | Wooting Two | `WootingKeyboardController` | USB HID | 31e3:1200 | module:wooting-v2 | direct colour | implemented |
-| Wooting Two (Legacy) | `WootingKeyboardController` | USB HID | 03eb:ff02 | — | — | not-implemented |
+| Wooting Two (Legacy) | `WootingKeyboardController` | USB HID | 03eb:ff02 | module:wooting-v1 | direct colour | implemented |
 | Wooting Two HE | `WootingKeyboardController` | USB HID | 31e3:1220 | module:wooting-v2 | direct colour | implemented |
 | Wooting Two HE (ARM) | `WootingKeyboardController` | USB HID | 31e3:1230 | module:wooting-v2 | direct colour | implemented |
 | Wooting Two Lekker Edition | `WootingKeyboardController` | USB HID | 31e3:1210 | module:wooting-v2 | direct colour | implemented |
