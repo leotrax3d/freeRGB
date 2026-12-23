@@ -1,7 +1,7 @@
 # Starts the release GUI against a virtual daemon, takes a picture of it and
 # measures its memory. No hardware access. The picture needs a look; the script
 # checks that a window opened, stayed open and stays below -MaxMiB.
-param([string]$BinDir = "$PSScriptRoot/../target/release", [int]$MaxMiB = 70)
+param([string]$BinDir = "$PSScriptRoot/../target/release", [int]$MaxMiB = 30)
 $ErrorActionPreference = 'Stop'
 
 # The memory column of Task Manager (private working set) and the CPU time.
@@ -41,12 +41,15 @@ try {
     if ($gui.Count -ne 1) { throw "Expected one running GUI, found $($gui.Count)." }
     if ($gui[0].MainWindowHandle -eq 0) { throw 'The GUI runs without a window.' }
     $open = Measure-FreeRgb 'open'
-    Add-Type -Namespace FreeRgbSmoke -Name Window -MemberDefinition '[DllImport("user32.dll")] public static extern bool ShowWindow(System.IntPtr window, int command);'
-    [FreeRgbSmoke.Window]::ShowWindow($gui[0].MainWindowHandle, 6) | Out-Null # SW_MINIMIZE
+    Add-Type -Namespace FreeRgbSmoke -Name Window -MemberDefinition '[DllImport("user32.dll")] public static extern bool ShowWindow(System.IntPtr window, int command);
+[DllImport("user32.dll")] public static extern bool PostMessage(System.IntPtr window, uint message, System.IntPtr w, System.IntPtr l);'
+    # Kept, because winit also has an invisible helper window: once ours is
+    # minimised, .NET may take that one for the main window.
+    $handle = $gui[0].MainWindowHandle
+    [FreeRgbSmoke.Window]::ShowWindow($handle, 6) | Out-Null # SW_MINIMIZE
     Start-Sleep 2
     $all = $open + (Measure-FreeRgb 'minimised')
-    $gui[0].Refresh()
-    $gui[0].CloseMainWindow() | Out-Null
+    if (-not [FreeRgbSmoke.Window]::PostMessage($handle, 0x10, 0, 0)) { throw 'Cannot close the window.' } # WM_CLOSE
     if (-not $gui[0].WaitForExit(10000)) { throw 'The GUI keeps running after its window was closed.' }
     $all += Measure-FreeRgb 'closed'
     $all | Export-Csv -NoTypeInformation "$out/memory.csv"
