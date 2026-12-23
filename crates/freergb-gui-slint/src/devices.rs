@@ -205,7 +205,7 @@ fn turned(row: &mut DeviceRow, turn: Turn) {
 }
 
 /// Opens a prefilled issue; the user sends it. No serial number or device id.
-fn report_url(name: &str, usb: Option<(u64, u64)>) -> String {
+pub fn report_url(name: &str, usb: Option<(u64, u64)>) -> String {
     let usb = usb.map_or_else(String::new, |(vid, pid)| {
         format!("USB: {vid:04x}:{pid:04x}\n")
     });
@@ -370,7 +370,7 @@ fn usb_ids(key: &str) -> Option<(u64, u64)> {
     Some((next()?, next()?))
 }
 
-fn setup_row(card: &Value) -> Option<SetupRow> {
+pub fn setup_row(card: &Value) -> Option<SetupRow> {
     let text = |key: &str| card[key].as_str().unwrap_or_default();
     let phase = text("phase");
     let is = |key: &str| card[key] == true;
@@ -387,8 +387,8 @@ fn setup_row(card: &Value) -> Option<SetupRow> {
     };
     let hint = match phase {
         "failed" => {
-            let code = card["error"]["code"].as_str().unwrap_or("other");
-            let key = format!("setup.err.{code}");
+            let kind = card["error"]["code"].as_str().unwrap_or("other");
+            let key = format!("setup.err.{kind}");
             let known = t(&key);
             if known == key {
                 t("setup.err.other")
@@ -448,18 +448,6 @@ fn show_setup(ctx: &Ctx, status: &Value) {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn a_failed_setup_names_its_reason() {
-        // The shape of `freergb_modules::setup::CardError`.
-        let mut card = json!({
-            "key": "usb:1", "name": "Mouse", "phase": "failed", "module": "m",
-            "error": {"code": "offline", "message": "no route"},
-        });
-        assert_eq!(setup_row(&card).unwrap().hint, t("setup.err.offline"));
-        card["error"]["code"] = json!("new reason");
-        assert_eq!(setup_row(&card).unwrap().hint, t("setup.err.other"));
-    }
 
     #[test]
     fn regions_stay_on_the_canvas() {
