@@ -87,6 +87,13 @@ and upstream drives both from one controller. The keyboard module (0.1.1) now se
 which the module no longer claims. K100 keyboards are no longer probed for the light
 endpoint.
 
+`sony-gamepad` (PR #83): the DualShock 4 and DualSense reports match upstream; it is on the
+list after its device list, which was still empty, was filled.
+
+The nine modules of PR #107 (Wooting V1 to V3 and six Cooler Master families) passed and are on
+the list. Two needed a fix first: the MM530 and MM7xx mice now enter custom mode as upstream
+does, and the MP750 mousepad switches to Static for direct colours.
+
 The current list is `packaging/modules/release-allowlist.txt`.
 
 Held back:
