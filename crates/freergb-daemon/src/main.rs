@@ -467,11 +467,20 @@ fn simulated_fans_only() -> bool {
 /// orderly shutdown as Ctrl+C.
 async fn terminated() {
     #[cfg(unix)]
-    if let Ok(mut signal) =
-        tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())
     {
-        signal.recv().await;
-        return;
+        use tokio::signal::unix::{signal, SignalKind};
+        // At the end of a session systemd sends SIGHUP right after SIGTERM. The
+        // handler stays, so it cannot kill the process while it releases devices.
+        if let (Ok(mut terminate), Ok(mut hangup)) = (
+            signal(SignalKind::terminate()),
+            signal(SignalKind::hangup()),
+        ) {
+            tokio::select! {
+                _ = terminate.recv() => {}
+                _ = hangup.recv() => {}
+            }
+            return;
+        }
     }
     #[cfg(windows)]
     {

@@ -777,6 +777,25 @@ impl CoolingSessions {
         }
     }
 }
+impl CoolingSessions {
+    /// Every job returns its channel. Bounded, because an authorization prompt
+    /// may be open; the worker's lease then returns the channel.
+    pub fn shutdown(&mut self, patience: Duration) {
+        self.sender.take();
+        let Some(thread) = self.thread.take() else {
+            return;
+        };
+        let deadline = Instant::now() + patience;
+        while !thread.is_finished() && Instant::now() < deadline {
+            std::thread::sleep(Duration::from_millis(10));
+        }
+        if thread.is_finished() {
+            let _ = thread.join();
+        } else {
+            tracing::error!("cooling sessions did not end in time");
+        }
+    }
+}
 impl Drop for CoolingSessions {
     fn drop(&mut self) {
         self.sender.take();

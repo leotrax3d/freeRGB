@@ -1190,16 +1190,11 @@ pub fn handle_line(engine: &SharedEngine, line: &str) -> Reply {
             .as_bool()
             .ok_or_else(|| invalid_params("paused:boolean required"))
             .and_then(|paused| {
-                // Interactive session first (explicit firmware return), then the
+                // Live sessions first (explicit firmware return), then the
                 // background channels in the protected service.
                 let helper = {
                     let mut engine = lock(engine);
-                    if paused {
-                        let status = engine.cooling_sessions.status();
-                        if let Some(job) = status.job_id {
-                            let _ = engine.cooling_sessions.stop(job);
-                        }
-                    }
+                    engine.set_cooling_paused(paused);
                     // GPU fans return to driver auto (or resume) alongside.
                     if let Err(error) = engine.gpu.set_paused(paused) {
                         tracing::warn!(%error, "GPU fan pause incomplete");
@@ -1219,9 +1214,10 @@ pub fn handle_line(engine: &SharedEngine, line: &str) -> Reply {
                         return Ok(json!({"paused": state}));
                     }
                 }
-                let helper = helper.ok_or_else(|| {
-                    (-32006, "Fan control requires the optional mainboard service".to_owned())
-                })?;
+                // Without the service, the fans above were all there are.
+                let Some(helper) = helper else {
+                    return Ok(json!({"paused": paused}));
+                };
                 crate::background::set_paused(&helper, paused)
                     .map(|state| json!({"paused": state}))
                     .map_err(|e| (-32006, e))

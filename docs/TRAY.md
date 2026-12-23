@@ -25,7 +25,7 @@ Menu:
   lighting, like when conflicting RGB software runs; resume restores the effect.
   Persisted in the daemon state; survives service restarts and reboots.
 * Brightness 25/50/75/100 % and lighting profiles.
-* Pause fan control (`cooling.fans.pause`): stops an interactive fan session and
+* Pause fan control (`cooling.fans.pause`): stops all interactive fan sessions and
   asks the protected service to return every background channel to firmware
   (BIOS) control. No UAC: pausing only reduces control and resuming restarts the
   configuration the user already authorized. Paused until resumed, also across
