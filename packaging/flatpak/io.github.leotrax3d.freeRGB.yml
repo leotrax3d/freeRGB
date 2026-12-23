@@ -7,7 +7,7 @@ sdk: org.freedesktop.Sdk
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
   - org.freedesktop.Sdk.Extension.llvm20
-command: freergb-launcher
+command: freergb-gui
 finish-args:
   - --share=ipc
   - --socket=wayland
@@ -34,7 +34,7 @@ modules:
       - cargo build --release --locked -p freergb-daemon -p freergb-cli -p freergb-gui -p freergb-gui-slint -p freergb-screen --bins
       - for b in freergbd freergb freergb-launcher freergb-gui freergb-gui-legacy freergb-screen-capture; do install -Dm755 target/release/$b /app/bin/$b; done
       - install -Dm644 packaging/linux/60-freergb.rules /app/share/freergb/60-freergb.rules
-      - sed -e 's/^Exec=.*/Exec=freergb-launcher/' -e "s/^Icon=.*/Icon=$FLATPAK_ID/" packaging/linux/freergb.desktop > app.desktop
+      - sed -e "s/^Icon=.*/Icon=$FLATPAK_ID/" packaging/linux/freergb.desktop > app.desktop
       - install -Dm644 app.desktop /app/share/applications/$FLATPAK_ID.desktop
       - install -Dm644 packaging/flatpak/$FLATPAK_ID.metainfo.xml /app/share/metainfo/$FLATPAK_ID.metainfo.xml
       - install -Dm644 assets/icons/freergb-256.png /app/share/icons/hicolor/256x256/apps/$FLATPAK_ID.png

@@ -3,6 +3,7 @@
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod access;
 mod automation;
 mod cooling;
 mod ctx;
@@ -22,6 +23,7 @@ mod profiles;
 mod scene;
 mod screen;
 mod sensors;
+mod service;
 mod settings;
 mod startup;
 mod strips;
@@ -41,6 +43,9 @@ use ui::{AppWindow, Shell, Tr};
 const UDEV_COMMAND: &str = "flatpak run --command=cat io.github.leotrax3d.freeRGB /app/share/freergb/60-freergb.rules | sudo tee /etc/udev/rules.d/60-freergb.rules >/dev/null && sudo udevadm control --reload-rules && sudo udevadm trigger";
 
 fn main() -> std::process::ExitCode {
+    if std::env::args_os().any(|arg| arg == service::AUTOSTART) {
+        return service::autostart();
+    }
     startup::run(open)
 }
 
@@ -65,6 +70,8 @@ fn open(software: bool) -> Result<(), slint::PlatformError> {
     marketplace::init(&ctx);
     cooling::init(&ctx);
     monitoring::init(&ctx);
+    service::init(&ctx);
+    access::init(&ctx);
     ctx.on_slice(shell_state);
 
     let shell = ui.global::<Shell>();

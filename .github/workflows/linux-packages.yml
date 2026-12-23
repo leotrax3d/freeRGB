@@ -25,7 +25,7 @@ jobs:
       - name: Install Flatpak
         run: |
           sudo apt-get update
-          sudo apt-get install -y flatpak flatpak-builder
+          sudo apt-get install -y flatpak flatpak-builder xvfb xauth
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           flatpak remote-add --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
       - name: Build bundle
@@ -50,6 +50,18 @@ jobs:
               sleep 1
               test "$i" -lt 20
             done
+            flatpak run --command=freergb "$APP" ctl daemon.shutdown
+          '
+          # The window starts the service itself, and it has to outlive the window.
+          # The runner has no RGB hardware.
+          xvfb-run -a dbus-run-session -- bash -euc '
+            sleep 2
+            flatpak run --env=FREERGB_SOFTWARE_RENDERER=1 "$APP" &
+            answers() { flatpak run --command=freergb "$APP" ctl daemon.version; }
+            for i in $(seq 40); do answers && break; sleep 1; test "$i" -lt 40; done
+            pkill -x freergb-gui
+            sleep 3
+            answers
             flatpak run --command=freergb "$APP" ctl daemon.shutdown
           '
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
