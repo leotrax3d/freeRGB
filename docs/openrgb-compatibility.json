@@ -18311,10 +18311,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "1532:00d6",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:razer-chroma: zone table does not cover the device matrix"
+   "implementation": "module:razer-chroma",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Razer Basilisk V3 Pro 35K Phantom Green (Wireless)",
@@ -18322,10 +18322,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "1532:00d7",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:razer-chroma: zone table does not cover the device matrix"
+   "implementation": "module:razer-chroma",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Razer Basilisk V3 X HyperSpeed",
@@ -18344,10 +18344,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "1532:00e2",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:razer-chroma: zone table does not cover the device matrix"
+   "implementation": "module:razer-chroma",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Razer Basilisk V4 Pro (Wireless)",
@@ -18355,10 +18355,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "1532:00e3",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:razer-chroma: zone table does not cover the device matrix"
+   "implementation": "module:razer-chroma",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Razer Blackwidow 2019",
@@ -19631,10 +19631,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "1532:0554",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:razer-chroma: uses upstream DetectRazerKrakenV3Controllers which is not ported yet"
+   "implementation": "module:razer-chroma",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Razer Kraken Kitty V3 Pro (Wired)",
@@ -19642,10 +19642,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "1532:0587",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:razer-chroma: uses upstream DetectRazerKrakenV4Controllers which is not ported yet"
+   "implementation": "module:razer-chroma",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Razer Kraken Kitty V3 Pro (Wireless)",
@@ -19653,10 +19653,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "1532:0588",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:razer-chroma: uses upstream DetectRazerKrakenV4Controllers which is not ported yet"
+   "implementation": "module:razer-chroma",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Razer Kraken Ultimate",
@@ -19675,10 +19675,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "1532:0549",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:razer-chroma: uses upstream DetectRazerKrakenV3Controllers which is not ported yet"
+   "implementation": "module:razer-chroma",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Razer Kraken V3 HyperSense",
@@ -19686,10 +19686,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "1532:0533",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:razer-chroma: uses upstream DetectRazerKrakenV3Controllers which is not ported yet"
+   "implementation": "module:razer-chroma",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Razer Kraken V3 X",
@@ -19697,10 +19697,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "1532:0537",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:razer-chroma: uses upstream DetectRazerKrakenV3Controllers which is not ported yet"
+   "implementation": "module:razer-chroma",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Razer Kraken V4 (Wired)",
@@ -19708,10 +19708,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "1532:056b",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:razer-chroma: uses upstream DetectRazerKrakenV4Controllers which is not ported yet"
+   "implementation": "module:razer-chroma",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Razer Kraken V4 (Wireless)",
@@ -19719,10 +19719,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "1532:056c",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:razer-chroma: uses upstream DetectRazerKrakenV4Controllers which is not ported yet"
+   "implementation": "module:razer-chroma",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Razer Lancehead 2017 (Wired)",

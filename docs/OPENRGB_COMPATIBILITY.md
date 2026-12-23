@@ -12,7 +12,7 @@ lists the device but refuses the interface OpenRGB uses);
 have no static IDs.
 
 Total: **2142** device entries in **197** families —
-hardware-verified: 2, implemented: 803, blocked: 1, not-implemented: 1336.
+hardware-verified: 2, implemented: 815, blocked: 1, not-implemented: 1324.
 
 ## By transport
 
@@ -21,7 +21,7 @@ hardware-verified: 2, implemented: 803, blocked: 1, not-implemented: 1336.
 | I2C/PCI (GPU) | 903 | 0 | 0 | 0 | 903 |
 | SMBus DRAM | 7 | 0 | 0 | 0 | 7 |
 | SMBus/I2C | 9 | 0 | 0 | 1 | 8 |
-| USB HID | 1175 | 2 | 803 | 0 | 370 |
+| USB HID | 1175 | 2 | 815 | 0 | 358 |
 | USB serial | 7 | 0 | 0 | 0 | 7 |
 | other (network/serial/OS) | 41 | 0 | 0 | 0 | 41 |
 
@@ -185,7 +185,7 @@ hardware-verified: 2, implemented: 803, blocked: 1, not-implemented: 1336.
 | `PNYLovelaceGPUController` | I2C/PCI (GPU) | 12 | 0 | 0 | 0 | 12 | — |
 | `PowerColorGPUController` | I2C/PCI (GPU) | 11 | 0 | 0 | 0 | 11 | — |
 | `QMKController` | USB HID, other (network/serial/OS) | 5 | 0 | 0 | 0 | 5 | — |
-| `RazerController` | USB HID | 201 | 0 | 173 | 0 | 28 | module:razer-chroma, module:razer-keyboard |
+| `RazerController` | USB HID | 201 | 0 | 185 | 0 | 16 | module:razer-chroma, module:razer-keyboard |
 | `RealtekARGBController` | USB HID | 1 | 0 | 0 | 0 | 1 | — |
 | `RealtekBridgeController` | USB HID | 3 | 0 | 0 | 0 | 3 | — |
 | `RedragonController` | USB HID | 11 | 0 | 11 | 0 | 0 | module:redragon-mouse |
@@ -1895,11 +1895,11 @@ hardware-verified: 2, implemented: 803, blocked: 1, not-implemented: 1336.
 | Razer Basilisk V3 Pro (Wireless) | `RazerController` | USB HID | 1532:00ab | module:razer-chroma | direct colour | implemented |
 | Razer Basilisk V3 Pro 35K (Wired) | `RazerController` | USB HID | 1532:00cc | module:razer-chroma | direct colour | implemented |
 | Razer Basilisk V3 Pro 35K (Wireless) | `RazerController` | USB HID | 1532:00cd | module:razer-chroma | direct colour | implemented |
-| Razer Basilisk V3 Pro 35K Phantom Green (Wired) | `RazerController` | USB HID | 1532:00d6 | — | — | not-implemented |
-| Razer Basilisk V3 Pro 35K Phantom Green (Wireless) | `RazerController` | USB HID | 1532:00d7 | — | — | not-implemented |
+| Razer Basilisk V3 Pro 35K Phantom Green (Wired) | `RazerController` | USB HID | 1532:00d6 | module:razer-chroma | direct colour | implemented |
+| Razer Basilisk V3 Pro 35K Phantom Green (Wireless) | `RazerController` | USB HID | 1532:00d7 | module:razer-chroma | direct colour | implemented |
 | Razer Basilisk V3 X HyperSpeed | `RazerController` | USB HID | 1532:00b9 | module:razer-chroma | direct colour | implemented |
-| Razer Basilisk V4 Pro (Wired) | `RazerController` | USB HID | 1532:00e2 | — | — | not-implemented |
-| Razer Basilisk V4 Pro (Wireless) | `RazerController` | USB HID | 1532:00e3 | — | — | not-implemented |
+| Razer Basilisk V4 Pro (Wired) | `RazerController` | USB HID | 1532:00e2 | module:razer-chroma | direct colour | implemented |
+| Razer Basilisk V4 Pro (Wireless) | `RazerController` | USB HID | 1532:00e3 | module:razer-chroma | direct colour | implemented |
 | Razer Blackwidow 2019 | `RazerController` | USB HID | 1532:0241 | module:razer-keyboard | direct colour | implemented |
 | Razer Blackwidow Chroma | `RazerController` | USB HID | 1532:0203 | module:razer-keyboard | direct colour | implemented |
 | Razer Blackwidow Chroma Tournament Edition | `RazerController` | USB HID | 1532:0209 | module:razer-keyboard | direct colour | implemented |
@@ -2015,15 +2015,15 @@ hardware-verified: 2, implemented: 803, blocked: 1, not-implemented: 1336.
 | Razer Kraken Kitty Black Edition | `RazerController` | USB HID | 1532:0f21 | module:razer-chroma | direct colour | implemented |
 | Razer Kraken Kitty Black Edition V2 | `RazerController` | USB HID | 1532:0560 | — | — | not-implemented |
 | Razer Kraken Kitty Edition | `RazerController` | USB HID | 1532:0f19 | module:razer-chroma | direct colour | implemented |
-| Razer Kraken Kitty V2 Pro | `RazerController` | USB HID | 1532:0554 | — | — | not-implemented |
-| Razer Kraken Kitty V3 Pro (Wired) | `RazerController` | USB HID | 1532:0587 | — | — | not-implemented |
-| Razer Kraken Kitty V3 Pro (Wireless) | `RazerController` | USB HID | 1532:0588 | — | — | not-implemented |
+| Razer Kraken Kitty V2 Pro | `RazerController` | USB HID | 1532:0554 | module:razer-chroma | direct colour | implemented |
+| Razer Kraken Kitty V3 Pro (Wired) | `RazerController` | USB HID | 1532:0587 | module:razer-chroma | direct colour | implemented |
+| Razer Kraken Kitty V3 Pro (Wireless) | `RazerController` | USB HID | 1532:0588 | module:razer-chroma | direct colour | implemented |
 | Razer Kraken Ultimate | `RazerController` | USB HID | 1532:0527 | — | — | not-implemented |
-| Razer Kraken V3 | `RazerController` | USB HID | 1532:0549 | — | — | not-implemented |
-| Razer Kraken V3 HyperSense | `RazerController` | USB HID | 1532:0533 | — | — | not-implemented |
-| Razer Kraken V3 X | `RazerController` | USB HID | 1532:0537 | — | — | not-implemented |
-| Razer Kraken V4 (Wired) | `RazerController` | USB HID | 1532:056b | — | — | not-implemented |
-| Razer Kraken V4 (Wireless) | `RazerController` | USB HID | 1532:056c | — | — | not-implemented |
+| Razer Kraken V3 | `RazerController` | USB HID | 1532:0549 | module:razer-chroma | direct colour | implemented |
+| Razer Kraken V3 HyperSense | `RazerController` | USB HID | 1532:0533 | module:razer-chroma | direct colour | implemented |
+| Razer Kraken V3 X | `RazerController` | USB HID | 1532:0537 | module:razer-chroma | direct colour | implemented |
+| Razer Kraken V4 (Wired) | `RazerController` | USB HID | 1532:056b | module:razer-chroma | direct colour | implemented |
+| Razer Kraken V4 (Wireless) | `RazerController` | USB HID | 1532:056c | module:razer-chroma | direct colour | implemented |
 | Razer Lancehead 2017 (Wired) | `RazerController` | USB HID | 1532:0059 | module:razer-chroma | direct colour | implemented |
 | Razer Lancehead 2017 (Wireless) | `RazerController` | USB HID | 1532:005a | module:razer-chroma | direct colour | implemented |
 | Razer Lancehead 2019 (Wired) | `RazerController` | USB HID | 1532:0070 | module:razer-chroma | direct colour | implemented |
