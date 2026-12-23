@@ -1999,6 +1999,8 @@ mod tests {
         assert!(saved(&f).is_empty());
     }
 
+    // sysfs identifies the chip by a symbolic link, which this test needs.
+    #[cfg(unix)]
     #[test]
     fn crash_recovery_finds_the_header_after_the_numbers_changed() {
         let f = Fixture::new("renumbered");
@@ -2011,9 +2013,7 @@ mod tests {
         };
         // The chip's identity is its device, as in sysfs.
         std::fs::create_dir_all(f.root.join("device")).unwrap();
-        let link = class.join("hwmon0/device");
-        #[cfg(unix)]
-        std::os::unix::fs::symlink(f.root.join("device"), link).unwrap();
+        std::os::unix::fs::symlink(f.root.join("device"), class.join("hwmon0/device")).unwrap();
         let mut p = f.provider();
         p.start(true, true).unwrap();
         p.assign(manual_70(&p)).unwrap();

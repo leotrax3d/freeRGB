@@ -276,7 +276,8 @@ fn main() -> Result<()> {
         });
     if !args.no_hardware {
         // GPU fans: discovery is read-only; a fan is written only after
-        // cooling.gpu.set. Journaled fans from a crash return to driver auto.
+        // cooling.gpu.set, or for a saved assignment with acknowledgement of the
+        // current safety notice. Journaled fans from a crash return first.
         let state_dir = (!args.no_state)
             .then(state::default_path)
             .flatten()
@@ -289,6 +290,7 @@ fn main() -> Result<()> {
             engine.gpu.set_guard(guard.clone());
         }
         engine.gpu.start();
+        engine.gpu.resume(engine.onboarding.safety_acknowledged());
     }
     #[cfg(windows)]
     if !args.no_hardware {

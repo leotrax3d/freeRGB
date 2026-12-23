@@ -11,14 +11,14 @@ no autostart checkbox anymore (owner decision 2026-10-23).
 
 ## Tray (`crates/freergb-tray`)
 
-A small separate process (Rust, `tray-icon`), one per session (named mutex
+Windows only. A small separate process (Rust, `tray-icon`), one per session (named mutex
 `Local\freeRGB.Tray.v1`). It only uses the daemon's local RPC API, like the GUI;
 administrator consent for fan configuration still happens via UAC in the daemon.
 It polls every 3 s; actions run on worker threads so a UAC prompt never freezes it.
 
 Menu:
 
-* Status lines: service/lighting state and fan state (running curves, faults,
+* Status lines: service/lighting state and fan state (running curves and sessions, faults,
   paused, locked until the safety notice is accepted, unavailable).
 * Open freeRGB / Open freeRGB Classic (left click on the icon opens the GUI).
 * Pause lighting (`lighting.pause`): devices return to their own hardware

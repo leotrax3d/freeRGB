@@ -110,6 +110,36 @@ pub struct CoolingPlugins {
     worker: Option<std::thread::JoinHandle<()>>,
 }
 
+/// Releases that were requested, but not yet confirmed by the supervisor.
+pub struct PluginDrain(Arc<Mutex<Inner>>);
+
+impl PluginDrain {
+    /// Waits for the supervisor before a revocation may be called successful.
+    pub fn wait(self, deadline: Instant) -> Result<(), String> {
+        loop {
+            let inner = lock(&self.0);
+            if let Some(error) = inner.faults.values().next() {
+                return Err(error.clone());
+            }
+            let pending = inner.slots.values().any(|slot| {
+                slot.busy
+                    || slot
+                        .status
+                        .as_ref()
+                        .is_some_and(|status| !status.controls.is_empty())
+            });
+            drop(inner);
+            if !pending {
+                return Ok(());
+            }
+            if Instant::now() >= deadline {
+                return Err("the plugin fans are still being returned".into());
+            }
+            std::thread::sleep(Duration::from_millis(10));
+        }
+    }
+}
+
 fn lock(inner: &Mutex<Inner>) -> MutexGuard<'_, Inner> {
     inner.lock().unwrap_or_else(|e| e.into_inner())
 }
@@ -259,31 +289,10 @@ impl CoolingPlugins {
         before - inner.assignments.len()
     }
 
-    /// Drain supervisor releases before reporting a successful revocation.
-    pub fn release_all_and_drain(&self) -> Result<(), String> {
+    /// Stops every assignment. The result is waited for without the engine lock.
+    pub fn begin_drain(&self) -> PluginDrain {
         self.release(None, None);
-        let deadline = Instant::now() + Duration::from_secs(5);
-        loop {
-            let inner = lock(&self.inner);
-            if let Some(error) = inner.faults.values().next() {
-                return Err(error.clone());
-            }
-            let pending = inner.slots.values().any(|slot| {
-                slot.busy
-                    || slot
-                        .status
-                        .as_ref()
-                        .is_some_and(|status| !status.controls.is_empty())
-            });
-            drop(inner);
-            if !pending {
-                return Ok(());
-            }
-            if Instant::now() >= deadline {
-                return Err("Plugin release timed out".into());
-            }
-            std::thread::sleep(Duration::from_millis(10));
-        }
+        PluginDrain(self.inner.clone())
     }
 
     /// Called every engine sensor tick with the shared composite feed.
