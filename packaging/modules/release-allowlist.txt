@@ -18,6 +18,7 @@ asus-aura-mousemat
 asus-monitor
 cherry
 clevo-lightbar
+coolermaster-argb
 coolermaster-mm712
 corsair-hydro-platinum
 corsair-k55-pro-xt
