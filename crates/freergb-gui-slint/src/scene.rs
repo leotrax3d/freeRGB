@@ -4,7 +4,7 @@
 use crate::targets::{Own, Span};
 use freergb_core::{Canvas, Orientation, Region, Rgb};
 use freergb_effects::EffectSpec;
-use slint::{Image, Rgb8Pixel, Rgba8Pixel, SharedPixelBuffer};
+use slint::{Image, Rgb8Pixel, SharedPixelBuffer};
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Shape {
@@ -15,19 +15,15 @@ pub struct Shape {
     pub r: f32,
 }
 
-/// What a drawn part is made of; the page has one look for each.
+/// The flat shapes that devices are made of; the page has one look for each.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Part {
-    /// Housing seen from above.
+    /// Housing: a plain rounded area.
     Body,
-    /// A recess in the housing.
-    Inset,
-    /// Fan: frame, light ring and blades; its LEDs are the ring.
-    Fan,
-    /// Headband of a headset.
+    /// Hub in the middle of a fan.
+    Hub,
+    /// Headband of a headset: the upper half of a ring.
     Band,
-    /// A seam between two parts.
-    Seam,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -40,24 +36,12 @@ pub struct Device {
     pub h: f32,
     pub bodies: Vec<(Part, Shape)>,
     pub leds: Vec<Shape>,
-    pub emitter: Emitter,
     /// Which LED of the real device each drawn one stands for.
     pub real: Vec<usize>,
     pub region: Region,
     pub orientation: Orientation,
     pub brightness: f32,
     pub online: bool,
-}
-
-/// How the LEDs of a device are seen.
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub enum Emitter {
-    /// Under dark key caps: through the legend and between the keys.
-    Keys,
-    /// Behind a diffuser, so neighbours run into each other.
-    Bare,
-    /// Drawn as the ring of [`Part::Fan`].
-    Ring,
 }
 
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -85,7 +69,6 @@ struct Drawing {
     h: f32,
     bodies: Vec<(Part, Shape)>,
     leds: Vec<Shape>,
-    emitter: Emitter,
 }
 
 /// A 75 %-style board: five rows with the usual wide keys.
@@ -109,75 +92,66 @@ fn keyboard() -> Drawing {
     const KEY: f32 = 27.0;
     let mut leds = Vec::new();
     for (row, keys) in ROWS.iter().enumerate() {
-        let mut x = 9.0;
+        let mut x = 11.0;
         for key in *keys {
             leds.push(shape(
                 x,
-                9.0 + row as f32 * KEY,
-                key * KEY - 4.0,
-                KEY - 4.0,
-                4.0,
+                11.0 + row as f32 * KEY,
+                key * KEY - 6.0,
+                KEY - 6.0,
+                5.0,
             ));
             x += key * KEY;
         }
     }
-    let (w, h) = (15.0 * KEY + 14.0, 6.0 * KEY + 14.0);
+    let (w, h) = (15.0 * KEY + 16.0, 6.0 * KEY + 16.0);
     Drawing {
         w,
         h,
-        bodies: vec![(Part::Body, shape(0.0, 0.0, w, h, 10.0))],
+        bodies: vec![(Part::Body, shape(0.0, 0.0, w, h, 16.0))],
         leds,
-        emitter: Emitter::Keys,
     }
 }
 
 fn mouse() -> Drawing {
-    let (w, h) = (70.0, 124.0);
-    let mut leds = vec![
-        shape(33.0, 20.0, 4.0, 20.0, 2.0),
-        shape(29.0, 88.0, 12.0, 12.0, 6.0),
-    ];
+    let (w, h) = (80.0, 136.0);
+    let mut leds = vec![shape(w / 2.0 - 4.5, 24.0, 9.0, 26.0, 4.5)];
     for i in 0..5 {
-        let y = 46.0 + i as f32 * 9.0;
-        leds.push(shape(3.0, y, 2.0, 9.0, 0.0));
-        leds.push(shape(w - 5.0, y, 2.0, 9.0, 0.0));
+        leds.push(shape(11.0 + i as f32 * 12.0, 98.0, 9.0, 9.0, 2.5));
     }
     Drawing {
         w,
         h,
-        bodies: vec![
-            (Part::Body, shape(0.0, 0.0, w, h, 33.0)),
-            (Part::Seam, shape(34.5, 2.0, 1.0, 50.0, 0.0)),
-            (Part::Inset, shape(29.0, 14.0, 12.0, 32.0, 6.0)),
-        ],
+        bodies: vec![(Part::Body, shape(0.0, 0.0, w, h, 40.0))],
         leds,
-        emitter: Emitter::Bare,
     }
 }
 
 fn fans(count: usize) -> Drawing {
     const SIZE: f32 = 118.0;
-    const RING: f32 = 50.0;
+    const RING: f32 = 46.0;
+    const HUB: f32 = 30.0;
     let mut bodies = Vec::new();
     let mut leds = Vec::new();
     for fan in 0..count {
-        let left = fan as f32 * (SIZE + 2.0);
-        bodies.push((Part::Fan, shape(left, 0.0, SIZE, SIZE, 10.0)));
+        let left = fan as f32 * (SIZE + 6.0);
+        bodies.push((Part::Body, shape(left, 0.0, SIZE, SIZE, 18.0)));
+        let hub = (SIZE - HUB) / 2.0;
+        bodies.push((Part::Hub, shape(left + hub, hub, HUB, HUB, HUB / 2.0)));
         for i in 0..FAN_LEDS {
             let angle = i as f32 / FAN_LEDS as f32 * std::f32::consts::TAU;
             let (cx, cy) = (
                 left + SIZE / 2.0 + angle.sin() * RING,
                 SIZE / 2.0 - angle.cos() * RING,
             );
-            leds.push(shape(cx - 4.0, cy - 4.0, 8.0, 8.0, 4.0));
+            leds.push(shape(cx - 4.5, cy - 4.5, 9.0, 9.0, 4.5));
         }
     }
     Drawing {
-        w: count as f32 * (SIZE + 2.0) - 2.0,
+        w: count as f32 * (SIZE + 6.0) - 6.0,
         h: SIZE,
         bodies,
         leds,
-        emitter: Emitter::Ring,
     }
 }
 
@@ -185,37 +159,34 @@ fn memory() -> Drawing {
     let mut bodies = Vec::new();
     let mut leds = Vec::new();
     for stick in 0..2 {
-        let x = stick as f32 * 26.0;
-        bodies.push((Part::Body, shape(x, 0.0, 18.0, 124.0, 4.0)));
+        let x = stick as f32 * 27.0;
+        bodies.push((Part::Body, shape(x, 0.0, 21.0, 124.0, 7.0)));
         for i in 0..8 {
-            leds.push(shape(x + 6.0, 6.0 + i as f32 * 14.0, 6.0, 14.0, 0.0));
+            leds.push(shape(x + 6.0, 8.5 + i as f32 * 14.0, 9.0, 9.0, 2.5));
         }
     }
     Drawing {
-        w: 44.0,
+        w: 48.0,
         h: 124.0,
         bodies,
         leds,
-        emitter: Emitter::Bare,
     }
 }
 
 fn headset() -> Drawing {
     let bodies = vec![
         (Part::Band, shape(11.0, 0.0, 98.0, 60.0, 49.0)),
-        (Part::Body, shape(0.0, 46.0, 30.0, 62.0, 13.0)),
-        (Part::Body, shape(90.0, 46.0, 30.0, 62.0, 13.0)),
+        (Part::Body, shape(0.0, 46.0, 32.0, 62.0, 15.0)),
+        (Part::Body, shape(88.0, 46.0, 32.0, 62.0, 15.0)),
     ];
-    let leds = vec![
-        shape(10.0, 72.0, 10.0, 10.0, 5.0),
-        shape(100.0, 72.0, 10.0, 10.0, 5.0),
-    ];
+    let led = |x: f32, i: u8| shape(x, 58.5 + f32::from(i) * 14.0, 9.0, 9.0, 2.5);
+    let ears = [11.5, 99.5];
+    let leds = ears.iter().flat_map(|x| (0..3).map(move |i| led(*x, i)));
     Drawing {
         w: 120.0,
         h: 108.0,
         bodies,
-        leds,
-        emitter: Emitter::Bare,
+        leds: leds.collect(),
     }
 }
 
@@ -226,15 +197,18 @@ fn strip(leds: usize) -> Drawing {
     } else {
         432.0 / count as f32
     };
+    let led = (step * 0.68).min(9.0);
     let w = count as f32 * step + 12.0;
     Drawing {
         w,
-        h: 16.0,
-        bodies: vec![(Part::Body, shape(0.0, 0.0, w, 16.0, 8.0))],
+        h: 21.0,
+        bodies: vec![(Part::Body, shape(0.0, 0.0, w, 21.0, 10.5))],
         leds: (0..count)
-            .map(|i| shape(6.0 + i as f32 * step, 5.0, step, 6.0, 0.0))
+            .map(|i| {
+                let x = 6.0 + (i as f32 + 0.5) * step - led / 2.0;
+                shape(x, (21.0 - led) / 2.0, led, led, led * 0.28)
+            })
             .collect(),
-        emitter: Emitter::Bare,
     }
 }
 
@@ -346,7 +320,6 @@ pub fn arrange(sources: &[Source], aspect: f32) -> Scene {
                     h: d.h,
                     bodies: d.bodies.clone(),
                     leds: d.leds.clone(),
-                    emitter: d.emitter,
                     real: real_leds(d, s),
                     region: s.region,
                     orientation: s.orientation,
@@ -446,99 +419,6 @@ pub fn colors<'a>(
         .collect()
 }
 
-/// Pixels of the light image per scene unit.
-const LIGHT_SCALE: f32 = 0.4;
-/// How far the light image extends past the scene.
-pub const REACH: f32 = 40.0;
-
-/// Three box blurs in a row, close to a Gaussian of about `radius` pixels.
-fn blur(light: &mut [[f32; 3]], w: usize, h: usize, radius: usize) {
-    let mut other = vec![[0.0f32; 3]; light.len()];
-    let share = 1.0 / (2 * radius + 1) as f32;
-    let mut sums = vec![[0.0f32; 3]; w];
-    for _ in 0..3 {
-        for (from, to) in light.chunks_exact(w).zip(other.chunks_exact_mut(w)) {
-            let mut sum = [0.0f32; 3];
-            for x in 0..w + radius {
-                if x < w {
-                    sum = std::array::from_fn(|c| sum[c] + from[x][c]);
-                }
-                if x > 2 * radius {
-                    let gone = from[x - 2 * radius - 1];
-                    sum = std::array::from_fn(|c| sum[c] - gone[c]);
-                }
-                if x >= radius {
-                    to[x - radius] = sum.map(|v| v * share);
-                }
-            }
-        }
-        // Down the columns, but a whole row at a time: that is much faster.
-        sums.fill([0.0; 3]);
-        let row = |y: usize| y * w..(y + 1) * w;
-        for y in 0..h + radius {
-            if y < h {
-                for (sum, new) in sums.iter_mut().zip(&other[row(y)]) {
-                    *sum = std::array::from_fn(|c| sum[c] + new[c]);
-                }
-            }
-            if y > 2 * radius {
-                for (sum, gone) in sums.iter_mut().zip(&other[row(y - 2 * radius - 1)]) {
-                    *sum = std::array::from_fn(|c| sum[c] - gone[c]);
-                }
-            }
-            if y >= radius {
-                for (out, sum) in light[row(y - radius)].iter_mut().zip(&sums) {
-                    *out = sum.map(|v| v * share);
-                }
-            }
-        }
-    }
-}
-
-/// Light that the LEDs throw on their surroundings: bright right next to them
-/// and gone within a few centimetres. Transparent, so it works on any ground.
-pub fn glow(scene: &Scene, colors: &[Vec<Rgb>]) -> Image {
-    let w = ((scene.w + 2.0 * REACH) * LIGHT_SCALE).ceil().max(1.0) as usize;
-    let h = ((scene.h + 2.0 * REACH) * LIGHT_SCALE).ceil().max(1.0) as usize;
-    let mut near = vec![[0.0f32; 3]; w * h];
-    for (device, colors) in scene.devices.iter().zip(colors) {
-        if !device.online {
-            continue;
-        }
-        for (led, color) in device.leds.iter().zip(colors) {
-            let c = color.to_array().map(f32::from);
-            let left = (device.x + led.x + REACH) * LIGHT_SCALE;
-            let top = (device.y + led.y + REACH) * LIGHT_SCALE;
-            let (right, bottom) = (left + led.w * LIGHT_SCALE, top + led.h * LIGHT_SCALE);
-            for y in top as usize..(bottom.ceil() as usize).min(h) {
-                for x in left as usize..(right.ceil() as usize).min(w) {
-                    // Share of the pixel that the LED covers.
-                    let cover = |from: f32, to: f32, at: usize| {
-                        (to.min(at as f32 + 1.0) - from.max(at as f32)).max(0.0)
-                    };
-                    let share = cover(left, right, x) * cover(top, bottom, y);
-                    for i in 0..3 {
-                        near[y * w + x][i] += c[i] * share;
-                    }
-                }
-            }
-        }
-    }
-    blur(&mut near, w, h, 1);
-    let mut far = near.clone();
-    blur(&mut far, w, h, 4);
-    let mut buffer = SharedPixelBuffer::<Rgba8Pixel>::new(w as u32, h as u32);
-    for ((out, near), far) in buffer.make_mut_slice().iter_mut().zip(&near).zip(&far) {
-        let light: [f32; 3] = std::array::from_fn(|i| near[i] * 0.62 + far[i] * 0.42);
-        let peak = light[0].max(light[1]).max(light[2]);
-        if peak >= 1.0 {
-            let [r, g, b] = light.map(|v| (v / peak * 255.0) as u8);
-            *out = Rgba8Pixel::new(r, g, b, peak.min(255.0) as u8);
-        }
-    }
-    Image::from_rgba8(buffer)
-}
-
 /// The effect canvas itself as an image (tiles, layout background).
 pub fn canvas_image(canvas: &Canvas) -> Image {
     let (w, h) = (canvas.width(), canvas.height());
@@ -593,25 +473,6 @@ mod tests {
                 assert!(apart, "{} overlaps {}", a.id, b.id);
             }
         }
-    }
-
-    #[test]
-    fn blur_spreads_light_evenly_and_keeps_its_amount() {
-        let (w, h) = (31, 27);
-        let mut light = vec![[0.0f32; 3]; w * h];
-        light[13 * w + 15] = [900.0, 90.0, 0.0];
-        blur(&mut light, w, h, 2);
-        let at = |x: usize, y: usize| light[y * w + x];
-        let total: f32 = light.iter().map(|c| c[0]).sum();
-        assert!((total - 900.0).abs() < 0.1, "{total}");
-        for d in 1..=6 {
-            let sides = [at(15 - d, 13), at(15, 13 - d), at(15, 13 + d)];
-            for side in sides {
-                assert!((side[0] - at(15 + d, 13)[0]).abs() < 0.01, "{d}");
-            }
-            assert!(at(15 + d, 13)[0] < at(14 + d, 13)[0], "{d}");
-        }
-        assert!(at(15 + 7, 13)[0].abs() < 0.01);
     }
 
     #[test]

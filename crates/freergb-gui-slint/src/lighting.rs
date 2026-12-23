@@ -66,8 +66,6 @@ struct State {
     places: BTreeMap<String, Vec<(f32, f32)>>,
     scene: scene::Scene,
     colors: Vec<Rc<VecModel<slint::Color>>>,
-    /// Colours of the current glow image; none after the scene changed.
-    glowing: Option<Vec<Vec<Rgb>>>,
     tiles: Vec<Tile>,
     tile_model: Rc<VecModel<EffectTile>>,
     /// Colours of the installed effects in `installed_model`.
@@ -131,7 +129,6 @@ pub fn init(ctx: &Ctx, software: bool) {
         places: BTreeMap::new(),
         scene: scene::Scene::default(),
         colors: Vec::new(),
-        glowing: None,
         tiles,
         tile_model: Rc::default(),
         installed: Vec::new(),
@@ -149,7 +146,6 @@ pub fn init(ctx: &Ctx, software: bool) {
     g.set_installed(state.borrow().installed_model.clone().into());
     g.set_tile_shape(TILE_SHAPE);
     g.set_fields(state.borrow().fields.clone().into());
-    g.set_glow_margin(scene::REACH);
     show_tiles(&mut state.borrow_mut());
     show_spec(ctx, &state);
 
@@ -680,7 +676,6 @@ fn show_devices(ctx: &Ctx, state: &Shared, devices: &Value) {
     }
     s.scene = scene::arrange(&next, STAGE_ASPECT);
     s.sources = next;
-    s.glowing = None;
     let shape = |s: &scene::Shape| Shape {
         x: s.x,
         y: s.y,
@@ -711,7 +706,6 @@ fn show_devices(ctx: &Ctx, state: &Shared, devices: &Value) {
                 shape: shape(s),
             })),
             leds: rows(d.leds.iter().map(shape)),
-            emitter: d.emitter as i32,
             colors: colors.clone().into(),
             online: d.online,
             own: s.owns.contains_key(&d.id),
@@ -876,18 +870,12 @@ fn animate(ctx: &Ctx, state: &Shared) {
     drop(live);
     for (model, colors) in s.colors.iter().zip(&colors) {
         for (i, c) in colors.iter().enumerate() {
-            // An unlit LED stays visible as a dark cap.
-            let [r, g, b] = c.to_array().map(|v| v.max(26));
+            let [r, g, b] = matrix::shown(*c).map(|v| v as u8);
             let next = slint::Color::from_rgb_u8(r, g, b);
             if model.row_data(i) != Some(next) {
                 model.set_row_data(i, next);
             }
         }
-    }
-    // Steady light keeps its glow image.
-    if s.glowing.as_ref() != Some(&colors) {
-        g.set_glow(scene::glow(&s.scene, &colors));
-        s.glowing = Some(colors);
     }
 }
 
