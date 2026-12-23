@@ -92,9 +92,11 @@ pub fn init(ctx: &Ctx) {
     let tiles = EffectSpec::NAMES
         .iter()
         .filter_map(|name| {
+            let mut spec = EffectSpec::default_for(name)?;
+            widen_scanner(&mut spec);
             Some(Tile {
                 name,
-                effect: EffectSpec::default_for(name)?.build_with(&context),
+                effect: spec.build_with(&context),
             })
         })
         .collect();
@@ -417,8 +419,8 @@ fn installed_effects(status: &Value) -> Vec<(&str, &str, [slint::Color; 2])> {
         .collect()
 }
 
-fn gradient_image([from, to]: [slint::Color; 2], quiet: bool) -> slint::Image {
-    let mut canvas = Canvas::new(TILE.0, TILE.1);
+fn gradient_image([from, to]: [slint::Color; 2]) -> slint::Image {
+    let mut canvas = Canvas::new(scene::KEYS.0, scene::KEYS.1);
     let (w, h) = (canvas.width(), canvas.height());
     for x in 0..w {
         let at = x as f32 / (w - 1) as f32;
@@ -432,7 +434,7 @@ fn gradient_image([from, to]: [slint::Color; 2], quiet: bool) -> slint::Image {
             canvas.set(x, y, rgb);
         }
     }
-    scene::tile_image(&canvas, quiet)
+    scene::keys_image(&canvas)
 }
 
 fn show_installed(ctx: &Ctx, state: &Shared, status: &Value) {
@@ -453,7 +455,7 @@ fn show_installed(ctx: &Ctx, state: &Shared, status: &Value) {
             name: id.into(),
             label: name.into(),
             hint: "".into(),
-            preview: gradient_image(preview, id != active),
+            preview: gradient_image(preview),
             active: id == active,
         })
         .collect();
@@ -749,11 +751,21 @@ fn demo_audio(audio: &Mutex<AudioFeatures>, seconds: f32) {
     a.level = 0.25 + 0.6 * beat;
 }
 
-/// Pixels of the picture on an effect tile, enough for a sharp HiDPI screen.
-const TILE: (usize, usize) = (168, 96);
+/// The bar of the scanner must cover some of the few keys on a tile.
+fn widen_scanner(spec: &mut EffectSpec) {
+    match spec {
+        EffectSpec::Scanner { width, .. } => *width = 0.3,
+        EffectSpec::Layers { layers } => {
+            for layer in layers {
+                widen_scanner(&mut layer.effect);
+            }
+        }
+        _ => {}
+    }
+}
 
-/// Seconds that the picture shows from left to right, for effects that change
-/// over time only and would otherwise be a plain area.
+/// Seconds that the still picture shows from left to right, for effects that
+/// change over time only and would otherwise look like a single colour.
 fn time_axis(effect: &str) -> Option<f32> {
     match effect {
         "breathing" => Some(3.0),
@@ -767,9 +779,9 @@ fn tile_preview(
     tile: &mut Tile,
     at: Duration,
     audio: &Mutex<AudioFeatures>,
-    quiet: bool,
+    playing: bool,
 ) -> slint::Image {
-    let (w, h) = TILE;
+    let (w, h) = scene::KEYS;
     let mut canvas = Canvas::new(w, h);
     if tile.name == "screen_ambience" {
         // Needs the live screen; show a sunset instead of a black tile.
@@ -781,7 +793,7 @@ fn tile_preview(
             );
             Rgb::new(r as u8, g as u8, b as u8)
         });
-    } else if let Some(span) = time_axis(tile.name) {
+    } else if let Some(span) = time_axis(tile.name).filter(|_| !playing) {
         let mut moment = Canvas::new(1, 1);
         for x in 0..w {
             // The colour cycle shows one colour after the other, not a rainbow.
@@ -799,16 +811,10 @@ fn tile_preview(
             }
         }
         demo_audio(audio, at.as_secs_f32());
-    } else if tile.name == "twinkle" {
-        // Single LEDs would be too small to see.
-        const PITCH: usize = 8;
-        let mut leds = Canvas::new(w / PITCH, h / PITCH);
-        tile.effect.render(at, &mut leds);
-        canvas = scene::dots(&leds, PITCH);
     } else {
         tile.effect.render(at, &mut canvas);
     }
-    scene::tile_image(&canvas, quiet)
+    scene::keys_image(&canvas)
 }
 
 fn show_tiles(s: &mut State) {
@@ -821,12 +827,7 @@ fn show_tiles(s: &mut State) {
             name: tile.name.into(),
             label: label(tile.name).into(),
             hint: "".into(),
-            preview: tile_preview(
-                tile,
-                Duration::from_millis(1500),
-                &s.audio,
-                tile.name != active,
-            ),
+            preview: tile_preview(tile, Duration::from_millis(1500), &s.audio, false),
             active: tile.name == active,
         })
         .collect();
@@ -897,7 +898,7 @@ fn animate(ctx: &Ctx, state: &Shared) {
     }
     if let Some(i) = s.tiles.iter().position(|tile| tile.name == s.hovered) {
         if let Some(mut row) = s.tile_model.row_data(i) {
-            row.preview = tile_preview(&mut s.tiles[i], at, &s.audio, false);
+            row.preview = tile_preview(&mut s.tiles[i], at, &s.audio, true);
             s.tile_model.set_row_data(i, row);
         }
     }

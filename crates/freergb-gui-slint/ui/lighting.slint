@@ -260,39 +260,47 @@ export component Stage inherits Rectangle {
     }
 }
 
+// A small keyboard that plays the effect while pointed at, and its name.
 component Tile inherits Rectangle {
     in property <EffectTile> data;
     callback clicked;
-    height: 60px;
-    border-radius: Theme.radius;
-    border-width: 1px;
-    border-color: data.active ? Theme.foreground : touch.has-hover ? Theme.ring : Theme.border;
-    background: data.active ? Theme.accent : Theme.card;
-    animate border-color { duration: Theme.fast; }
+    height: plate.height + 28px;
     accessible-role: button;
     accessible-label: data.label;
     accessible-checkable: true;
     accessible-checked: data.active;
     accessible-action-default => { root.clicked(); }
-    HorizontalLayout {
-        padding: 7px;
-        spacing: root.width < 190px ? 8px : 12px;
-        // Plays the effect while pointed at.
-        Rectangle {
-            // Narrow tiles give the name the room.
-            width: root.width < 190px ? 40px : 80px;
-            border-radius: Theme.radius-sm;
-            clip: true;
-            Image { width: 100%; height: 100%; source: root.data.preview; image-fit: fill; image-rendering: smooth; }
-        }
-        Txt {
-            text: root.data.label;
-            font-size: root.width < 190px ? Theme.text-xs : Theme.text-sm;
-            font-weight: root.data.active ? Theme.medium : 400;
-            wrap: word-wrap;
-            overflow: elide;
-            horizontal-stretch: 1;
-        }
+    // Ring around the effect in use, with a gap to its colours.
+    if data.active: Rectangle {
+        x: -3px;
+        y: -3px;
+        width: plate.width + 6px;
+        height: plate.height + 6px;
+        border-radius: Theme.radius + 3px;
+        border-width: 2px;
+        border-color: Theme.foreground;
+    }
+    plate := Rectangle {
+        y: 0;
+        height: self.width * 0.4;
+        border-radius: Theme.radius;
+        // Dark in both designs, like the devices above.
+        background: touch.has-hover ? #232327 : #18181b;
+        border-width: Theme.dark ? 1px : 0;
+        border-color: touch.has-hover ? #3f3f46 : #27272a;
+        animate background { duration: Theme.fast; }
+        Image { width: 100%; height: 100%; source: root.data.preview; image-fit: fill; image-rendering: smooth; }
+    }
+    Text {
+        x: 2px;
+        y: plate.height + 7px;
+        width: parent.width - 4px;
+        text: root.data.label;
+        color: root.data.active || touch.has-hover ? Theme.foreground : Theme.muted-foreground;
+        font-size: Theme.text-sm;
+        font-weight: root.data.active ? Theme.medium : 400;
+        overflow: elide;
+        accessible-role: none;
     }
     touch := TouchArea {
         mouse-cursor: pointer;
@@ -313,13 +321,14 @@ component Tile inherits Rectangle {
 component TileGrid inherits Rectangle {
     in property <[EffectTile]> tiles;
     callback picked(string);
-    property <int> columns: max(2, Math.floor((self.width + 10px) / 210px));
-    property <length> cell: (self.width - (columns - 1) * 10px) / columns;
-    height: Math.ceil(tiles.length / columns) * 70px - 10px;
+    property <int> columns: max(2, Math.floor((self.width + 12px) / 162px));
+    property <length> cell: (self.width - (columns - 1) * 12px) / columns;
+    property <length> pitch: cell * 0.4 + 36px;
+    height: Math.ceil(tiles.length / columns) * pitch - 8px;
     vertical-stretch: 0;
     for tile[i] in tiles: Tile {
-        x: mod(i, root.columns) * (root.cell + 10px);
-        y: Math.floor(i / root.columns) * 70px;
+        x: mod(i, root.columns) * (root.cell + 12px);
+        y: Math.floor(i / root.columns) * root.pitch;
         width: root.cell;
         data: tile;
         clicked => { root.picked(tile.name); }
