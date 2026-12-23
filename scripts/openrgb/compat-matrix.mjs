@@ -80,7 +80,7 @@ for (const fam of readdirSync(controllers, { withFileTypes: true }).filter((e) =
   const owned = new Map(texts.map((t) => {
     const own = {};
     collect(t, own);
-    for (const m of t.matchAll(/\b([A-Z][A-Z0-9_]*(?:PAGE|USAGE))(?:\s*=\s*|[ \t]+)(0[xX][0-9A-Fa-f]+|\d+)/g)) own[m[1]] ??= Number(m[2]);
+    for (const m of t.matchAll(/\b([A-Z][A-Z0-9_]*(?:PAGE|USAGE))(?:\s*=\s*|[ \t]+)(0[xX][0-9A-Fa-f]+|\d+)/g)) own[m[1]] = Number(m[2]);
     return [t, own];
   }));
   for (const text of texts) for (const m of text.matchAll(registerRe)) {

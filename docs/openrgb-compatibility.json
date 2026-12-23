@@ -12734,10 +12734,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_PU",
    "ids": "17ef:60e4",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:lenovo: Lenovo Lenovo Legion M300: wrong interface, or its m300 protocol has no colour path without saving"
+   "implementation": "module:lenovo",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Lenovo Legion Y740",

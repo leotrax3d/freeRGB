@@ -12,7 +12,7 @@ lists the device but refuses the interface OpenRGB uses);
 have no static IDs.
 
 Total: **2142** device entries in **197** families —
-hardware-verified: 2, implemented: 851, blocked: 1, not-implemented: 1288.
+hardware-verified: 2, implemented: 852, blocked: 1, not-implemented: 1287.
 
 ## By transport
 
@@ -21,7 +21,7 @@ hardware-verified: 2, implemented: 851, blocked: 1, not-implemented: 1288.
 | I2C/PCI (GPU) | 903 | 0 | 0 | 0 | 903 |
 | SMBus DRAM | 7 | 0 | 0 | 0 | 7 |
 | SMBus/I2C | 9 | 0 | 0 | 1 | 8 |
-| USB HID | 1175 | 2 | 851 | 0 | 322 |
+| USB HID | 1175 | 2 | 852 | 0 | 321 |
 | USB serial | 7 | 0 | 0 | 0 | 7 |
 | other (network/serial/OS) | 41 | 0 | 0 | 0 | 41 |
 
@@ -139,7 +139,7 @@ hardware-verified: 2, implemented: 851, blocked: 1, not-implemented: 1288.
 | `LaviewTechnologyController` | USB HID | 1 | 0 | 0 | 0 | 1 | — |
 | `LEDStripController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
 | `LegoDimensionsToypadBaseController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:lego-dimensions-toypad |
-| `LenovoControllers` | USB HID | 24 | 0 | 22 | 0 | 2 | module:lenovo |
+| `LenovoControllers` | USB HID | 24 | 0 | 23 | 0 | 1 | module:lenovo |
 | `LenovoMotherboardController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:lenovo-motherboard-led |
 | `LexipMouseController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:lexip-mouse |
 | `LGMonitorController` | USB HID | 1 | 0 | 0 | 0 | 1 | — |
@@ -1388,7 +1388,7 @@ hardware-verified: 2, implemented: 851, blocked: 1, not-implemented: 1288.
 | Lenovo Legion 7S Gen 8 | `LenovoControllers` | USB HID | 048d:c987 | module:lenovo | direct colour | implemented |
 | Lenovo Legion K500 | `LenovoControllers` | USB HID | 17ef:60d5 | module:lenovo | direct colour | implemented |
 | Lenovo Legion K510 Mini Pro | `LenovoControllers` | USB HID | 17ef:619a | — | — | not-implemented |
-| Lenovo Legion M300 | `LenovoControllers` | USB HID | 17ef:60e4 | — | — | not-implemented |
+| Lenovo Legion M300 | `LenovoControllers` | USB HID | 17ef:60e4 | module:lenovo | direct colour | implemented |
 | Lenovo Legion Y740 | `LenovoControllers` | USB HID | 048d:c935 | module:lenovo | direct colour | implemented |
 | Lenovo | `LenovoMotherboardController` | USB HID | 17ef:c955 | module:lenovo-motherboard-led | direct colour | implemented |
 | Np93 ALPHA - Gaming Mouse | `LexipMouseController` | USB HID | 04d8:fd0a | module:lexip-mouse | direct colour | implemented |
