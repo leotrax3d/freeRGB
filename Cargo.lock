@@ -2401,8 +2401,12 @@ dependencies = [
 name = "freergb-installer"
 version = "0.1.0-beta.8"
 dependencies = [
- "eframe",
  "freergb-update",
+ "semver",
+ "serde_json",
+ "slint",
+ "slint-build",
+ "sys-locale",
  "winresource",
 ]
 
@@ -2787,6 +2791,15 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-hp-omen-30l"
+version = "0.1.0"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
+name = "freergb-module-hyperx-alloy-origins"
 version = "0.1.0"
 dependencies = [
  "freergb-core",

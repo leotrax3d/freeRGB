@@ -106,6 +106,14 @@
     default, bound to 127.0.0.1, lighting only, one Direct mode per device. Colours
     stay until the user chooses an effect. freeRGB's own client is refused so it
     cannot loop. See OPENRGB_SERVER.md.
-23. **Network LED strips (2026-12-22).** E1.31, DDP and WLED are built in, written from
+23. **Effects per device and zone (2026-12-22).** One main effect stays the
+    default. Assignments are exceptions on top of it (zone, then device, then
+    main effect), stored in the state and in profiles as an optional field, so
+    old profiles load unchanged. Zones are LED groups chosen by the user or
+    suggested from LED names, because drivers report no zones. An own effect
+    fills its device or zone unless it is told to follow the canvas. Equal
+    effects share one instance, and only the pixels that LEDs look at are
+    computed, so many effects cost little more than one.
+24. **Network LED strips (2026-12-22).** E1.31, DDP and WLED are built in, written from
     the protocol descriptions. Only local unicast IP addresses the user entered; no
     discovery or multicast. Local test receivers only, no hardware acceptance.
