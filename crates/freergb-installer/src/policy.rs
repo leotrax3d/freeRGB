@@ -175,7 +175,11 @@ pub fn mainboard_failure(result: &str) -> (&'static str, String) {
         serde_json::from_str(result.trim_start_matches('\u{feff}')).unwrap_or_default();
     let key = match result["step"].as_str() {
         Some("download") => "notice.mainboard_download",
+        Some("dotnet") => "notice.mainboard_dotnet",
         Some("driver") => "notice.mainboard_driver",
+        Some("runtime") => "notice.mainboard_runtime",
+        Some("service") => "notice.mainboard_service",
+        Some("account") => "notice.mainboard_account",
         _ => "notice.mainboard_failed",
     };
     let message = result["message"].as_str().unwrap_or("no result file");
@@ -191,6 +195,8 @@ pub struct Cli {
     pub tasks: Option<Vec<String>>,
     pub log: Option<String>,
     pub with_mainboard: bool,
+    /// Only set up motherboard support of this installation, without a window.
+    pub only_mainboard: bool,
     pub remove_data: bool,
     pub elevated: bool,
 }
@@ -210,6 +216,7 @@ pub fn parse_cli(args: &[String]) -> Cli {
             "/SILENT" | "/VERYSILENT" | "--SILENT" => cli.silent = true,
             "/SUPPRESSMSGBOXES" | "/NORESTART" | "/SP-" => {}
             "/REMOVEDATA" | "--REMOVE-DATA" => cli.remove_data = true,
+            "/MAINBOARD" => cli.only_mainboard = true,
             "--ELEVATED" => cli.elevated = true,
             "--DIR" => {
                 i += 1;
@@ -274,6 +281,13 @@ mod tests {
     }
 
     #[test]
+    fn the_app_can_ask_for_motherboard_support_alone() {
+        let cli = parse_cli(&["/MAINBOARD".into()]);
+        assert!(cli.only_mainboard && !cli.with_mainboard && !cli.uninstall);
+        assert!(!parse_cli(&["/WITHMAINBOARD".into()]).only_mainboard);
+    }
+
+    #[test]
     fn a_failed_step_has_its_own_message() {
         let (key, message) =
             mainboard_failure(r#"{"status":"failed","step":"driver","message":"code 5"}"#);
@@ -283,7 +297,10 @@ mod tests {
         );
         let failed = |step: &str| mainboard_failure(&format!(r#"{{"step":"{step}"}}"#)).0;
         assert_eq!(failed("download"), "notice.mainboard_download");
-        assert_eq!(failed("service"), "notice.mainboard_failed");
+        for step in ["dotnet", "runtime", "service", "account"] {
+            assert_eq!(failed(step), format!("notice.mainboard_{step}"));
+        }
+        assert_eq!(failed("check"), "notice.mainboard_failed");
         assert_eq!(mainboard_failure("").0, "notice.mainboard_failed");
     }
 

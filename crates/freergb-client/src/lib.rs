@@ -3,6 +3,7 @@
 //! Each call opens a fresh connection, sends one line and reads one line. This
 //! keeps the client stateless and robust against daemon restarts.
 
+pub mod mainboard;
 pub mod startlog;
 
 use serde_json::{json, Value};

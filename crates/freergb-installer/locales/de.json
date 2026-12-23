@@ -107,5 +107,10 @@
   "step.open": "freeRGB wird geöffnet",
   "notice.not_opened": "freeRGB ist installiert, aber sein Fenster ging nicht auf. Öffne es über das Startmenü. Klappt das auch nicht, schicke uns diese Datei: {name}",
   "notice.mainboard_download": "Mainboard-Lüfter und Sensoren fehlen noch: Der Treiber ließ sich nicht herunterladen. Prüfe die Internetverbindung und starte das Setup noch einmal. Die Beleuchtung funktioniert.",
-  "notice.mainboard_driver": "Mainboard-Lüfter und Sensoren fehlen noch: Der Treiber PawnIO ließ sich nicht installieren. Starte Windows neu und das Setup noch einmal. Die Beleuchtung funktioniert."
+  "notice.mainboard_driver": "Mainboard-Lüfter und Sensoren fehlen noch: Der Treiber PawnIO ließ sich nicht installieren. Starte Windows neu und das Setup noch einmal. Die Beleuchtung funktioniert.",
+  "notice.mainboard_dotnet": "Mainboard-Lüfter und Sensoren fehlen noch: Microsoft .NET Framework 4.8 ließ sich nicht installieren. Installiere es über Windows Update und starte das Setup noch einmal. Die Beleuchtung funktioniert.",
+  "notice.mainboard_runtime": "Mainboard-Lüfter und Sensoren fehlen noch: Die Dateien von LibreHardwareMonitor ließen sich nicht ablegen. Schließe andere Überwachungsprogramme und starte das Setup noch einmal. Die Beleuchtung funktioniert.",
+  "notice.mainboard_service": "Mainboard-Lüfter und Sensoren fehlen noch: Der Mainboard-Dienst von freeRGB ist nicht gestartet. Starte Windows neu und das Setup noch einmal. Die Beleuchtung funktioniert.",
+  "notice.mainboard_account": "Mainboard-Lüfter und Sensoren fehlen noch: Das Setup konnte nicht erkennen, wer angemeldet ist. Melde nur einen Benutzer an und starte das Setup noch einmal. Die Beleuchtung funktioniert.",
+  "notice.send_log": "Klappt es wieder nicht, schicke uns diese Datei: {name}"
 }

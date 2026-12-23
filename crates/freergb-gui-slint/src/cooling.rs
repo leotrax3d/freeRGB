@@ -2,6 +2,7 @@
 //! rarely used settings (`expert`). Nothing here changes a fan without an
 //! explicit click, and never before the safety notice is accepted.
 
+mod board;
 mod curve;
 mod expert;
 mod fans;
@@ -62,6 +63,7 @@ struct State {
     headers: BTreeMap<String, fans::Draft>,
     applied: BTreeMap<String, fans::Draft>,
     pick: fans::Selection,
+    setup: board::Setup,
     duty: f32,
     profile: String,
     profile_name: String,
@@ -92,6 +94,7 @@ impl Default for State {
             headers: BTreeMap::new(),
             applied: BTreeMap::new(),
             pick: fans::Selection::default(),
+            setup: board::Setup::default(),
             duty: 60.0,
             profile: String::new(),
             profile_name: String::new(),
@@ -178,6 +181,7 @@ fn refresh(ctx: &Ctx, state: &mut State) {
     let g = ui.global::<Cooling>();
     g.set_locked(locked(ctx));
     curve::show(ctx, state);
+    board::show(ctx, state);
     fans::show(ctx, state);
     expert::show(ctx, state);
 }
@@ -261,6 +265,7 @@ pub fn init(ctx: &Ctx) {
     let ui = ctx.ui();
     let g = ui.global::<Cooling>();
     curve::init(ctx, &shared);
+    board::init(ctx, &shared);
     fans::init(ctx, &shared);
     expert::init(ctx, &shared);
     import::init(ctx, &shared);

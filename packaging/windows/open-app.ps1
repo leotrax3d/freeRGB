@@ -44,6 +44,8 @@ function Open-FromTask {
     try { Start-ScheduledTask -TaskName $name; $null = Wait-Started 8 }
     finally { Unregister-ScheduledTask -TaskName $name -Confirm:$false }
 }
+# The desktop would answer with a message box and wait for it to be closed.
+if (-not (Test-Path -LiteralPath $launcher -PathType Leaf)) { Write-Step "missing: $launcher"; exit 3 }
 $started = $false
 foreach ($way in $Ways) {
     try { & $way; $started = Wait-Started 8 } catch { Write-Step "${way}: $($_.Exception.Message)" }

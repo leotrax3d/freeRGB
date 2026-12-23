@@ -21,6 +21,7 @@ $result = @{version=1;status='failed';step='check';restart_required=$false;messa
 function Step([int]$Percent, [string]$Text, [string]$Name) { if ($Name) { $result.step = $Name }; Write-Host ("PROGRESS:{0}:{1}" -f $Percent,$Text); [Console]::Out.Flush() }
 try {
     if (-not $DownloadOnly -and (Test-PortableComputer)) {
+        $result.step = 'portable'
         throw 'Motherboard support is not available on laptops, tablets and computers of unknown type: looking for fan chips there can freeze Windows. No driver was installed. Lighting is not affected.'
     }
     Step 5 'Checking installed components'

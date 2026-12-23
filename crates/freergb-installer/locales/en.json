@@ -107,5 +107,10 @@
   "step.open": "Opening freeRGB",
   "notice.not_opened": "freeRGB is installed, but its window did not open. Open it from the Start menu. If that fails too, send us this file: {name}",
   "notice.mainboard_download": "Motherboard fans and sensors are still missing: the driver could not be downloaded. Check the internet connection and run Setup again. Lighting works.",
-  "notice.mainboard_driver": "Motherboard fans and sensors are still missing: the PawnIO driver could not be installed. Restart Windows and run Setup again. Lighting works."
+  "notice.mainboard_driver": "Motherboard fans and sensors are still missing: the PawnIO driver could not be installed. Restart Windows and run Setup again. Lighting works.",
+  "notice.mainboard_dotnet": "Motherboard fans and sensors are still missing: Microsoft .NET Framework 4.8 could not be installed. Install it through Windows Update and run Setup again. Lighting works.",
+  "notice.mainboard_runtime": "Motherboard fans and sensors are still missing: the files of LibreHardwareMonitor could not be put in place. Close other monitoring programs and run Setup again. Lighting works.",
+  "notice.mainboard_service": "Motherboard fans and sensors are still missing: the freeRGB motherboard service did not start. Restart Windows and run Setup again. Lighting works.",
+  "notice.mainboard_account": "Motherboard fans and sensors are still missing: Setup could not tell which user is signed in. Sign in with one user only and run Setup again. Lighting works.",
+  "notice.send_log": "If it fails again, send us this file: {name}"
 }

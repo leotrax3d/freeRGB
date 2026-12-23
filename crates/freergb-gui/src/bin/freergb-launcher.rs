@@ -1,35 +1,10 @@
 //! Per-user installation entry point: starts the daemon if needed, then the GUI.
 #![cfg_attr(windows, windows_subsystem = "windows")]
-use freergb_client::startlog;
+use freergb_client::{mainboard::installed_library, startlog};
 use std::process::{Child, Command, ExitCode};
 use std::time::{Duration, Instant};
 
 const PROGRAM: &str = "freergb-launcher";
-
-fn installed_library(directory: &std::path::Path) -> Option<std::ffi::OsString> {
-    use std::io::Read;
-    let mut bytes = Vec::new();
-    std::fs::File::open(directory.join("mainboard-provider.json"))
-        .ok()?
-        .take(4097)
-        .read_to_end(&mut bytes)
-        .ok()?;
-    if bytes.len() > 4096 {
-        return None;
-    }
-    let state: serde_json::Value = serde_json::from_slice(&bytes).ok()?;
-    if state["version"] != 1
-        || state["enabled"] != true
-        || state["library"] != freergb_core::lhm::LIBRARY_DIRECTORY
-    {
-        return None;
-    }
-    let library = directory.join(freergb_core::lhm::LIBRARY_DIRECTORY);
-    library
-        .join("LibreHardwareMonitorLib.dll")
-        .is_file()
-        .then(|| library.into_os_string())
-}
 
 const AUTOSTART_DELAY: Duration = Duration::from_secs(45);
 /// A window that lives this long has opened.
@@ -181,7 +156,12 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         // leaves time to switch freeRGB off if it ever causes trouble.
         std::thread::sleep(AUTOSTART_DELAY);
     }
-    if freergb_client::call("daemon.version", serde_json::Value::Null).is_err() {
+    if freergb_client::call("daemon.version", serde_json::Value::Null).is_ok() {
+        // It may have been started before motherboard support was set up.
+        if options.mainboard_library.is_some() {
+            let _ = freergb_client::call("cooling.mainboard.enable", serde_json::Value::Null);
+        }
+    } else {
         let mut command = Command::new(executable("freergbd"));
         if options.demo {
             command.args(["--no-hardware", "--virtual-device"]);
@@ -257,38 +237,6 @@ mod tests {
         assert!(manual.daemon_only && !manual.autostart);
         let boot = parse(&["--daemon-only", "--autostart"]);
         assert!(boot.daemon_only && boot.autostart);
-    }
-    #[test]
-    fn installed_provider_requires_version_consent_fixed_path_and_runtime() {
-        let directory =
-            std::env::temp_dir().join(format!("freergb-launcher-provider-{}", std::process::id()));
-        let library = directory.join(freergb_core::lhm::LIBRARY_DIRECTORY);
-        let provider = |version: u8, enabled: bool, path: &str| {
-            serde_json::json!({"version": version, "enabled": enabled, "library": path}).to_string()
-        };
-        std::fs::create_dir_all(&library).unwrap();
-        assert!(installed_library(&directory).is_none());
-        std::fs::write(
-            library.join("LibreHardwareMonitorLib.dll"),
-            b"test fixture, never loaded",
-        )
-        .unwrap();
-        for state in [
-            provider(2, true, freergb_core::lhm::LIBRARY_DIRECTORY),
-            provider(1, false, freergb_core::lhm::LIBRARY_DIRECTORY),
-            provider(1, true, "../../elsewhere"),
-            provider(1, true, "providers/lhm-0.0.0"),
-        ] {
-            std::fs::write(directory.join("mainboard-provider.json"), state).unwrap();
-            assert!(installed_library(&directory).is_none());
-        }
-        std::fs::write(
-            directory.join("mainboard-provider.json"),
-            provider(1, true, freergb_core::lhm::LIBRARY_DIRECTORY),
-        )
-        .unwrap();
-        assert!(installed_library(&directory).is_some());
-        std::fs::remove_dir_all(directory).unwrap();
     }
     #[test]
     fn motherboard_option_is_explicit_and_cannot_enable_hardware_in_demo() {

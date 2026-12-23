@@ -407,7 +407,9 @@ struct SetupLog(Option<fs::File>);
 
 impl SetupLog {
     fn create(dir: &Path) -> Self {
-        let log = Self(fs::File::create(dir.join(SETUP_LOG)).ok());
+        // Emptied first, then written like every later addition: at its end.
+        let _ = fs::write(dir.join(SETUP_LOG), "");
+        let log = Self::append(dir);
         log.line(&format!(
             "freeRGB Setup {VERSION}, {}",
             std::env::consts::OS
@@ -415,7 +417,6 @@ impl SetupLog {
         log
     }
 
-    #[cfg(windows)]
     fn append(dir: &Path) -> Self {
         Self(
             fs::OpenOptions::new()
@@ -621,12 +622,58 @@ fn prepare(
 /// not fail the install: lighting works without them.
 #[cfg(windows)]
 fn mainboard(opts: &Options, tmp: &Path, report: &dyn Fn(f32, String)) -> Notices {
-    use std::io::BufRead;
     report(0.78, t("step.mainboard"));
-    let Some(owner) = original_user_sid(tmp) else {
-        return vec![t("notice.mainboard_failed")];
+    let log = SetupLog::append(&opts.dir);
+    // A result of an earlier run must not pass for the one of this run.
+    let result = opts.dir.join(MAINBOARD_RESULT);
+    let _ = fs::remove_file(&result);
+    let failed = |step: &str, message: &str| {
+        let text = serde_json::json!({
+            "version": 1, "status": "failed", "step": step,
+            "restart_required": false, "message": message,
+        });
+        let _ = fs::write(&result, text.to_string());
     };
+    let code = match original_user_sid(tmp) {
+        Some(owner) => run_mainboard_script(opts, tmp, &owner, &log, report),
+        None => {
+            failed("account", "the account of the signed-in user is unknown");
+            None
+        }
+    };
+    log.line(&format!("motherboard support: exit code {code:?}"));
+    match code {
+        Some(0) => Vec::new(),
+        Some(3010) | Some(1641) => vec![t("notice.restart")],
+        _ => {
+            if !result.exists() {
+                failed("check", "install-mainboard.ps1 did not run");
+            }
+            let (step, message) =
+                policy::mainboard_failure(&fs::read_to_string(&result).unwrap_or_default());
+            log.line(&message);
+            if step == "notice.mainboard_service" {
+                let detail = opts.dir.join("mainboard-maintenance-result.json");
+                log.line(&fs::read_to_string(detail).unwrap_or_default());
+            }
+            let path = opts.dir.join(SETUP_LOG).display().to_string();
+            vec![t(step), tf("notice.send_log", &path)]
+        }
+    }
+}
+
+/// Runs `install-mainboard.ps1`; everything it says goes to the log.
+#[cfg(windows)]
+fn run_mainboard_script(
+    opts: &Options,
+    tmp: &Path,
+    owner: &str,
+    log: &SetupLog,
+    report: &dyn Fn(f32, String),
+) -> Option<i32> {
+    use std::io::BufRead;
     let had_driver = reg_exists(DRIVER_KEY, None);
+    let errors = tmp.join("mainboard-errors.txt");
     let mut cmd = Command::new(powershell());
     cmd.args(["-NoProfile", "-ExecutionPolicy", "Bypass", "-File"])
         .arg(opts.dir.join("install-mainboard.ps1"))
@@ -636,34 +683,64 @@ fn mainboard(opts: &Options, tmp: &Path, report: &dyn Fn(f32, String)) -> Notice
         .arg("-CacheDirectory")
         .arg(tmp.join("prerequisites"))
         .arg("-OwnerSid")
-        .arg(&owner)
+        .arg(owner)
         .current_dir(&opts.dir)
         .stdout(std::process::Stdio::piped())
-        .stderr(std::process::Stdio::null());
-    let Ok(mut child) = hidden(&mut cmd).spawn() else {
-        return vec![t("notice.mainboard_failed")];
+        .stderr(fs::File::create(&errors).map_or(std::process::Stdio::null(), Into::into));
+    let mut child = match hidden(&mut cmd).spawn() {
+        Ok(child) => child,
+        Err(error) => {
+            log.line(&format!("powershell: {error}"));
+            return None;
+        }
     };
     if let Some(out) = child.stdout.take() {
         // Lines "PROGRESS:<percent>:<text>" drive the progress bar.
         for line in io::BufReader::new(out).split(b'\n').map_while(Result::ok) {
             if let Some((percent, text)) = policy::progress(&line) {
                 report(0.78 + 0.2 * percent / 100.0, text);
+            } else {
+                log.line(String::from_utf8_lossy(&line).trim_end());
             }
         }
     }
     let code = child.wait().ok().and_then(|s| s.code());
+    if let Ok(text) = fs::read(&errors) {
+        log.line(String::from_utf8_lossy(&text).trim_end());
+    }
     if !had_driver && reg_exists(DRIVER_KEY, None) {
         let _ = fs::write(opts.dir.join(DRIVER_MARKER), VERSION);
     }
-    match code {
-        Some(0) => Vec::new(),
-        Some(3010) | Some(1641) => vec![t("notice.restart")],
-        _ => {
-            let result = fs::read_to_string(opts.dir.join(MAINBOARD_RESULT)).unwrap_or_default();
-            let (step, message) = policy::mainboard_failure(&result);
-            report(0.98, message);
-            vec![t(step)]
-        }
+    code
+}
+
+/// Sets up motherboard support of the installation this program belongs to, for
+/// the app's Cooling page. The exit code is that of the script: 0 finished,
+/// 3010 after a restart; anything else is explained in its result file.
+#[cfg(windows)]
+pub fn setup_mainboard() -> i32 {
+    let Some(dir) = installed_dir() else { return 2 };
+    let Ok(tmp) = temp_dir() else { return 1 };
+    let log = SetupLog::append(&dir);
+    log.line(&format!("--- motherboard support, freeRGB Setup {VERSION}"));
+    let opts = Options {
+        dir: dir.clone(),
+        start_menu: false,
+        desktop: false,
+        autostart: false,
+        mainboard: true,
+        silent: true,
+    };
+    mainboard(&opts, &tmp, &|_, text| log.line(&text));
+    let _ = fs::remove_dir_all(&tmp);
+    let result = fs::read_to_string(dir.join(MAINBOARD_RESULT)).unwrap_or_default();
+    match serde_json::from_str::<serde_json::Value>(result.trim_start_matches('\u{feff}'))
+        .unwrap_or_default()["status"]
+        .as_str()
+    {
+        Some("prepared") => 0,
+        Some("restart_required") => 3010,
+        _ => 1,
     }
 }
 
