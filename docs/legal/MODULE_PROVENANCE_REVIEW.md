@@ -83,6 +83,10 @@ of this is simulation only.
 `acer-nitro-hid-led` left the list: it matches the same interface as `acer-nitro-hid-keyboard`,
 and upstream drives both from one controller. The keyboard module (0.1.1) now sends that LED too.
 
+`corsair-peripheral-v2` is back on the list with the keyboards of PR #87, except the K57,
+which the module no longer claims. K100 keyboards are no longer probed for the light
+endpoint.
+
 The current list is `packaging/modules/release-allowlist.txt`.
 
 Held back:
