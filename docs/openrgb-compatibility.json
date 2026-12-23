@@ -12492,10 +12492,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_PU",
    "ids": "048d:c955",
-   "implementation": "module:lenovo",
-   "status": "implemented",
-   "functions": "direct colour",
-   "evidence": "simulated tests"
+   "implementation": "",
+   "status": "not-implemented",
+   "functions": "",
+   "evidence": "module:lenovo: Lenovo Lenovo 5 2020: wrong interface, or its four-zone protocol has no colour path without saving"
   },
   {
    "name": "Lenovo 5 2021",
@@ -12503,10 +12503,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_PU",
    "ids": "048d:c965",
-   "implementation": "module:lenovo",
-   "status": "implemented",
-   "functions": "direct colour",
-   "evidence": "simulated tests"
+   "implementation": "",
+   "status": "not-implemented",
+   "functions": "",
+   "evidence": "module:lenovo: Lenovo Lenovo 5 2021: wrong interface, or its four-zone protocol has no colour path without saving"
   },
   {
    "name": "Lenovo 5 2021 Ideapad",
@@ -12514,10 +12514,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_PU",
    "ids": "048d:c963",
-   "implementation": "module:lenovo",
-   "status": "implemented",
-   "functions": "direct colour",
-   "evidence": "simulated tests"
+   "implementation": "",
+   "status": "not-implemented",
+   "functions": "",
+   "evidence": "module:lenovo: Lenovo Lenovo Ideapad 3-15ach6: wrong interface, or its four-zone protocol has no colour path without saving"
   },
   {
    "name": "Lenovo 5 2022",
@@ -12525,10 +12525,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_PU",
    "ids": "048d:c975",
-   "implementation": "module:lenovo",
-   "status": "implemented",
-   "functions": "direct colour",
-   "evidence": "simulated tests"
+   "implementation": "",
+   "status": "not-implemented",
+   "functions": "",
+   "evidence": "module:lenovo: Lenovo Lenovo 5 2022: wrong interface, or its four-zone protocol has no colour path without saving"
   },
   {
    "name": "Lenovo 5 2022 Ideapad",
@@ -12536,10 +12536,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_PU",
    "ids": "048d:c973",
-   "implementation": "module:lenovo",
-   "status": "implemented",
-   "functions": "direct colour",
-   "evidence": "simulated tests"
+   "implementation": "",
+   "status": "not-implemented",
+   "functions": "",
+   "evidence": "module:lenovo: Lenovo Lenovo 5 2022 Ideapad: wrong interface, or its four-zone protocol has no colour path without saving"
   },
   {
    "name": "Lenovo 5 2023",
@@ -12547,10 +12547,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_PU",
    "ids": "048d:c985",
-   "implementation": "module:lenovo",
-   "status": "implemented",
-   "functions": "direct colour",
-   "evidence": "simulated tests"
+   "implementation": "",
+   "status": "not-implemented",
+   "functions": "",
+   "evidence": "module:lenovo: Lenovo Lenovo 5 2023: wrong interface, or its four-zone protocol has no colour path without saving"
   },
   {
    "name": "Lenovo 5 2023 Ideapad",
@@ -12558,10 +12558,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_PU",
    "ids": "048d:c984",
-   "implementation": "module:lenovo",
-   "status": "implemented",
-   "functions": "direct colour",
-   "evidence": "simulated tests"
+   "implementation": "",
+   "status": "not-implemented",
+   "functions": "",
+   "evidence": "module:lenovo: Lenovo Lenovo 5 2023 Ideapad: wrong interface, or its four-zone protocol has no colour path without saving"
   },
   {
    "name": "Lenovo Ideapad 3-15ach6",
@@ -12569,10 +12569,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_PU",
    "ids": "048d:c963",
-   "implementation": "module:lenovo",
-   "status": "implemented",
-   "functions": "direct colour",
-   "evidence": "simulated tests"
+   "implementation": "",
+   "status": "not-implemented",
+   "functions": "",
+   "evidence": "module:lenovo: Lenovo Lenovo Ideapad 3-15ach6: wrong interface, or its four-zone protocol has no colour path without saving"
   },
   {
    "name": "Lenovo Legion 5 Gen 10",
@@ -12583,7 +12583,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:lenovo: Lenovo detector Lenovo Legion 5 Gen 10 is inventoried but its gen7-8 protocol path is not fully ported (audit)"
+   "evidence": "module:lenovo: Lenovo Lenovo Legion 5 Gen 10: wrong interface, or its gen7-8 protocol has no colour path without saving"
   },
   {
    "name": "Lenovo Legion 7 Gen 10",
@@ -12594,7 +12594,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:lenovo: Lenovo detector Lenovo Legion 7 Gen 10 is inventoried but its gen7-8 protocol path is not fully ported (audit)"
+   "evidence": "module:lenovo: Lenovo Lenovo Legion 7 Gen 10: wrong interface, or its gen7-8 protocol has no colour path without saving"
   },
   {
    "name": "Lenovo Legion 7 Gen 5",
@@ -12605,7 +12605,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:lenovo: Lenovo detector Lenovo Legion 7 Gen 5 is inventoried but its legacy protocol path is not fully ported (audit)"
+   "evidence": "module:lenovo: Lenovo Lenovo Legion 7 Gen 5: wrong interface, or its legacy protocol has no colour path without saving"
   },
   {
    "name": "Lenovo Legion 7 Gen 6",
@@ -12616,7 +12616,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:lenovo: Lenovo detector Lenovo Legion 7 Gen 6 is inventoried but its legacy protocol path is not fully ported (audit)"
+   "evidence": "module:lenovo: Lenovo Lenovo Legion 7 Gen 6: wrong interface, or its legacy protocol has no colour path without saving"
   },
   {
    "name": "Lenovo Legion 7 Gen 7",
@@ -12627,7 +12627,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:lenovo: Lenovo detector Lenovo Legion 7 Gen 7 is inventoried but its gen7-8 protocol path is not fully ported (audit)"
+   "evidence": "module:lenovo: Lenovo Lenovo Legion 7 Gen 7: wrong interface, or its gen7-8 protocol has no colour path without saving"
   },
   {
    "name": "Lenovo Legion 7 Gen 8",
@@ -12638,7 +12638,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:lenovo: Lenovo detector Lenovo Legion 7 Gen 8 is inventoried but its gen7-8 protocol path is not fully ported (audit)"
+   "evidence": "module:lenovo: Lenovo Lenovo Legion 7 Gen 8: wrong interface, or its gen7-8 protocol has no colour path without saving"
   },
   {
    "name": "Lenovo Legion 7 Gen 9",
@@ -12649,7 +12649,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:lenovo: Lenovo detector Lenovo Legion 7 Gen 9 is inventoried but its gen7-8 protocol path is not fully ported (audit)"
+   "evidence": "module:lenovo: Lenovo Lenovo Legion 7 Gen 9: wrong interface, or its gen7-8 protocol has no colour path without saving"
   },
   {
    "name": "Lenovo Legion 7 Gen 9",
@@ -12660,7 +12660,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:lenovo: Lenovo detector Lenovo Legion 7 Gen 9 is inventoried but its gen7-8 protocol path is not fully ported (audit)"
+   "evidence": "module:lenovo: Lenovo Lenovo Legion 7 Gen 9: wrong interface, or its gen7-8 protocol has no colour path without saving"
   },
   {
    "name": "Lenovo Legion 7S Gen 5",
@@ -12668,10 +12668,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_PU",
    "ids": "048d:c957",
-   "implementation": "module:lenovo",
-   "status": "implemented",
-   "functions": "direct colour",
-   "evidence": "simulated tests"
+   "implementation": "",
+   "status": "not-implemented",
+   "functions": "",
+   "evidence": "module:lenovo: Lenovo Lenovo Legion 7S Gen 5: wrong interface, or its legacy protocol has no colour path without saving"
   },
   {
    "name": "Lenovo Legion 7S Gen 6",
@@ -12679,10 +12679,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_PU",
    "ids": "048d:c967",
-   "implementation": "module:lenovo",
-   "status": "implemented",
-   "functions": "direct colour",
-   "evidence": "simulated tests"
+   "implementation": "",
+   "status": "not-implemented",
+   "functions": "",
+   "evidence": "module:lenovo: Lenovo Lenovo Legion 7S Gen 6: wrong interface, or its legacy protocol has no colour path without saving"
   },
   {
    "name": "Lenovo Legion 7S Gen 7",
@@ -12690,10 +12690,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_PU",
    "ids": "048d:c977",
-   "implementation": "module:lenovo",
-   "status": "implemented",
-   "functions": "direct colour",
-   "evidence": "simulated tests"
+   "implementation": "",
+   "status": "not-implemented",
+   "functions": "",
+   "evidence": "module:lenovo: Lenovo Lenovo Legion 7S Gen 7: wrong interface, or its gen7-8 protocol has no colour path without saving"
   },
   {
    "name": "Lenovo Legion 7S Gen 8",
@@ -12704,7 +12704,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:lenovo: Lenovo detector Lenovo Legion 7S Gen 8 is inventoried but its gen7-8 protocol path is not fully ported (audit)"
+   "evidence": "module:lenovo: Lenovo Lenovo Legion 7S Gen 8: wrong interface, or its gen7-8 protocol has no colour path without saving"
   },
   {
    "name": "Lenovo Legion K500",
@@ -12726,7 +12726,7 @@
    "implementation": "",
    "status": "not-implemented",
    "functions": "",
-   "evidence": "module:lenovo: Lenovo detector Lenovo Legion K510 Mini Pro is inventoried but its k510 protocol path is not fully ported (audit)"
+   "evidence": "module:lenovo: Lenovo Lenovo Legion K510 Mini Pro: wrong interface, or its k510 protocol has no colour path without saving"
   },
   {
    "name": "Lenovo Legion M300",
@@ -12734,10 +12734,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_PU",
    "ids": "17ef:60e4",
-   "implementation": "module:lenovo",
-   "status": "implemented",
-   "functions": "direct colour",
-   "evidence": "simulated tests"
+   "implementation": "",
+   "status": "not-implemented",
+   "functions": "",
+   "evidence": "module:lenovo: Lenovo Lenovo Legion M300: wrong interface, or its m300 protocol has no colour path without saving"
   },
   {
    "name": "Lenovo Legion Y740",
@@ -12745,10 +12745,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_PU",
    "ids": "048d:c935",
-   "implementation": "module:lenovo",
-   "status": "implemented",
-   "functions": "direct colour",
-   "evidence": "simulated tests"
+   "implementation": "",
+   "status": "not-implemented",
+   "functions": "",
+   "evidence": "module:lenovo: Lenovo Lenovo Legion Y740: wrong interface, or its legacy protocol has no colour path without saving"
   },
   {
    "name": "Lenovo",

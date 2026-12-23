@@ -12,7 +12,7 @@ lists the device but refuses the interface OpenRGB uses);
 have no static IDs.
 
 Total: **2142** device entries in **197** families —
-hardware-verified: 2, implemented: 843, blocked: 1, not-implemented: 1296.
+hardware-verified: 2, implemented: 830, blocked: 1, not-implemented: 1309.
 
 ## By transport
 
@@ -21,7 +21,7 @@ hardware-verified: 2, implemented: 843, blocked: 1, not-implemented: 1296.
 | I2C/PCI (GPU) | 903 | 0 | 0 | 0 | 903 |
 | SMBus DRAM | 7 | 0 | 0 | 0 | 7 |
 | SMBus/I2C | 9 | 0 | 0 | 1 | 8 |
-| USB HID | 1175 | 2 | 843 | 0 | 330 |
+| USB HID | 1175 | 2 | 830 | 0 | 343 |
 | USB serial | 7 | 0 | 0 | 0 | 7 |
 | other (network/serial/OS) | 41 | 0 | 0 | 0 | 41 |
 
@@ -139,7 +139,7 @@ hardware-verified: 2, implemented: 843, blocked: 1, not-implemented: 1296.
 | `LaviewTechnologyController` | USB HID | 1 | 0 | 0 | 0 | 1 | — |
 | `LEDStripController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
 | `LegoDimensionsToypadBaseController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:lego-dimensions-toypad |
-| `LenovoControllers` | USB HID | 24 | 0 | 14 | 0 | 10 | module:lenovo |
+| `LenovoControllers` | USB HID | 24 | 0 | 1 | 0 | 23 | module:lenovo |
 | `LenovoMotherboardController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:lenovo-motherboard-led |
 | `LexipMouseController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:lexip-mouse |
 | `LGMonitorController` | USB HID | 1 | 0 | 0 | 0 | 1 | — |
@@ -1366,14 +1366,14 @@ hardware-verified: 2, implemented: 843, blocked: 1, not-implemented: 1296.
 | Glorious Model I | `LaviewTechnologyController` | USB HID | 22d4:1503 | — | — | not-implemented |
 | LED Strip | `LEDStripController` | other (network/serial/OS) | dynamic | — | — | not-implemented |
 | Lego Dimensions Toypad Base | `LegoDimensionsToypadBaseController` | USB HID | 0e6f:0241 | module:lego-dimensions-toypad | direct colour | implemented |
-| Lenovo 5 2020 | `LenovoControllers` | USB HID | 048d:c955 | module:lenovo | direct colour | implemented |
-| Lenovo 5 2021 | `LenovoControllers` | USB HID | 048d:c965 | module:lenovo | direct colour | implemented |
-| Lenovo 5 2021 Ideapad | `LenovoControllers` | USB HID | 048d:c963 | module:lenovo | direct colour | implemented |
-| Lenovo 5 2022 | `LenovoControllers` | USB HID | 048d:c975 | module:lenovo | direct colour | implemented |
-| Lenovo 5 2022 Ideapad | `LenovoControllers` | USB HID | 048d:c973 | module:lenovo | direct colour | implemented |
-| Lenovo 5 2023 | `LenovoControllers` | USB HID | 048d:c985 | module:lenovo | direct colour | implemented |
-| Lenovo 5 2023 Ideapad | `LenovoControllers` | USB HID | 048d:c984 | module:lenovo | direct colour | implemented |
-| Lenovo Ideapad 3-15ach6 | `LenovoControllers` | USB HID | 048d:c963 | module:lenovo | direct colour | implemented |
+| Lenovo 5 2020 | `LenovoControllers` | USB HID | 048d:c955 | — | — | not-implemented |
+| Lenovo 5 2021 | `LenovoControllers` | USB HID | 048d:c965 | — | — | not-implemented |
+| Lenovo 5 2021 Ideapad | `LenovoControllers` | USB HID | 048d:c963 | — | — | not-implemented |
+| Lenovo 5 2022 | `LenovoControllers` | USB HID | 048d:c975 | — | — | not-implemented |
+| Lenovo 5 2022 Ideapad | `LenovoControllers` | USB HID | 048d:c973 | — | — | not-implemented |
+| Lenovo 5 2023 | `LenovoControllers` | USB HID | 048d:c985 | — | — | not-implemented |
+| Lenovo 5 2023 Ideapad | `LenovoControllers` | USB HID | 048d:c984 | — | — | not-implemented |
+| Lenovo Ideapad 3-15ach6 | `LenovoControllers` | USB HID | 048d:c963 | — | — | not-implemented |
 | Lenovo Legion 5 Gen 10 | `LenovoControllers` | USB HID | 048d:c195 | — | — | not-implemented |
 | Lenovo Legion 7 Gen 10 | `LenovoControllers` | USB HID | 048d:c197 | — | — | not-implemented |
 | Lenovo Legion 7 Gen 5 | `LenovoControllers` | USB HID | 048d:c956 | — | — | not-implemented |
@@ -1382,14 +1382,14 @@ hardware-verified: 2, implemented: 843, blocked: 1, not-implemented: 1296.
 | Lenovo Legion 7 Gen 8 | `LenovoControllers` | USB HID | 048d:c988 | — | — | not-implemented |
 | Lenovo Legion 7 Gen 9 | `LenovoControllers` | USB HID | 048d:c997 | — | — | not-implemented |
 | Lenovo Legion 7 Gen 9 | `LenovoControllers` | USB HID | 048d:c998 | — | — | not-implemented |
-| Lenovo Legion 7S Gen 5 | `LenovoControllers` | USB HID | 048d:c957 | module:lenovo | direct colour | implemented |
-| Lenovo Legion 7S Gen 6 | `LenovoControllers` | USB HID | 048d:c967 | module:lenovo | direct colour | implemented |
-| Lenovo Legion 7S Gen 7 | `LenovoControllers` | USB HID | 048d:c977 | module:lenovo | direct colour | implemented |
+| Lenovo Legion 7S Gen 5 | `LenovoControllers` | USB HID | 048d:c957 | — | — | not-implemented |
+| Lenovo Legion 7S Gen 6 | `LenovoControllers` | USB HID | 048d:c967 | — | — | not-implemented |
+| Lenovo Legion 7S Gen 7 | `LenovoControllers` | USB HID | 048d:c977 | — | — | not-implemented |
 | Lenovo Legion 7S Gen 8 | `LenovoControllers` | USB HID | 048d:c987 | — | — | not-implemented |
 | Lenovo Legion K500 | `LenovoControllers` | USB HID | 17ef:60d5 | module:lenovo | direct colour | implemented |
 | Lenovo Legion K510 Mini Pro | `LenovoControllers` | USB HID | 17ef:619a | — | — | not-implemented |
-| Lenovo Legion M300 | `LenovoControllers` | USB HID | 17ef:60e4 | module:lenovo | direct colour | implemented |
-| Lenovo Legion Y740 | `LenovoControllers` | USB HID | 048d:c935 | module:lenovo | direct colour | implemented |
+| Lenovo Legion M300 | `LenovoControllers` | USB HID | 17ef:60e4 | — | — | not-implemented |
+| Lenovo Legion Y740 | `LenovoControllers` | USB HID | 048d:c935 | — | — | not-implemented |
 | Lenovo | `LenovoMotherboardController` | USB HID | 17ef:c955 | module:lenovo-motherboard-led | direct colour | implemented |
 | Np93 ALPHA - Gaming Mouse | `LexipMouseController` | USB HID | 04d8:fd0a | module:lexip-mouse | direct colour | implemented |
 | LG 27GN950-B Monitor | `LGMonitorController` | USB HID | 043e:9a8a | — | — | not-implemented |
