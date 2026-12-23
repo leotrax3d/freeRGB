@@ -4,7 +4,7 @@ import { Icon, Txt, Muted, Button, ButtonVariant, Card, Section, SliderField, Sl
     ColorField, PageHeader, Scroll, FocusRing, Badge, Tone, Separator, EmptyState } from "@freergb/kit.slint";
 
 export struct Shape { x: float, y: float, w: float, h: float, r: float }
-// `kind`: 0 housing, 1 recess, 2 fan, 3 headband, 4 seam (scene::Part).
+// `kind`: 0 housing, 1 hub, 2 headband, 3 inside (scene::Part).
 export struct Part { kind: int, shape: Shape }
 export struct StageDevice {
     id: string,
@@ -13,7 +13,7 @@ export struct StageDevice {
     bodies: [Part],
     leds: [Shape],
     colors: [color],
-    online: bool,
+    online: bool, on-mat: bool,
     // Has an effect of its own.
     own: bool,
 }
@@ -99,6 +99,7 @@ component DeviceBody inherits Rectangle {
     property <color> ink: Theme.dark ? #26262b : #18181b;
     if part.kind == 0: Rectangle { border-radius: root.r; background: root.ink; }
     if part.kind == 1: Rectangle { border-radius: root.r; background: Theme.dark ? #3a3a41 : #35353b; }
+    if part.kind == 3: Rectangle { border-radius: root.r; background: Theme.dark ? #1b1b1f : #2a2a2f; }
     if part.kind == 2: Rectangle {
         clip: true;
         Rectangle { y: 0; height: root.width; border-radius: root.r; border-width: 9 * root.unit; border-color: root.ink; }
@@ -167,14 +168,14 @@ export component Stage inherits Rectangle {
             height: parent.height + 16px;
             border-radius: 14px;
             border-width: chosen ? 2px : 1px;
-            border-color: chosen ? Theme.foreground : Theme.ring;
+            border-color: !chosen ? Theme.ring : device.on-mat ? #fafafa : Theme.foreground;
         }
         Text {
             y: parent.height + 9px + 4 * root.unit;
             width: max(parent.width, 120px);
             x: (parent.width - self.width) / 2;
             text: device.own ? "●  " + device.name : device.name;
-            color: chosen ? Theme.foreground : Theme.muted-foreground;
+            color: device.on-mat ? (chosen ? #fafafa : #a1a1aa) : chosen ? Theme.foreground : Theme.muted-foreground;
             font-size: Theme.text-xs;
             font-weight: chosen ? Theme.medium : 400;
             horizontal-alignment: center;

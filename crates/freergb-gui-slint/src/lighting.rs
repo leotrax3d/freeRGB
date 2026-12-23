@@ -708,6 +708,7 @@ fn show_devices(ctx: &Ctx, state: &Shared, devices: &Value) {
             leds: rows(d.leds.iter().map(shape)),
             colors: colors.clone().into(),
             online: d.online,
+            on_mat: d.on_mat,
             own: s.owns.contains_key(&d.id),
         })
         .collect();
