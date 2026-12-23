@@ -12,7 +12,7 @@ lists the device but refuses the interface OpenRGB uses);
 have no static IDs.
 
 Total: **2142** device entries in **197** families —
-hardware-verified: 2, implemented: 819, blocked: 1, not-implemented: 1320.
+hardware-verified: 2, implemented: 843, blocked: 1, not-implemented: 1296.
 
 ## By transport
 
@@ -21,7 +21,7 @@ hardware-verified: 2, implemented: 819, blocked: 1, not-implemented: 1320.
 | I2C/PCI (GPU) | 903 | 0 | 0 | 0 | 903 |
 | SMBus DRAM | 7 | 0 | 0 | 0 | 7 |
 | SMBus/I2C | 9 | 0 | 0 | 1 | 8 |
-| USB HID | 1175 | 2 | 819 | 0 | 354 |
+| USB HID | 1175 | 2 | 843 | 0 | 330 |
 | USB serial | 7 | 0 | 0 | 0 | 7 |
 | other (network/serial/OS) | 41 | 0 | 0 | 0 | 41 |
 
@@ -46,7 +46,7 @@ hardware-verified: 2, implemented: 819, blocked: 1, not-implemented: 1320.
 | `ASRockSMBusController` | SMBus/I2C, I2C/PCI (GPU) | 8 | 0 | 0 | 0 | 8 | — |
 | `AsusAuraCoreController` | USB HID | 5 | 0 | 0 | 0 | 5 | — |
 | `AsusAuraGPUController` | I2C/PCI (GPU) | 74 | 0 | 0 | 0 | 74 | — |
-| `AsusAuraUSBController` | USB HID | 101 | 0 | 59 | 0 | 42 | module:asus-aura-usb, native:asus-aura, module:asus-aura-mousemat, module:asus-aura-mouse, module:asus-aura-monitor, module:asus-aura-headset-stand |
+| `AsusAuraUSBController` | USB HID | 101 | 0 | 83 | 0 | 18 | module:asus-aura-usb, native:asus-aura, module:asus-aura-mousemat, module:asus-aura-mouse, module:asus-aura-monitor, module:asus-aura-headset-stand |
 | `AsusLegacyUSBController` | USB HID | 3 | 0 | 0 | 0 | 3 | — |
 | `AsusMonitorController` | USB HID | 7 | 0 | 7 | 0 | 0 | module:asus-monitor |
 | `AsusTUFLaptopController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
@@ -363,8 +363,8 @@ hardware-verified: 2, implemented: 819, blocked: 1, not-implemented: 1320.
 | ASUS ROG Ally | `AsusAuraUSBController` | USB HID | 0b05:1abe | — | — | not-implemented |
 | ASUS ROG Ally X | `AsusAuraUSBController` | USB HID | 0b05:1b4c | — | — | not-implemented |
 | ASUS ROG AURA Terminal | `AsusAuraUSBController` | USB HID | 0b05:1889 | module:asus-aura-usb | direct colour | implemented |
-| ASUS ROG Azoth 2.4GHz | `AsusAuraUSBController` | USB HID | 0b05:1a85 | — | — | not-implemented |
-| ASUS ROG Azoth USB | `AsusAuraUSBController` | USB HID | 0b05:1a83 | — | — | not-implemented |
+| ASUS ROG Azoth 2.4GHz | `AsusAuraUSBController` | USB HID | 0b05:1a85 | module:asus-aura-usb | direct colour | implemented |
+| ASUS ROG Azoth USB | `AsusAuraUSBController` | USB HID | 0b05:1a83 | module:asus-aura-usb | direct colour | implemented |
 | ASUS ROG Balteus | `AsusAuraUSBController` | USB HID | 0b05:1891 | module:asus-aura-mousemat | direct colour | implemented |
 | ASUS ROG Balteus Qi | `AsusAuraUSBController` | USB HID | 0b05:1890 | module:asus-aura-mousemat | direct colour | implemented |
 | Asus ROG Chakram (Wired) | `AsusAuraUSBController` | USB HID | 0b05:18e3 | module:asus-aura-mouse | direct colour | implemented |
@@ -373,8 +373,8 @@ hardware-verified: 2, implemented: 819, blocked: 1, not-implemented: 1320.
 | Asus ROG Chakram X 2.4GHz | `AsusAuraUSBController` | USB HID | 0b05:1a1a | module:asus-aura-mouse | direct colour | implemented |
 | Asus ROG Chakram X USB | `AsusAuraUSBController` | USB HID | 0b05:1a18 | module:asus-aura-mouse | direct colour | implemented |
 | ASUS ROG Claymore | `AsusAuraUSBController` | USB HID | 0b05:184d | — | — | not-implemented |
-| ASUS ROG Falchion (Wired) | `AsusAuraUSBController` | USB HID | 0b05:193c | — | — | not-implemented |
-| ASUS ROG Falchion (Wireless) | `AsusAuraUSBController` | USB HID | 0b05:193e | — | — | not-implemented |
+| ASUS ROG Falchion (Wired) | `AsusAuraUSBController` | USB HID | 0b05:193c | module:asus-aura-usb | direct colour | implemented |
+| ASUS ROG Falchion (Wireless) | `AsusAuraUSBController` | USB HID | 0b05:193e | module:asus-aura-usb | direct colour | implemented |
 | ASUS ROG Gladius II | `AsusAuraUSBController` | USB HID | 0b05:1845 | module:asus-aura-mouse | direct colour | implemented |
 | ASUS ROG Gladius II Core | `AsusAuraUSBController` | USB HID | 0b05:18dd | module:asus-aura-mouse | direct colour | implemented |
 | ASUS ROG Gladius II Origin | `AsusAuraUSBController` | USB HID | 0b05:1877 | module:asus-aura-mouse | direct colour | implemented |
@@ -407,11 +407,11 @@ hardware-verified: 2, implemented: 819, blocked: 1, not-implemented: 1320.
 | Asus ROG Spatha X Dock | `AsusAuraUSBController` | USB HID | 0b05:1979 | module:asus-aura-mouse | direct colour | implemented |
 | Asus ROG Spatha X USB | `AsusAuraUSBController` | USB HID | 0b05:1977 | module:asus-aura-mouse | direct colour | implemented |
 | ASUS ROG Strix Evolve | `AsusAuraUSBController` | USB HID | 0b05:185b | — | — | not-implemented |
-| ASUS ROG Strix Flare | `AsusAuraUSBController` | USB HID | 0b05:1875 | — | — | not-implemented |
-| ASUS ROG Strix Flare CoD Black Ops 4 Edition | `AsusAuraUSBController` | USB HID | 0b05:18af | — | — | not-implemented |
-| ASUS ROG Strix Flare II | `AsusAuraUSBController` | USB HID | 0b05:19fe | — | — | not-implemented |
-| ASUS ROG Strix Flare II Animate | `AsusAuraUSBController` | USB HID | 0b05:19fc | — | — | not-implemented |
-| ASUS ROG Strix Flare PNK LTD | `AsusAuraUSBController` | USB HID | 0b05:18cf | — | — | not-implemented |
+| ASUS ROG Strix Flare | `AsusAuraUSBController` | USB HID | 0b05:1875 | module:asus-aura-usb | direct colour | implemented |
+| ASUS ROG Strix Flare CoD Black Ops 4 Edition | `AsusAuraUSBController` | USB HID | 0b05:18af | module:asus-aura-usb | direct colour | implemented |
+| ASUS ROG Strix Flare II | `AsusAuraUSBController` | USB HID | 0b05:19fe | module:asus-aura-usb | direct colour | implemented |
+| ASUS ROG Strix Flare II Animate | `AsusAuraUSBController` | USB HID | 0b05:19fc | module:asus-aura-usb | direct colour | implemented |
+| ASUS ROG Strix Flare PNK LTD | `AsusAuraUSBController` | USB HID | 0b05:18cf | module:asus-aura-usb | direct colour | implemented |
 | ASUS ROG Strix Impact | `AsusAuraUSBController` | USB HID | 0b05:1847 | module:asus-aura-mouse | direct colour | implemented |
 | ASUS ROG Strix Impact II | `AsusAuraUSBController` | USB HID | 0b05:18e1 | module:asus-aura-mouse | direct colour | implemented |
 | ASUS ROG Strix Impact II Electro Punk | `AsusAuraUSBController` | USB HID | 0b05:1956 | module:asus-aura-mouse | direct colour | implemented |
@@ -422,16 +422,16 @@ hardware-verified: 2, implemented: 819, blocked: 1, not-implemented: 1320.
 | ASUS ROG Strix Impact III | `AsusAuraUSBController` | USB HID | 0b05:1a88 | module:asus-aura-mouse | direct colour | implemented |
 | ASUS ROG Strix LC | `AsusAuraUSBController` | USB HID | 0b05:879e | — | — | not-implemented |
 | ASUS ROG Strix LC III | `AsusAuraUSBController` | USB HID | 0b05:1b29 | — | — | not-implemented |
-| ASUS ROG Strix Scope | `AsusAuraUSBController` | USB HID | 0b05:18f8 | — | — | not-implemented |
-| ASUS ROG Strix Scope II | `AsusAuraUSBController` | USB HID | 0b05:1ab3 | — | — | not-implemented |
-| ASUS ROG Strix Scope II 96 RX Wireless USB | `AsusAuraUSBController` | USB HID | 0b05:1b78 | — | — | not-implemented |
-| ASUS ROG Strix Scope II 96 Wireless USB | `AsusAuraUSBController` | USB HID | 0b05:1aae | — | — | not-implemented |
-| ASUS ROG Strix Scope II RX | `AsusAuraUSBController` | USB HID | 0b05:1ab5 | — | — | not-implemented |
+| ASUS ROG Strix Scope | `AsusAuraUSBController` | USB HID | 0b05:18f8 | module:asus-aura-usb | direct colour | implemented |
+| ASUS ROG Strix Scope II | `AsusAuraUSBController` | USB HID | 0b05:1ab3 | module:asus-aura-usb | direct colour | implemented |
+| ASUS ROG Strix Scope II 96 RX Wireless USB | `AsusAuraUSBController` | USB HID | 0b05:1b78 | module:asus-aura-usb | direct colour | implemented |
+| ASUS ROG Strix Scope II 96 Wireless USB | `AsusAuraUSBController` | USB HID | 0b05:1aae | module:asus-aura-usb | direct colour | implemented |
+| ASUS ROG Strix Scope II RX | `AsusAuraUSBController` | USB HID | 0b05:1ab5 | module:asus-aura-usb | direct colour | implemented |
 | ASUS ROG Strix Scope NX TKL Moonlight White | `AsusAuraUSBController` | USB HID | 0b05:19d0 | module:asus-aura-usb | direct colour | implemented |
-| ASUS ROG Strix Scope NX Wireless Deluxe 2.4GHz | `AsusAuraUSBController` | USB HID | 0b05:19f8 | — | — | not-implemented |
-| ASUS ROG Strix Scope NX Wireless Deluxe USB | `AsusAuraUSBController` | USB HID | 0b05:19f6 | — | — | not-implemented |
-| ASUS ROG Strix Scope RX | `AsusAuraUSBController` | USB HID | 0b05:1951 | — | — | not-implemented |
-| ASUS ROG Strix Scope RX EVA-02 Edition | `AsusAuraUSBController` | USB HID | 0b05:1b12 | — | — | not-implemented |
+| ASUS ROG Strix Scope NX Wireless Deluxe 2.4GHz | `AsusAuraUSBController` | USB HID | 0b05:19f8 | module:asus-aura-usb | direct colour | implemented |
+| ASUS ROG Strix Scope NX Wireless Deluxe USB | `AsusAuraUSBController` | USB HID | 0b05:19f6 | module:asus-aura-usb | direct colour | implemented |
+| ASUS ROG Strix Scope RX | `AsusAuraUSBController` | USB HID | 0b05:1951 | module:asus-aura-usb | direct colour | implemented |
+| ASUS ROG Strix Scope RX EVA-02 Edition | `AsusAuraUSBController` | USB HID | 0b05:1b12 | module:asus-aura-usb | direct colour | implemented |
 | ASUS ROG Strix Scope RX TKL Wireless Deluxe | `AsusAuraUSBController` | USB HID | 0b05:1a05 | module:asus-aura-usb | direct colour | implemented |
 | ASUS ROG Strix Scope TKL | `AsusAuraUSBController` | USB HID | 0b05:190c | module:asus-aura-usb | direct colour | implemented |
 | ASUS ROG Strix Scope TKL PNK LTD | `AsusAuraUSBController` | USB HID | 0b05:1954 | module:asus-aura-usb | direct colour | implemented |
@@ -443,12 +443,12 @@ hardware-verified: 2, implemented: 819, blocked: 1, not-implemented: 1320.
 | ASUS ROG Throne | `AsusAuraUSBController` | USB HID | 0b05:18d9 | module:asus-aura-headset-stand | direct colour | implemented |
 | ASUS ROG Throne QI | `AsusAuraUSBController` | USB HID | 0b05:18c5 | module:asus-aura-headset-stand | direct colour | implemented |
 | ASUS ROG Throne QI GUNDAM | `AsusAuraUSBController` | USB HID | 0b05:1994 | module:asus-aura-headset-stand | direct colour | implemented |
-| ASUS TUF Gaming K1 | `AsusAuraUSBController` | USB HID | 0b05:1945 | — | — | not-implemented |
-| ASUS TUF Gaming K3 | `AsusAuraUSBController` | USB HID | 0b05:194b | — | — | not-implemented |
-| ASUS TUF Gaming K3 GEN II | `AsusAuraUSBController` | USB HID | 0b05:1b30 | — | — | not-implemented |
-| ASUS TUF Gaming K3 GEN II MIKU EDITION | `AsusAuraUSBController` | USB HID | 0b05:1c5e | — | — | not-implemented |
-| ASUS TUF Gaming K5 | `AsusAuraUSBController` | USB HID | 0b05:1899 | — | — | not-implemented |
-| ASUS TUF Gaming K7 | `AsusAuraUSBController` | USB HID | 0b05:18aa | — | — | not-implemented |
+| ASUS TUF Gaming K1 | `AsusAuraUSBController` | USB HID | 0b05:1945 | module:asus-aura-usb | direct colour | implemented |
+| ASUS TUF Gaming K3 | `AsusAuraUSBController` | USB HID | 0b05:194b | module:asus-aura-usb | direct colour | implemented |
+| ASUS TUF Gaming K3 GEN II | `AsusAuraUSBController` | USB HID | 0b05:1b30 | module:asus-aura-usb | direct colour | implemented |
+| ASUS TUF Gaming K3 GEN II MIKU EDITION | `AsusAuraUSBController` | USB HID | 0b05:1c5e | module:asus-aura-usb | direct colour | implemented |
+| ASUS TUF Gaming K5 | `AsusAuraUSBController` | USB HID | 0b05:1899 | module:asus-aura-usb | direct colour | implemented |
+| ASUS TUF Gaming K7 | `AsusAuraUSBController` | USB HID | 0b05:18aa | module:asus-aura-usb | direct colour | implemented |
 | ASUS TUF Gaming M3 | `AsusAuraUSBController` | USB HID | 0b05:1910 | module:asus-aura-mouse | direct colour | implemented |
 | ASUS TUF Gaming M3 Gen II | `AsusAuraUSBController` | USB HID | 0b05:1a9b | module:asus-aura-mouse | direct colour | implemented |
 | ASUS TUF Gaming M5 | `AsusAuraUSBController` | USB HID | 0b05:1898 | module:asus-aura-mouse | direct colour | implemented |

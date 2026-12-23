@@ -1459,10 +1459,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:1a85",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS ROG Azoth USB",
@@ -1470,10 +1470,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:1a83",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS ROG Balteus",
@@ -1569,10 +1569,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:193c",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS ROG Falchion (Wireless)",
@@ -1580,10 +1580,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:193e",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS ROG Gladius II",
@@ -1943,10 +1943,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:1875",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS ROG Strix Flare CoD Black Ops 4 Edition",
@@ -1954,10 +1954,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:18af",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS ROG Strix Flare II",
@@ -1965,10 +1965,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:19fe",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS ROG Strix Flare II Animate",
@@ -1976,10 +1976,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:19fc",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS ROG Strix Flare PNK LTD",
@@ -1987,10 +1987,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:18cf",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS ROG Strix Impact",
@@ -2108,10 +2108,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:18f8",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS ROG Strix Scope II",
@@ -2119,10 +2119,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:1ab3",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS ROG Strix Scope II 96 RX Wireless USB",
@@ -2130,10 +2130,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:1b78",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS ROG Strix Scope II 96 Wireless USB",
@@ -2141,10 +2141,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:1aae",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS ROG Strix Scope II RX",
@@ -2152,10 +2152,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:1ab5",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS ROG Strix Scope NX TKL Moonlight White",
@@ -2174,10 +2174,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:19f8",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS ROG Strix Scope NX Wireless Deluxe USB",
@@ -2185,10 +2185,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:19f6",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS ROG Strix Scope RX",
@@ -2196,10 +2196,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:1951",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS ROG Strix Scope RX EVA-02 Edition",
@@ -2207,10 +2207,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:1b12",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS ROG Strix Scope RX TKL Wireless Deluxe",
@@ -2339,10 +2339,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:1945",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS TUF Gaming K3",
@@ -2350,10 +2350,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:194b",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS TUF Gaming K3 GEN II",
@@ -2361,10 +2361,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:1b30",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS TUF Gaming K3 GEN II MIKU EDITION",
@@ -2372,10 +2372,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:1c5e",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS TUF Gaming K5",
@@ -2383,10 +2383,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:1899",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS TUF Gaming K7",
@@ -2394,10 +2394,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IP",
    "ids": "0b05:18aa",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:asus-aura-usb: this ASUS Aura controller or interface is not ported"
+   "implementation": "module:asus-aura-usb",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "ASUS TUF Gaming M3",

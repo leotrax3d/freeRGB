@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-//! ASUS Aura USB: the addressable header controllers and the Strix Scope TKL
-//! keyboards. The other detector rows are listed but not driven.
+//! ASUS Aura USB: the addressable header controllers and ROG/TUF keyboards.
+//! The other detector rows are listed but not driven.
 pub mod devices_table;
 pub mod report;
 pub mod scope_tkl;
 pub mod table;
+pub mod tuf;
+pub mod tuf_layouts;
 use freergb_core::{Led, LedLayout, Rgb};
 use freergb_module_api::sdk::{Hid, Module};
 use freergb_module_api::{
@@ -27,6 +29,7 @@ enum State {
     /// LED count per addressable header.
     Headers(Vec<usize>),
     ScopeTkl,
+    Tuf(&'static tuf_layouts::Layout, bool),
 }
 
 #[derive(Default)]
@@ -159,6 +162,31 @@ impl Module for AsusAuraUsb {
                 self.state = State::ScopeTkl;
                 (DeviceKind::Keyboard, 18, 9, leds, zones, None)
             }
+            Family::Tuf => {
+                let (layouts, per_key) = tuf::model(i).ok_or_else(|| err("unknown keyboard"))?;
+                let layout = tuf::layout(layouts, hid)?;
+                let leds: Vec<_> = layout
+                    .keys
+                    .iter()
+                    .map(|&(_, x, y, name)| Led {
+                        name: name.into(),
+                        pos: (x.into(), y.into()),
+                    })
+                    .collect();
+                let zones = vec![Zone {
+                    name: "Keyboard".into(),
+                    leds: leds.len(),
+                }];
+                self.state = State::Tuf(layout, per_key);
+                (
+                    DeviceKind::Keyboard,
+                    layout.width.into(),
+                    layout.height.into(),
+                    leds,
+                    zones,
+                    None,
+                )
+            }
         };
         Ok(Capabilities {
             name,
@@ -206,6 +234,17 @@ impl Module for AsusAuraUsb {
                 }
                 // Upstream reads one report "to apply"; a timeout is not an error.
                 let _ = hid.read(65, 100);
+                Ok(())
+            }
+            State::Tuf(layout, per_key) => {
+                if colors.len() != layout.keys.len() {
+                    return Err(err("invalid Aura frame length"));
+                }
+                for packet in tuf::packets(layout, *per_key, colors) {
+                    hid.write(&packet)?;
+                    // Upstream waits up to 20 ms for the answer to each packet.
+                    let _ = hid.read(65, 20);
+                }
                 Ok(())
             }
         }

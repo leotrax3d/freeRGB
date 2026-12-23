@@ -15,6 +15,7 @@ struct Fake {
     writes: Vec<Vec<u8>>,
     headers: u8,
     reads: usize,
+    layout: [u8; 2],
 }
 impl Hid for Fake {
     fn write(&mut self, b: &[u8]) -> Result<usize, ModuleError> {
@@ -30,6 +31,7 @@ impl Hid for Fake {
                 reply[1] = 0x30;
                 reply[6] = self.headers;
             }
+            Some(0x12) => reply[4..6].copy_from_slice(&self.layout),
             _ => {}
         }
         Ok(reply)
@@ -51,7 +53,8 @@ fn only_ported_controllers_are_supported() {
     for pid in [0x1867, 0x1889, 0x190c, 0x1a05] {
         assert!(table::identify(&iface(pid)).supported, "{pid:04x}");
     }
-    assert!(!table::identify(&iface(0x1875)).supported);
+    // The Claymore stays unported.
+    assert!(!table::identify(&iface(0x184d)).supported);
     let mut other = iface(0x190c);
     other.interface = 0;
     let mut hid = Fake::default();
@@ -103,4 +106,65 @@ fn scope_tkl_frame_and_layout() {
     // 114 keys leave nine in the last report, the rest is filled with 0xFF
     assert!(h.writes[7][5 + 9 * 4..].iter().all(|&b| b == 0xff));
     assert_eq!(h.reads, 1);
+}
+#[test]
+fn tuf_keyboard_asks_for_its_layout_and_never_saves() {
+    let mut m = AsusAuraUsb::default();
+    let mut h = Fake {
+        layout: [2, 3],
+        ..Fake::default()
+    };
+    // Strix Flare, German (203): not listed, falls back to UK.
+    let caps = m.initialize(&iface(0x1875), &mut h).unwrap();
+    assert_eq!(h.writes.len(), 1);
+    assert_eq!(&h.writes[0][..3], &[0, 0x12, 0x12]);
+    assert_eq!(caps.layout.leds.len(), 108);
+    h.writes.clear();
+    m.frame(&vec![Rgb { r: 9, g: 8, b: 7 }; 108], &mut h)
+        .unwrap();
+    assert_eq!(h.writes.len(), 8);
+    assert_eq!(&h.writes[0][..9], &[0, 0xc0, 0x81, 15, 0, 0, 9, 8, 7]);
+    assert_eq!(h.writes[7][3], 3);
+    assert!(h.writes.iter().all(|w| w[1] == 0xc0));
+}
+#[test]
+fn tuf_k1_uses_interface_two_and_no_key_codes() {
+    let mut i = iface(0x1945);
+    assert!(!table::identify(&i).supported);
+    i.interface = 2;
+    let mut m = AsusAuraUsb::default();
+    let mut h = Fake::default();
+    let caps = m.initialize(&i, &mut h).unwrap();
+    assert_eq!(caps.layout.leds.len(), 5);
+    h.writes.clear();
+    m.frame(&[Rgb { r: 1, g: 2, b: 3 }; 5], &mut h).unwrap();
+    assert_eq!(
+        &h.writes[0][..13],
+        &[0, 0xc0, 0x81, 5, 0, 0, 1, 2, 3, 0, 1, 2, 3]
+    );
+}
+#[test]
+fn every_tuf_layout_is_usable() {
+    use tuf_layouts as t;
+    for layouts in [
+        t::TUFK7,
+        t::ROG_AZOTH,
+        t::ROG_STRIX_SCOPE,
+        t::ROG_STRIX_SCOPE_II,
+        t::ROG_STRIX_SCOPE_II96_RX_WIRELESS,
+        t::ROG_STRIX_SCOPE_II96_WIRELESS,
+        t::ROG_STRIX_FLARE,
+        t::ROG_STRIX_FLARE_II,
+        t::ROG_STRIX_FLARE_II_ANIMATE,
+        t::FALCHION,
+        t::TUF_K1,
+        t::TUFK3_GAMING_GEN2,
+    ] {
+        for l in layouts {
+            assert!(l
+                .keys
+                .iter()
+                .all(|k| u16::from(k.1) < l.width && u16::from(k.2) < l.height));
+        }
+    }
 }
