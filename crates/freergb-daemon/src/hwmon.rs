@@ -1380,9 +1380,13 @@ pub(crate) fn journal_file(state_dir: &Path) -> PathBuf {
     state_dir.join("hwmon-control-journal.json")
 }
 
-/// Identifies the current start of the computer; empty if unknown.
+/// Identifies the current start of the computer; empty if unknown. Read once:
+/// no process outlives a restart, and on Windows the calculated start time can
+/// differ by a second between two calls.
 fn boot() -> String {
-    freergb_desktop::boot_identity().unwrap_or_default()
+    static BOOT: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    BOOT.get_or_init(|| freergb_desktop::boot_identity().unwrap_or_default())
+        .clone()
 }
 
 /// Finds the header of a journal entry under its present path. `None` if the
