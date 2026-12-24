@@ -1,13 +1,19 @@
 //! The parts of the desktop session the background service needs: which
-//! application is in the foreground, and global shortcuts. Supported on
-//! Windows and Linux/X11. Wayland offers neither to ordinary clients.
-//! Nothing else is read: no titles, no full paths, no key strokes.
+//! application is in the foreground, global shortcuts, and the programs to
+//! choose from. Supported on Windows and Linux/X11; on Wayland only KDE Plasma
+//! names the active window. Wayland offers neither to ordinary clients.
+//! Nothing else is kept: no titles, no full paths, no key strokes.
+
+mod programs;
+pub use programs::{list as programs, Program};
 
 #[cfg(windows)]
 mod windows;
 #[cfg(windows)]
 use windows as platform;
 
+#[cfg(target_os = "linux")]
+mod kwin;
 #[cfg(target_os = "linux")]
 mod x11;
 #[cfg(target_os = "linux")]
@@ -20,8 +26,15 @@ mod platform {
     pub fn support() -> Result<(), String> {
         Err(REASON.into())
     }
+    pub fn shortcut_support() -> Result<(), String> {
+        support()
+    }
     pub fn foreground() -> Option<String> {
         None
+    }
+    pub fn rest(_: bool) {}
+    pub fn windows() -> Vec<String> {
+        Vec::new()
     }
     pub struct Registration;
     impl Registration {
@@ -67,7 +80,18 @@ pub struct Key {
     pub function: u8,
 }
 
-/// `Err` explains why this session offers no foreground detection or shortcuts.
+/// `Err` explains why this session offers no global shortcuts.
+pub fn shortcut_support() -> Result<(), String> {
+    platform::shortcut_support()
+}
+
+/// Frees what `foreground` and `programs` keep between calls: once they were not
+/// used for some seconds, or `now`, which has to happen before the process ends.
+pub fn rest(now: bool) {
+    platform::rest(now);
+}
+
+/// `Err` explains why this session offers no foreground detection.
 pub fn support() -> Result<(), String> {
     platform::support()
 }

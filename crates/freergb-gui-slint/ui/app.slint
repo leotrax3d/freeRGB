@@ -8,11 +8,12 @@ import { Cooling, CoolingPage } from "cooling.slint";
 import { Fans } from "cooling_fans.slint";
 import { Board, BoardFan } from "cooling_board.slint";
 import { CoolingExpert } from "cooling_expert.slint";
+import { FanList, FanRow } from "cooling_simple.slint";
 import { FanImport } from "cooling_import.slint";
 import { Monitoring, MonitoringPage } from "monitoring.slint";
 import { Profiles, ProfilesPage } from "profiles.slint";
 import { Macros, MacrosPage } from "macros.slint";
-import { Automation } from "automation.slint";
+import { Automation, ProgramDialog } from "automation.slint";
 import { Marketplace, MarketplacePage } from "marketplace.slint";
 import { Settings, SettingsPage } from "settings.slint";
 import { Onboarding, OnboardingPage } from "onboarding.slint";
@@ -28,13 +29,15 @@ import "../../freergb-ui/fonts/Inter-Regular.ttf";
 import "../../freergb-ui/fonts/Inter-SemiBold.ttf";
 
 export { Theme, Tr, Lighting, Screen, Devices, Profiles, Settings, Onboarding, Headers, Keyboard, Strips, Match, Backup, BugReport, Palette, Macros, Marketplace }
-export { Automation, Cooling, Fans, Board, BoardFan, FanImport, CoolingExpert, Monitoring, Service, ServiceState, Access, Tour, TourTarget }
+export { Automation, Cooling, Fans, Board, BoardFan, FanList, FanRow, FanImport, CoolingExpert, Monitoring, Service, ServiceState, Access, Tour, TourTarget }
 
 export global Shell {
     // 0 lighting, 1 devices, 2 profiles, 3 cooling, 4 monitoring, 5 macros, 6 marketplace, 7 settings
     in-out property <int> page;
     // Banner above every page: other RGB software running, service offline.
     in property <string> banner;
+    // The banner only says that the user switched the lighting off.
+    in property <bool> paused;
     // The service does not answer; only the settings make sense then.
     in property <bool> offline;
     // Hardware stays closed after two starts the computer did not survive.
@@ -136,7 +139,8 @@ export component AppWindow inherits Window {
         }
         VerticalLayout {
             horizontal-stretch: 1;
-            if Shell.banner != "": Rectangle {
+            // The lighting page shows this on its own; elsewhere it matters only to devices.
+            if Shell.banner != "" && (!Shell.paused || Shell.page == 1): Rectangle {
                 vertical-stretch: 0;
                 background: Theme.warning.with-alpha(0.12);
                 HorizontalLayout {
@@ -145,6 +149,7 @@ export component AppWindow inherits Window {
                     spacing: 10px;
                     VerticalLayout { alignment: center; Icon { source: Icons.triangle-alert; color: Theme.warning; } }
                     Txt { text: Shell.banner; wrap: word-wrap; horizontal-stretch: 1; font-size: Theme.text-sm; }
+                    if Shell.paused: VerticalLayout { alignment: center; Button { small: true; text: Tr.t("lighting.turnOn"); clicked => { Lighting.on = true; Lighting.set-on(true); } } }
                     if Shell.hardware-held: VerticalLayout { alignment: center; Button { small: true; text: Tr.t("startup.allow"); clicked => { Shell.allow-hardware(); } } }
                 }
             }
@@ -168,7 +173,7 @@ export component AppWindow inherits Window {
             if Onboarding.active: Rectangle { vertical-stretch: 1; }
             // Made anew after the setup, whose tiles have another size.
             if Shell.page == 0 && !Shell.offline && !Onboarding.active: LightingPage { vertical-stretch: 1; open-devices => { Shell.page = 1; Shell.page-changed(1); } }
-            if Shell.page == 1 && !Shell.offline: DevicesPage { vertical-stretch: 1; }
+            if Shell.page == 1 && !Shell.offline: DevicesPage { vertical-stretch: 1; light(id) => { Lighting.show-device(id); Shell.page = 0; Shell.page-changed(0); } }
             if Shell.page == 2 && !Shell.offline: ProfilesPage { vertical-stretch: 1; }
             if Shell.page == 3 && !Shell.offline: CoolingPage { vertical-stretch: 1; }
             if Shell.page == 4 && !Shell.offline: MonitoringPage { vertical-stretch: 1; }
@@ -179,6 +184,11 @@ export component AppWindow inherits Window {
     }
 
     if Backup.open && Shell.page == 7: BackupDialog {
+        width: 100%;
+        height: 100%;
+    }
+
+    if Automation.choosing && Shell.page == 2 && !Shell.offline: ProgramDialog {
         width: 100%;
         height: 100%;
     }
@@ -206,7 +216,7 @@ export component AppWindow inherits Window {
 
     if Tour.active && !Onboarding.active && !Shell.offline: TourLayer { width: 100%; height: 100%; }
 
-    if Access.open && Access.devices != "": AccessDialog {
+    if Access.open && Access.names != "": AccessDialog {
         width: 100%;
         height: 100%;
     }

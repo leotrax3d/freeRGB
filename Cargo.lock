@@ -2317,8 +2317,10 @@ name = "freergb-desktop"
 version = "0.1.0-beta.11"
 dependencies = [
  "active-win-pos-rs",
+ "serde",
  "windows-sys 0.61.2",
  "x11rb",
+ "zbus",
 ]
 
 [[package]]
@@ -2478,6 +2480,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "freergb-module-alienware-keyboard"
+version = "0.1.0"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
 name = "freergb-module-amd-wraith-prism"
 version = "0.1.1"
 dependencies = [
@@ -2489,6 +2500,15 @@ dependencies = [
 [[package]]
 name = "freergb-module-annepro2"
 version = "0.1.1"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
+name = "freergb-module-aoc-keyboard"
+version = "0.1.0"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2552,7 +2572,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-asus-aura-monitor"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2579,7 +2599,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-asus-aura-usb"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2678,7 +2698,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-coolermaster-keyboard-v2"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2768,6 +2788,15 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-corsair-peripheral-v2"
+version = "0.1.1"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
+name = "freergb-module-cougar"
 version = "0.1.0"
 dependencies = [
  "freergb-core",

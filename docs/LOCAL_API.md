@@ -35,7 +35,8 @@ CLI client: `freergb ctl <method> [params-json]`.
 
 `diagnostics.bug_report` returns `{title, text, url}`: version, system, devices,
 installed modules, the result of setup, the state of motherboard service and
-driver, why no fans are listed, and the last log lines of the service, with user and computer
+driver, how far its setup got, the start guard, why no fans are listed, impossible
+sensor values that were ignored, and the last log lines of the service, with user and computer
 name, paths, serial numbers, network addresses and user-chosen names removed.
 `url` is a prefilled GitHub issue with as much of the log as a link can carry.
 Nothing is sent by the service.
@@ -134,6 +135,7 @@ the OpenRGB switches are not part of the file.
 | `devices.set_color_balance` | `{"id": "…", "gain": [r, g, b]}`, each `0.0..=1.0` | `true`; white balance applied after the effect, persisted and not changed by profiles; `[1, 1, 1]` removes it. `devices.list` reports it as `color_balance` |
 | `devices.show_white` | `{"seconds": 0..=30}` | `true`; every device shows white for that long (to match their colours), `0` ends it |
 | `automation.get` | – | `{app_rules:{supported,reason,enabled,active,rules,foreground,error}, hotkeys:{supported,reason,enabled,active,bindings,error}, profile_revision}`; `profile_revision` rises when the service loads a lighting profile |
+| `automation.programs` | – | `[{name,executable,running}]`, programs with a window first, then those in the start menu; file names only, no paths or window titles. Starters whose real program is unknown (scripts, Flatpak, `Update.exe`) appear only while the program runs |
 | `automation.app_rules.save` | `{rules:[{executable,profile,cooling_profile?}]}` | `true`; see `APPLICATION_PROFILES.md` |
 | `automation.hotkeys.save` | `{bindings:[{function_key,alt,shift,macro_name,cooling_profile?}]}` | `true`; Ctrl plus Alt and/or Shift with F6–F10 |
 | `automation.app_rules.enable` / `automation.hotkeys.enable` | `{enabled}` | `true`; consent is persisted; enabling fails if unsupported or a referenced profile/macro is missing |
@@ -285,7 +287,8 @@ install/start a driver or issue hardware writes:
   `faulted`, `stale`. `reason` names why `mainboard.lhm` has no readings: `not_set_up`,
   `waiting` (Windows has just started), `library`, `driver`, `service`, `portable`,
   `no_channels`, `blocked` (Windows did not survive the last start), `error`, `unavailable`
-  (other system or no hardware access), or empty when it is ready. `age_ms` is elapsed time since the cached request began.
+  (other system or no hardware access), or empty when it is ready.
+  `mainboard.hwmon` uses `not_set_up` when a desktop computer has no fan chip driver loaded. `age_ms` is elapsed time since the cached request began.
 * `cooling.channels.list` returns cached mainboard fan-RPM and control-percentage
   channels. Each item: `provider`, `id`, `device_id`, `name`, `kind` (`fan` or
   `control`), `reading` (unchanged `SensorReading` shape), `control_available:bool`,
@@ -407,7 +410,7 @@ to `is_setter()`.
   `state` (`unavailable`, `identity_mismatch`, `incompatible_channel`, `stale`,
   `user_assigned`), `hardware_verified:false`, `writable:false`.
 * `cooling.bindings.save` takes `{config}` and replaces the complete set, returning
-  `true`. Each binding has `provider:"mainboard.lhm"`, `device_id`, `control_id`,
+  `true`. Each binding has `provider:"mainboard.lhm"|"mainboard.hwmon"`, `device_id`, `control_id`,
   optional nullable `tachometer_id`, `header`, `role:"fan"|"pump"`, and optional
   `electrical_mode:"unknown"|"pwm"|"dc"` (default `unknown`). Unknown fields are
   ignored. Version and other fields are required. Maximum 128 bindings/256 KiB;
@@ -418,6 +421,8 @@ to `is_setter()`.
   capability in cached inventory. Missing/stale references may be saved offline.
   Invalid input or available identity/kind/capability conflicts: `-32602`;
   persistence failure: `-32000`. Either leaves active configuration unchanged.
+  A Linux header (`mainboard.hwmon`) that is bound as a pump runs at 100 % from then
+  on, if freeRGB controls it at all.
 
 Get resolves cached readings only; missing values/age >3000 ms yield `stale`
 after identity/kind/availability checks. User annotations never enable writes,
@@ -625,7 +630,8 @@ GUI or daemon (`COOLING_BROAD_SUPPORT_PLAN.md`, work package 4).
   only with channel-test evidence. The helper asks for UAC and the service's
   `--configure-cooling` re-validates and writes the protected
   `mainboard-control-channels.json`, then reloads (service command 130). An empty
-  list disables background control.
+  list disables background control. If Windows or the user refuses the change,
+  `saved` returns to the set the service still runs.
 
 ## Guided channel test and channel evidence (additive, 2026-10-22)
 
@@ -844,7 +850,8 @@ completion, ABI, installation, permissions and error behavior.
 
 ## Linux hwmon fan control (additive, 2026-10-24)
 
-`cooling.hwmon.get`, `cooling.hwmon.set` and `cooling.hwmon.release` control
+`cooling.hwmon.get`, `cooling.hwmon.set`, `cooling.hwmon.release` and
+`cooling.hwmon.identify` control
 motherboard fan headers through the Linux kernel hwmon drivers. Parameters,
 limits and recovery behaviour: [COOLING_LINUX_HWMON.md](COOLING_LINUX_HWMON.md).
 The provider `mainboard.hwmon` is appended to `cooling.providers.list`, its
