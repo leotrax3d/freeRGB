@@ -153,15 +153,15 @@ jobs:
           cd target/linux-dist
           for f in *; do sha256sum "$f" > "$f.sha256"; done
           ls -l
-      - name: Start the finished packages on a clean Ubuntu and go through the first start
-        run: docker run --rm -v "$PWD:/src:ro" ubuntu:24.04 bash /src/scripts/test-linux-packages.sh /src/target/linux-dist
-      - name: The same on a clean Arch Linux
-        run: docker run --rm -v "$PWD:/src:ro" archlinux:base-devel bash /src/scripts/test-linux-packages.sh /src/target/linux-dist
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: freeRGB-linux-packages
           path: target/linux-dist/*
           if-no-files-found: error
+      - name: Start the finished packages on a clean Ubuntu and go through the first start
+        run: docker run --rm -v "$PWD:/src:ro" ubuntu:24.04 bash /src/scripts/test-linux-packages.sh /src/target/linux-dist
+      - name: The same on a clean Arch Linux
+        run: docker run --rm -v "$PWD:/src:ro" archlinux:base-devel bash /src/scripts/test-linux-packages.sh /src/target/linux-dist
   draft-release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [windows, linux]
