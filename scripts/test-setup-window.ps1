@@ -15,7 +15,8 @@ $name = if ($From) { "window-from-$From" } else { 'window-new' }
 $app = Join-Path $env:ProgramFiles 'freeRGB'
 $service = 'HKLM:\SYSTEM\CurrentControlSet\Services\freeRGBMainboard'
 $block = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\freergb-launcher.exe'
-if ((Test-Path $app) -or (Test-Path $service)) { throw 'freeRGB is already installed.' }
+# Removal leaves the protected folder's lock file behind, so the folder alone says nothing.
+if ((Test-Path "$app\unins000.exe") -or (Test-Path $service)) { throw 'freeRGB is already installed.' }
 
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Windows.Forms, System.Drawing
 Add-Type -Namespace FreeRgbSetup -Name Mouse -MemberDefinition @'
@@ -124,5 +125,5 @@ try {
     if ($driver -match '^"([^"]+)"') { Start-Process $Matches[1] -ArgumentList '-uninstall -silent' -Wait }
 }
 $end = [DateTime]::UtcNow.AddSeconds(20)
-while ((Test-Path $app) -and [DateTime]::UtcNow -lt $end) { Start-Sleep -Milliseconds 500 }
-if (Test-Path $app) { throw "Files remain: $((Get-ChildItem $app -Recurse -Name) -join ', ')" }
+while ((Test-Path "$app\*.exe") -and [DateTime]::UtcNow -lt $end) { Start-Sleep -Milliseconds 500 }
+if ((Test-Path "$app\*.exe") -or (Test-Path $service)) { throw "Removal left the service or programs: $((Get-ChildItem $app -Recurse -Name) -join ', ')" }
