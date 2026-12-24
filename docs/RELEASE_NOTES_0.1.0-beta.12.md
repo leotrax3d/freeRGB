@@ -48,6 +48,8 @@ Profiles and settings are kept. The Windows setup is about 50 MB.
 
 ## Also new
 
+- **Small screens:** the window fills the screen when it would not fit. Before, the buttons
+  at the bottom could be out of reach, also in the setup at the first start.
 - The background programs need less memory on Windows.
 - 28 more devices from ASUS, Corsair, Cooler Master, Cougar, AOC and Alienware. Their
   modules are downloaded in the app and were tested in simulation only.
