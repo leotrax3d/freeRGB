@@ -363,6 +363,8 @@ fn mono_ms() -> u64 {
 struct Shared {
     chips: Vec<Chip>,
     scanned: Option<Instant>,
+    /// Counts our switches to manual mode; see [`adopt`].
+    taken: u64,
     active: BTreeMap<String, Active>,
     /// Saved assignments that are not running: not resumed or faulted. They
     /// stay saved for the next start until the user changes the header.
@@ -427,6 +429,7 @@ impl HwmonProvider {
             shared: Arc::new(Mutex::new(Shared {
                 chips: Vec::new(),
                 scanned: None,
+                taken: 0,
                 active: BTreeMap::new(),
                 dormant: BTreeMap::new(),
                 status: BTreeMap::new(),
@@ -513,10 +516,11 @@ impl HwmonProvider {
                             return;
                         }
                     }
+                    // Read without the lock: slow chips must not block the API.
+                    let taken = lock(&shared).taken;
                     let chips = scan(&root);
                     let mut shared = lock(&shared);
-                    shared.chips = chips;
-                    shared.scanned = Some(Instant::now());
+                    adopt(&mut shared, &root, chips, taken);
                     if tick(&mut shared) {
                         let _ = write_journal(journal.as_deref(), &shared);
                     }
@@ -996,6 +1000,7 @@ fn mark_manual(shared: &mut Shared, id: &str) {
             pwm.enable = Some(1);
         }
     }
+    shared.taken += 1;
 }
 
 fn find_temp(chips: &[Chip], sensor_id: &str) -> Option<f32> {
@@ -1046,6 +1051,18 @@ fn fault(shared: &mut Shared, id: &str, message: String) {
 
 /// One control step for every active channel. Returns whether the active set
 /// changed (journal must be rewritten).
+/// Uses a scan that began when `Shared::taken` was `taken`. If a header was
+/// taken since, the scan may still show it in automatic mode, which would look
+/// as if the firmware had taken it back; so the chips are read again.
+fn adopt(shared: &mut Shared, root: &Path, chips: Vec<Chip>, taken: u64) {
+    shared.chips = if shared.taken == taken {
+        chips
+    } else {
+        scan(root)
+    };
+    shared.scanned = Some(Instant::now());
+}
+
 fn tick(shared: &mut Shared) -> bool {
     let Some(guard) = shared.guard.clone() else {
         return control_step(shared);
@@ -1173,6 +1190,7 @@ fn control_step(shared: &mut Shared) -> bool {
         })
         .collect();
     let mut faulted = Vec::new();
+    let mut retaken = Vec::new();
     for (id, input) in inputs {
         let active = shared.active.get_mut(&id).unwrap();
         if !input.present {
@@ -1221,6 +1239,7 @@ fn control_step(shared: &mut Shared) -> bool {
                 faulted.push((id, e));
                 continue;
             }
+            retaken.push(id.clone());
         } else {
             active.settled = active.settled.saturating_add(1);
             if active.settled >= SETTLED_TICKS {
@@ -1287,6 +1306,10 @@ fn control_step(shared: &mut Shared) -> bool {
                 message,
             },
         );
+    }
+    // Another step before the next scan must not count this takeback twice.
+    for id in retaken {
+        mark_manual(shared, &id);
     }
     let changed = returned || !faulted.is_empty();
     for (id, message) in faulted {
@@ -1700,6 +1723,29 @@ mod tests {
         }
         assert!(lock(&p.shared).active.is_empty());
         assert_eq!(f.read("pwm1"), "128");
+    }
+
+    #[test]
+    fn a_scan_from_before_an_assignment_is_no_takeback() {
+        let f = Fixture::new("old-scan");
+        let mut p = f.provider();
+        p.start(true, true).unwrap();
+        let id = channel_id(&chip_id(&p), 1);
+        let taken = lock(&p.shared).taken;
+        let before = scan(&p.root);
+        p.assign(manual_70(&p)).unwrap();
+        let mut shared = lock(&p.shared);
+        adopt(&mut shared, &p.root, before.clone(), taken);
+        tick(&mut shared);
+        assert!(!shared.active[&id].reasserted);
+        // A real takeback is answered once, however many steps follow
+        // before the next scan.
+        shared.chips = before;
+        for _ in 0..3 {
+            tick(&mut shared);
+        }
+        assert!(shared.active[&id].reasserted);
+        assert_eq!(shared.status[&id].state, "running");
     }
 
     #[test]
