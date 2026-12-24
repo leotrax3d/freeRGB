@@ -17,6 +17,8 @@ try {
     foreach ($way in @('','Open-FromDesktop','Open-FromTask')) {
         $code = Open-App $way
         if ($code -ne 0) { throw "Opening the app failed with code $code (way '$way')." }
+        # Two seconds later the app notes in its start log that the window stayed.
+        Start-Sleep -Seconds 4
         $count = @(Get-Process freergb-gui).Count
         if ($count -ne 1) { throw "Expected one window, found $count (way '$way')." }
         Close-App

@@ -3,6 +3,8 @@ import { Theme, Tr } from "@freergb/theme.slint";
 import { Icons } from "@freergb/icons.slint";
 import { Service, ServiceSection } from "service.slint";
 import { Onboarding } from "onboarding.slint";
+import { Backup } from "backup.slint";
+import { BugReport } from "bug_report.slint";
 import { Tour } from "tour.slint";
 import { Icon, Txt, Muted, Button, ButtonVariant, Card, Section, Select, SwitchRow, Tabs, PageHeader, Scroll, Badge, Tone, Separator, Info } from "@freergb/kit.slint";
 
@@ -106,6 +108,16 @@ export component SettingsPage inherits VerticalLayout {
         }
         if Service.managed: ServiceSection { connected: Settings.connected; }
         Section {
+            title: Tr.t("settings.backup.title");
+            HorizontalLayout {
+                alignment: start;
+                spacing: 8px;
+                Button { text: Tr.t("settings.backup.save"); icon: Icons.save; enabled: !Backup.busy; clicked => { Backup.save(); } }
+                Button { text: Tr.t("settings.backup.load"); icon: Icons.arrow-up-to-line; enabled: !Backup.busy; clicked => { Backup.choose(); } }
+                if Backup.can-undo: Button { variant: ghost; icon: Icons.rotate-ccw; label: Tr.t("settings.backup.undo"); clicked => { Backup.undo(); } }
+            }
+        }
+        Section {
             title: Tr.t("settings.setup");
             HorizontalLayout {
                 spacing: 16px;
@@ -148,6 +160,7 @@ export component SettingsPage inherits VerticalLayout {
             Row { title: Tr.t("settings.about.service"); Muted { text: Settings.service; } }
             Muted { text: Tr.t("settings.about.disclaimer"); wrap: word-wrap; }
             Muted { text: Tr.t("settings.about.risk"); wrap: word-wrap; }
+            HorizontalLayout { alignment: start; Button { text: Tr.t("settings.report.button"); icon: Icons.external-link; clicked => { BugReport.create(); } } }
             HorizontalLayout { alignment: start; AboutSlint { width: 124px; height: 90px; } }
         }
     }

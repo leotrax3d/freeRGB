@@ -1095,6 +1095,7 @@ pub fn handle_line(engine: &SharedEngine, line: &str) -> Reply {
             })
             .map(|()| json!(true)),
         "diagnostics.get" => Ok(json!(lock(engine).diagnostics())),
+        "diagnostics.bug_report" => Ok(crate::bug_report::create(engine)),
         "diagnostics.export" => {
             let engine = lock(engine);
             let mut report = crate::report::create(&engine);
@@ -1264,6 +1265,7 @@ pub fn handle_line(engine: &SharedEngine, line: &str) -> Reply {
                 json!(true)
             }),
         m if m.starts_with("automation.") => crate::automation::call(engine, m, &params),
+        m if m.starts_with("backup.") => crate::backup::call(engine, m, &params),
         "profiles.list" | "profiles.save" | "profiles.load" | "profiles.delete" => {
             profile_call(engine, method, &params)
         }

@@ -5,9 +5,12 @@
 
 mod access;
 mod automation;
+mod backup;
+mod bug_report;
 mod cooling;
 mod ctx;
 mod devices;
+mod dialog;
 mod effect_texts;
 mod headers;
 mod i18n;
@@ -60,7 +63,7 @@ fn open(software: bool) -> Result<(), slint::PlatformError> {
 
     let ctx = ctx::Ctx::new(&ui);
     settings::init(&ctx);
-    lighting::init(&ctx, software);
+    lighting::init(&ctx);
     devices::init(&ctx);
     strips::init(&ctx);
     profiles::init(&ctx);
@@ -71,6 +74,8 @@ fn open(software: bool) -> Result<(), slint::PlatformError> {
     screen::init(&ctx);
     macros::init(&ctx);
     automation::init(&ctx);
+    backup::init(&ctx);
+    bug_report::init(&ctx);
     marketplace::init(&ctx);
     cooling::init(&ctx);
     monitoring::init(&ctx);

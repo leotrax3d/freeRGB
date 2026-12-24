@@ -442,9 +442,13 @@ pub fn install(opts: &Options, report: &dyn Fn(f32, String)) -> io::Result<Notic
     fs::create_dir_all(&opts.dir)?;
     let log = SetupLog::create(&opts.dir);
     let report = |value: f32, text: String| {
-        log.line(&text);
+        // Unpacking names every single file; nobody needs that later.
+        if value >= 0.6 {
+            log.line(&text);
+        }
         report(value, text);
     };
+    log.line(&format!("motherboard selected: {}", opts.mainboard));
     let result = install_inner(opts, &report, &exe, &entries, &tmp);
     match &result {
         Ok(notices) => notices.iter().for_each(|notice| log.line(notice)),
@@ -694,10 +698,12 @@ fn run_mainboard_script(
             return None;
         }
     };
+    let mut last_step = String::new();
     if let Some(out) = child.stdout.take() {
         // Lines "PROGRESS:<percent>:<text>" drive the progress bar.
         for line in io::BufReader::new(out).split(b'\n').map_while(Result::ok) {
             if let Some((percent, text)) = policy::progress(&line) {
+                last_step.clone_from(&text);
                 report(0.78 + 0.2 * percent / 100.0, text);
             } else {
                 log.line(String::from_utf8_lossy(&line).trim_end());
@@ -708,6 +714,10 @@ fn run_mainboard_script(
     if let Ok(text) = fs::read(&errors) {
         log.line(String::from_utf8_lossy(&text).trim_end());
     }
+    log.line(&format!(
+        "motherboard script: last step \"{last_step}\", PawnIO installed: {}",
+        reg_exists(DRIVER_KEY, None)
+    ));
     if !had_driver && reg_exists(DRIVER_KEY, None) {
         let _ = fs::write(opts.dir.join(DRIVER_MARKER), VERSION);
     }
