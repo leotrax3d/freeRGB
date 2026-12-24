@@ -25,6 +25,8 @@ else
 fi
 id tester >/dev/null 2>&1 || useradd -m tester
 
+# Without -noreset the virtual screen restarts whenever its last program leaves,
+# here xwininfo, and may refuse the app that connects at that moment.
 try() { # name, version of the package, command
   local name=$1 version=$2 command=$3
   cat >/tmp/try.sh <<INNER
@@ -44,7 +46,7 @@ answers >/dev/null || fail 'the service ended with the window'
 /tmp/freergb ctl daemon.shutdown
 echo "PASS $name $version"
 INNER
-  su tester -c "xvfb-run -a dbus-run-session -- bash /tmp/try.sh"
+  su tester -c "xvfb-run -a -s '-screen 0 1400x900x24 -noreset' dbus-run-session -- bash /tmp/try.sh"
 }
 
 walk() { # name, "" or "chip"
@@ -71,7 +73,7 @@ pkill -x freergb-gui || true
 [ -z "\${rig:-}" ] || kill "\$rig"
 echo "PASS $name $version"
 INNER
-  su tester -c "xvfb-run -a -s '-screen 0 1400x900x24' dbus-run-session -- bash /tmp/walk.sh"
+  su tester -c "xvfb-run -a -s '-screen 0 1400x900x24 -noreset' dbus-run-session -- bash /tmp/walk.sh"
 }
 
 package=$deb kind=deb

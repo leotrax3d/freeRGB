@@ -8,26 +8,5 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: actions/download-artifact@v4
         with: { name: freeRGB-linux-packages, path: target/linux-dist, run-id: 51619342681, github-token: "${{ github.token }}" }
-      - run: |
-          cat > t.sh <<'X'
-          sed -n '1,/^try appimage/p' /src/scripts/test-linux-packages.sh | sed 's#^src=.*#src=/src#' > /tmp/base.sh
-          cat >> /tmp/base.sh <<'Y'
-          pacman -U --noconfirm "$package" >/dev/null 2>&1
-          cat > /tmp/one.sh <<'Z'
-          export XDG_RUNTIME_DIR=$(mktemp -d) 
-          sleep 2; freergb-gui >/tmp/log.$$ 2>&1 &
-          for i in $(seq 8); do xwininfo -root -tree | grep -q '"freergb' && break; sleep 1; done
-          xwininfo -root -tree | grep -q '"freergb' && echo window || { echo NO WINDOW; cat /tmp/log.$$; }
-          pkill -x freergb-gui; pkill -x freergbd; sleep 1
-          Z
-          pacman -S --noconfirm strace >/dev/null 2>&1
-          set +e
-          ls -la /tmp /tmp/.X11-unix; for n in $(seq 8); do
-            echo "== plain $n"; su tester -c "xvfb-run -a dbus-run-session -- bash /tmp/one.sh" 2>&1 | grep -v dbus | cut -c1-300
-            echo "== noreset $n"; su tester -c "xvfb-run -a -s '-screen 0 1400x900x24 -noreset' dbus-run-session -- bash /tmp/one.sh" 2>&1 | grep -v dbus | cut -c1-300
-          done
-          Y
-          bash /tmp/base.sh /src/target/linux-dist
-          X
-          sed -i 's/^          //' t.sh
-          docker run --rm -v "$PWD:/src:ro" archlinux:base-devel bash /src/t.sh
+      - run: docker run --rm -v "$PWD:/src:ro" archlinux:base-devel bash /src/scripts/test-linux-packages.sh /src/target/linux-dist
+      - run: docker run --rm -v "$PWD:/src:ro" ubuntu:24.04 bash /src/scripts/test-linux-packages.sh /src/target/linux-dist
