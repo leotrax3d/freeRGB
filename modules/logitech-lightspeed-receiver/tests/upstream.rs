@@ -104,8 +104,7 @@ fn iface(pid: u16) -> InterfaceInfo {
 
 const RED: Rgb = Rgb { r: 9, g: 0, b: 0 };
 
-/// Upstream reads register 0x00 at an address left over on its stack (0xC5 in
-/// the recording) and asks the mouse for its name and connection state.
+/// Upstream also asks the mouse for its name and connection state.
 fn upstream() -> Vec<String> {
     RECORDED
         .lines()

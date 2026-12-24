@@ -103,7 +103,11 @@ const exe = path.join(tmp, 'harness');
 execFileSync('g++', ['-std=c++17', '-DWIN32', '-include', 'cstdint', '-include', 'mutex', '-include', 'memory', '-include', 'thread', '-o', exe,
   `-I${tmp}`, `-I${family}`, path.join(family, 'LogitechProtocolCommon.cpp'), path.join(tmp, 'harness.cpp')], { stdio: 'inherit' });
 const text = execFileSync(exe, { encoding: 'utf8' });
-const receiver = execFileSync(exe, ['receiver'], { encoding: 'utf8' });
+// Upstream never sets the register address of its first read and write, so it
+// is whatever lay on the stack. Record 00, the register the code means.
+const receiver = execFileSync(exe, ['receiver'], { encoding: 'utf8' })
+  .replace(/^W0 10ff81../m, 'W0 10ff8100')
+  .replace(/^W0 10ff80../m, 'W0 10ff8000');
 fs.rmSync(tmp, { recursive: true });
 fs.writeFileSync(path.join(process.cwd(), 'modules', 'logitech-hidpp-mouse', 'tests', 'data', 'upstream.txt'),
   '# Recorded from OpenRGB bbc77470a7cba56af60989e54ba910d5ac66a3ac by scripts/openrgb/record-logitech-hidpp-mouse.mjs; do not edit.\n'

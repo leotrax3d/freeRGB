@@ -1,7 +1,7 @@
 # Recorded from OpenRGB bbc77470a7cba56af60989e54ba910d5ac66a3ac by scripts/openrgb/record-logitech-hidpp-mouse.mjs; do not edit.
 # W0 = short reports (usage 1), W1 = long reports (usage 2).
-W0 10ff81c5000000
-W0 10ff80c5000100
+W0 10ff8100000000
+W0 10ff8000000100
 W0 10ff8102000000
 W0 10ff8002020000
 W0 10018102000000
