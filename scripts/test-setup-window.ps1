@@ -130,7 +130,7 @@ function Step-FirstStart([System.Diagnostics.Process]$Window) {
         Click $Window $steps[$title] 60 -Stays
         $end = [DateTime]::UtcNow.AddSeconds(15)
         while ((Get-Names $Window.Id) -contains $title -and [DateTime]::UtcNow -lt $end) { Start-Sleep -Milliseconds 300 }
-        if ((Get-Names $Window.Id) -contains $title) { Save-Screen 'ignored'; throw "The step '$title' does not end." }
+        if ((Get-Names $Window.Id) -contains $title) { Save-Screen 'ignored'; throw "The step '$title' does not end. The window shows: $((Get-Names $Window.Id) -join ' | ')" }
     } until ($steps[$title] -eq $ui['onboarding.summary.open'] -or $number -ge 8)
     foreach ($note in 1..8) {
         $button = Wait-Any $Window @($ui['common.next'], $ui['common.done'])

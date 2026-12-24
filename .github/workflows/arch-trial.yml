@@ -3,10 +3,15 @@ on: { workflow_dispatch: {}, push: { branches: [claude/project-thread-mc8ezp] } 
 permissions: { contents: read, actions: read }
 jobs:
   trial:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
+    strategy: { fail-fast: false, matrix: { from: ["", "0.1.0-beta.11", "0.1.0-beta.10"] } }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: actions/download-artifact@v4
-        with: { name: freeRGB-linux-packages, path: target/linux-dist, run-id: 51619342681, github-token: "${{ github.token }}" }
-      - run: docker run --rm -v "$PWD:/src:ro" archlinux:base-devel bash /src/scripts/test-linux-packages.sh /src/target/linux-dist
-      - run: docker run --rm -v "$PWD:/src:ro" ubuntu:24.04 bash /src/scripts/test-linux-packages.sh /src/target/linux-dist
+        with: { name: freeRGB-windows-installer, path: target/dist, run-id: 51615777764, github-token: "${{ github.token }}" }
+      - shell: pwsh
+        run: |
+          Get-ChildItem target/dist -Recurse -Name
+          $script = if ('${{ matrix.from }}') { './scripts/test-setup-window.ps1' } else { './scripts/probe.ps1' }
+          $exe = (Get-ChildItem target/dist -Recurse -Filter 'freeRGB-*-setup.exe' | Select-Object -First 1).FullName
+          & $script -From '${{ matrix.from }}' -Installer $exe
