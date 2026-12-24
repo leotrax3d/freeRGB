@@ -22,10 +22,12 @@ while (((Test-Path "$app\*.exe") -or (Test-Path $service)) -and [DateTime]::UtcN
 if ((Test-Path "$app\*.exe") -or (Test-Path $service)) { throw "freeRGB is already installed: service $(Test-Path $service), $((Get-ChildItem $app -Name -ErrorAction SilentlyContinue) -join ', ')" }
 
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Windows.Forms, System.Drawing
-Add-Type -Namespace FreeRgbSetup -Name Mouse -MemberDefinition @'
+Add-Type -Namespace FreeRgbSetup -Name Mouse -ReferencedAssemblies System.Drawing.Primitives -MemberDefinition @'
 [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
 [DllImport("user32.dll")] public static extern void mouse_event(uint flags, uint x, uint y, uint data, System.UIntPtr extra);
-[DllImport("user32.dll")] public static extern bool SetForegroundWindow(System.IntPtr window);
+[DllImport("user32.dll")] public static extern bool SetWindowPos(System.IntPtr window, System.IntPtr after, int x, int y, int width, int height, uint flags);
+[DllImport("user32.dll")] public static extern System.IntPtr WindowFromPoint(System.Drawing.Point point);
+[DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(System.IntPtr window, out uint process);
 '@
 function Save-Screen([string]$Step) {
     $area = [System.Windows.Forms.SystemInformation]::VirtualScreen
@@ -53,16 +55,34 @@ function Wait-Element([System.Diagnostics.Process]$Process, [string]$Name, [int]
     Save-Screen 'missing'
     throw "'$Name' did not appear. The window shows: $((Get-Names $Process.Id) -join ' | ')"
 }
-function Click([System.Diagnostics.Process]$Process, [string]$Name, [int]$Seconds = 20) {
-    $box = (Wait-Element $Process $Name $Seconds).Current.BoundingRectangle
+# One click, never repeated: a button that ignores it has to fail the test.
+function Click([System.Diagnostics.Process]$Process, [string]$Name, [int]$Seconds = 20, [switch]$Stays) {
+    # Late hints on the first page move the buttons, so wait until they rest.
+    $box = $null
+    for ($calm = 0; $calm -lt 6; Start-Sleep -Milliseconds 300) {
+        $now = (Wait-Element $Process $Name $Seconds).Current.BoundingRectangle
+        $calm = if ($now -eq $box) { $calm + 1 } else { 0 }
+        $box = $now
+    }
     $Process.Refresh()
-    $null = [FreeRgbSetup.Mouse]::SetForegroundWindow($Process.MainWindowHandle)
-    $null = [FreeRgbSetup.Mouse]::SetCursorPos([int]($box.X + $box.Width / 2), [int]($box.Y + $box.Height / 2))
+    # Above every other window (-1), without moving or resizing it (3).
+    $null = [FreeRgbSetup.Mouse]::SetWindowPos($Process.MainWindowHandle, [IntPtr]-1, 0, 0, 0, 0, 3)
+    $point = [System.Drawing.Point]::new([int]($box.X + $box.Width / 2), [int]($box.Y + $box.Height / 2))
+    $null = [FreeRgbSetup.Mouse]::SetCursorPos($point.X, $point.Y)
     Start-Sleep -Milliseconds 300
+    $owner = [uint32]0
+    $null = [FreeRgbSetup.Mouse]::GetWindowThreadProcessId([FreeRgbSetup.Mouse]::WindowFromPoint($point), [ref]$owner)
+    if ($owner -ne $Process.Id) { Save-Screen 'covered'; throw "'$Name' at $point is covered by $((Get-Process -Id $owner).Name)." }
     [FreeRgbSetup.Mouse]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero)
     Start-Sleep -Milliseconds 80
     [FreeRgbSetup.Mouse]::mouse_event(4, 0, 0, 0, [UIntPtr]::Zero)
-    Write-Host "clicked '$Name'"
+    Write-Host "clicked '$Name' at $point"
+    if ($Stays) { return }
+    $end = [DateTime]::UtcNow.AddSeconds(10)
+    while (-not $Process.HasExited -and (Get-Names $Process.Id) -contains $Name) {
+        if ([DateTime]::UtcNow -gt $end) { Save-Screen 'ignored'; throw "The click on '$Name' did nothing. The window shows: $((Get-Names $Process.Id) -join ' | ')" }
+        Start-Sleep -Milliseconds 200
+    }
 }
 function Get-AppWindow { Get-Process freergb-gui -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$app\*" -and $_.MainWindowHandle -ne 0 } }
 function Get-DaemonVersion { (& "$app\freergb.exe" ctl daemon.version 2>&1 | Out-String).Trim() }
@@ -94,7 +114,7 @@ try {
     if ($From) {
         Click $setup $text['setup.update.action'] 40
     } else {
-        Click $setup "$($text['setup.terms.accept']) $($text['setup.terms.link'])" 40
+        Click $setup "$($text['setup.terms.accept']) $($text['setup.terms.link'])" 40 -Stays
         Save-Screen 'accepted'
         Click $setup $text['setup.install.action']
         $null = Wait-Element $setup $text['setup.done.open'] 400
