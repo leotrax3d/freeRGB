@@ -286,7 +286,8 @@ install/start a driver or issue hardware writes:
   `faulted`, `stale`. `reason` names why `mainboard.lhm` has no readings: `not_set_up`,
   `waiting` (Windows has just started), `library`, `driver`, `service`, `portable`,
   `no_channels`, `blocked` (Windows did not survive the last start), `error`, `unavailable`
-  (other system or no hardware access), or empty when it is ready. `age_ms` is elapsed time since the cached request began.
+  (other system or no hardware access), or empty when it is ready.
+  `mainboard.hwmon` uses `not_set_up` when a desktop computer has no fan chip driver loaded. `age_ms` is elapsed time since the cached request began.
 * `cooling.channels.list` returns cached mainboard fan-RPM and control-percentage
   channels. Each item: `provider`, `id`, `device_id`, `name`, `kind` (`fan` or
   `control`), `reading` (unchanged `SensorReading` shape), `control_available:bool`,
