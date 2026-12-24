@@ -13,8 +13,8 @@ using System.Threading.Tasks;
 using Microsoft.Win32.SafeHandles;
 
 // Keeps a small process small. Every snapshot leaves a few hundred kilobytes of
-// strings behind, and .NET waits with collecting until they fill a budget as large
-// as the processor's cache, which is tens of megabytes on current CPUs.
+// strings behind, and .NET collects them only once they fill a budget that it
+// derives from the size of the processor's cache.
 // Used by the readers and the service, not by the fan control worker.
 internal sealed class MemoryUse
 {
