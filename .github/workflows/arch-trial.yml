@@ -15,13 +15,14 @@ jobs:
           pacman -U --noconfirm "$package" >/dev/null 2>&1
           cat > /tmp/one.sh <<'Z'
           export XDG_RUNTIME_DIR=$(mktemp -d) 
-          sleep 2; strace -f -e trace=connect,openat,access,execve,recvmsg,read -o /tmp/trace.$$ freergb-gui >/tmp/log.$$ 2>&1 & sleep 10
-          xwininfo -root -tree | grep -q '"freergb' && echo window || { echo NO WINDOW; echo "DISPLAY $DISPLAY"; ls -la /tmp/.X11-unix; cat /tmp/log.$$; ls -la ~ ~/.config ~/.cache; env | grep -i 'x11\|disp\|auth\|xdg\|home'; grep -n -A25 'X11-unix' /tmp/trace.$$ | cut -c1-220 | head -80; }
+          sleep 2; freergb-gui >/tmp/log.$$ 2>&1 &
+          for i in $(seq 8); do xwininfo -root -tree | grep -q '"freergb' && break; sleep 1; done
+          xwininfo -root -tree | grep -q '"freergb' && echo window || { echo NO WINDOW; cat /tmp/log.$$; }
           pkill -x freergb-gui; pkill -x freergbd; sleep 1
           Z
           pacman -S --noconfirm strace >/dev/null 2>&1
           set +e
-          ls -la /tmp /tmp/.X11-unix; for n in $(seq 4); do
+          ls -la /tmp /tmp/.X11-unix; for n in $(seq 8); do
             echo "== plain $n"; su tester -c "xvfb-run -a dbus-run-session -- bash /tmp/one.sh" 2>&1 | grep -v dbus | cut -c1-300
             echo "== noreset $n"; su tester -c "xvfb-run -a -s '-screen 0 1400x900x24 -noreset' dbus-run-session -- bash /tmp/one.sh" 2>&1 | grep -v dbus | cut -c1-300
           done
