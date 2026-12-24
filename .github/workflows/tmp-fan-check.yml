@@ -35,7 +35,8 @@ jobs:
           }
           Check 'not-installed'
           $p = Start-Process $setup -ArgumentList '/VERYSILENT','/WITHMAINBOARD' -PassThru; $null = $p.WaitForExit(400000); "setup: $($p.ExitCode)"
-          runas /trustlevel:0x20000 '"C:\Program Files\freeRGB\freergb-launcher.exe" --daemon-only'
+          Set-Content C:\check\start.cmd '"C:\Program Files\freeRGB\freergb-launcher.exe" --daemon-only'
+          runas /trustlevel:0x20000 "cmd /c C:\check\start.cmd" | Out-Host
           Start-Sleep 15
           Check 'installed'
           # A made-up answer, to see the verdicts for a full board.
