@@ -7,7 +7,8 @@ if ($env:GITHUB_ACTIONS -ne 'true' -or -not $env:RUNNER_TEMP) { throw 'This test
 if (-not $Installer) { $Installer = (Get-ChildItem "$PSScriptRoot/../target/dist/freeRGB-*-windows-x86_64-setup.exe" | Select-Object -First 1).FullName }
 $app = Join-Path $env:ProgramFiles 'freeRGB'
 $service = 'HKLM:\SYSTEM\CurrentControlSet\Services\freeRGBMainboard'
-if ((Test-Path $app) -or (Test-Path $service)) { throw 'freeRGB is already installed.' }
+# Removal leaves the protected folder's lock file behind, so the folder alone says nothing.
+if ((Test-Path "$app\unins000.exe") -or (Test-Path $service)) { throw 'freeRGB is already installed.' }
 function Invoke-Setup([string]$File, [string[]]$Arguments) {
     $process = Start-Process $File -ArgumentList $Arguments -PassThru
     if (-not $process.WaitForExit(300000)) { $process.Kill(); throw "Timed out: $File $Arguments" }
