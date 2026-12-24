@@ -12,6 +12,29 @@ using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Win32.SafeHandles;
 
+// Keeps a small process small. Every snapshot leaves a few hundred kilobytes of
+// strings behind, and .NET waits with collecting until they fill a budget as large
+// as the processor's cache, which is tens of megabytes on current CPUs.
+// Used by the readers and the service, not by the fan control worker.
+internal sealed class MemoryUse
+{
+    private const int Every = 30;
+    private int snapshots;
+    [DllImport("kernel32.dll")]
+    private static extern IntPtr GetCurrentProcess();
+    [DllImport("kernel32.dll")]
+    private static extern bool SetProcessWorkingSetSize(IntPtr process, IntPtr minimum, IntPtr maximum);
+
+    // Call once per snapshot, about once a second.
+    internal void Snapshot()
+    {
+        if (++snapshots % Every != 0) return;
+        GC.Collect();
+        // Once: give back the pages only the start needed. What is used again returns.
+        if (snapshots == Every) SetProcessWorkingSetSize(GetCurrentProcess(), new IntPtr(-1), new IntPtr(-1));
+    }
+}
+
 internal static class BrokerTransport
 {
     internal const string PipeName = "freergb-mainboard-v1";
