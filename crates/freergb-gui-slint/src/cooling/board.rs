@@ -201,7 +201,9 @@ fn run_setup(program: &Path) -> Setup {
              -ArgumentList '/MAINBOARD','--elevated' -ErrorAction Stop } catch { exit 1223 }; \
              exit $p.ExitCode",
         )
-        .env("FREERGB_SETUP", program);
+        .env("FREERGB_SETUP", program)
+        // Module folders of PowerShell 7 would hide basic commands.
+        .env_remove("PSModulePath");
     #[cfg(windows)]
     {
         use std::os::windows::process::CommandExt;

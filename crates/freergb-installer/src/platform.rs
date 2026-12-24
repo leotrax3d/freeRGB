@@ -149,7 +149,7 @@ pub fn relaunch_elevated() -> bool {
         exe.display().to_string().replace('\'', "''"),
         args.join(",")
     );
-    quiet(Command::new(powershell()).args(["-NoProfile", "-Command", &script])) == Some(0)
+    quiet(powershell().args(["-NoProfile", "-Command", &script])) == Some(0)
 }
 
 /// Windows started in safe mode (the key exists only then).
@@ -184,9 +184,14 @@ fn quiet(cmd: &mut Command) -> Option<i32> {
 }
 
 #[cfg(windows)]
-fn powershell() -> PathBuf {
+fn powershell() -> Command {
     let root = std::env::var_os("SystemRoot").unwrap_or_else(|| "C:\\Windows".into());
-    PathBuf::from(root).join("System32\\WindowsPowerShell\\v1.0\\powershell.exe")
+    let mut command =
+        Command::new(PathBuf::from(root).join("System32\\WindowsPowerShell\\v1.0\\powershell.exe"));
+    // Started from PowerShell 7, Setup inherits its module folders, and then
+    // Windows PowerShell lacks basic commands such as Get-FileHash.
+    command.env_remove("PSModulePath");
+    command
 }
 
 #[cfg(windows)]
@@ -203,7 +208,7 @@ fn system_dir() -> String {
 /// Runs a bundled PowerShell script hidden; returns its exit code.
 #[cfg(windows)]
 fn run_script(script: &Path, args: &[&std::ffi::OsStr]) -> Option<i32> {
-    let mut cmd = Command::new(powershell());
+    let mut cmd = powershell();
     cmd.args(["-NoProfile", "-ExecutionPolicy", "Bypass", "-File"])
         .arg(script)
         .args(args);
@@ -250,7 +255,7 @@ fn reg_read_unicode(key: &str, value: &str) -> Option<String> {
         quoted(path),
         quoted(value)
     );
-    let out = hidden(Command::new(powershell()).args(["-NoProfile", "-Command", &script]))
+    let out = hidden(powershell().args(["-NoProfile", "-Command", &script]))
         .output()
         .ok()?;
     let text = String::from_utf8(out.stdout).ok()?;
@@ -345,9 +350,8 @@ pub fn is_portable() -> bool {
         foreach($t in $c){if($t -in 8,9,10,11,14,30,31,32){exit 1}};\
         if($r -eq 0 -and @($c|Where-Object{$_ -gt 2}).Count -eq 0){exit 1};exit 0";
     static PORTABLE: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *PORTABLE.get_or_init(|| {
-        quiet(Command::new(powershell()).args(["-NoProfile", "-Command", SCRIPT])) != Some(0)
-    })
+    *PORTABLE
+        .get_or_init(|| quiet(powershell().args(["-NoProfile", "-Command", SCRIPT])) != Some(0))
 }
 #[cfg(not(windows))]
 pub fn is_portable() -> bool {
@@ -678,7 +682,7 @@ fn run_mainboard_script(
     use std::io::BufRead;
     let had_driver = reg_exists(DRIVER_KEY, None);
     let errors = tmp.join("mainboard-errors.txt");
-    let mut cmd = Command::new(powershell());
+    let mut cmd = powershell();
     cmd.args(["-NoProfile", "-ExecutionPolicy", "Bypass", "-File"])
         .arg(opts.dir.join("install-mainboard.ps1"))
         .arg("-InstallRoot")
@@ -770,7 +774,7 @@ fn original_user_sid(tmp: &Path) -> Option<String> {
          if ($o.Count -ne 1) {{ exit 1 }}; [IO.File]::WriteAllText('{}',$o[0])",
         target.display().to_string().replace('\'', "''")
     );
-    if quiet(Command::new(powershell()).args(["-NoProfile", "-Command", &script])) != Some(0) {
+    if quiet(powershell().args(["-NoProfile", "-Command", &script])) != Some(0) {
         return None;
     }
     let sid = fs::read_to_string(target).ok()?.trim().to_string();
@@ -878,7 +882,7 @@ fn shortcut(link: &Path, target: &Path, args: &str, workdir: &Path) {
         args.replace('\'', "''"),
         q(workdir)
     );
-    quiet(Command::new(powershell()).args(["-NoProfile", "-Command", &script]));
+    quiet(powershell().args(["-NoProfile", "-Command", &script]));
 }
 
 #[cfg(not(windows))]
@@ -1262,7 +1266,7 @@ fn remove_service(dir: &Path, silent: bool) -> io::Result<()> {
 #[cfg(windows)]
 fn boot_time() -> Option<String> {
     let script = "(Get-CimInstance Win32_OperatingSystem).LastBootUpTime.ToUniversalTime().ToString('yyyyMMddHHmm')";
-    let out = hidden(Command::new(powershell()).args(["-NoProfile", "-Command", script]))
+    let out = hidden(powershell().args(["-NoProfile", "-Command", script]))
         .output()
         .ok()?;
     let text = String::from_utf8_lossy(&out.stdout).trim().to_string();
@@ -1321,7 +1325,7 @@ pub fn launch_app(dir: &Path) -> Result<(), String> {
         let script = tmp.join("open-app.ps1");
         fs::write(&script, SCRIPT)?;
         let output = hidden(
-            Command::new(powershell())
+            powershell()
                 .args(["-NoProfile", "-ExecutionPolicy", "Bypass", "-File"])
                 .arg(&script)
                 .arg("-InstallRoot")
@@ -1399,9 +1403,7 @@ pub fn scan_competitors() -> Vec<Competitor> {
         $v=Get-ItemProperty -LiteralPath $_.PSPath -ErrorAction SilentlyContinue;\
         if($v.DisplayName -and $v.UninstallString){\
         [Console]::Out.WriteLine(($h,(\"$p\\\"+$_.PSChildName),$v.DisplayName,$v.Publisher,$v.UninstallString) -join \"`t\")}}}}";
-    let Ok(out) =
-        hidden(Command::new(powershell()).args(["-NoProfile", "-Command", script])).output()
-    else {
+    let Ok(out) = hidden(powershell().args(["-NoProfile", "-Command", script])).output() else {
         return Vec::new();
     };
     let mut found: Vec<Competitor> = Vec::new();
