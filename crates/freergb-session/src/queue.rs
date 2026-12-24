@@ -88,6 +88,7 @@ pub const ALLOWED: &[&str] = &[
     "layouts.delete",
     "diagnostics.get",
     "diagnostics.export",
+    "diagnostics.bug_report",
     "effects.list",
     "effects.default",
     "effects.get",
