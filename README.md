@@ -87,7 +87,7 @@ Debian 13 or newer) from [Releases](https://github.com/leotrax3d/freeRGB/release
 On Linux, open freeRGB and it starts its background service itself; if Linux does not
 let it use your devices yet, it offers to set that up.
 
-- The Windows setup is about 49 MB.
+- The Windows setup is about 50 MB.
 - **Coming from beta.5 to beta.8?** Run the new installer once by hand over the old
   version. Your profiles are kept; automatic updates work again afterwards.
 - The Windows installer is not signed yet, so SmartScreen may warn you.

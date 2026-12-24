@@ -22,7 +22,7 @@ Windows PC found.
 - **Linux:** run the [install command](https://github.com/leotrax3d/freeRGB#install) again
   or install the new package.
 
-Profiles and settings are kept.
+Profiles and settings are kept. The Windows setup is about 50 MB.
 
 ## Fixed
 
