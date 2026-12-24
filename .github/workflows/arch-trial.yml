@@ -10,18 +10,18 @@ jobs:
         with: { name: freeRGB-linux-packages, path: target/linux-dist, run-id: 51619342681, github-token: "${{ github.token }}" }
       - run: |
           cat > t.sh <<'X'
-          sed -n '1,/^try appimage/p' /src/scripts/test-linux-packages.sh | sed 's/^try appimage.*//; s#^src=.*#src=/src#' > /tmp/base.sh
+          sed -n '1,/^try appimage/p' /src/scripts/test-linux-packages.sh | sed 's#^src=.*#src=/src#' > /tmp/base.sh
           cat >> /tmp/base.sh <<'Y'
           pacman -U --noconfirm "$package" >/dev/null 2>&1
           cat > /tmp/one.sh <<'Z'
-          export XDG_RUNTIME_DIR=$(mktemp -d) HOME=$(mktemp -d)
-          sleep 2; strace -f -e trace=connect -o $HOME/trace freergb-gui >$HOME/log 2>&1 & sleep 10
-          xwininfo -root -tree | grep -q '"freergb' && echo window || { echo NO WINDOW; echo "DISPLAY $DISPLAY"; ls -la /tmp/.X11-unix; cat $HOME/log; grep X11 $HOME/trace; }
+          export XDG_RUNTIME_DIR=$(mktemp -d) 
+          sleep 2; strace -f -e trace=connect,openat,access,execve,recvmsg,read -o /tmp/trace.$$ freergb-gui >/tmp/log.$$ 2>&1 & sleep 10
+          xwininfo -root -tree | grep -q '"freergb' && echo window || { echo NO WINDOW; echo "DISPLAY $DISPLAY"; ls -la /tmp/.X11-unix; cat /tmp/log.$$; ls -la ~ ~/.config ~/.cache; env | grep -i 'x11\|disp\|auth\|xdg\|home'; grep -n -A25 'X11-unix' /tmp/trace.$$ | cut -c1-220 | head -80; }
           pkill -x freergb-gui; pkill -x freergbd; sleep 1
           Z
           pacman -S --noconfirm strace >/dev/null 2>&1
           set +e
-          for n in $(seq 10); do
+          ls -la /tmp /tmp/.X11-unix; for n in $(seq 4); do
             echo "== plain $n"; su tester -c "xvfb-run -a dbus-run-session -- bash /tmp/one.sh" 2>&1 | grep -v dbus | cut -c1-300
             echo "== noreset $n"; su tester -c "xvfb-run -a -s '-screen 0 1400x900x24 -noreset' dbus-run-session -- bash /tmp/one.sh" 2>&1 | grep -v dbus | cut -c1-300
           done
