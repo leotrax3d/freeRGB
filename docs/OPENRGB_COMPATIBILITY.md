@@ -12,7 +12,7 @@ lists the device but refuses the interface OpenRGB uses);
 have no static IDs.
 
 Total: **2142** device entries in **197** families —
-hardware-verified: 2, implemented: 961, blocked: 1, not-implemented: 1178.
+hardware-verified: 2, implemented: 963, blocked: 1, not-implemented: 1176.
 
 ## By transport
 
@@ -21,7 +21,7 @@ hardware-verified: 2, implemented: 961, blocked: 1, not-implemented: 1178.
 | I2C/PCI (GPU) | 903 | 0 | 0 | 0 | 903 |
 | SMBus DRAM | 7 | 0 | 0 | 0 | 7 |
 | SMBus/I2C | 9 | 0 | 0 | 1 | 8 |
-| USB HID | 1175 | 2 | 961 | 0 | 212 |
+| USB HID | 1175 | 2 | 963 | 0 | 210 |
 | USB serial | 7 | 0 | 0 | 0 | 7 |
 | other (network/serial/OS) | 41 | 0 | 0 | 0 | 41 |
 
@@ -78,7 +78,7 @@ hardware-verified: 2, implemented: 961, blocked: 1, not-implemented: 1178.
 | `DMXController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
 | `DreamCheekyController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:dream-cheeky |
 | `DRGBController` | USB HID | 33 | 0 | 33 | 0 | 0 | module:drgb |
-| `DuckyKeyboardController` | USB HID | 2 | 0 | 0 | 0 | 2 | — |
+| `DuckyKeyboardController` | USB HID | 2 | 0 | 2 | 0 | 0 | module:ducky-keyboard |
 | `DygmaRaiseController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
 | `E131Controller` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
 | `EdifierHaloController` | USB HID | 1 | 0 | 0 | 0 | 1 | — |
@@ -727,8 +727,8 @@ hardware-verified: 2, implemented: 961, blocked: 1, not-implemented: 1178.
 | YICO 14 LCD | `DRGBController` | USB HID | 2023:1614 | module:drgb | direct colour | implemented |
 | YICO 16 ELITE | `DRGBController` | USB HID | 2486:1616 | module:drgb | direct colour | implemented |
 | YICO 8 ELITE | `DRGBController` | USB HID | 1368:6077 | module:drgb | direct colour | implemented |
-| Ducky One 2 RGB TKL | `DuckyKeyboardController` | USB HID | 04d9:0356 | — | — | not-implemented |
-| Ducky Shine 7/Ducky One 2 RGB | `DuckyKeyboardController` | USB HID | 04d9:0348 | — | — | not-implemented |
+| Ducky One 2 RGB TKL | `DuckyKeyboardController` | USB HID | 04d9:0356 | module:ducky-keyboard | direct colour | implemented |
+| Ducky Shine 7/Ducky One 2 RGB | `DuckyKeyboardController` | USB HID | 04d9:0348 | module:ducky-keyboard | direct colour | implemented |
 | Dygma Raise | `DygmaRaiseController` | other (network/serial/OS) | dynamic | — | — | not-implemented |
 | E1.31 | `E131Controller` | other (network/serial/OS) | dynamic | — | — | not-implemented |
 | Edifier Halo Pixelbar | `EdifierHaloController` | USB HID | 2d99:a106 | — | — | not-implemented |
