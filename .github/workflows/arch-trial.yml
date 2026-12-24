@@ -1,0 +1,26 @@
+name: Arch trial
+on: { push: { branches: [claude/project-thread-mc8ezp] } }
+permissions: { contents: read }
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          cat > t.sh <<'X'
+          pacman -Syu --noconfirm --needed xorg-server-xvfb xorg-xauth xorg-xwininfo dbus libglvnd mesa fontconfig procps-ng libxcursor libxi libxkbcommon-x11 libpulse libpipewire >/dev/null 2>&1
+          useradd -m tester; cd /tmp
+          curl -sLO https://github.com/leotrax3d/freeRGB/releases/download/v0.1.0-beta.11/freergb-0.1.0-beta.11-amd64.deb
+          bsdtar -xOf *.deb 'data.tar*' | bsdtar -xf - -C /
+          cat > one.sh <<'Y'
+          export FREERGB_SOFTWARE_RENDERER=1 XDG_RUNTIME_DIR=$(mktemp -d) HOME=$(mktemp -d)
+          sleep 2; freergb-gui >$HOME/log 2>&1 & sleep 9
+          xwininfo -root -tree | grep -q '"freergb' && echo window || { echo NO WINDOW; cat $HOME/log; }
+          pkill -x freergb-gui; pkill -x freergbd; sleep 1
+          Y
+          for n in 1 2 3 4 5 6; do
+            echo "plain $n: $(su tester -c "xvfb-run -a dbus-run-session -- bash /tmp/one.sh" 2>&1 | grep -i 'window' | cut -c1-200)"
+            echo "noreset $n: $(su tester -c "xvfb-run -a -s '-screen 0 1400x900x24 -noreset' dbus-run-session -- bash /tmp/one.sh" 2>&1 | grep -i 'window'| cut -c1-200)"
+          done
+          X
+          sed -i 's/^          //' t.sh
+          docker run --rm -v "$PWD/t.sh:/t.sh" archlinux:base-devel bash /t.sh
