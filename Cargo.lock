@@ -3092,7 +3092,16 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-logitech"
-version = "0.1.1"
+version = "0.1.2"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
+name = "freergb-module-logitech-headset"
+version = "0.1.0"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3509,6 +3518,15 @@ dependencies = [
 [[package]]
 name = "freergb-module-turtle-beach-kp7"
 version = "0.1.1"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
+name = "freergb-module-valkyrie-keyboard"
+version = "0.1.0"
 dependencies = [
  "freergb-core",
  "freergb-module-api",

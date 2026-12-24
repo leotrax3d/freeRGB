@@ -102,6 +102,8 @@ fn tell(error: &str) {
                     log.unwrap_or_default()
                 ),
             )
+            // Module folders of PowerShell 7 would hide basic commands.
+            .env_remove("PSModulePath")
             .creation_flags(0x0800_0000) // CREATE_NO_WINDOW
             .spawn();
     }

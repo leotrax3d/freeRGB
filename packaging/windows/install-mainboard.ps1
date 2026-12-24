@@ -25,7 +25,7 @@ try {
         throw 'Motherboard support is not available on laptops, tablets and computers of unknown type: looking for fan chips there can freeze Windows. No driver was installed. Lighting is not affected.'
     }
     Step 5 'Checking installed components'
-    Write-Host 'freeRGB: optionale Mainboard-Komponenten werden geprüft und vorbereitet.'
+    Write-Host 'freeRGB: checking and preparing the optional motherboard components.'
     $netRelease = 0
     $netKey = Get-ItemProperty -LiteralPath 'HKLM:\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full' -ErrorAction SilentlyContinue
     if ($netKey) { $netRelease = [int]$netKey.Release }
@@ -39,7 +39,7 @@ try {
     else { Step 25 'PawnIO driver already installed' }
     if ($plan.InstallDotNet) { Step 35 'Downloading .NET Framework 4.8'; $netInstaller = Get-VerifiedPackage $manifest.packages.dotnet $CacheDirectory }
     else { Step 35 '.NET Framework 4.8 already installed' }
-    if ($DownloadOnly) { Write-Host 'PASS: Downloads und Signaturen geprüft. Keine Installation oder Treiberänderung.'; exit 0 }
+    if ($DownloadOnly) { Write-Host 'PASS: downloads and signatures verified. Nothing installed, no driver changed.'; exit 0 }
     if ($plan.InstallDotNet) {
         Step 45 'Installing .NET Framework 4.8' 'dotnet'
         $code = Invoke-VerifiedInstaller $netInstaller $manifest.packages.dotnet '/q /norestart'
@@ -89,7 +89,7 @@ try {
     exit 0
 } catch {
     $result.message=$_.Exception.Message
-    Write-Host ('Mainboard-Komponenten nicht vollständig eingerichtet: ' + $result.message)
+    Write-Host ('Motherboard components not set up completely: ' + $result.message)
     exit 1
 } finally {
     if (-not $DownloadOnly) { [IO.File]::WriteAllText($resultPath,($result | ConvertTo-Json)) }
