@@ -55,9 +55,10 @@ walk() { # name, "" or "chip"
 set -euo pipefail
 export HOME=\$(mktemp -d) XDG_RUNTIME_DIR=\$(mktemp -d)
 cd "\$HOME"
-# The window describes itself only while a screen reader is announced.
+# The window describes itself only while a screen reader is announced. Newer
+# versions of the accessibility service have only the first switch.
 for key in IsEnabled ScreenReaderEnabled; do
-  gdbus call --session -d org.a11y.Bus -o /org/a11y/bus -m org.freedesktop.DBus.Properties.Set org.a11y.Status \$key '<true>' >/dev/null
+  gdbus call --session -d org.a11y.Bus -o /org/a11y/bus -m org.freedesktop.DBus.Properties.Set org.a11y.Status \$key '<true>' >/dev/null || [ \$key != IsEnabled ]
 done
 if [ -n "$chip" ]; then
   export FREERGB_HWMON_ROOT=\$HOME/chip
