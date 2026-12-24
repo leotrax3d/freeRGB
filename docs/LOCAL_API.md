@@ -35,7 +35,8 @@ CLI client: `freergb ctl <method> [params-json]`.
 
 `diagnostics.bug_report` returns `{title, text, url}`: version, system, devices,
 installed modules, the result of setup, the state of motherboard service and
-driver, why no fans are listed, and the last log lines of the service, with user and computer
+driver, how far its setup got, the start guard, why no fans are listed, impossible
+sensor values that were ignored, and the last log lines of the service, with user and computer
 name, paths, serial numbers, network addresses and user-chosen names removed.
 `url` is a prefilled GitHub issue with as much of the log as a link can carry.
 Nothing is sent by the service.

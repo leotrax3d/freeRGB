@@ -71,6 +71,9 @@ struct Snapshot {
     hardware: Vec<Hardware>,
     #[serde(default)]
     board: Option<BoardIdentity>,
+    /// Sensors whose impossible value was dropped, for the bug report.
+    #[serde(skip)]
+    ignored: Vec<String>,
 }
 
 impl Snapshot {
@@ -134,10 +137,12 @@ impl Snapshot {
                     "control" => 0.0..=100.0,
                     _ => return Err("unknown motherboard sensor kind".into()),
                 };
-                if sensor
+                if let Some(value) = sensor
                     .value
-                    .is_some_and(|v| !v.is_finite() || !range.contains(&v))
+                    .filter(|v| !v.is_finite() || !range.contains(v))
                 {
+                    let text = format!("{} {} = {value}", sensor.name, sensor.id);
+                    snapshot.ignored.push(text.replace('/', " "));
                     // A graphics card without a sensor may report 255 °C. That is
                     // no reading, and no reason to lose the fans of the board.
                     sensor.value = None;
@@ -315,6 +320,16 @@ impl MainboardProvider {
 
     pub fn started(&self) -> bool {
         self.worker.is_some()
+    }
+
+    /// Sensors that reported an impossible value.
+    pub fn ignored(&self) -> Vec<String> {
+        let cache = self.cache.lock().unwrap_or_else(|e| e.into_inner());
+        cache
+            .snapshot
+            .as_ref()
+            .map(|(snapshot, _)| snapshot.ignored.clone())
+            .unwrap_or_default()
     }
 
     pub fn summary(&self) -> ProviderSummary {
@@ -593,6 +608,7 @@ mod tests {
             .map(|sensor| sensor.value)
             .collect();
         assert_eq!(values, [Some(900.0), Some(40.0), None]);
+        assert_eq!(snapshot.ignored, ["Temperature #1  temperature 0 = 255.99"]);
     }
 
     #[test]
