@@ -1,5 +1,5 @@
 name: Arch trial
-on: { workflow_dispatch: {}, push: { branches: [claude/project-thread-mc8ezp], paths: [.github/workflows/arch-trial.yml] } }
+on: { workflow_dispatch: {}, push: { branches: [claude/project-thread-mc8ezp] } }
 permissions: { contents: read, actions: read }
 jobs:
   trial:
