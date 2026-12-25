@@ -15033,10 +15033,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_PU",
    "ids": "1462:1601",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:msi-keyboard: MSI keyboard controller-specific mode, zone and packet lifecycle is not ported"
+   "implementation": "module:msi-keyboard",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "MSI Mystic Light MS_1562",
@@ -15044,10 +15044,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_PU",
    "ids": "1462:1562",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:msi-keyboard: MSI keyboard controller-specific mode, zone and packet lifecycle is not ported"
+   "implementation": "module:msi-keyboard",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "MSI Mystic Light MS_1563",
@@ -15055,10 +15055,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_PU",
    "ids": "1462:1563",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:msi-keyboard: MSI keyboard controller-specific mode, zone and packet lifecycle is not ported"
+   "implementation": "module:msi-keyboard",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "MSI Mystic Light MS_1564",
@@ -15066,10 +15066,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_PU",
    "ids": "1462:1564",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:msi-keyboard: MSI keyboard controller-specific mode, zone and packet lifecycle is not ported"
+   "implementation": "module:msi-keyboard",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "MSI GE68HX Keyboard",
@@ -15077,10 +15077,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_I",
    "ids": "1038:113a",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:msi-laptop: MSI laptop device-specific layout and report lifecycle is not ported"
+   "implementation": "module:msi-laptop",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "MSI GE68HX Lightbar",
@@ -15088,10 +15088,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_I",
    "ids": "1038:114b",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:msi-laptop: MSI laptop device-specific layout and report lifecycle is not ported"
+   "implementation": "module:msi-laptop",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "MSI Laptop Keyboard",
@@ -15099,10 +15099,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR",
    "ids": "1038:1122",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:msi-laptop: MSI laptop device-specific layout and report lifecycle is not ported"
+   "implementation": "module:msi-laptop",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "MSI Laptop Lightbar",
@@ -15110,10 +15110,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_I",
    "ids": "1038:1161",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": "module:msi-laptop: MSI laptop device-specific layout and report lifecycle is not ported"
+   "implementation": "module:msi-laptop",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "MSI Monitor (Gaming Controller)",
@@ -20511,10 +20511,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "1a2c:1511",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": ""
+   "implementation": "module:redsquare-keyrox",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Red Square Keyrox TKL V2",
@@ -20522,10 +20522,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_IPU",
    "ids": "1a2c:2511",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": ""
+   "implementation": "module:redsquare-keyrox",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Robobloq Monitor Light Strip",
@@ -23096,10 +23096,10 @@
    "transport": "USB HID",
    "macro": "REGISTER_HID_DETECTOR_I",
    "ids": "0416:c345",
-   "implementation": "",
-   "status": "not-implemented",
-   "functions": "",
-   "evidence": ""
+   "implementation": "module:witmod-keyboard",
+   "status": "implemented",
+   "functions": "direct colour",
+   "evidence": "simulated tests"
   },
   {
    "name": "Wooting 60HE",

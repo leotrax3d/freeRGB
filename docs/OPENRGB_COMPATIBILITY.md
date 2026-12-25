@@ -12,7 +12,7 @@ lists the device but refuses the interface OpenRGB uses);
 have no static IDs.
 
 Total: **2142** device entries in **197** families —
-hardware-verified: 2, implemented: 1018, blocked: 2, not-implemented: 1120.
+hardware-verified: 2, implemented: 1029, blocked: 2, not-implemented: 1109.
 
 ## By transport
 
@@ -21,7 +21,7 @@ hardware-verified: 2, implemented: 1018, blocked: 2, not-implemented: 1120.
 | I2C/PCI (GPU) | 903 | 0 | 0 | 0 | 903 |
 | SMBus DRAM | 7 | 0 | 0 | 0 | 7 |
 | SMBus/I2C | 9 | 0 | 0 | 1 | 8 |
-| USB HID | 1175 | 2 | 1018 | 1 | 154 |
+| USB HID | 1175 | 2 | 1029 | 1 | 143 |
 | USB serial | 7 | 0 | 0 | 0 | 7 |
 | other (network/serial/OS) | 41 | 0 | 0 | 0 | 41 |
 
@@ -157,8 +157,8 @@ hardware-verified: 2, implemented: 1018, blocked: 2, not-implemented: 1120.
 | `MSI3ZoneController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:msi-3-zone |
 | `MSIClutchController` | USB HID | 1 | 0 | 0 | 0 | 1 | — |
 | `MSIGPUController` | I2C/PCI (GPU) | 130 | 0 | 0 | 0 | 130 | — |
-| `MSIKeyboardController` | USB HID | 4 | 0 | 0 | 0 | 4 | — |
-| `MSILaptopController` | USB HID | 4 | 0 | 0 | 0 | 4 | — |
+| `MSIKeyboardController` | USB HID | 4 | 0 | 4 | 0 | 0 | module:msi-keyboard |
+| `MSILaptopController` | USB HID | 4 | 0 | 4 | 0 | 0 | module:msi-laptop |
 | `MSIMonitorController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:msi-monitor72 |
 | `MSIMotherboardController` | USB HID | 124 | 0 | 124 | 0 | 0 | module:msi-motherboard |
 | `MSIOptixController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:msi-optix |
@@ -189,7 +189,7 @@ hardware-verified: 2, implemented: 1018, blocked: 2, not-implemented: 1120.
 | `RealtekARGBController` | USB HID | 1 | 0 | 0 | 0 | 1 | — |
 | `RealtekBridgeController` | USB HID | 3 | 0 | 0 | 0 | 3 | — |
 | `RedragonController` | USB HID | 11 | 0 | 11 | 0 | 0 | module:redragon-mouse |
-| `RedSquareKeyroxController` | USB HID | 2 | 0 | 0 | 0 | 2 | — |
+| `RedSquareKeyroxController` | USB HID | 2 | 0 | 2 | 0 | 0 | module:redsquare-keyrox |
 | `RobobloqLightStripController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:robobloq |
 | `RoccatController` | USB HID | 28 | 0 | 27 | 0 | 1 | module:roccat-burst-core, module:roccat-burst-pro-air, module:roccat-elo, module:roccat-horde-aimo, module:roccat-kone-aimo, module:roccat-kone-pro, module:roccat-kone-pro-air, module:roccat-kone-xp, module:roccat-vulcan, module:roccat-sense-aimo |
 | `RoyuanKeyboardController` | USB HID | 5 | 0 | 0 | 0 | 5 | — |
@@ -216,7 +216,7 @@ hardware-verified: 2, implemented: 1018, blocked: 2, not-implemented: 1120.
 | `ValveSteamMachineController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
 | `ViewSonicController` | USB HID | 3 | 0 | 0 | 0 | 3 | — |
 | `WinbondGamingKeyboardController` | USB HID | 1 | 0 | 0 | 0 | 1 | — |
-| `WitmodKeyboardController` | USB HID | 1 | 0 | 0 | 0 | 1 | — |
+| `WitmodKeyboardController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:witmod-keyboard |
 | `WootingKeyboardController` | USB HID | 13 | 0 | 13 | 0 | 0 | module:wooting-v2, module:wooting-v1 |
 | `WushiController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:wushi-l50 |
 | `XPGSummonerKeyboardController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:xpg-summoner-keyboard |
@@ -1597,14 +1597,14 @@ hardware-verified: 2, implemented: 1018, blocked: 2, not-implemented: 1120.
 | MSI Radeon RX 6950 XT Gaming X Trio | `MSIGPUController` | I2C/PCI (GPU) | 1002:73a5:1462:3955 | — | — | not-implemented |
 | MSI Radeon RX 7900 XT Gaming Trio Classic | `MSIGPUController` | I2C/PCI (GPU) | 1002:744c:1462:5201 | — | — | not-implemented |
 | MSI Radeon RX 7900 XTX Gaming X Trio | `MSIGPUController` | I2C/PCI (GPU) | 1002:744c:1462:5200 | — | — | not-implemented |
-| MSI Keyboard MS_1565 | `MSIKeyboardController` | USB HID | 1462:1601 | — | — | not-implemented |
-| MSI Mystic Light MS_1562 | `MSIKeyboardController` | USB HID | 1462:1562 | — | — | not-implemented |
-| MSI Mystic Light MS_1563 | `MSIKeyboardController` | USB HID | 1462:1563 | — | — | not-implemented |
-| MSI Mystic Light MS_1564 | `MSIKeyboardController` | USB HID | 1462:1564 | — | — | not-implemented |
-| MSI GE68HX Keyboard | `MSILaptopController` | USB HID | 1038:113a | — | — | not-implemented |
-| MSI GE68HX Lightbar | `MSILaptopController` | USB HID | 1038:114b | — | — | not-implemented |
-| MSI Laptop Keyboard | `MSILaptopController` | USB HID | 1038:1122 | — | — | not-implemented |
-| MSI Laptop Lightbar | `MSILaptopController` | USB HID | 1038:1161 | — | — | not-implemented |
+| MSI Keyboard MS_1565 | `MSIKeyboardController` | USB HID | 1462:1601 | module:msi-keyboard | direct colour | implemented |
+| MSI Mystic Light MS_1562 | `MSIKeyboardController` | USB HID | 1462:1562 | module:msi-keyboard | direct colour | implemented |
+| MSI Mystic Light MS_1563 | `MSIKeyboardController` | USB HID | 1462:1563 | module:msi-keyboard | direct colour | implemented |
+| MSI Mystic Light MS_1564 | `MSIKeyboardController` | USB HID | 1462:1564 | module:msi-keyboard | direct colour | implemented |
+| MSI GE68HX Keyboard | `MSILaptopController` | USB HID | 1038:113a | module:msi-laptop | direct colour | implemented |
+| MSI GE68HX Lightbar | `MSILaptopController` | USB HID | 1038:114b | module:msi-laptop | direct colour | implemented |
+| MSI Laptop Keyboard | `MSILaptopController` | USB HID | 1038:1122 | module:msi-laptop | direct colour | implemented |
+| MSI Laptop Lightbar | `MSILaptopController` | USB HID | 1038:1161 | module:msi-laptop | direct colour | implemented |
 | MSI Monitor (Gaming Controller) | `MSIMonitorController` | USB HID | 1462:3fa4 | module:msi-monitor72 | direct colour | implemented |
 | MSI Mystic Light Common | `MSIMotherboardController` | USB HID | 0db0:0076 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_1720 | `MSIMotherboardController` | USB HID | 1462:1720 | module:msi-motherboard | direct colour | implemented |
@@ -2095,8 +2095,8 @@ hardware-verified: 2, implemented: 1018, blocked: 2, not-implemented: 1120.
 | Redragon M908 Impact | `RedragonController` | USB HID | 04d9:fc4d | module:redragon-mouse | direct colour | implemented |
 | Redragon M921 Azzinoth | `RedragonController` | USB HID | 04d9:fc40 | module:redragon-mouse | direct colour | implemented |
 | Redragon M987 Reaping | `RedragonController` | USB HID | 04d9:fc69 | module:redragon-mouse | direct colour | implemented |
-| Red Square Keyrox TKL | `RedSquareKeyroxController` | USB HID | 1a2c:1511 | — | — | not-implemented |
-| Red Square Keyrox TKL V2 | `RedSquareKeyroxController` | USB HID | 1a2c:2511 | — | — | not-implemented |
+| Red Square Keyrox TKL | `RedSquareKeyroxController` | USB HID | 1a2c:1511 | module:redsquare-keyrox | direct colour | implemented |
+| Red Square Keyrox TKL V2 | `RedSquareKeyroxController` | USB HID | 1a2c:2511 | module:redsquare-keyrox | direct colour | implemented |
 | Robobloq Monitor Light Strip | `RobobloqLightStripController` | USB HID | 1a86:fe07 | module:robobloq | direct colour | implemented |
 | Roccat Burst Core | `RoccatController` | USB HID | 1e7d:2de6 | module:roccat-burst-core | direct colour | implemented |
 | Roccat Burst Pro | `RoccatController` | USB HID | 1e7d:2de1 | module:roccat-burst-core | direct colour | implemented |
@@ -2330,7 +2330,7 @@ hardware-verified: 2, implemented: 1018, blocked: 2, not-implemented: 1120.
 | ViewSonic Monitor XG270QG | `ViewSonicController` | USB HID | 0416:5020 | — | — | not-implemented |
 | ViewSonic Monitor XG271QG | `ViewSonicController` | USB HID | 0543:a004 | — | — | not-implemented |
 | Winbond Gaming Keyboard | `WinbondGamingKeyboardController` | USB HID | 0416:b23c | — | — | not-implemented |
-| Witmod Keyboard | `WitmodKeyboardController` | USB HID | 0416:c345 | — | — | not-implemented |
+| Witmod Keyboard | `WitmodKeyboardController` | USB HID | 0416:c345 | module:witmod-keyboard | direct colour | implemented |
 | Wooting 60HE | `WootingKeyboardController` | USB HID | 31e3:1300 | module:wooting-v2 | direct colour | implemented |
 | Wooting 60HE (ARM) | `WootingKeyboardController` | USB HID | 31e3:1310 | module:wooting-v2 | direct colour | implemented |
 | Wooting 60HE+ | `WootingKeyboardController` | USB HID | 31e3:1320 | module:wooting-v2 | direct colour | implemented |
