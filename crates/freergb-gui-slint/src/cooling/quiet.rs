@@ -24,6 +24,7 @@ fn reason(value: &Value) -> String {
         ),
         Some("sensor_lost") => tf("cooling.quiet.sensorLost", &[("sensor", sensor)]),
         Some("fans_changed") => t("cooling.quiet.fansChanged"),
+        Some("service_refused") => t("cooling.quiet.background"),
         Some("interrupted") => t("cooling.quiet.interrupted"),
         _ => String::new(),
     }
@@ -45,12 +46,6 @@ fn show(ctx: &Ctx, dismissed: &Value) {
     g.set_active(active);
     let minutes = view["remaining_s"].as_u64().unwrap_or(0).div_ceil(60);
     g.set_remaining(format!("{minutes} min").into());
-    // The protected Windows service follows its own curves.
-    g.set_background(
-        ctx.slice("cooling_background")["service"]["channels"]
-            .as_array()
-            .is_some_and(|c| c.iter().any(|c| c["state"] == "running")),
-    );
     let recent = view["ended_ago_s"].as_u64().is_some_and(|s| s < NEWS_S);
     let news = !active && recent && view["ended"] != *dismissed;
     g.set_ended(
@@ -92,10 +87,7 @@ pub fn init(ctx: &Ctx) {
     });
     show(ctx, &dismissed.borrow());
     ctx.on_slice(move |ctx, slice, _| {
-        if matches!(
-            slice,
-            "cooling_quiet" | "cooling_background" | "connection" | "onboarding"
-        ) {
+        if matches!(slice, "cooling_quiet" | "connection" | "onboarding") {
             show(ctx, &dismissed.borrow());
         }
     });
@@ -129,7 +121,12 @@ mod tests {
         assert_eq!(reason(&Value::Null), "");
         let warm = json!({"reason": "too_warm", "sensor": "k10temp Tctl", "celsius": 80.6});
         assert!(reason(&warm).contains("k10temp Tctl") && reason(&warm).contains("81"));
-        for unexpected in ["sensor_lost", "fans_changed", "interrupted"] {
+        for unexpected in [
+            "sensor_lost",
+            "fans_changed",
+            "interrupted",
+            "service_refused",
+        ] {
             assert!(!reason(&json!({"reason": unexpected})).is_empty());
         }
     }

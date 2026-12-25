@@ -88,12 +88,22 @@ app that closes changes nothing. Rules: `freergb_control::quiet`; state:
 It never starts again by itself. It does not start within 5 °C of a limit, without
 a temperature to watch, or before the safety notice is accepted.
 
-Not covered: background curves of the protected Windows service, fixed speeds and
-closed-loop RPM targets of Windows motherboard sessions, and lighting hubs that
-regulate their own fans. They keep their normal speed.
+The curves of the protected Windows service take part through a lease of 90 s that the
+daemon renews every 30 s with `freergb-mainboard.exe --background quiet`. This needs no
+administrator consent, because it can only slow a fan that is already authorized, and
+never below 40 %, its floor or the minimum of its curve. The service trusts the daemon
+with nothing else (`BackgroundQuiet` in `BackgroundCooling.cs`): it leaves pumps alone,
+keeps 100 % requests, and ends the lease for all channels when one curve sensor reaches
+80 °C or 5 °C below its critical temperature. If the daemon is gone, the fans are back at
+their normal speed after at most 90 s. An older service refuses, and quiet mode ends with
+a message.
+
+Not covered: fixed speeds and closed-loop RPM targets of Windows motherboard sessions, and lighting hubs that regulate their
+own fans. They keep their normal speed.
 
 Evidence is simulated only: unit tests in `quiet.rs` (both), `hwmon.rs`,
-`gpu_cooling.rs` and `cooling_runtime.rs`, and real processes with simulated fans in
+`gpu_cooling.rs`, `cooling_runtime.rs`, `background.rs` and
+`BackgroundCoolingTests.cs`, and real processes with simulated fans in
 `tests/fan_guard_process.rs` (client gone, heat, lost sensor, daemon killed or
 frozen). The limits are chosen conservatively, not measured on hardware.
 
@@ -113,9 +123,9 @@ offer; an embedded controller may answer on these ports instead.
 | Protection | Where | Not claimed |
 |---|---|---|
 | No motherboard access, driver installation or service on laptops, tablets and computers of unknown type (SMBIOS chassis type and Windows platform role) | `HardwareStartGuard.cs` (`PortableComputer`), `mainboard-prerequisites.psm1`, `freergb-installer`; an update removes a service already installed there | Correct detection when the firmware reports a wrong type |
-| Motherboard access starts 90 s after boot at the earliest. A marker on disk covers its first 5 minutes; if Windows goes down in that time, access stays off until Setup runs again | `HardwareStartGuard.cs`, `BrokerService.cs` | Freezes later than that, or right after waking from hibernation or a fast startup |
+| Motherboard access starts 90 s after boot at the earliest. A marker on disk covers its first 5 minutes; if Windows goes down in that time, access stays off until Setup runs again or motherboard support is set up again on the Cooling page | `HardwareStartGuard.cs`, `BrokerService.cs` | Freezes later than that, or right after waking from hibernation or a fast startup |
 | A failing motherboard reader is restarted less and less often (5 s up to 5 min) | `HardwareStartGuard.RetryDelay` | |
-| The daemon starts 45 s after sign-in on Windows. If the computer goes down within 3 minutes of its start twice in a row, it starts without any hardware access and the GUI says so | `startup_guard.rs`, `freergb-launcher.rs` | Freezes later than that |
+| The daemon starts 45 s after sign-in on Windows and with "Start at login" on Linux. If the computer goes down within 3 minutes of its start twice in a row, it starts without any hardware access and the GUI says so | `startup_guard.rs`, `freergb-launcher.rs`, `service.rs` | Freezes later than that |
 
 A power cut in these first minutes looks the same as a freeze and also switches
 access off. A daemon crash without a reboot does not count, because the daemon

@@ -5,10 +5,12 @@
 //! The engine checks temperatures, time and fans once a second. The state is
 //! never saved, so a restarted daemon always begins with the normal curves.
 use crate::composite_feed::CompositeFeed;
+use freergb_control::fan_support::SAFE_FAN_FLOOR;
 use freergb_control::quiet::{
     curve_limit, limit_for, quiet_duty, refusal, QuietRun, Reason, Watched, DURATION_MS,
 };
 use freergb_control::sensor_sources::classify;
+use freergb_control::FanCurve;
 use serde_json::{json, Value};
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
@@ -36,6 +38,12 @@ impl Fans {
         self.key += &other.key;
         self.key.push('\n');
     }
+}
+
+/// Whether a curve ever asks for more than quiet mode allows.
+pub fn can_slow(curve: &FanCurve) -> bool {
+    let lowest = curve.minimum_percent.max(f32::from(SAFE_FAN_FLOOR));
+    curve.points.iter().any(|p| p.duty_percent > lowest)
 }
 
 struct Inner {
@@ -229,6 +237,20 @@ impl Quiet {
         self.lock().end(Reason::Stopped);
     }
 
+    /// The protected service did not take part: its fans keep their speed.
+    pub fn service_refused(&self) {
+        self.lock().end(Reason::ServiceRefused);
+    }
+
+    /// The hour is running and the temperatures are being checked.
+    pub fn holds(&self) -> bool {
+        let inner = self.lock();
+        inner
+            .run
+            .as_ref()
+            .is_some_and(|run| run.holds(inner.now_ms()))
+    }
+
     /// The duty to use for a request; unchanged unless quiet mode holds.
     pub fn duty(&self, requested: f32, minimum_percent: f32) -> f32 {
         let inner = self.lock();
@@ -273,6 +295,7 @@ pub fn describe(reason: &Reason) -> String {
         Reason::SensorLost { sensor } => format!("No reading from {sensor}"),
         Reason::FansChanged => "The fan settings just changed; try again".into(),
         Reason::Interrupted => "Temperatures are not being checked right now".into(),
+        Reason::ServiceRefused => "The background fan service did not accept quiet mode".into(),
         Reason::NoFans => "freeRGB controls no fan that quiet mode may slow down".into(),
         Reason::NoTemperature => "No temperature sensor to watch".into(),
     }

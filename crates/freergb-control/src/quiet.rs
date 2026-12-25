@@ -80,6 +80,8 @@ pub enum Reason {
     FansChanged,
     /// The supervision stalled or the computer slept.
     Interrupted,
+    /// The background fan service of Windows did not take part.
+    ServiceRefused,
     /// Start only: freeRGB drives no fan that quiet mode may slow down.
     NoFans,
     /// Start only: nothing would tell when it gets too warm.
