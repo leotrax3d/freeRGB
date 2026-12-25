@@ -61,8 +61,11 @@ Profiles and settings are kept. The Windows setup is about 50 MB.
 
 ## Known gaps
 
-- Nothing here was tested on a real PC with fans and devices, only on virtual machines and
-  with simulated fans.
+- An earlier test build of this version ran on one real Windows PC: installing, naming fans,
+  "Spin faster" and the ready-made fan profiles worked there. Your own fan curves were not
+  tested on real hardware. The fixes made after that test, for fan control after "Spin
+  faster" among others, ran only on virtual machines and with simulated fans.
+- On Linux, fan control was tested only with simulated fans.
 - The automatic update inside the app has never run as a whole.
 - The protection against freezes does not detect freezes later than a few minutes after
   the start.
