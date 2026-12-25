@@ -27,11 +27,13 @@ Profiles and settings are kept. The Windows setup is about 50 MB.
 ## Fans
 
 - **Name your fans at the first start.** freeRGB can spin up one fan at a time, so you see
-  which one it is. If you already use freeRGB, name them on the Cooling page.
+  which one it is. If you already use freeRGB, it asks once after the update.
 - **Simple Cooling page:** it shows only your named fans, each with Automatic, Quiet,
   Balanced, Strong or your own curve, and one switch for all of them. The previous page is
   behind the wrench.
 - **Missing fans on Windows:** a single impossible sensor value no longer hides all fans.
+- **Fan control on Windows** no longer stays locked after "Spin faster", and "Motherboard
+  fans do not answer" no longer appears only because two parts of freeRGB asked at once.
 - **Missing fans on Linux:** "Set up" loads the driver for the fan chip and keeps it for
   every start. If the BIOS reserves the chip, the page says so. Tested only with simulated
   hardware.
@@ -49,6 +51,8 @@ Profiles and settings are kept. The Windows setup is about 50 MB.
 
 ## Also new
 
+- **Windows setup:** a slow first start is no longer reported as failed.
+- An effect picked in the setup now also reaches devices that had an effect of their own.
 - **Small screens:** the window fills the screen when it would not fit. Before, the buttons
   at the bottom could be out of reach, also in the setup at the first start.
 - The background programs need less memory on Windows.

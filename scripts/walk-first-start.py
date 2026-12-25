@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Goes through the first start of the running app by mouse, like a new user:
-setup, tour, Cooling page. Finds the buttons through the accessibility tree, so
-it needs X11, xdotool, at-spi2-core and PyGObject. Used by test-linux-packages.sh."""
+setup, tour, Cooling page. With --updated only the fan step, which a setup that
+was finished before this step existed still gets once. Finds the buttons through
+the accessibility tree, so it needs X11, xdotool, at-spi2-core and PyGObject.
+Used by test-linux-packages.sh."""
 import json
 import re
 import subprocess
@@ -77,8 +79,9 @@ def click(name):
     time.sleep(0.6)
 
 
-def rpc(method):
-    out = subprocess.run([sys.argv[1], "ctl", method], capture_output=True, text=True, check=True).stdout
+def rpc(method, params=None):
+    more = [json.dumps(params)] if params is not None else []
+    out = subprocess.run([sys.argv[1], "ctl", method, *more], capture_output=True, text=True, check=True).stdout
     return json.loads(out)["result"]
 
 
@@ -124,7 +127,9 @@ def control_fans():
 
 
 def choose_effect():
-    """The light has to follow each choice, not only the first one."""
+    """The light has to follow each choice, also of a device with its own effect."""
+    device = rpc("devices.list")[0]["info"]["id"]
+    rpc("device_effects.set", {"id": device, "effect": {"type": "rainbow_wave", "speed": 0.2, "scale": 2.0}})
     for name, kind in (("Breathing", "breathing"), ("Twinkle", "twinkle")):
         click(name)
         end = time.time() + 8
@@ -134,9 +139,30 @@ def choose_effect():
         print(f"effect after {name!r}: {now}", flush=True)
         if now != kind:
             sys.exit(f"FAIL: choosing {name!r} did not change the light")
+        if device in json.dumps(rpc("device_effects.list")):
+            sys.exit(f"FAIL: {device} keeps its own effect and does not show {name!r}")
+
+
+def after_update():
+    """The setup was finished before it asked for fans: only that step, once."""
+    wait(TEXT["cooling.simple.title"], seconds=60)
+    for name in FANS:
+        click(name)
+    click(TEXT["common.done"])
+    wait(TEXT["nav.cooling"])
+    time.sleep(2)
+    if TEXT["common.next"] in names() or TEXT["onboarding.dialog"] in names():
+        sys.exit(f"FAIL: the tour or the setup starts after the update: {names()}")
+    click(TEXT["nav.cooling"])
+    for name in FANS:
+        wait(name)
+    print("PASS after an update: the fans are asked for and then listed")
 
 
 def main():
+    if "--updated" in sys.argv:
+        after_update()
+        return
     wait(TEXT["onboarding.dialog"], seconds=60)
     seen = []
     steps = {

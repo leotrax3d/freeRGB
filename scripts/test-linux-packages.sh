@@ -49,7 +49,7 @@ INNER
   su tester -c "xvfb-run -a -s '-screen 0 1400x900x24 -noreset' dbus-run-session -- bash /tmp/try.sh"
 }
 
-walk() { # name, "" or "chip"
+walk() { # name, "" or "chip" or "updated"
   local name=$1 chip=$2
   cat >/tmp/walk.sh <<INNER
 set -euo pipefail
@@ -67,8 +67,9 @@ if [ -n "$chip" ]; then
   freergbd --virtual-device >/tmp/$name.log 2>&1 &
   sleep 3
 fi
+[ "$chip" != updated ] || /tmp/freergb ctl onboarding.complete >/dev/null
 freergb-gui >>/tmp/$name.log 2>&1 &
-python3 "$src/scripts/walk-first-start.py" /tmp/freergb \${FREERGB_HWMON_ROOT:-} || { echo "FAIL $name"; cat /tmp/$name.log; exit 1; }
+python3 "$src/scripts/walk-first-start.py" /tmp/freergb \${FREERGB_HWMON_ROOT:-} \$([ "$chip" != updated ] || echo --updated) || { echo "FAIL $name"; cat /tmp/$name.log; exit 1; }
 pkill -x freergb-gui || true
 /tmp/freergb ctl daemon.shutdown >/dev/null 2>&1 || true
 [ -z "\${rig:-}" ] || kill "\$rig"
@@ -97,3 +98,4 @@ if [ "$arch" ]; then pacman -U --noconfirm "$package"; else apt-get install -y -
 try "$kind" "$version" freergb-gui
 walk "$kind-first-start" ""
 walk "$kind-first-start-fans" chip
+walk "$kind-update-fans" updated
