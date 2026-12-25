@@ -348,6 +348,12 @@ fn main() -> Result<()> {
             .name("module-catalog".into())
             .spawn(move || manager.refresh_catalog())?;
     }
+    engine.link_fans.set_state_dir(
+        (!args.no_state)
+            .then(state::default_path)
+            .flatten()
+            .and_then(|p| p.parent().map(std::path::Path::to_path_buf)),
+    );
     engine.cooling_service.headless = args.cooling_service;
     let health = engine.cooling_service.health.clone();
     if let Some(manager) = &engine.modules {
@@ -548,6 +554,7 @@ fn render_loop(
                 .as_ref()
                 .is_some_and(|m| m.rescan.swap(false, Ordering::SeqCst));
             let requested = lock(&engine).openrgb.take_rescan() || requested;
+            let requested = lock(&engine).mainboard_rgb.take_rescan() || requested;
             if requested || last_scan.elapsed() >= every {
                 last_scan = Instant::now();
                 let n = hardware::scan(&engine, &scan_opts);
