@@ -125,6 +125,7 @@
   "effect.audio_pulse": "Impulsion audio",
   "effect.audio_spectrum": "Spectre audio",
   "effect.screen_ambience": "Ambiance écran",
+  "effect.timeline": "Dessin personnel",
   "effect.layers": "Couches personnalisées",
   "effect.marketplace": "Effet Marketplace",
   "effect.unknown": "Effet inconnu",
@@ -726,6 +727,15 @@
   "lighting.layer.area": "Zone de couche",
   "lighting.layer.list": "Couches, du haut d'abord",
   "lighting.layer.add": "Ajouter une couche",
+  "lighting.draw.undo": "Annuler",
+  "lighting.draw.clear": "Effacer le dessin",
+  "lighting.draw.smooth": "Transitions douces",
+  "lighting.draw.direction": "Disposition des lignes",
+  "lighting.draw.across": "Lignes de gauche à droite",
+  "lighting.draw.down": "Lignes de haut en bas",
+  "lighting.draw.row": "Ligne {name}",
+  "lighting.draw.row.add": "Ajouter une ligne",
+  "lighting.draw.row.remove": "Supprimer la ligne",
   "lighting.layer.max": "(max {max})",
   "lighting.blend.normal": "Normal",
   "lighting.blend.add": "Ajouter",
@@ -1492,5 +1502,8 @@
   "cooling.simple.none": "Aucun ventilateur n'a encore de nom.",
   "cooling.simple.searching": "Recherche de ventilateurs …",
   "cooling.simple.testing": "Test du ventilateur en cours. Confirme la demande de Windows.",
-  "cooling.simple.testFailed": "{name} n'a pas réagi au test et reste géré par le BIOS."
+  "cooling.simple.testFailed": "{name} n'a pas réagi au test et reste géré par le BIOS.",
+  "cooling.simple.hubShown": "Affichage seul",
+  "cooling.simple.hubSnapshot": "Vitesses à l'ouverture de cette page.",
+  "cooling.simple.hubInUse": "Un autre programme contrôle l'iCUE LINK Hub. Ferme-le pour voir ses ventilateurs."
 }

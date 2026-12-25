@@ -2198,7 +2198,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-audio"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "cpal",
  "freergb-core",
@@ -2210,7 +2210,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-cli"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "anyhow",
  "clap",
@@ -2230,7 +2230,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-client"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "freergb-core",
  "serde",
@@ -2241,7 +2241,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-control"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "freergb-core",
  "freergb-effects",
@@ -2268,7 +2268,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-core"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "serde",
  "serde_json",
@@ -2277,7 +2277,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-daemon"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "anyhow",
  "clap",
@@ -2314,7 +2314,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-desktop"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "active-win-pos-rs",
  "serde",
@@ -2325,7 +2325,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-device-api"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "freergb-core",
  "serde",
@@ -2336,7 +2336,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-effect-host"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "base64 0.22.1",
  "ed25519-dalek",
@@ -2349,13 +2349,14 @@ dependencies = [
  "serde_json",
  "sha2 0.10.9",
  "tokio",
+ "tracing",
  "wasmi",
  "wat",
 ]
 
 [[package]]
 name = "freergb-effects"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "freergb-core",
  "serde",
@@ -2364,21 +2365,21 @@ dependencies = [
 
 [[package]]
 name = "freergb-gpu-adlx"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "libloading 0.8.9",
 ]
 
 [[package]]
 name = "freergb-gpu-nvml"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "libloading 0.8.9",
 ]
 
 [[package]]
 name = "freergb-gui"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "eframe",
  "freergb-client",
@@ -2394,7 +2395,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-gui-slint"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "freergb-client",
  "freergb-control",
@@ -2414,7 +2415,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-gui-win32"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "freergb-client",
  "freergb-control",
@@ -2429,7 +2430,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-hid"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "freergb-device-api",
  "hidapi",
@@ -2440,7 +2441,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-installer"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "freergb-update",
  "lzma-rust2",
@@ -2544,7 +2545,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-api"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "base64 0.22.1",
  "freergb-core",
@@ -2563,7 +2564,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-asus-aura-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2590,7 +2591,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-asus-aura-mouse"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2608,7 +2609,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-asus-aura-usb"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2806,7 +2807,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-corsair-peripheral-v2"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3138,6 +3139,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "freergb-module-lg-monitor"
+version = "0.1.0"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
 name = "freergb-module-lianli"
 version = "0.1.0"
 dependencies = [
@@ -3211,6 +3221,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "freergb-module-mnt-reform"
+version = "0.1.0"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
 name = "freergb-module-mountain-keyboard"
 version = "0.1.0"
 dependencies = [
@@ -3257,7 +3276,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-msi-motherboard"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3319,8 +3338,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "freergb-module-nzxt-kraken"
+version = "0.1.0"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
 name = "freergb-module-nzxt-mouse"
 version = "0.1.1"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
+name = "freergb-module-oks-keyboard"
+version = "0.1.0"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3359,6 +3396,24 @@ dependencies = [
 [[package]]
 name = "freergb-module-redragon-mouse"
 version = "0.1.1"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
+name = "freergb-module-redsquare-keyrox"
+version = "0.1.0"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
+name = "freergb-module-robobloq"
+version = "0.1.0"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3510,6 +3565,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "freergb-module-srgbmods"
+version = "0.1.0"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
 name = "freergb-module-steelseries"
 version = "0.1.0"
 dependencies = [
@@ -3556,7 +3620,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-tool"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "anyhow",
  "clap",
@@ -3582,6 +3646,15 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-valkyrie-keyboard"
+version = "0.1.0"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
+name = "freergb-module-witmod-keyboard"
 version = "0.1.0"
 dependencies = [
  "freergb-core",
@@ -3617,6 +3690,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "freergb-module-wushi-l50"
+version = "0.1.0"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
 name = "freergb-module-xpg-summoner-keyboard"
 version = "0.1.1"
 dependencies = [
@@ -3636,7 +3718,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-modules"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "ed25519-dalek",
  "freergb-control",
@@ -3656,7 +3738,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-net"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "freergb-core",
  "freergb-device-api",
@@ -3667,7 +3749,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-openrgb"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "freergb-core",
  "freergb-device-api",
@@ -3677,7 +3759,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-plugins"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "freergb-core",
  "freergb-device-api",
@@ -3688,7 +3770,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-protocols"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "freergb-core",
  "freergb-device-api",
@@ -3701,7 +3783,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-screen"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "freergb-core",
  "glib",
@@ -3715,7 +3797,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-session"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "freergb-client",
  "serde",
@@ -3724,11 +3806,11 @@ dependencies = [
 
 [[package]]
 name = "freergb-storage-temp"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 
 [[package]]
 name = "freergb-tray"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "freergb-client",
  "png 0.18.1",
@@ -3740,7 +3822,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-update"
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 dependencies = [
  "dunce",
  "ed25519-dalek",
@@ -8072,6 +8154,7 @@ dependencies = [
  "const-field-offset",
  "i-slint-backend-linuxkms",
  "i-slint-backend-selector",
+ "i-slint-backend-winit",
  "i-slint-common",
  "i-slint-core",
  "i-slint-core-macros",
