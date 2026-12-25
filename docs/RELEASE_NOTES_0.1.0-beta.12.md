@@ -33,7 +33,8 @@ Profiles and settings are kept. The Windows setup is about 50 MB.
   behind the wrench.
 - **Missing fans on Windows:** a single impossible sensor value no longer hides all fans.
 - **Missing fans on Linux:** "Set up" loads the driver for the fan chip and keeps it for
-  every start. If the BIOS reserves the chip, the page says so.
+  every start. If the BIOS reserves the chip, the page says so. Tested only with simulated
+  hardware.
 
 ## Lighting and profiles
 
