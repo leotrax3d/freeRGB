@@ -70,6 +70,11 @@ the setup, and Settings opens it again.
    step says why there are none and offers the motherboard setup; it is never skipped
    silently.
 
+A setup finished before step 4 existed shows this step alone, once, when the window
+starts: only if a turning fan has no name yet, and only within the first half minute,
+so that it does not interrupt anyone later. `fans-asked.json` in the settings folder
+remembers that the user has seen the step.
+
 Then the tour starts (`src/tour.rs`, `ui/tour.slint`): five one-line notes over the
 real pages, each next to the control it is about. Everything else is dimmed, the
 control itself can be used. Escape or the cross ends it, Settings starts it again.
@@ -89,6 +94,10 @@ The Cooling page then lists only the named fans, one line each, with four choice
 (automatic, quiet, balanced, strong) or an own curve. A fan that freeRGB controls is
 always listed, even without a name. All headers with every setting are on the expert
 page. Pumps have no curve.
+
+Fans behind an iCUE LINK hub are named in the same step. They show "display only" instead of
+a choice, because the hub controls them, and have no "Spin faster". Their speeds are those
+from when the page was opened (DECISIONS.md no. 31).
 
 Tested with a simulated service only, not on a real PC.
 

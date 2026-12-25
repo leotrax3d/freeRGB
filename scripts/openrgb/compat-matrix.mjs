@@ -58,6 +58,9 @@ const probesFor = (macro, args, ids, value) => {
   const out = [];
   // DetectLightSaltControllers goes on only if the device calls itself so.
   const product = args[1] === "DetectLightSaltControllers" ? { product: "Light&Salt" } : {};
+  // DetectAsusAuraCoreControllers tries every collection until one answers its feature
+  // report. That is the one the Strix SCAR rows of the same product ID name.
+  if (args[1]?.trim() === "DetectAsusAuraCoreControllers") Object.assign(given, { P: 0xff31, U: 0x79 });
   // REGISTER_WOOTING_DETECTOR leaves the usage page open, but DetectWootingControllers
   // selects the protocol by usage page: 0x1337 (V2) and 0xFF55 (V3). Probe both.
   const pages = given.P !== undefined ? [given.P] : [0, 1, 0xff00, ...(macro === "REGISTER_WOOTING_DETECTOR" ? [0x1337, 0xff55] : [])];

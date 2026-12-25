@@ -37,6 +37,18 @@ members = [
     "modules/corsair-link-cooling",
     "modules/redragon-mouse",
     "modules/luxafor",
+    "modules/alienware-monitor",
+    "modules/hyte-keyboard",
+    "modules/clevo-keyboard",
+    "modules/redsquare-keyrox",
+    "modules/witmod-keyboard",
+    "modules/mnt-reform",
+    "modules/wushi-l50",
+    "modules/lg-monitor",
+    "modules/srgbmods",
+    "modules/nzxt-kraken",
+    "modules/robobloq",
+    "modules/oks-keyboard",
     "modules/msi-motherboard",
     "modules/asus-aura-usb",
     "modules/asus-aura-core",
@@ -165,7 +177,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.1.0-beta.11"
+version = "0.1.0-beta.12"
 edition = "2021"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/leotrax3d/freeRGB"
