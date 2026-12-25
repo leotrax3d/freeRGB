@@ -12,7 +12,7 @@ lists the device but refuses the interface OpenRGB uses);
 have no static IDs.
 
 Total: **2142** device entries in **197** families —
-hardware-verified: 2, implemented: 1008, blocked: 2, not-implemented: 1130.
+hardware-verified: 2, implemented: 991, blocked: 2, not-implemented: 1147.
 
 ## By transport
 
@@ -21,7 +21,7 @@ hardware-verified: 2, implemented: 1008, blocked: 2, not-implemented: 1130.
 | I2C/PCI (GPU) | 903 | 0 | 0 | 0 | 903 |
 | SMBus DRAM | 7 | 0 | 0 | 0 | 7 |
 | SMBus/I2C | 9 | 0 | 0 | 1 | 8 |
-| USB HID | 1175 | 2 | 1008 | 1 | 164 |
+| USB HID | 1175 | 2 | 991 | 1 | 181 |
 | USB serial | 7 | 0 | 0 | 0 | 7 |
 | other (network/serial/OS) | 41 | 0 | 0 | 0 | 41 |
 
@@ -44,9 +44,9 @@ hardware-verified: 2, implemented: 1008, blocked: 2, not-implemented: 1130.
 | `AresonController` | USB HID | 6 | 0 | 6 | 0 | 0 | module:areson |
 | `ASRockPolychromeUSBController` | USB HID | 2 | 0 | 2 | 0 | 0 | native:asrock-polychrome |
 | `ASRockSMBusController` | SMBus/I2C, I2C/PCI (GPU) | 8 | 0 | 0 | 0 | 8 | — |
-| `AsusAuraCoreController` | USB HID | 5 | 0 | 0 | 0 | 5 | — |
+| `AsusAuraCoreController` | USB HID | 5 | 0 | 5 | 0 | 0 | module:asus-aura-core |
 | `AsusAuraGPUController` | I2C/PCI (GPU) | 74 | 0 | 0 | 0 | 74 | — |
-| `AsusAuraUSBController` | USB HID | 101 | 0 | 99 | 0 | 2 | module:asus-aura-usb, native:asus-aura, module:asus-aura-mousemat, module:asus-aura-mouse, module:asus-aura-monitor, module:asus-aura-headset-stand |
+| `AsusAuraUSBController` | USB HID | 101 | 0 | 101 | 0 | 0 | module:asus-aura-usb, native:asus-aura, module:asus-aura-mousemat, module:asus-aura-mouse, module:asus-aura-monitor, module:asus-aura-headset-stand |
 | `AsusLegacyUSBController` | USB HID | 3 | 0 | 0 | 0 | 3 | — |
 | `AsusMonitorController` | USB HID | 7 | 0 | 7 | 0 | 0 | module:asus-monitor |
 | `AsusTUFLaptopController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
@@ -65,7 +65,7 @@ hardware-verified: 2, implemented: 1008, blocked: 2, not-implemented: 1130.
 | `CorsairICueLinkController` | USB HID | 1 | 1 | 0 | 0 | 0 | native:icue-link |
 | `CorsairLightingNodeController` | USB HID | 7 | 0 | 7 | 0 | 0 | module:corsair-lighting-node |
 | `CorsairPeripheralController` | USB HID | 39 | 0 | 30 | 0 | 9 | module:corsair-peripheral, module:corsair-k55-pro-xt, module:corsair-k65-mini |
-| `CorsairPeripheralV2Controller` | USB HID | 38 | 1 | 31 | 0 | 6 | module:corsair-peripheral-v2, native:bragi |
+| `CorsairPeripheralV2Controller` | USB HID | 38 | 1 | 37 | 0 | 0 | module:corsair-peripheral-v2, native:bragi |
 | `CorsairVengeanceController` | SMBus DRAM | 1 | 0 | 0 | 0 | 1 | — |
 | `CougarController` | USB HID | 2 | 0 | 2 | 0 | 0 | module:cougar |
 | `CreativeController` | other (network/serial/OS), USB HID | 2 | 0 | 1 | 0 | 1 | module:creative-soundblaster-xg6 |
@@ -160,7 +160,7 @@ hardware-verified: 2, implemented: 1008, blocked: 2, not-implemented: 1130.
 | `MSIKeyboardController` | USB HID | 4 | 0 | 0 | 0 | 4 | — |
 | `MSILaptopController` | USB HID | 4 | 0 | 0 | 0 | 4 | — |
 | `MSIMonitorController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:msi-monitor72 |
-| `MSIMotherboardController` | USB HID | 124 | 0 | 124 | 0 | 0 | module:msi-motherboard |
+| `MSIMotherboardController` | USB HID | 124 | 0 | 94 | 0 | 30 | module:msi-motherboard |
 | `MSIOptixController` | USB HID | 1 | 0 | 1 | 0 | 0 | module:msi-optix |
 | `MSIRGBController` | other (network/serial/OS) | 1 | 0 | 0 | 0 | 1 | — |
 | `MSIVigorController` | USB HID | 1 | 0 | 0 | 0 | 1 | — |
@@ -272,11 +272,11 @@ hardware-verified: 2, implemented: 1008, blocked: 2, not-implemented: 1130.
 | ASRock Radeon RX 9070 XT Steel Legend | `ASRockSMBusController` | I2C/PCI (GPU) | 1002:7550:1849:5403 | — | — | not-implemented |
 | ASRock Radeon RX 9070 XT Steel Legend Dark | `ASRockSMBusController` | I2C/PCI (GPU) | 1002:7550:1849:5414 | — | — | not-implemented |
 | ASRock Radeon RX 9070 XT Taichi 16GB OC | `ASRockSMBusController` | I2C/PCI (GPU) | 1002:7550:1849:5401 | — | — | not-implemented |
-| ASUS Aura Core | `AsusAuraCoreController` | USB HID | 0b05:1854 | — | — | not-implemented |
-| ASUS Aura Core | `AsusAuraCoreController` | USB HID | 0b05:1866 | — | — | not-implemented |
-| ASUS Aura Core | `AsusAuraCoreController` | USB HID | 0b05:1869 | — | — | not-implemented |
-| ASUS ROG Strix SCAR 15 | `AsusAuraCoreController` | USB HID | 0b05:19b6 | — | — | not-implemented |
-| ASUS ROG Strix SCAR 17 | `AsusAuraCoreController` | USB HID | 0b05:1866 | — | — | not-implemented |
+| ASUS Aura Core | `AsusAuraCoreController` | USB HID | 0b05:1854 | module:asus-aura-core | direct colour | implemented |
+| ASUS Aura Core | `AsusAuraCoreController` | USB HID | 0b05:1866 | module:asus-aura-core | direct colour | implemented |
+| ASUS Aura Core | `AsusAuraCoreController` | USB HID | 0b05:1869 | module:asus-aura-core | direct colour | implemented |
+| ASUS ROG Strix SCAR 15 | `AsusAuraCoreController` | USB HID | 0b05:19b6 | module:asus-aura-core | direct colour | implemented |
+| ASUS ROG Strix SCAR 17 | `AsusAuraCoreController` | USB HID | 0b05:1866 | module:asus-aura-core | direct colour | implemented |
 | ASUS AREZ STRIX Radeon RX Vega 56 Gaming OC | `AsusAuraGPUController` | I2C/PCI (GPU) | 1002:687f:1043:0555 | — | — | not-implemented |
 | ASUS ROG Poseidon GeForce GTX 1080 Ti | `AsusAuraGPUController` | I2C/PCI (GPU) | 10de:1b06:1043:85ec | — | — | not-implemented |
 | ASUS ROG STRIX GeForce GTX 1050 Gaming OC | `AsusAuraGPUController` | I2C/PCI (GPU) | 10de:1c81:1043:85d8 | — | — | not-implemented |
@@ -372,7 +372,7 @@ hardware-verified: 2, implemented: 1008, blocked: 2, not-implemented: 1130.
 | Asus ROG Chakram Core | `AsusAuraUSBController` | USB HID | 0b05:1958 | module:asus-aura-mouse | direct colour | implemented |
 | Asus ROG Chakram X 2.4GHz | `AsusAuraUSBController` | USB HID | 0b05:1a1a | module:asus-aura-mouse | direct colour | implemented |
 | Asus ROG Chakram X USB | `AsusAuraUSBController` | USB HID | 0b05:1a18 | module:asus-aura-mouse | direct colour | implemented |
-| ASUS ROG Claymore | `AsusAuraUSBController` | USB HID | 0b05:184d | — | — | not-implemented |
+| ASUS ROG Claymore | `AsusAuraUSBController` | USB HID | 0b05:184d | module:asus-aura-usb | direct colour | implemented |
 | ASUS ROG Falchion (Wired) | `AsusAuraUSBController` | USB HID | 0b05:193c | module:asus-aura-usb | direct colour | implemented |
 | ASUS ROG Falchion (Wireless) | `AsusAuraUSBController` | USB HID | 0b05:193e | module:asus-aura-usb | direct colour | implemented |
 | ASUS ROG Gladius II | `AsusAuraUSBController` | USB HID | 0b05:1845 | module:asus-aura-mouse | direct colour | implemented |
@@ -415,7 +415,7 @@ hardware-verified: 2, implemented: 1008, blocked: 2, not-implemented: 1130.
 | ASUS ROG Strix Impact | `AsusAuraUSBController` | USB HID | 0b05:1847 | module:asus-aura-mouse | direct colour | implemented |
 | ASUS ROG Strix Impact II | `AsusAuraUSBController` | USB HID | 0b05:18e1 | module:asus-aura-mouse | direct colour | implemented |
 | ASUS ROG Strix Impact II Electro Punk | `AsusAuraUSBController` | USB HID | 0b05:1956 | module:asus-aura-mouse | direct colour | implemented |
-| ASUS ROG Strix Impact II Gundam | `AsusAuraUSBController` | USB HID | 0b05:189e | — | — | not-implemented |
+| ASUS ROG Strix Impact II Gundam | `AsusAuraUSBController` | USB HID | 0b05:189e | module:asus-aura-mouse | direct colour | implemented |
 | ASUS ROG Strix Impact II Moonlight White | `AsusAuraUSBController` | USB HID | 0b05:19d2 | module:asus-aura-mouse | direct colour | implemented |
 | ASUS ROG Strix Impact II Wireless 2.4 Ghz | `AsusAuraUSBController` | USB HID | 0b05:1949 | module:asus-aura-mouse | direct colour | implemented |
 | ASUS ROG Strix Impact II Wireless USB | `AsusAuraUSBController` | USB HID | 0b05:1947 | module:asus-aura-mouse | direct colour | implemented |
@@ -645,7 +645,7 @@ hardware-verified: 2, implemented: 1008, blocked: 2, not-implemented: 1130.
 | Corsair Dark Core RGB SE (Wired) | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1b4b | module:corsair-peripheral-v2 | direct colour | implemented |
 | Corsair Harpoon Wireless (Wired) | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1b5e | module:corsair-peripheral-v2 | direct colour | implemented |
 | Corsair Ironclaw Wireless (Wired) | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1b4c | module:corsair-peripheral-v2 | direct colour | implemented |
-| Corsair Ironclaw Wireless SE | `CorsairPeripheralV2Controller` | USB HID | 1b1c:2b00 | — | — | not-implemented |
+| Corsair Ironclaw Wireless SE | `CorsairPeripheralV2Controller` | USB HID | 1b1c:2b00 | module:corsair-peripheral-v2 | direct colour | implemented |
 | Corsair Ironclaw Wireless SE (Wired) | `CorsairPeripheralV2Controller` | USB HID | 1b1c:2b32 | module:corsair-peripheral-v2 | direct colour | implemented |
 | Corsair K100 MX Red | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1b7d | module:corsair-peripheral-v2 | direct colour | implemented |
 | Corsair K100 RGB Optical | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1b7c | module:corsair-peripheral-v2 | direct colour | implemented |
@@ -658,7 +658,7 @@ hardware-verified: 2, implemented: 1008, blocked: 2, not-implemented: 1130.
 | Corsair K60 RGB PRO TKL Black | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1bc7 | module:corsair-peripheral-v2 | direct colour | implemented |
 | Corsair K60 RGB PRO TKL White | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1bed | module:corsair-peripheral-v2 | direct colour | implemented |
 | Corsair K70 Core RGB | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1bfd | native:bragi | direct colour, per-key, hardware mode restore | hardware-verified |
-| Corsair K70 Core RGB TKL | `CorsairPeripheralV2Controller` | USB HID | 1b1c:2b01 | — | — | not-implemented |
+| Corsair K70 Core RGB TKL | `CorsairPeripheralV2Controller` | USB HID | 1b1c:2b01 | module:corsair-peripheral-v2 | direct colour | implemented |
 | Corsair K70 RGB PRO | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1bc4 | module:corsair-peripheral-v2 | direct colour | implemented |
 | Corsair K70 RGB PRO V2 | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1bb3 | module:corsair-peripheral-v2 | direct colour | implemented |
 | Corsair K70 RGB TKL | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1b73 | module:corsair-peripheral-v2 | direct colour | implemented |
@@ -671,14 +671,14 @@ hardware-verified: 2, implemented: 1008, blocked: 2, not-implemented: 1130.
 | Corsair M65 RGB Ultra Wired | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1b9e | module:corsair-peripheral-v2 | direct colour | implemented |
 | Corsair M65 RGB Ultra Wireless (Wired) | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1bb5 | module:corsair-peripheral-v2 | direct colour | implemented |
 | Corsair M75 Gaming Mouse | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1bf0 | module:corsair-peripheral-v2 | direct colour | implemented |
-| Corsair M75 Wireless | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1bdc | — | — | not-implemented |
+| Corsair M75 Wireless | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1bdc | module:corsair-peripheral-v2 | direct colour | implemented |
 | Corsair M75 Wireless (Wired) | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1bf1 | module:corsair-peripheral-v2 | direct colour | implemented |
 | Corsair MM700 | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1b9b | module:corsair-peripheral-v2 | direct colour | implemented |
 | Corsair MM700 3XL | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1bc9 | module:corsair-peripheral-v2 | direct colour | implemented |
 | Corsair Scimitar Elite RGB | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1be3 | module:corsair-peripheral-v2 | direct colour | implemented |
-| Corsair Slipstream Wireless Receiver HW | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1ba6 | — | — | not-implemented |
-| Corsair Slipstream Wireless Receiver HW | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1b66 | — | — | not-implemented |
-| Corsair Slipstream Wireless Receiver SW | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1b65 | — | — | not-implemented |
+| Corsair Slipstream Wireless Receiver HW | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1ba6 | module:corsair-peripheral-v2 | direct colour | implemented |
+| Corsair Slipstream Wireless Receiver HW | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1b66 | module:corsair-peripheral-v2 | direct colour | implemented |
+| Corsair Slipstream Wireless Receiver SW | `CorsairPeripheralV2Controller` | USB HID | 1b1c:1b65 | module:corsair-peripheral-v2 | direct colour | implemented |
 | Corsair Vengeance RGB DRAM | `CorsairVengeanceController` | SMBus DRAM | dynamic | — | — | not-implemented |
 | Cougar 700K EVO Gaming Keyboard | `CougarController` | USB HID | 060b:7010 | module:cougar | direct colour | implemented |
 | Cougar Revenger ST | `CougarController` | USB HID | 12cf:0412 | module:cougar | direct colour | implemented |
@@ -1608,9 +1608,9 @@ hardware-verified: 2, implemented: 1008, blocked: 2, not-implemented: 1130.
 | MSI Monitor (Gaming Controller) | `MSIMonitorController` | USB HID | 1462:3fa4 | module:msi-monitor72 | direct colour | implemented |
 | MSI Mystic Light Common | `MSIMotherboardController` | USB HID | 0db0:0076 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_1720 | `MSIMotherboardController` | USB HID | 1462:1720 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_3EA4 | `MSIMotherboardController` | USB HID | 1462:3ea4 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_4459 | `MSIMotherboardController` | USB HID | 1462:4459 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_7B10 | `MSIMotherboardController` | USB HID | 1462:7b10 | module:msi-motherboard | direct colour | implemented |
+| MSI Mystic Light MS_3EA4 | `MSIMotherboardController` | USB HID | 1462:3ea4 | — | — | not-implemented |
+| MSI Mystic Light MS_4459 | `MSIMotherboardController` | USB HID | 1462:4459 | — | — | not-implemented |
+| MSI Mystic Light MS_7B10 | `MSIMotherboardController` | USB HID | 1462:7b10 | — | — | not-implemented |
 | MSI Mystic Light MS_7B12 | `MSIMotherboardController` | USB HID | 1462:7b12 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_7B16 | `MSIMotherboardController` | USB HID | 1462:7b16 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_7B17 | `MSIMotherboardController` | USB HID | 1462:7b17 | module:msi-motherboard | direct colour | implemented |
@@ -1619,45 +1619,45 @@ hardware-verified: 2, implemented: 1008, blocked: 2, not-implemented: 1130.
 | MSI Mystic Light MS_7B85 | `MSIMotherboardController` | USB HID | 1462:7b85 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_7B92 | `MSIMotherboardController` | USB HID | 1462:7b92 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_7B93 | `MSIMotherboardController` | USB HID | 1462:7b93 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_7B94 | `MSIMotherboardController` | USB HID | 1462:7b94 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_7B96 | `MSIMotherboardController` | USB HID | 1462:7b96 | module:msi-motherboard | direct colour | implemented |
+| MSI Mystic Light MS_7B94 | `MSIMotherboardController` | USB HID | 1462:7b94 | — | — | not-implemented |
+| MSI Mystic Light MS_7B96 | `MSIMotherboardController` | USB HID | 1462:7b96 | — | — | not-implemented |
 | MSI Mystic Light MS_7C02 | `MSIMotherboardController` | USB HID | 1462:7c02 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_7C34 | `MSIMotherboardController` | USB HID | 1462:7c34 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_7C35 | `MSIMotherboardController` | USB HID | 1462:7c35 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_7C36 | `MSIMotherboardController` | USB HID | 1462:7c36 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_7C37 | `MSIMotherboardController` | USB HID | 1462:7c37 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_7C42 | `MSIMotherboardController` | USB HID | 1462:7c42 | module:msi-motherboard | direct colour | implemented |
+| MSI Mystic Light MS_7C42 | `MSIMotherboardController` | USB HID | 1462:7c42 | — | — | not-implemented |
 | MSI Mystic Light MS_7C56 | `MSIMotherboardController` | USB HID | 1462:7c56 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_7C59 | `MSIMotherboardController` | USB HID | 1462:7c59 | module:msi-motherboard | direct colour | implemented |
+| MSI Mystic Light MS_7C59 | `MSIMotherboardController` | USB HID | 1462:7c59 | — | — | not-implemented |
 | MSI Mystic Light MS_7C60 | `MSIMotherboardController` | USB HID | 1462:7c60 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_7C67 | `MSIMotherboardController` | USB HID | 1462:7c67 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_7C70 | `MSIMotherboardController` | USB HID | 1462:7c70 | module:msi-motherboard | direct colour | implemented |
+| MSI Mystic Light MS_7C70 | `MSIMotherboardController` | USB HID | 1462:7c70 | — | — | not-implemented |
 | MSI Mystic Light MS_7C71 | `MSIMotherboardController` | USB HID | 1462:7c71 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_7C73 | `MSIMotherboardController` | USB HID | 1462:7c73 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_7C75 | `MSIMotherboardController` | USB HID | 1462:7c75 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_7C76 | `MSIMotherboardController` | USB HID | 1462:7c76 | module:msi-motherboard | direct colour | implemented |
+| MSI Mystic Light MS_7C76 | `MSIMotherboardController` | USB HID | 1462:7c76 | — | — | not-implemented |
 | MSI Mystic Light MS_7C77 | `MSIMotherboardController` | USB HID | 1462:7c77 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_7C79 | `MSIMotherboardController` | USB HID | 1462:7c79 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_7C80 | `MSIMotherboardController` | USB HID | 1462:7c80 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_7C81 | `MSIMotherboardController` | USB HID | 1462:7c81 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_7C82 | `MSIMotherboardController` | USB HID | 1462:7c82 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_7C83 | `MSIMotherboardController` | USB HID | 1462:7c83 | module:msi-motherboard | direct colour | implemented |
+| MSI Mystic Light MS_7C83 | `MSIMotherboardController` | USB HID | 1462:7c83 | — | — | not-implemented |
 | MSI Mystic Light MS_7C84 | `MSIMotherboardController` | USB HID | 1462:7c84 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_7C85 | `MSIMotherboardController` | USB HID | 1462:7c85 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_7C86 | `MSIMotherboardController` | USB HID | 1462:7c86 | module:msi-motherboard | direct colour | implemented |
+| MSI Mystic Light MS_7C85 | `MSIMotherboardController` | USB HID | 1462:7c85 | — | — | not-implemented |
+| MSI Mystic Light MS_7C86 | `MSIMotherboardController` | USB HID | 1462:7c86 | — | — | not-implemented |
 | MSI Mystic Light MS_7C87 | `MSIMotherboardController` | USB HID | 1462:7c87 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_7C88 | `MSIMotherboardController` | USB HID | 1462:7c88 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_7C89 | `MSIMotherboardController` | USB HID | 1462:7c89 | module:msi-motherboard | direct colour | implemented |
+| MSI Mystic Light MS_7C88 | `MSIMotherboardController` | USB HID | 1462:7c88 | — | — | not-implemented |
+| MSI Mystic Light MS_7C89 | `MSIMotherboardController` | USB HID | 1462:7c89 | — | — | not-implemented |
 | MSI Mystic Light MS_7C90 | `MSIMotherboardController` | USB HID | 1462:7c90 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_7C91 | `MSIMotherboardController` | USB HID | 1462:7c91 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_7C92 | `MSIMotherboardController` | USB HID | 1462:7c92 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_7C94 | `MSIMotherboardController` | USB HID | 1462:7c94 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_7C95 | `MSIMotherboardController` | USB HID | 1462:7c95 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_7C96 | `MSIMotherboardController` | USB HID | 1462:7c96 | module:msi-motherboard | direct colour | implemented |
+| MSI Mystic Light MS_7C96 | `MSIMotherboardController` | USB HID | 1462:7c96 | — | — | not-implemented |
 | MSI Mystic Light MS_7C98 | `MSIMotherboardController` | USB HID | 1462:7c98 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_7C99 | `MSIMotherboardController` | USB HID | 1462:7c99 | module:msi-motherboard | direct colour | implemented |
+| MSI Mystic Light MS_7C99 | `MSIMotherboardController` | USB HID | 1462:7c99 | — | — | not-implemented |
 | MSI Mystic Light MS_7D03 | `MSIMotherboardController` | USB HID | 1462:7d03 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_7D04 | `MSIMotherboardController` | USB HID | 1462:7d04 | module:msi-motherboard | direct colour | implemented |
+| MSI Mystic Light MS_7D04 | `MSIMotherboardController` | USB HID | 1462:7d04 | — | — | not-implemented |
 | MSI Mystic Light MS_7D06 | `MSIMotherboardController` | USB HID | 1462:7d06 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_7D07 | `MSIMotherboardController` | USB HID | 1462:7d07 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_7D08 | `MSIMotherboardController` | USB HID | 1462:7d08 | module:msi-motherboard | direct colour | implemented |
@@ -1701,7 +1701,7 @@ hardware-verified: 2, implemented: 1008, blocked: 2, not-implemented: 1130.
 | MSI Mystic Light MS_7D77 | `MSIMotherboardController` | USB HID | 1462:7d77 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_7D78 | `MSIMotherboardController` | USB HID | 1462:7d78 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_7D86 | `MSIMotherboardController` | USB HID | 1462:7d86 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_7D88 | `MSIMotherboardController` | USB HID | 1462:7d88 | module:msi-motherboard | direct colour | implemented |
+| MSI Mystic Light MS_7D88 | `MSIMotherboardController` | USB HID | 1462:7d88 | — | — | not-implemented |
 | MSI Mystic Light MS_7D89 | `MSIMotherboardController` | USB HID | 1462:7d89 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_7D90 | `MSIMotherboardController` | USB HID | 1462:7d90 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_7D91 | `MSIMotherboardController` | USB HID | 1462:7d91 | module:msi-motherboard | direct colour | implemented |
@@ -1716,20 +1716,20 @@ hardware-verified: 2, implemented: 1008, blocked: 2, not-implemented: 1130.
 | MSI Mystic Light MS_7E07 | `MSIMotherboardController` | USB HID | 1462:7e07 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_7E09 | `MSIMotherboardController` | USB HID | 1462:7e09 | module:msi-motherboard | direct colour | implemented |
 | MSI Mystic Light MS_7E10 | `MSIMotherboardController` | USB HID | 1462:7e10 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_7E20 | `MSIMotherboardController` | USB HID | 1462:7e20 | module:msi-motherboard | direct colour | implemented |
+| MSI Mystic Light MS_7E20 | `MSIMotherboardController` | USB HID | 1462:7e20 | — | — | not-implemented |
 | MSI Mystic Light MS_7E30 | `MSIMotherboardController` | USB HID | 1462:7e30 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_7E32 | `MSIMotherboardController` | USB HID | 1462:7e32 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_7E34 | `MSIMotherboardController` | USB HID | 1462:7e34 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_7E59 | `MSIMotherboardController` | USB HID | 1462:7e59 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_7E66 | `MSIMotherboardController` | USB HID | 1462:7e66 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_7E70 | `MSIMotherboardController` | USB HID | 1462:7e70 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_7E76 | `MSIMotherboardController` | USB HID | 1462:7e76 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_7E80 | `MSIMotherboardController` | USB HID | 1462:7e80 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_7E81 | `MSIMotherboardController` | USB HID | 1462:7e81 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_7E86 | `MSIMotherboardController` | USB HID | 1462:7e86 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light MS_905D | `MSIMotherboardController` | USB HID | 1462:905d | module:msi-motherboard | direct colour | implemented |
+| MSI Mystic Light MS_7E32 | `MSIMotherboardController` | USB HID | 1462:7e32 | — | — | not-implemented |
+| MSI Mystic Light MS_7E34 | `MSIMotherboardController` | USB HID | 1462:7e34 | — | — | not-implemented |
+| MSI Mystic Light MS_7E59 | `MSIMotherboardController` | USB HID | 1462:7e59 | — | — | not-implemented |
+| MSI Mystic Light MS_7E66 | `MSIMotherboardController` | USB HID | 1462:7e66 | — | — | not-implemented |
+| MSI Mystic Light MS_7E70 | `MSIMotherboardController` | USB HID | 1462:7e70 | — | — | not-implemented |
+| MSI Mystic Light MS_7E76 | `MSIMotherboardController` | USB HID | 1462:7e76 | — | — | not-implemented |
+| MSI Mystic Light MS_7E80 | `MSIMotherboardController` | USB HID | 1462:7e80 | — | — | not-implemented |
+| MSI Mystic Light MS_7E81 | `MSIMotherboardController` | USB HID | 1462:7e81 | — | — | not-implemented |
+| MSI Mystic Light MS_7E86 | `MSIMotherboardController` | USB HID | 1462:7e86 | — | — | not-implemented |
+| MSI Mystic Light MS_905D | `MSIMotherboardController` | USB HID | 1462:905d | — | — | not-implemented |
 | MSI Mystic Light MS_B926 | `MSIMotherboardController` | USB HID | 1462:b926 | module:msi-motherboard | direct colour | implemented |
-| MSI Mystic Light X870 | `MSIMotherboardController` | USB HID | 0db0:0076 | module:msi-motherboard | direct colour | implemented |
+| MSI Mystic Light X870 | `MSIMotherboardController` | USB HID | 0db0:0076 | — | — | not-implemented |
 | MSI Optix controller | `MSIOptixController` | USB HID | 1462:3fa4 | module:msi-optix | direct colour | implemented |
 | MSI-RGB | `MSIRGBController` | other (network/serial/OS) | dynamic | — | — | not-implemented |
 | MSI Vigor GK30 controller | `MSIVigorController` | USB HID | 0db0:0b30 | — | — | not-implemented |

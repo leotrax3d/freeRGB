@@ -112,9 +112,10 @@ the OpenRGB switches are not part of the file.
 | `diagnostics.export` | – | Offline report version 1 with anonymous device/plugin indexes and fault flags; omits IDs/serials, paths, names, raw errors and user macro/profile contents. See `DIAGNOSTICS.md`. |
 | `screen.monitors` | – | `[{id, label, primary, x, y, width, height}]`, the monitors `screen_ambience` can capture |
 | `screen.get` / `screen.set` | `{monitor?, region?, ignore_black_bars?, fps?}` | capture settings; `set` replaces all of them (missing fields take the defaults: primary monitor, `{x:0,y:0,w:1,h:1}`, `true`, `30`), is saved and restarts a running capture. An unplugged monitor falls back to the primary one. Under Wayland the portal dialog may decide the monitor. |
-| `effects.list` | – | effect names: `solid`, `rainbow_wave`, `breathing`, `gradient`, `color_cycle`, `radial_rainbow`, `scanner`, `twinkle`, `audio_pulse`, `audio_spectrum`, `screen_ambience`, `layers` (audio/screen effects start the respective capture only while active) |
+| `effects.list` | – | effect names: `solid`, `rainbow_wave`, `breathing`, `gradient`, `color_cycle`, `radial_rainbow`, `scanner`, `twinkle`, `audio_pulse`, `audio_spectrum`, `screen_ambience`, `timeline`, `layers` (audio/screen effects start the respective capture only while active) |
 | `effects.default` | `{"name": "scanner"}` | default `EffectSpec` for that effect (use it as a template for `effects.set`) |
 | `effects.set` with `{"type":"layers","layers":[…]}` | each layer: `{"effect": EffectSpec, "blend": "normal|add|multiply|screen|max", "opacity": 0..1, "region": {x,y,w,h}?}`, 1–8 layers, no nesting | custom effect from the editor (validated, `-32602` on errors) |
+| `effects.set` with `{"type":"timeline",…}` | `{"rows": [[{"at": 0..1, "color": {r,g,b}}, …], …], "duration_ms": 100..600000, "smooth"?: true, "direction"?: "across" or "down"}`, 1–6 rows of 1–64 points in ascending order | effect drawn by the user, see [Drawn effects](#drawn-effects) |
 | `custom_effects.list` | – | names of saved custom effects |
 | `custom_effects.save` | `{"name": "…", "effect": EffectSpec}` | `true` (validated) |
 | `custom_effects.get` | `{"name": "…"}` | the saved `EffectSpec` |
@@ -217,6 +218,20 @@ returns everything to one effect.
 - **Limits.** 32 zones per device, 64 different effects and 4 different
   marketplace effects over all devices.
 
+### Drawn effects
+
+`timeline` plays colours that the user painted along a time axis. `at` is a
+fraction of `duration_ms`; the end continues at the start without a seam.
+
+- **`smooth`** (default `true`) fades from point to point and from row to row.
+  With `false` each colour stays until the next point, and rows have hard borders.
+- **`direction`** places the rows on the canvas: `across` (default) from left to
+  right, `down` from top to bottom.
+- **Clock.** All drawn effects follow the service's own clock, `uptime_s` in
+  `diagnostics.get`. The position in the drawing is `uptime_s` modulo the
+  duration. They therefore run in step on all devices, and changing a drawing
+  does not start it over.
+
 ## Errors
 
 `modules.*` returns -32006 when the service runs with `--no-modules`.
@@ -288,7 +303,9 @@ install/start a driver or issue hardware writes:
   `waiting` (Windows has just started), `library`, `driver`, `service`, `portable`,
   `no_channels`, `blocked` (Windows did not survive the last start), `error`, `unavailable`
   (other system or no hardware access), or empty when it is ready.
-  `mainboard.hwmon` uses `not_set_up` when a desktop computer has no fan chip driver loaded. `age_ms` is elapsed time since the cached request began.
+  `mainboard.hwmon` uses `not_set_up` when a desktop computer has no fan chip driver loaded.
+  `corsair.link` is listed only while an iCUE LINK hub is attached; `in_use` (status `busy`)
+  means that another program controls it. `age_ms` is elapsed time since the cached request began.
 * `cooling.channels.list` returns cached mainboard fan-RPM and control-percentage
   channels. Each item: `provider`, `id`, `device_id`, `name`, `kind` (`fan` or
   `control`), `reading` (unchanged `SensorReading` shape), `control_available:bool`,
@@ -304,6 +321,11 @@ install/start a driver or issue hardware writes:
   `id` is a JSON-encoded `[native_hardware_id,native_sensor_id]` string. A control
   object does not establish safe writes or pairing with an RPM sensor. No setter
   is exposed. Missing/unavailable providers return an empty array.
+  Fans behind an iCUE LINK hub have `provider:"corsair.link"`, `kind:"monitor"` and
+  `control_available:false`: they can be named (`control_id` is the channel's `id`, without
+  a tachometer), but not controlled. The first requests make the service read the hub
+  once; while they continue it is not read again, so `reading.age_ms` grows. After a
+  pause of the requests the next ones read it again, at most once a minute.
 * `monitoring.sensors.list` returns cached readings across existing RGB devices and
   the optional provider. Each item: `provider` (`device` or `mainboard.lhm`),
   `device_id`, `device_name`, `sensor` (unchanged `SensorReading`). Native mainboard
