@@ -3120,6 +3120,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "freergb-module-lightsalt"
+version = "0.1.0"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
 name = "freergb-module-logitech"
 version = "0.1.2"
 dependencies = [
@@ -3177,6 +3186,15 @@ dependencies = [
 [[package]]
 name = "freergb-module-madcatz-cyborg"
 version = "0.1.1"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
+name = "freergb-module-mountain-everest60"
+version = "0.1.0"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3310,8 +3328,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "freergb-module-qmk-keyboard"
+version = "0.1.0"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
 name = "freergb-module-razer-chroma"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -3321,7 +3348,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-razer-keyboard"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
