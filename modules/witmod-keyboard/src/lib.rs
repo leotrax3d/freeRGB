@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Witmod GK8110 and GK8120 keyboards, ported from OpenRGB commit bbc77470a7cba56af60989e54ba910d5ac66a3ac.
-// Modified for freeRGB: brokered HID, direct colour only, nothing is saved.
+// Modified for freeRGB: brokered HID, colour only, no save command is sent; upstream
+// notes that the device may store settings itself.
 use freergb_core::{Led, LedLayout, Rgb};
 use freergb_module_api::sdk::{Hid, Module};
 use freergb_module_api::{
@@ -45,6 +46,8 @@ fn protocol(text: &str) -> ModuleError {
 
 #[derive(Default)]
 pub struct WitmodKeyboard {
+    /// Colours of the last frame that was sent completely.
+    last: Vec<Rgb>,
     full: bool,
     ready: bool,
 }
@@ -362,10 +365,15 @@ impl Module for WitmodKeyboard {
         if !self.ready || colors.len() != keys(self.full).len() {
             return Err(protocol("wrong number of colours"));
         }
+        // The keyboard may store what it receives, so an unchanged frame is not sent again.
+        if colors == self.last {
+            return Ok(());
+        }
         for report in frame_reports(keys(self.full), colors) {
             hid.write(&report)?;
         }
         hid.delay_ms(10)?;
+        self.last = colors.to_vec();
         Ok(())
     }
 

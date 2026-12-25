@@ -14,6 +14,10 @@ Upstream commit: `bbc77470a7cba56af60989e54ba910d5ac66a3ac`.
 Changes: Direct only, brightness 255. Effects and their speed are not ported;
 the serial and firmware strings are not used.
 
+Upstream marks the device as saving by itself (`@save`); it may store what it
+receives. Upstream's `0x93` command, which permanently stops the strip from
+opening its driver page, is not sent.
+
 Status: ported and simulation-tested; not confirmed on hardware.
 
 <!-- BEGIN GENERATED PROVENANCE (scripts/fill-module-provenance.py) -->

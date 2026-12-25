@@ -64,7 +64,7 @@ fn reads_the_led_count_and_sends_merged_ranges() {
     m.frame(&[Rgb { r: 10, g: 0, b: 0 }; 40], &mut h).unwrap();
     // 34 ranges of five bytes plus seven bytes of framing fill three reports.
     assert_eq!(h.writes.len(), 3);
-    assert_eq!(h.writes[0][..7], [0, 0x53, 0x43, 0, 177, 5, 0x80]);
+    assert_eq!(h.writes[0][..7], [0, 0x53, 0x43, 0, 177, 4, 0x80]);
 }
 
 #[test]

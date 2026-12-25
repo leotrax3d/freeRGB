@@ -14,6 +14,9 @@ Upstream commit: `bbc77470a7cba56af60989e54ba910d5ac66a3ac`.
 Changes: the static and animated modes, which save to the monitor, are not
 ported. The keepalive thread is not needed: the daemon sends every frame.
 
+Upstream marks the device as saving by itself (`@save`); the monitor may store
+settings such as power and mode. No save command is sent.
+
 Status: ported and simulation-tested; not confirmed on hardware.
 
 <!-- BEGIN GENERATED PROVENANCE (scripts/fill-module-provenance.py) -->

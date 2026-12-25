@@ -67,3 +67,22 @@ fn model_reply_selects_the_layout() {
         assert_eq!(h.writes[7][..6], [1, 15, 0, 0, 7, 0x12]);
     }
 }
+
+#[test]
+fn an_unchanged_frame_is_sent_only_once() {
+    let (mut m, mut h) = (WitmodKeyboard::default(), Fake::default());
+    let n = m
+        .initialize(&iface(&DETECTORS[0]), &mut h)
+        .unwrap()
+        .layout
+        .leds
+        .len();
+    let sent = |h: &Fake| h.writes.len() + h.features.len();
+    let red = vec![Rgb { r: 9, g: 0, b: 0 }; n];
+    m.frame(&red, &mut h).unwrap();
+    let first = sent(&h);
+    m.frame(&red, &mut h).unwrap();
+    assert_eq!(sent(&h), first);
+    m.frame(&vec![Rgb { r: 0, g: 9, b: 0 }; n], &mut h).unwrap();
+    assert!(sent(&h) > first);
+}

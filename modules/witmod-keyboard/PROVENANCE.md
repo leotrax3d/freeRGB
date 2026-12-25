@@ -14,6 +14,9 @@ Upstream commit: `bbc77470a7cba56af60989e54ba910d5ac66a3ac`.
 Changes: only the custom (per-key) mode; keys are numbered and placed by their
 row in the upstream table.
 
+Upstream marks the device as saving by itself (`@save`), so a frame is sent only
+when the colours differ from the last one.
+
 Status: ported and simulation-tested; not confirmed on hardware.
 
 <!-- BEGIN GENERATED PROVENANCE (scripts/fill-module-provenance.py) -->

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // LG UltraGear monitor lighting, ported from OpenRGB commit bbc77470a7cba56af60989e54ba910d5ac66a3ac.
-// Modified for freeRGB: brokered HID, direct colour only, nothing is saved.
+// Modified for freeRGB: brokered HID, colour only, no save command is sent; upstream
+// notes that the device may store settings itself.
 use freergb_core::{Led, LedLayout, Rgb};
 use freergb_module_api::sdk::{Hid, Module};
 use freergb_module_api::{

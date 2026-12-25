@@ -12,8 +12,12 @@ Upstream commit: `bbc77470a7cba56af60989e54ba910d5ac66a3ac`.
 | `MSIMysticLight64Controller.cpp`, `RGBController_MSIMysticLight64.cpp` | one LED in static mode |
 
 Changes: the devices have no per-LED direct mode; the static mode carries the
-colour. Upstream marks none of these modes as saving. Animated modes are not
+colour. No mode carries an upstream save flag, but the
+controller as a whole is marked auto-saving (below). Animated modes are not
 ported.
+
+Upstream marks the device as saving by itself (`@save`), so a frame is sent only
+when the colours differ from the last one.
 
 Status: ported and simulation-tested; not confirmed on hardware.
 

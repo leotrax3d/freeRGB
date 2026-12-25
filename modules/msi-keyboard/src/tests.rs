@@ -65,3 +65,22 @@ fn static_reports_per_model() {
         }
     }
 }
+
+#[test]
+fn an_unchanged_frame_is_sent_only_once() {
+    let (mut m, mut h) = (MsiKeyboard::default(), Fake::default());
+    let n = m
+        .initialize(&iface(&DETECTORS[0]), &mut h)
+        .unwrap()
+        .layout
+        .leds
+        .len();
+    let sent = |h: &Fake| h.writes.len() + h.features.len();
+    let red = vec![Rgb { r: 9, g: 0, b: 0 }; n];
+    m.frame(&red, &mut h).unwrap();
+    let first = sent(&h);
+    m.frame(&red, &mut h).unwrap();
+    assert_eq!(sent(&h), first);
+    m.frame(&vec![Rgb { r: 0, g: 9, b: 0 }; n], &mut h).unwrap();
+    assert!(sent(&h) > first);
+}
