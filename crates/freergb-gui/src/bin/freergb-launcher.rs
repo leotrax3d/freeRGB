@@ -165,6 +165,9 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         }
     } else {
         let mut command = Command::new(executable("freergbd"));
+        if options.autostart {
+            command.env(freergb_client::AUTOSTART_VARIABLE, "1");
+        }
         if options.demo {
             command.args(["--no-hardware", "--virtual-device"]);
         }

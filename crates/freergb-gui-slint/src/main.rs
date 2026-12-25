@@ -35,6 +35,7 @@ mod startup;
 mod strips;
 mod targets;
 mod tour;
+mod usage;
 
 #[allow(unsafe_code, clippy::all)]
 mod ui {
@@ -78,6 +79,7 @@ fn open(software: bool) -> Result<(), slint::PlatformError> {
     automation::init(&ctx);
     backup::init(&ctx);
     bug_report::init(&ctx);
+    usage::init(&ctx);
     marketplace::init(&ctx);
     cooling::init(&ctx);
     monitoring::init(&ctx);

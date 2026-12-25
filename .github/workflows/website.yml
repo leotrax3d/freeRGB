@@ -1,7 +1,7 @@
 name: Website
 on:
   push:
-    branches: [main, codex/appwrite-community]
+    branches: [main]
     paths: &website-paths
       - 'apps/admin/**'
       - 'website/**'
@@ -49,7 +49,7 @@ jobs:
         with:
           path: website/dist
   deploy:
-    if: (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/appwrite-community') && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:

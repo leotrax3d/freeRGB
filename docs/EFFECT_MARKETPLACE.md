@@ -91,7 +91,7 @@ programs to run.
 The additional 25 effects use the existing startup-only directory source. See
 [EFFECT_COLLECTION.md](EFFECT_COLLECTION.md) for the complete list, controls,
 local build/run instructions and limits. Directory-source managers disable the
-community client, so local installs and ratings cannot change live Appwrite data.
+community client, so local installs and ratings cannot change live data.
 The bundled catalog contains the same effects.
 
 ## Shipped examples and publication
@@ -211,34 +211,25 @@ Catalog entries now include `publisher: {id, name}`. Legacy official entries
 without that field default to the freeRGB Team; unsafe/invalid publisher metadata
 is rejected. Publisher names are searchable and shown on the effect cards.
 
-**Privacy switches.** All Appwrite traffic is off by default. `online` enables ratings,
-reports and the inbox; `count_downloads` separately enables download receipts and
-only works while `online` is on. With both off, installing an effect only contacts
-the official GitHub source and creates no anonymous identity, session file or
-receipt. `marketplace.status.packages.community` reports the state. Data flows,
-retention and gaps: [PRIVACY.md](PRIVACY.md) (draft, not legally reviewed).
+**Privacy switches.** Contact with the online service is off by default. `online`
+enables ratings; `count_downloads` separately enables download counting and only works
+while `online` is on. With both off, installing an effect only contacts the official
+GitHub source. Turning `online` off deletes the user's votes on the server.
+`marketplace.status.packages.community` reports the state. Data flows and retention:
+[PRIVACY.md](PRIVACY.md) (draft, not legally reviewed); the service itself:
+[ONLINE_SERVICES.md](ONLINE_SERVICES.md).
 
-Shared 1–5 star ratings use Appwrite anonymous sign-in, with no user account UI
-or GitHub voting step. The Rust daemon owns session tokens, network operations
-and persistence. Ratings are optional at application startup; without a configured
-project the UI clearly shows that the shared service is not connected. See
-[the setup guide](APPWRITE_SETUP.md) for the resources, public configuration,
-privacy, abuse limits and deployment prerequisite.
-
-Public summaries include successful download counts. Marketplace sorting supports
-downloads, average rating and name. The Settings developer-contact section offers
-feedback and optional hardware reports with an editable preview before sending.
-`community.submit` accepts `{kind, payload, request_id, reviewed:true}`; submissions
-are readable only by project admins and the `community-admins` team.
+Shared 1 to 5 star ratings need no account. The daemon keeps a random key
+(`rating-key`) and the server only its hash. Public summaries include download
+counts, and the Marketplace can be sorted by downloads, average rating and name.
 
 `marketplace.ratings.refresh` starts a cached background refresh (at most once
 per minute). `marketplace.rate` accepts `{id, stars: 1..5}` or `{id, stars: null}`
 for withdrawal; server acceptance is observed before updating the local rating.
 `marketplace.status.packages.ratings` contains `configured`, `by_effect`, `mine`,
-`updated_at`, `loading`, `saving` and `error`. Neither tokens nor anonymous user
-ids are exposed to the GUI. A failed aggregate refresh does not erase a vote
-that the server has already accepted; the UI keeps that accepted vote and warns
-that totals could not be refreshed.
+`updated_at`, `loading`, `saving` and `error`. The key is never exposed to the GUI. A
+failed aggregate refresh does not erase a vote that the server has already accepted;
+the UI keeps that accepted vote and warns that totals could not be refreshed.
 
 Marketplace operation errors expose `FX_CATALOG_FAILED` or `FX_INSTALL_FAILED`;
 activation/render errors expose `FX_ACTIVATION_FAILED` or `FX_RUNTIME_FAULT`.

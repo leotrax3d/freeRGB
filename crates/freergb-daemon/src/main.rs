@@ -189,6 +189,9 @@ fn main() -> Result<()> {
         .with_writer(|| freergb_daemon::logbuf::Tee)
         .init();
     let mut args = Args::parse();
+    if !args.no_state {
+        freergb_client::startlog::record_crashes("freergbd", env!("CARGO_PKG_VERSION"));
+    }
 
     let claim = match ipc::claim() {
         Ok(claim) => claim,
@@ -248,6 +251,9 @@ fn main() -> Result<()> {
     if !args.no_state {
         if let Some(path) = state::default_path() {
             tracing::info!(path = %path.display(), "state file");
+            engine.usage = Arc::new(freergb_daemon::usage::Usage::with_file(
+                path.with_file_name("usage.json"),
+            ));
             engine = engine.with_state_file(path);
         }
     }
@@ -373,6 +379,9 @@ fn main() -> Result<()> {
         .map_err(anyhow::Error::msg)?;
     }
     if !args.cooling_service {
+        // Sends only what the user agreed to (usage.set); nothing by default.
+        let usage = lock(&engine).usage.clone();
+        usage.start();
         // Listens only if switched on (openrgb.server.set); off by default.
         freergb_daemon::openrgb_server::allow(&engine);
     }

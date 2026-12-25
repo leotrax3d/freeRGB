@@ -30,7 +30,7 @@ Reported bugs are tracked in the [GitHub issues](https://github.com/leotrax3d/fr
 | Signed module catalog and signed releases | Need the release key, see [UPDATES.md](UPDATES.md) and [HARDWARE_MODULES.md](HARDWARE_MODULES.md) |
 | Windows SMBus driver | [MAINBOARD_SMBUS_DRIVER_DECISION.md](MAINBOARD_SMBUS_DRIVER_DECISION.md) |
 | Authenticode signing | Windows code signing certificate |
-| Legal and insurance review, Appwrite changes | [RELEASE_FIX_PLAN.md](legal/RELEASE_FIX_PLAN.md), [OWNER_DECISIONS.md](legal/OWNER_DECISIONS.md) |
+| Legal and insurance review, privacy notice ([PRIVACY.md](PRIVACY.md), section 9) | [RELEASE_FIX_PLAN.md](legal/RELEASE_FIX_PLAN.md), [OWNER_DECISIONS.md](legal/OWNER_DECISIONS.md) |
 
 ## Needs real hardware
 

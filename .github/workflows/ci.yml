@@ -296,15 +296,15 @@ jobs:
           if-no-files-found: warn
 
   community:
-    name: community backend (mock)
+    name: online services database
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: 24.19.0
-      - name: Community identity, quota and privacy tests (mock backend)
-        working-directory: appwrite/community
-        run: npm test
+      # PostgreSQL is part of the runner image, but not started.
+      - name: Access rights, limits and retention
+        run: |
+          sudo systemctl start postgresql.service
+          sudo -u postgres createuser --superuser "$USER"
+          bash supabase/tests/run.sh

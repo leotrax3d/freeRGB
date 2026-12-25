@@ -1,0 +1,15 @@
+// Consent to count how freeRGB is used, and the reports sent from here.
+export global Usage {
+    // The user has not answered yet.
+    in property <bool> asks;
+    in property <bool> available;
+    in-out property <bool> allowed;
+    // Number of sent reports that can still be deleted.
+    in property <int> reports;
+    in property <bool> busy;
+    out property <string> privacy-url: "https://leotrax3d.github.io/freeRGB/privacy/";
+    // Closes the question in the setup.
+    callback answer(bool);
+    callback set(bool);
+    callback delete-reports();
+}

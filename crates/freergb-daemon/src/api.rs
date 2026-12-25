@@ -427,20 +427,6 @@ pub fn handle_line(engine: &SharedEngine, line: &str) -> Reply {
     let mut subscription = None;
 
     let result: Result<Value, (i64, String)> = match method {
-        "community.inbox" | "community.thread" | "community.reply" => {
-            let manager=lock(engine).marketplace.clone();
-            manager.ok_or((-32003,"Community service unavailable".into())).and_then(|manager|manager.inbox(method.strip_prefix("community.").unwrap_or_default(), &params).map_err(|e|(-32000,e)))
-        }
-        "community.submit" => {
-            if params["reviewed"] != true {
-                Err((-32602,"Review the report before sending".into()))
-            } else {
-                let manager=lock(engine).marketplace.clone();
-                manager.ok_or((-32003,"Community service unavailable".into())).and_then(|manager| {
-                    manager.submit_report(params["kind"].as_str().unwrap_or_default(), &params["payload"], params["request_id"].as_str().unwrap_or_default()).map_err(|e|(-32000,e))
-                })
-            }
-        }
         "marketplace.status" => {
             let engine = lock(engine);
             match &engine.marketplace {
@@ -1126,6 +1112,46 @@ pub fn handle_line(engine: &SharedEngine, line: &str) -> Reply {
             .map(|()| json!(true)),
         "diagnostics.get" => Ok(json!(lock(engine).diagnostics())),
         "diagnostics.bug_report" => Ok(crate::bug_report::create(engine)),
+        "diagnostics.crash" => Ok(crate::bug_report::crash()),
+        "diagnostics.crash.dismiss" => {
+            freergb_client::startlog::forget_crash();
+            Ok(json!(true))
+        }
+        "diagnostics.send_report" => {
+            let usage = lock(engine).usage.clone();
+            match (params["reviewed"].as_bool(), params["text"].as_str()) {
+                (Some(true), Some(text)) => usage
+                    .send_report(
+                        text.into(),
+                        params["message"].as_str().unwrap_or_default().into(),
+                    )
+                    .map(|()| json!(true))
+                    .map_err(|e| (-32000, e)),
+                _ => Err((-32602, "Review the report before sending".into())),
+            }
+        }
+        "diagnostics.delete_reports" => {
+            let usage = lock(engine).usage.clone();
+            usage
+                .delete_reports()
+                .map(|()| json!(true))
+                .map_err(|e| (-32000, e))
+        }
+        "usage.get" => Ok(lock(engine).usage.view()),
+        "usage.set" => match params["allowed"].as_bool() {
+            Some(allowed) => {
+                let usage = lock(engine).usage.clone();
+                usage
+                    .answer(allowed)
+                    .map(|()| usage.view())
+                    .map_err(|e| (-32000, e))
+            }
+            None => Err((-32602, "allowed must be true or false".into())),
+        },
+        "usage.opened" => {
+            lock(engine).usage.note("open");
+            Ok(json!(true))
+        }
         "diagnostics.export" => {
             let engine = lock(engine);
             let mut report = crate::report::create(&engine);

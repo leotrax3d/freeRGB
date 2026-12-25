@@ -1,5 +1,6 @@
-//! First-run setup in four short steps: find devices and install what they
-//! need, let each one light up once, pick an effect, name the fans. It covers
+//! First-run setup in short steps: find devices and install what they need, let
+//! each one light up once, pick an effect, name the fans, and ask whether the
+//! use of freeRGB may be counted. It covers
 //! the window until the service reports it as done, then the tour takes over.
 //! Naming controls nothing; making a fan turn faster to find it asks for the
 //! safety notice first, as on the Cooling page.
@@ -9,7 +10,7 @@ use crate::devices::{report_url, setup_row};
 use crate::i18n::t;
 use crate::prefs;
 use crate::ui::{
-    Access, Cooling, FanList, Lighting, Onboarding, SetupState, Shell, Tour, WizardDevice,
+    Access, Cooling, FanList, Lighting, Onboarding, SetupState, Shell, Tour, Usage, WizardDevice,
 };
 use freergb_session::queue::CallError;
 use serde_json::{json, Value};
@@ -41,6 +42,7 @@ const DEVICES_STEP: i32 = 0;
 const TEST_STEP: i32 = 1;
 const EFFECT_STEP: i32 = 2;
 const FANS_STEP: i32 = 3;
+const USAGE_STEP: i32 = 4;
 
 #[derive(Default)]
 struct State {
@@ -226,6 +228,7 @@ pub fn init(ctx: &Ctx) {
     let (c, s) = (ctx.clone(), state.clone());
     g.on_next(move || {
         let step = c.ui().global::<Onboarding>().get_step();
+        let alone = c.ui().global::<Onboarding>().get_alone();
         match step {
             DEVICES_STEP => {
                 let tests = testable(&c.slice("devices"));
@@ -246,11 +249,19 @@ pub fn init(ctx: &Ctx) {
                 show_test(&c, &s, next);
             }
             EFFECT_STEP => show_fans(&c),
+            FANS_STEP if !alone && c.ui().global::<Usage>().get_asks() => {
+                c.ui().global::<Onboarding>().set_step(USAGE_STEP);
+            }
             _ => finish(&c, &s),
         }
     });
     let (c, s) = (ctx.clone(), state.clone());
     g.on_pulse(move || pulse(&c, &s));
+    let (c, s) = (ctx.clone(), state.clone());
+    ui.global::<Usage>().on_answer(move |allowed| {
+        crate::usage::answer(&c, allowed);
+        finish(&c, &s);
+    });
     let c = ctx.clone();
     g.on_skip_tests(move || show_effects(&c));
     let (c, s) = (ctx.clone(), state.clone());
@@ -371,6 +382,24 @@ fn ask_for_fans(ctx: &Ctx) {
     g.set_active(true);
 }
 
+/// The question about counting alone, for a setup that was finished before it
+/// existed or closed before it came.
+pub fn ask_for_usage(ctx: &Ctx) {
+    let ui = ctx.ui();
+    let g = ui.global::<Onboarding>();
+    if !ui.global::<Usage>().get_asks()
+        || ctx.slice("onboarding")["completed"] != true
+        || g.get_active()
+        || ui.global::<Tour>().get_active()
+        || ui.global::<Cooling>().get_notice_open()
+    {
+        return;
+    }
+    g.set_alone(true);
+    g.set_step(USAGE_STEP);
+    g.set_active(true);
+}
+
 fn be_patient(ctx: &Ctx, state: &Shared) {
     ctx.ui().global::<Onboarding>().set_waiting(true);
     let c = ctx.clone();
@@ -400,6 +429,10 @@ fn close(ctx: &Ctx, state: &Shared) {
     if g.get_step() == FANS_STEP && ui.global::<FanList>().get_moving().row_count() > 0 {
         // Without the note the step only comes once more.
         let _ = prefs::write(FANS_ASKED, &true);
+    }
+    if g.get_step() == USAGE_STEP && ui.global::<Usage>().get_asks() {
+        // Closing the question is a no; it does not come again.
+        crate::usage::answer(ctx, false);
     }
     g.set_active(false);
     ctx.set_page(ui.global::<Shell>().get_page());

@@ -36,7 +36,7 @@ export const trust = [
   { title: "MIT or Apache-2.0", text: "Modules ported from OpenRGB are GPL-2.0-or-later." },
   { title: "Runs locally", text: "Online features stay off until you turn them on." },
   { title: "Windows and Linux", text: "Setup for Windows, .deb and AppImage for Linux." },
-  { title: "No tracking by default", text: "Download counting and ratings are opt-in." },
+  { title: "Counted only if you agree", text: "Usage counts, ratings and crash reports are opt-in." },
 ]
 
 export const deviceTeaser = {
@@ -241,7 +241,9 @@ export const privacyPage = {
     {
       title: "The freeRGB app",
       body: [
-        "The app works offline and does not need an account. Community ratings and download counting start switched off, and the app contacts GitHub for updates, effects or modules only when you ask it to.",
+        "The app works offline and does not need an account. Ratings and download counting start switched off, and the app contacts GitHub for updates, effects or modules only when you ask it to.",
+        "The setup asks whether the app may report its installation, starts and crashes. If you agree, it sends these counts with the freeRGB version and Windows or Linux, without a name or device ID, and only daily totals are stored. You can change your answer in the settings at any time.",
+        "A problem or crash report is sent only after you have read it and pressed the button. It is deleted after 90 days, or earlier from the settings. These services run at Supabase in Ireland.",
         "The full privacy notice for the app is still a draft under legal review. You can read the current draft on GitHub.",
       ],
     },

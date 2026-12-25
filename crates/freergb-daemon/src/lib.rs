@@ -55,6 +55,7 @@ pub mod settings_files;
 pub mod startup_guard;
 pub mod state;
 pub mod storage_temps;
+pub mod usage;
 
 use std::sync::{Arc, Mutex, MutexGuard};
 

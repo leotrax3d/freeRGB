@@ -1,5 +1,8 @@
 # D4 Appwrite findings and proposed changes
 
+> Historical. The app used Appwrite up to 0.1.0-beta.12; see [ONLINE_SERVICES.md](../ONLINE_SERVICES.md)
+> for the current service. The old project has not been deleted.
+
 Date: 2026-11-08. Scope: this worktree, `docs/` and `appwrite/` only.
 No remote create, update, delete, deployment, execution, or data deletion occurred.
 This is an engineering proposal, not legal approval.
@@ -13,7 +16,7 @@ schedule, retention, platforms or domains were verified. No user records or
 credentials were retrieved. Do not treat historical setup notes as live evidence.
 The owner can reconnect the Appwrite integration for a later list/get-only audit.
 
-Repository evidence: `docs/APPWRITE_SETUP.md`, `docs/ADMIN_PANEL.md`,
+Repository evidence: `docs/legal/APPWRITE_SETUP.md`, `docs/ADMIN_PANEL.md`,
 `appwrite/community/src/{main,admin,security,cleanup}.js`. The recorded project is
 `6adb5259001299138e7b`, endpoint `https://fra.cloud.appwrite.io/v1`, database
 `community` (TablesDB). `fra` suggests Frankfurt/EU; actual region is unverified.

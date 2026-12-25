@@ -1,25 +1,32 @@
 // The whole report, to read before anything is sent.
 import { Theme, Tr } from "@freergb/theme.slint";
 import { Icons } from "@freergb/icons.slint";
-import { Muted, Button, ButtonVariant, Scroll } from "@freergb/kit.slint";
+import { Usage } from "usage.slint";
+import { Muted, Button, ButtonVariant, Input, Scroll } from "@freergb/kit.slint";
 import { Modal } from "cooling_kit.slint";
 
 export global BugReport {
     in property <bool> open;
     in property <string> text;
     in property <string> url;
+    // It is about a crash the user has not dealt with.
+    in property <bool> crash;
+    in-out property <string> message;
+    in property <bool> sending;
     callback create();
     callback save();
+    callback send();
     callback close();
 }
 
 export component BugReportDialog inherits Modal {
-    title: Tr.t("settings.report.title");
+    title: BugReport.crash ? Tr.t("settings.report.crashed") : Tr.t("settings.report.title");
     dialog-width: 720px;
     dismissed => { BugReport.close(); }
-    Muted { text: Tr.t("settings.report.note"); wrap: word-wrap; }
+    Muted { text: Tr.t("settings.report.note") + (Usage.available ? " " + Tr.t("settings.report.where") : ""); wrap: word-wrap; }
+    if Usage.available: Input { text <=> BugReport.message; placeholder: Tr.t("settings.report.describe"); enabled: !BugReport.sending; }
     Rectangle {
-        height: 360px;
+        height: 320px;
         border-radius: Theme.radius;
         border-width: 1px;
         border-color: Theme.border;
@@ -34,6 +41,7 @@ export component BugReportDialog inherits Modal {
         Button { variant: ghost; icon: Icons.save; label: Tr.t("settings.report.save"); clicked => { BugReport.save(); } }
         Rectangle { horizontal-stretch: 1; }
         Button { variant: ghost; text: Tr.t("cooling.liveSession.cancel"); clicked => { BugReport.close(); } }
-        Button { variant: primary; icon: Icons.external-link; text: Tr.t("settings.report.open"); clicked => { Platform.open-url(BugReport.url); BugReport.close(); } }
+        Button { variant: Usage.available ? ButtonVariant.outline : ButtonVariant.primary; icon: Icons.external-link; text: Tr.t("settings.report.open"); enabled: !BugReport.sending; clicked => { Platform.open-url(BugReport.url); BugReport.close(); } }
+        if Usage.available: Button { variant: primary; text: Tr.t("settings.report.send"); enabled: !BugReport.sending; clicked => { BugReport.send(); } }
     }
 }

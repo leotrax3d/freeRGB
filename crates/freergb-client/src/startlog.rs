@@ -6,7 +6,11 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
+use serde::{Deserialize, Serialize};
+
 const NAME: &str = "start.log";
+/// The last crash of any freeRGB program, until the user has dealt with it.
+const CRASH: &str = "last-crash.json";
 /// Older entries are dropped once the file is larger than this.
 const LIMIT: u64 = 64 * 1024;
 
@@ -23,13 +27,76 @@ pub fn path() -> Option<PathBuf> {
 }
 
 /// First entry of a program; also records a later panic.
-pub fn begin(program: &'static str, version: &str) {
+pub fn begin(program: &'static str, version: &'static str) {
     note(program, &format!("start, version {version}"));
+    record_crashes(program, version);
+}
+
+/// What is known about a panic. `text` is not cleaned of personal data.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Crash {
+    pub program: String,
+    pub version: String,
+    /// Unix seconds.
+    pub at: u64,
+    /// File and line in the source code.
+    pub place: String,
+    pub text: String,
+}
+
+/// Remembers a panic in `start.log` and for [`crash`].
+pub fn record_crashes(program: &'static str, version: &'static str) {
     let before = std::panic::take_hook();
     std::panic::set_hook(Box::new(move |info| {
         note(program, &format!("crashed: {info}"));
+        let payload = info.payload();
+        let text = payload
+            .downcast_ref::<&str>()
+            .map(|text| (*text).to_owned())
+            .or_else(|| payload.downcast_ref::<String>().cloned())
+            .unwrap_or_default();
+        let crash = Crash {
+            program: program.into(),
+            version: version.into(),
+            at: now(),
+            place: info
+                .location()
+                .map(|l| format!("{}:{}", place(l.file()), l.line()))
+                .unwrap_or_default(),
+            text: text.chars().take(2000).collect(),
+        };
+        if let (Some(path), Ok(json)) = (crash_path(), serde_json::to_vec(&crash)) {
+            let _ = std::fs::write(path, json);
+        }
         before(info);
     }));
+}
+
+/// The end of a source path: its start names folders of the build computer.
+fn place(file: &str) -> String {
+    let parts: Vec<_> = file.split(['/', '\\']).collect();
+    parts[parts.len().saturating_sub(4)..].join("/")
+}
+
+fn crash_path() -> Option<PathBuf> {
+    path().map(|log| log.with_file_name(CRASH))
+}
+
+pub fn crash() -> Option<Crash> {
+    serde_json::from_slice(&std::fs::read(crash_path()?).ok()?).ok()
+}
+
+pub fn forget_crash() {
+    if let Some(path) = crash_path() {
+        let _ = std::fs::remove_file(path);
+    }
+}
+
+fn now() -> u64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_secs()
 }
 
 /// Never fails: a missing log must not keep a program from starting.
@@ -50,13 +117,9 @@ fn append(path: &Path, program: &str, text: &str) -> std::io::Result<()> {
         .append(!full)
         .truncate(full)
         .open(path)?;
-    let now = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .unwrap_or_default()
-        .as_secs();
     let line = format!(
         "{} {program}: {}\n",
-        utc(now),
+        utc(now()),
         text.replace(['\r', '\n'], " ")
     );
     file.write_all(line.as_bytes())
@@ -92,6 +155,18 @@ mod tests {
         assert_eq!(utc(951_782_399), "2000-02-28 23:59:59Z");
         assert_eq!(utc(951_782_400), "2000-02-29 00:00:00Z");
         assert_eq!(utc(1_798_053_368), "2026-12-23 19:16:08Z");
+    }
+
+    #[test]
+    fn a_place_does_not_name_folders_of_the_build_computer() {
+        assert_eq!(
+            place("/home/someone/.cargo/registry/src/index/slint-1.0.0/src/a.rs"),
+            "index/slint-1.0.0/src/a.rs"
+        );
+        assert_eq!(
+            place("crates\\freergb-daemon\\src\\api.rs"),
+            "crates/freergb-daemon/src/api.rs"
+        );
     }
 
     #[test]

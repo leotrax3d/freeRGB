@@ -4,6 +4,7 @@ import { Icons } from "@freergb/icons.slint";
 import { Icon, IconMark, Txt, Muted, Button, ButtonVariant, Card, Scroll, FocusRing, Banner, Tone, Progress, Badge, TipSpot } from "@freergb/kit.slint";
 import { Devices, KindIcon, Kinds } from "devices.slint";
 import { EffectTile, Lighting, TileGrid } from "lighting.slint";
+import { Usage } from "usage.slint";
 import { Cooling, SafetyDialog } from "cooling.slint";
 import { FanList, FanNaming } from "cooling_simple.slint";
 import { Access, AccessBanner, OfflinePage } from "service.slint";
@@ -26,9 +27,9 @@ export global Onboarding {
     in-out property <bool> known;
     // It may still be starting, or looking for devices for the first time.
     in-out property <bool> waiting;
-    // 0 devices, 1 light test, 2 effect, 3 fans
+    // 0 devices, 1 light test, 2 effect, 3 fans, 4 usage
     in-out property <int> step;
-    // Only the fans, after an update of a finished setup.
+    // Only one step, after an update of a finished setup.
     in-out property <bool> alone;
 
     in property <[WizardDevice]> devices;
@@ -285,7 +286,39 @@ component FansStep inherits VerticalLayout {
     }
     Footer {
         if FanList.moving.length > 0: Muted { text: FanList.answered + " / " + FanList.moving.length; vertical-alignment: center; }
-        Button { variant: primary; enabled: FanList.ready; text: Onboarding.alone ? Tr.t("common.done") : Tr.t("onboarding.summary.open"); clicked => { Onboarding.next(); } }
+        Button { variant: primary; enabled: FanList.ready; text: Onboarding.alone ? Tr.t("common.done") : Usage.asks ? Tr.t("onboarding.continue") : Tr.t("onboarding.summary.open"); clicked => { Onboarding.next(); } }
+    }
+}
+
+// Both answers look the same and are equally easy to reach: a highlighted yes
+// could make the consent invalid (docs/PRIVACY.md).
+component Answer inherits Button {
+    min-width: 200px;
+    height: 44px;
+    variant: outline;
+}
+
+component UsageStep inherits VerticalLayout {
+    property <bool> details;
+    Scroll {
+        pad: max(28px, (self.width - 560px) / 2);
+        pad-top: 56px;
+        vertical-stretch: 1;
+        Title { text: Tr.t("usage.title"); }
+        Txt { text: Tr.t("usage.text"); wrap: word-wrap; accessible-role: text; }
+        HorizontalLayout {
+            padding-top: 12px;
+            spacing: 12px;
+            alignment: start;
+            Answer { text: Tr.t("usage.yes"); clicked => { Usage.answer(true); } }
+            Answer { text: Tr.t("usage.no"); clicked => { Usage.answer(false); } }
+        }
+        HorizontalLayout {
+            alignment: start;
+            Button { variant: ghost; icon: root.details ? Icons.chevron-down : Icons.chevron-right; text: Tr.t("usage.details"); clicked => { root.details = !root.details; } }
+            Button { variant: ghost; icon: Icons.external-link; text: Tr.t("usage.privacy.open"); clicked => { Platform.open-url(Usage.privacy-url); } }
+        }
+        if root.details: Muted { text: Tr.t("usage.details.text"); wrap: word-wrap; accessible-role: text; }
     }
 }
 
@@ -325,6 +358,7 @@ export component OnboardingPage inherits Rectangle {
         if Onboarding.known && Onboarding.step == 1: TestStep { vertical-stretch: 1; }
         if Onboarding.known && Onboarding.step == 2: EffectStep { vertical-stretch: 1; }
         if Onboarding.known && Onboarding.step == 3: FansStep { vertical-stretch: 1; }
+        if Onboarding.known && Onboarding.step == 4: UsageStep { vertical-stretch: 1; }
     }
     // How far it is, in the middle of the top bar.
     if Onboarding.known && !Onboarding.alone: HorizontalLayout {
@@ -337,8 +371,8 @@ export component OnboardingPage inherits Rectangle {
         accessible-label: Tr.t("onboarding.progress");
         accessible-value: Onboarding.step + 1;
         accessible-value-minimum: 1;
-        accessible-value-maximum: 4;
-        for i in 4: Rectangle { border-radius: 2px; background: i <= Onboarding.step ? Theme.foreground : Theme.border; }
+        accessible-value-maximum: Usage.asks ? 5 : 4;
+        for i in Usage.asks ? 5 : 4: Rectangle { border-radius: 2px; background: i <= Onboarding.step ? Theme.foreground : Theme.border; }
     }
     if Cooling.notice-open: SafetyDialog { width: 100%; height: 100%; }
 }

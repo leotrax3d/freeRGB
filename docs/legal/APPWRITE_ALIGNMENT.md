@@ -1,5 +1,8 @@
 # D4 alignment inventory
 
+> Historical. The app used Appwrite up to 0.1.0-beta.12; see [ONLINE_SERVICES.md](../ONLINE_SERVICES.md)
+> for the current service. The old project has not been deleted.
+
 2026-11-08: MCP unavailable due to expired authorization. All remote items below
 are **unverified**. This is a source comparison, not a live audit or legal approval.
 

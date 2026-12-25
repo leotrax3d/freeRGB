@@ -22,7 +22,8 @@ use std::{
 };
 
 pub const OFFICIAL: &str = "github:leotrax3d/freeRGB@effects";
-const COMMUNITY_OFF: &str = "Online community features are turned off. Enable them in the Marketplace privacy settings to rate effects or send reports.";
+const COMMUNITY_OFF: &str = "Online community features are turned off. Enable them in the Marketplace privacy settings to rate effects.";
+const COMMUNITY_FILE: &str = "online.json";
 #[cfg(test)]
 mod cancellation_tests {
     use super::*;
@@ -289,6 +290,17 @@ fn read(path: &Path, limit: usize) -> Result<Vec<u8>> {
     }
     Ok(bytes)
 }
+/// Deletes the votes of this computer in the background, if there are any.
+fn delete_votes(client: &Arc<crate::ratings::Client>) {
+    if !client.has_votes() {
+        return;
+    }
+    let client = client.clone();
+    // Without success the key stays, and the next start tries again.
+    let _ = std::thread::Builder::new()
+        .name("effect-votes-delete".into())
+        .spawn(move || client.forget());
+}
 /// A file of the store, `None` if it is missing or damaged. A damaged one is
 /// set aside, so it neither blocks all effects nor is overwritten unseen.
 fn stored_json<T: serde::de::DeserializeOwned>(
@@ -489,22 +501,28 @@ impl Manager {
         let (ratings_client, ratings_error) = match if matches!(source, Source::Directory(_)) {
             Ok(None)
         } else {
-            crate::ratings::Client::configured(root.join("ratings-session.json"))
+            crate::ratings::Client::configured(root.clone())
         } {
             Ok(client) => (client.map(Arc::new), None),
             Err(error) => (None, Some(error)),
         };
+        // The old file agreed to another service (Appwrite), so it does not count.
+        let _ = std::fs::remove_file(root.join("community.json"));
         // A missing or unreadable file means "off": never fall back to online.
         let community: crate::ratings::CommunitySettings = root
-            .join("community.json")
+            .join(COMMUNITY_FILE)
             .exists()
-            .then(|| read(&root.join("community.json"), 4 * 1024).ok())
+            .then(|| read(&root.join(COMMUNITY_FILE), 4 * 1024).ok())
             .flatten()
             .and_then(|bytes| serde_json::from_slice(&bytes).ok())
             .unwrap_or_default();
         if let Some(client) = &ratings_client {
             if !community.counting() {
-                client.discard_queued_downloads();
+                client.discard_downloads();
+            }
+            // Switched off while the service could not be reached.
+            if !community.online {
+                delete_votes(client);
             }
         }
         let ratings = crate::ratings::Ratings {
@@ -539,7 +557,8 @@ impl Manager {
         *self.community.lock().unwrap_or_else(|e| e.into_inner())
     }
     /// Changes and persists the community switches. Turning counting (or the
-    /// whole service) off also deletes receipts that were queued but not sent.
+    /// whole service) off also forgets downloads that were not sent yet; turning
+    /// the service off deletes the votes of this computer.
     /// Counting cannot be enabled while the service is off.
     pub fn set_community(
         &self,
@@ -560,12 +579,15 @@ impl Manager {
         if count_downloads == Some(true) && !next.online {
             return Err("Turn on online community features before download counting".into());
         }
-        atomic(&self.root.join("community.json"), &json(&next)?)?;
+        atomic(&self.root.join(COMMUNITY_FILE), &json(&next)?)?;
         *guard = next;
         drop(guard);
         if !next.counting() {
             if let Some(client) = &self.ratings_client {
-                client.discard_queued_downloads();
+                client.discard_downloads();
+                if !next.online {
+                    delete_votes(client);
+                }
             }
         }
         let mut s = self.lock();
@@ -616,27 +638,12 @@ impl Manager {
             .into_iter()
             .collect()
     }
-    pub fn submit_report(
-        &self,
-        kind: &str,
-        payload: &serde_json::Value,
-        request_id: &str,
-    ) -> Result<serde_json::Value> {
-        self.community_client()
-            .ok_or(COMMUNITY_OFF)?
-            .submit(kind, payload, request_id)
-    }
-    pub fn inbox(&self, action: &str, params: &serde_json::Value) -> Result<serde_json::Value> {
-        self.community_client()
-            .ok_or(COMMUNITY_OFF)?
-            .inbox(action, params)
-    }
     pub fn refresh_ratings(self: &Arc<Self>) -> Result<()> {
         let Some(client) = self.community_client() else {
             return Ok(());
         };
         if !self.community_settings().counting() {
-            client.discard_queued_downloads();
+            client.discard_downloads();
         }
         {
             let mut s = self.lock();
@@ -677,7 +684,7 @@ impl Manager {
     pub fn rate(self: &Arc<Self>, id: &str, stars: Option<u8>) -> Result<()> {
         let client = self.community_client().ok_or(COMMUNITY_OFF)?;
         if !self.community_settings().counting() {
-            client.discard_queued_downloads();
+            client.discard_downloads();
         }
         {
             let mut s = self.lock();
@@ -1155,15 +1162,10 @@ mod community_tests {
     fn with_client(root: &Path, release: &Path) -> (Arc<Manager>, TcpListener) {
         let listener = TcpListener::bind("127.0.0.1:0").unwrap();
         listener.set_nonblocking(true).unwrap();
-        let url = format!("http://{}/v1", listener.local_addr().unwrap());
+        let url = format!("http://{}", listener.local_addr().unwrap());
         let mut manager = Manager::development(root.to_path_buf(), release.to_path_buf()).unwrap();
-        let client = Client::new(
-            url,
-            "test-project".into(),
-            root.join("ratings-session.json"),
-            true,
-        )
-        .unwrap();
+        let service = crate::online::Service::new(&url, "test-key".into(), true).unwrap();
+        let client = Client::new(service, root.to_path_buf());
         Arc::get_mut(&mut manager).unwrap().ratings_client = Some(Arc::new(client));
         (manager, listener)
     }
@@ -1197,7 +1199,7 @@ mod community_tests {
         std::fs::read_dir(root)
             .unwrap()
             .filter_map(|e| e.ok()?.file_name().into_string().ok())
-            .filter(|n| n.starts_with("ratings-session"))
+            .filter(|n| n == "rating-key" || n == "download-counts.json")
             .collect()
     }
 
@@ -1215,10 +1217,6 @@ mod community_tests {
         install(&manager);
         manager.refresh_ratings().unwrap();
         assert!(manager.rate("aurora", Some(5)).is_err());
-        assert!(manager
-            .submit_report("feedback", &serde_json::json!({}), "request-1")
-            .is_err());
-        assert!(manager.inbox("inbox", &serde_json::json!({})).is_err());
         assert!(
             !connected(&listener, Duration::from_millis(500)),
             "offline mode must not contact the community service"
@@ -1257,7 +1255,7 @@ mod community_tests {
             "opted-in install sends a receipt"
         );
         let deadline = Instant::now() + Duration::from_secs(10);
-        let queue = root.join("ratings-session.downloads");
+        let queue = root.join("download-counts.json");
         while !queue.exists() {
             assert!(Instant::now() < deadline, "receipt was not queued");
             std::thread::sleep(Duration::from_millis(10));
@@ -1274,9 +1272,17 @@ mod community_tests {
         assert!(!reopened.view().ratings.configured);
     }
     #[test]
+    fn consent_to_the_previous_service_does_not_count() {
+        let (root, release) = (directory("previous"), release());
+        std::fs::write(root.join("community.json"), br#"{"online":true}"#).unwrap();
+        let (manager, _listener) = with_client(&root, &release);
+        assert!(!manager.community_settings().online);
+        assert!(!root.join("community.json").exists());
+    }
+    #[test]
     fn corrupt_settings_file_means_off() {
         let (root, release) = (directory("corrupt"), release());
-        std::fs::write(root.join("community.json"), b"{not json").unwrap();
+        std::fs::write(root.join(COMMUNITY_FILE), b"{not json").unwrap();
         let (manager, _listener) = with_client(&root, &release);
         assert!(!manager.community_settings().online);
     }

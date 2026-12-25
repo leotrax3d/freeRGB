@@ -2343,6 +2343,7 @@ dependencies = [
  "freergb-core",
  "freergb-effects",
  "freergb-modules",
+ "getrandom 0.3.4",
  "hex",
  "reqwest",
  "serde",

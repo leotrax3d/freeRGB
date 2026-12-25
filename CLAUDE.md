@@ -35,9 +35,10 @@ cargo run -p freergb-cli --locked -- ctl devices.list  # call any JSON-RPC metho
 cargo run -p freergb-cli --locked -- ctl daemon.shutdown
 ```
 
-JavaScript parts are separate npm projects: `npm test` in `appwrite/community`,
-and `npm ci --prefix website && npm ci --prefix apps/admin && npm run build:site --prefix website`
-for the website.
+JavaScript parts are separate npm projects:
+`npm ci --prefix website && npm ci --prefix apps/admin && npm run build:site --prefix website`
+for the website. `bash supabase/tests/run.sh` tests the database of the online services on a
+local PostgreSQL (`docs/ONLINE_SERVICES.md`).
 
 `scripts/gate.ps1` uses cargo-nextest, which has stalled on the full workspace
 (see `docs/TESTING.md`). Plain `cargo test` is the reference.
@@ -64,7 +65,8 @@ for the website.
 - `modules/<id>`: one separate process per controller family, mostly ported from OpenRGB.
 - `providers/`: C# helpers for Windows motherboard and keyboard access.
 - `effects/`: WASM effect packages, run by `crates/freergb-effect-host`.
-- `website/`, `apps/admin/`, `appwrite/`: website and optional online services.
+- `website/`, `apps/admin/`, `supabase/`: website, admin page and the database of the
+  optional online services.
 - `vendor/glib`: patched dependency. Do not edit it; CI checks it against upstream.
 
 The former Tauri/React app (`apps/desktop`) has been removed. Docs or scripts that

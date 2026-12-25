@@ -1,7 +1,10 @@
 # FreeRGB Appwrite community service
 
+> Historical. The app used Appwrite up to 0.1.0-beta.12; see [ONLINE_SERVICES.md](../ONLINE_SERVICES.md)
+> for the current service. The old project has not been deleted.
+
 For the active admin inbox, replies, quotas, firewall rules and GitHub Pages
-configuration, see [ADMIN_PANEL.md](ADMIN_PANEL.md). The initial setup notes below
+configuration, see [ADMIN_PANEL.md](../ADMIN_PANEL.md). The initial setup notes below
 describe the earlier provisioning state.
 
 Configured and live-tested on 2026-10-23. The daemon uses Appwrite.
@@ -34,7 +37,7 @@ require HTTPS. The GUI never receives tokens or connects directly to Appwrite.
 The desktop client contacts this service only when the user turned on
 "Online community and privacy" in the Marketplace page; download counting is a
 second opt-in. Both default to off (`effect-marketplace/community.json`). See
-[PRIVACY.md](PRIVACY.md) for the draft notice and data-flow table.
+[PRIVACY.md](../PRIVACY.md) for the draft notice and data-flow table.
 
 Repository cleanup behaviour and historical deployment notes (live settings
 unverified: MCP requires reauthentication as of 2026-11-08):
@@ -64,8 +67,8 @@ Only quota grace is currently consumed by cleanup code (unchanged behaviour).
 Other periods are proposals, not active retention enforcement. Proposed schedule:
 every 60 minutes, 20 batches of 100; deletion can lag by an hour plus backlog.
 Provider retention capabilities must be verified before promising these limits.
-See [APPWRITE_CHANGES.md](legal/APPWRITE_CHANGES.md) for the numbered approval
-list and [APPWRITE_ALIGNMENT.md](legal/APPWRITE_ALIGNMENT.md) for inspection gaps.
+See [APPWRITE_CHANGES.md](APPWRITE_CHANGES.md) for the numbered approval
+list and [APPWRITE_ALIGNMENT.md](APPWRITE_ALIGNMENT.md) for inspection gaps.
 No deployment or remote mutation was performed for D4.
 
 ## Access
