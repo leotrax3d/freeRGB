@@ -123,6 +123,19 @@ def control_fans():
     print("PASS fans: named, controlled, and back to the BIOS afterwards")
 
 
+def choose_effect():
+    """The light has to follow each choice, not only the first one."""
+    for name, kind in (("Breathing", "breathing"), ("Twinkle", "twinkle")):
+        click(name)
+        end = time.time() + 8
+        while time.time() < end and rpc("effects.get")["type"] != kind:
+            time.sleep(0.5)
+        now = rpc("effects.get")["type"]
+        print(f"effect after {name!r}: {now}", flush=True)
+        if now != kind:
+            sys.exit(f"FAIL: choosing {name!r} did not change the light")
+
+
 def main():
     wait(TEXT["onboarding.dialog"], seconds=60)
     seen = []
@@ -137,6 +150,8 @@ def main():
         title, _ = wait(*steps, seconds=30)
         seen.append(title)
         print(f"step {title!r}: {names()}", flush=True)
+        if title == TEXT["tour.effects.title"]:
+            choose_effect()
         if title == TEXT["cooling.simple.title"]:
             for name in FANS:
                 click(name)
