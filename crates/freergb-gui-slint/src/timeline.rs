@@ -78,7 +78,14 @@ fn paint(before: &[Point], from: f32, to: f32, color: Rgb, smooth: bool) -> Opti
     };
     let edge = if smooth { SOFT_EDGE } else { 0.0 };
     let (left, right) = (from - edge, to + edge);
-    let mut row: Vec<Point> = before.iter().filter(|p| p.at < left).copied().collect();
+    // A soft edge beyond the end or the start goes on at the other side.
+    let (first, last) = (right - 1.0, 1.0 + left);
+    let mut row = Vec::new();
+    if smooth && first >= 0.0 && first < left {
+        row.push(old(first));
+    }
+    let kept = |p: &&Point| p.at < left && (!smooth || p.at > first);
+    row.extend(before.iter().filter(kept));
     if smooth && left > 0.0 {
         row.push(old(left));
     } else if !smooth && from > 0.0 && row.is_empty() {
@@ -92,7 +99,11 @@ fn paint(before: &[Point], from: f32, to: f32, color: Rgb, smooth: bool) -> Opti
     if right < 1.0 {
         row.push(old(right));
     }
-    row.extend(before.iter().filter(|p| p.at > right));
+    let kept = |p: &&Point| p.at > right && (!smooth || p.at < last);
+    row.extend(before.iter().filter(kept));
+    if smooth && last <= 1.0 && last > right {
+        row.push(old(last));
+    }
     (row.len() <= MAX_POINTS).then_some(row)
 }
 
