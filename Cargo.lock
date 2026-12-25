@@ -3375,6 +3375,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "freergb-module-redsquare-keyrox"
+version = "0.1.0"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
 name = "freergb-module-robobloq"
 version = "0.1.0"
 dependencies = [
@@ -3609,6 +3618,15 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-valkyrie-keyboard"
+version = "0.1.0"
+dependencies = [
+ "freergb-core",
+ "freergb-module-api",
+ "serde_json",
+]
+
+[[package]]
+name = "freergb-module-witmod-keyboard"
 version = "0.1.0"
 dependencies = [
  "freergb-core",

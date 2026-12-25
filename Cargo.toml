@@ -37,6 +37,8 @@ members = [
     "modules/corsair-link-cooling",
     "modules/redragon-mouse",
     "modules/luxafor",
+    "modules/redsquare-keyrox",
+    "modules/witmod-keyboard",
     "modules/mnt-reform",
     "modules/wushi-l50",
     "modules/lg-monitor",
