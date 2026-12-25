@@ -48,6 +48,12 @@ fn a_frame_is_two_streams_of_six_and_three_pages() {
     let c = m.initialize(&i, &mut h).unwrap();
     let count = layout::KEYS.len() + UNDERGLOW;
     assert_eq!(c.layout.leds.len(), count);
+    assert_eq!(c.layout.width, u16::from(layout::WIDTH));
+    assert!(c
+        .layout
+        .leds
+        .iter()
+        .all(|l| l.pos.0 < c.layout.width && l.pos.1 < c.layout.height));
     let mut colors = vec![Rgb::default(); count];
     colors[0] = Rgb { r: 1, g: 2, b: 3 };
     colors[layout::KEYS.len()] = Rgb { r: 4, g: 5, b: 6 };

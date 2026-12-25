@@ -86,17 +86,22 @@ impl Module for Device {
                 pos: (x.into(), y.into()),
             })
             .collect();
-        let width = u16::from(layout::WIDTH).max(UNDERGLOW as u16);
+        // The underglow is wrapped below the keys, at the keyboard's width.
+        let width = u16::from(layout::WIDTH);
         leds.extend((0..UNDERGLOW).map(|n| Led {
             name: format!("Underglow {}", n + 1),
-            pos: (n as u16, layout::HEIGHT.into()),
+            pos: (
+                n as u16 % width,
+                u16::from(layout::HEIGHT) + n as u16 / width,
+            ),
         }));
+        let height = u16::from(layout::HEIGHT) + (UNDERGLOW as u16).div_ceil(width);
         Ok(Capabilities {
             name: "HYTE Keeb TKL".into(),
             kind: DeviceKind::Keyboard,
             layout: LedLayout {
                 width,
-                height: u16::from(layout::HEIGHT) + 1,
+                height,
                 leds,
             },
             firmware: None,
