@@ -5,7 +5,7 @@
 # The new installation then goes through the first start of the app: setup, tour
 # and Cooling page. From beta.11 the motherboard programs are updated as well.
 # The virtual machine has no RGB or fan hardware.
-param([ValidateSet('','0.1.0-beta.10','0.1.0-beta.11')][string]$From = '', [string]$Installer)
+param([ValidateSet('','0.1.0-beta.10','0.1.0-beta.11','0.1.0-beta.12')][string]$From = '', [string]$Installer)
 $ErrorActionPreference = 'Stop'
 if ($env:GITHUB_ACTIONS -ne 'true' -or -not $env:RUNNER_TEMP) { throw 'This test runs only on an ephemeral GitHub Windows runner.' }
 $workspace = (Resolve-Path "$PSScriptRoot/..").Path
@@ -18,8 +18,9 @@ $name = if ($From) { "window-from-$From" } else { 'window-new' }
 $hashes = @{
     '0.1.0-beta.10' = 'b1b33de09fa591577e5a0356a2d28f73232ce7a25701003193dfd3fba660d35e'
     '0.1.0-beta.11' = 'f63958978c2c903bf74c1229cf96dfb288d820a913cbf178ee1dce31f3e67130'
+    '0.1.0-beta.12' = '081e620729da6778a59f562d429454320c4f80e112f6807d3a0f185e4f9f22a5'
 }
-$mainboard = $From -eq '0.1.0-beta.11'
+$mainboard = $From -in '0.1.0-beta.11', '0.1.0-beta.12'
 $app = Join-Path $env:ProgramFiles 'freeRGB'
 $service = 'HKLM:\SYSTEM\CurrentControlSet\Services\freeRGBMainboard'
 $block = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\freergb-launcher.exe'
