@@ -6,7 +6,7 @@ Heuristic scan of `modules/*/PROVENANCE.md` (line count and required fields).
 It is not a review of upstream attribution and not a legal conclusion. The
 files were not edited; filling the gaps is manual work per module (FR-010, D3).
 
-- Modules scanned: 142
+- Modules scanned: 144
 - Records shorter than 15 lines: 2
 - Records with at least one missing field: 27
 
@@ -88,6 +88,7 @@ described, upstream project plus URL or commit, license stated.
 | coolermaster-keyboard-v1 | 39 | authors, changes |
 | lg-monitor | 39 | - |
 | witmod-keyboard | 39 | - |
+| alienware-g-series | 40 | - |
 | robobloq | 40 | - |
 | acer-nitro-hid-keyboard | 41 | - |
 | roccat-burst-core | 41 | - |
@@ -100,6 +101,7 @@ described, upstream project plus URL or commit, license stated.
 | luxafor | 42 | - |
 | asus-aura-headset-stand | 43 | - |
 | fnatic-streak | 43 | - |
+| jginyue-usb | 43 | - |
 | logitech-headset | 43 | - |
 | msi-keyboard | 43 | - |
 | instant-mouse | 44 | - |
