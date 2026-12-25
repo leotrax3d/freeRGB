@@ -35,6 +35,8 @@ try {
     # Longer than the 28 seconds measured on a real PC.
     Test-Start '40 window' 0 40 70
     Test-Start '2 nothing' 4 5 30
+    # Otherwise the expected 4 becomes the exit code of the CI step.
+    $global:LASTEXITCODE = 0
     'PASS: a slow start is waited for, and a failed one is reported soon.'
 } finally {
     Get-Process freergb-gui,freergb-launcher -ErrorAction SilentlyContinue | Stop-Process -Force
