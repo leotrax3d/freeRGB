@@ -2554,7 +2554,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-asus-aura-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2581,7 +2581,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-asus-aura-mouse"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2599,7 +2599,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-asus-aura-usb"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
@@ -2788,7 +2788,7 @@ dependencies = [
 
 [[package]]
 name = "freergb-module-corsair-peripheral-v2"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "freergb-core",
  "freergb-module-api",
