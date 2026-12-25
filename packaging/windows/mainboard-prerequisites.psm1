@@ -51,6 +51,26 @@ function Test-PackageHash([string]$Path, $Package) {
         ((Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash -eq $Package.sha256)
 }
 
+# Download servers are sometimes briefly overloaded: a 5xx answer or a lost
+# connection is tried again, any other answer (such as 404) is final.
+function Open-PackageResponse([string]$Url, [int[]]$Pauses = @(2,5,10)) {
+    for ($attempt = 0; ; $attempt++) {
+        try {
+            $request = [Net.HttpWebRequest]::Create($Url)
+            $request.Timeout = 60000; $request.ReadWriteTimeout = 60000
+            return $request.GetResponse()
+        } catch {
+            $failure = $_.Exception
+            while ($failure -and $failure -isnot [Net.WebException]) { $failure = $failure.InnerException }
+            $final = -not $failure -or ($failure.Response -and [int]$failure.Response.StatusCode -lt 500)
+            if ($failure -and $failure.Response) { $failure.Response.Dispose() }
+            if ($final -or $attempt -ge $Pauses.Count) { throw }
+            Write-Host "Download failed, trying again: $($failure.Message)"
+            Start-Sleep -Seconds $Pauses[$attempt]
+        }
+    }
+}
+
 function Get-VerifiedPackage($Package, [string]$Cache) {
     New-Item -ItemType Directory -Path $Cache -Force | Out-Null
     $destination = Join-Path $Cache $Package.file
@@ -59,9 +79,7 @@ function Get-VerifiedPackage($Package, [string]$Cache) {
         $partial = "$destination.partial"
         try {
             [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-            $request = [Net.HttpWebRequest]::Create($Package.url)
-            $request.Timeout = 60000; $request.ReadWriteTimeout = 60000
-            $response = $request.GetResponse()
+            $response = Open-PackageResponse $Package.url
             try {
                 if ($response.ResponseUri.Scheme -ne 'https' -or $response.ContentLength -gt $Package.size) { throw 'Unexpected download response.' }
                 $source = $response.GetResponseStream()
