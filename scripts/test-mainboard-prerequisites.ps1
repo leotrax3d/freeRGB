@@ -49,7 +49,40 @@ $mismatch.notices[0].url = $mismatch.notices[0].url -replace '/v[0-9.]+/','/v0.0
 $mismatchPath=Join-Path $root 'mismatch.json'; $mismatch | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $mismatchPath
 $rejected=$false;try {$null=Read-MainboardPackages $mismatchPath} catch {$rejected=$true}
 Require $rejected 'LHM notice from another release accepted.'
-Write-Output 'PASS: consent gate, prerequisite plans, pinned manifest and single LHM pin, tamper and unsigned-payload rejection. No system changes.'
+# A local server answers 503 twice, then 200; and 404 for another path.
+$listener = [Net.HttpListener]::new()
+$port = Get-Random -Minimum 20000 -Maximum 60000
+$listener.Prefixes.Add("http://localhost:$port/"); $listener.Start()
+$server = [PowerShell]::Create().AddScript({
+    param($listener)
+    $busy = 0; $missing = 0
+    while ($listener.IsListening) {
+        try { $context = $listener.GetContext() } catch { break }
+        if ($context.Request.Url.AbsolutePath -eq '/busy') { $busy++; $status = if ($busy -le 2) { 503 } else { 200 } }
+        elseif ($context.Request.Url.AbsolutePath -eq '/missing') { $missing++; $status = 404 }
+        else { $status = 200 }
+        $context.Response.StatusCode = $status
+        $context.Response.Headers.Add('X-Requests', "$busy,$missing")
+        $context.Response.Close()
+    }
+}).AddArgument($listener)
+$null = $server.BeginInvoke()
+try {
+    & (Get-Module mainboard-prerequisites) {
+        param($Base)
+        function Need($Condition,[string]$Message) { if (-not $Condition) { throw $Message } }
+        $response = Open-PackageResponse "$Base/busy" @(0,0)
+        Need ($response.Headers['X-Requests'] -eq '3,0') 'A busy download server must be asked again.'
+        $response.Dispose()
+        $failed = $false
+        try { $null = Open-PackageResponse "$Base/missing" @(0,0) } catch { $failed = $_.Exception.Message -like '*404*' }
+        Need $failed 'A missing download must be reported.'
+        $response = Open-PackageResponse "$Base/count" @(0,0)
+        Need ($response.Headers['X-Requests'] -eq '3,1') 'A missing download must not be asked for again.'
+        $response.Dispose()
+    } "http://localhost:$port"
+} finally { $listener.Stop(); $server.Dispose() }
+Write-Output 'PASS: consent gate, repeated downloads, prerequisite plans, pinned manifest and single LHM pin, tamper and unsigned-payload rejection. No system changes.'
 if ($VerifyDownloads) {
     $cache=Join-Path $root 'downloads'
     foreach ($entry in @($manifest.packages.lhm,$manifest.packages.pawnio,$manifest.packages.dotnet) + @($manifest.notices)) {

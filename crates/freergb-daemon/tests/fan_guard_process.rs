@@ -127,11 +127,15 @@ impl Rig {
         reply["result"].clone()
     }
 
+    /// Unlike sysfs, a plain file is empty for a moment while the daemon
+    /// rewrites it, so an empty answer is read again.
     fn read(&self, name: &str) -> String {
-        std::fs::read_to_string(self.root.join(name))
-            .unwrap_or_default()
-            .trim()
-            .to_owned()
+        let mut value = String::new();
+        wait(Duration::from_millis(200), || {
+            value = std::fs::read_to_string(self.root.join(name)).unwrap_or_default();
+            !value.trim().is_empty()
+        });
+        value.trim().to_owned()
     }
     fn hwmon_returned(&self) -> bool {
         self.read("class/hwmon0/pwm1_enable") == "5"
@@ -381,7 +385,12 @@ fn quiet_mode_outlives_its_client_and_ends_with_heat_or_a_lost_sensor() {
         rig.start_quiet();
         // No client is connected for longer than any staleness limit.
         std::thread::sleep(Duration::from_secs(5));
-        assert!(rig.quiet(), "stopped without a client");
+        let (pwm, gpu) = (rig.read("class/hwmon0/pwm1"), rig.read("gpu/fan0"));
+        assert!(
+            pwm == "102" && gpu == "manual 40",
+            "stopped without a client before {reason}: {pwm}, {gpu}, {}",
+            rig.call("cooling.quiet.get", json!(null))
+        );
         std::fs::write(&sensor, value).unwrap();
         let incident = Instant::now();
         assert!(wait(LIMIT, || rig.read("class/hwmon0/pwm1") != "102"
