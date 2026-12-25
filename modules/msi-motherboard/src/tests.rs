@@ -53,6 +53,7 @@ struct Fake {
     aprom: Vec<u8>,
     writes: Vec<Vec<u8>>,
     features: Vec<Vec<u8>>,
+    fail: bool,
 }
 
 impl Fake {
@@ -62,6 +63,7 @@ impl Fake {
             aprom: vec![0x01, 0x5A, 0x25, 0],
             writes: Vec::new(),
             features: Vec::new(),
+            fail: false,
         }
     }
 }
@@ -77,6 +79,9 @@ impl Hid for Fake {
     }
     fn send_feature(&mut self, b: &[u8]) -> Result<usize, ModuleError> {
         self.features.push(b.to_vec());
+        if self.fail {
+            return Err(crate::err("simulated failure"));
+        }
         Ok(b.len())
     }
     fn get_feature(&mut self, prefix: &[u8], len: usize) -> Result<Vec<u8>, ModuleError> {
@@ -247,6 +252,34 @@ fn zone_colours_reach_exactly_their_records() {
         want[at..at + 10].copy_from_slice(&record(c[led]));
     }
     assert_eq!(p, &want);
+}
+
+#[test]
+fn settings_block_is_sent_only_when_it_changes() {
+    for (pid, board) in supported_boards() {
+        if matches!(board, Board::Bytes185(b) if b.direct == Direct::PerLed) {
+            continue;
+        }
+        let mut h = Fake::new(board.block_len());
+        let (mut m, caps) = start(pid, &mut h).unwrap();
+        let first = colors(caps.layout.leds.len());
+        let mut second = first.clone();
+        second[0].r ^= 0xFF;
+        for _ in 0..3 {
+            m.frame(&first, &mut h).unwrap();
+        }
+        assert_eq!(h.features.len(), 1, "{pid:04x}");
+        m.frame(&second, &mut h).unwrap();
+        m.frame(&second, &mut h).unwrap();
+        assert_eq!(h.features.len(), 2, "{pid:04x}");
+        // After a failure the board may show either picture, so send again.
+        h.fail = true;
+        assert!(m.frame(&first, &mut h).is_err());
+        h.fail = false;
+        m.frame(&second, &mut h).unwrap();
+        assert_eq!(h.features.len(), 4, "{pid:04x}");
+        assert_eq!(h.features[3], h.features[1], "{pid:04x}");
+    }
 }
 
 #[test]

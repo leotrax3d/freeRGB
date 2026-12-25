@@ -28,6 +28,9 @@ struct Active {
     /// The settings the board had before the first write.
     settings: Vec<u8>,
     per_led_enabled: bool,
+    /// Last settings block the board accepted for colours. Empty before the first
+    /// one and after a failed one, when the board's state is unknown.
+    sent: Vec<u8>,
     /// Something was sent, so shutdown has to put `settings` back.
     changed: bool,
 }
@@ -170,6 +173,7 @@ impl Module for MsiMotherboard {
             zones,
             settings,
             per_led_enabled: false,
+            sent: Vec::new(),
             changed: false,
         });
         Ok(capabilities)
@@ -193,7 +197,14 @@ impl Module for MsiMotherboard {
                 hid.send_feature(&report::per_led_packet(b, &a.zones, colors))?;
             }
             board => {
-                hid.send_feature(&board.colour_block(&a.settings, colors))?;
+                // These boards take colours as part of their settings, so an
+                // unchanged picture is not sent again.
+                let block = board.colour_block(&a.settings, colors);
+                if a.sent != block {
+                    a.sent.clear();
+                    hid.send_feature(&block)?;
+                    a.sent = block;
+                }
             }
         }
         Ok(())

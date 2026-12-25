@@ -25,8 +25,13 @@ that this was it is our conclusion from the commits.
   Unlike OpenRGB, no board is driven with guessed defaults.
 - Report ID, save flag, and mode and brightness of every zone used are checked.
   Anything unexpected ends the start before the first output or feature report.
-- Settings blocks sent for colours are the block read from the board. Only the
-  records of the driven zones and the onboard master record change.
+- 112-byte, 162-byte and zone based 185-byte boards: the settings block sent for
+  colours is the block read from the board. Only the records of the driven zones
+  and the onboard master record change. It is sent only when it differs from the
+  last one the board accepted.
+- 185-byte boards with per-LED colours: the first frame sends upstream's constant
+  `ENABLE_PER_LED` block. It replaces all lighting settings of the board, not only
+  colours, until the read settings are sent back.
 - The save flag is always 0. Nothing in the module can set it.
 - On shutdown the settings read at the start are sent back, also with save flag 0.
   If freeRGB is killed, the last colours stay until power is lost.
