@@ -13,6 +13,8 @@ use tokio::io::{AsyncBufReadExt, AsyncRead, AsyncReadExt, AsyncWrite, AsyncWrite
 
 const REQUEST_LIMIT: usize = 256 * 1024;
 const RESPONSE_LIMIT: usize = 16 * 1024 * 1024;
+/// Set for a service that starts at sign-in, not by hand.
+pub const AUTOSTART_VARIABLE: &str = "FREERGB_AUTOSTART";
 const DEADLINE: Duration = Duration::from_secs(3);
 
 fn invalid(message: &str) -> ClientError {

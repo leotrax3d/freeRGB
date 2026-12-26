@@ -208,7 +208,9 @@ pub fn autostart() -> ExitCode {
     #[cfg(unix)]
     if let Some(path) = sibling("freergbd") {
         use std::os::unix::process::CommandExt;
-        eprintln!("cannot start freergbd: {}", Command::new(path).exec());
+        let mut command = Command::new(path);
+        command.env(freergb_client::AUTOSTART_VARIABLE, "1");
+        eprintln!("cannot start freergbd: {}", command.exec());
     }
     ExitCode::FAILURE
 }

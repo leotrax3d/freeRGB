@@ -29,7 +29,8 @@ const MAX_ENTRIES: usize = 256;
 /// Previous values of the last load, next to the state file.
 const RESTORE_FILE: &str = "restore-point.json";
 
-/// Options of the window, carried for the GUI.
+/// Options of the window, carried for the GUI. The answer about counting the use of
+/// freeRGB is left out: agreeing on one computer is not a yes for another.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct AppOptions {

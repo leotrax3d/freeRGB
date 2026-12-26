@@ -3,11 +3,14 @@
 
 use crate::redact::Redactor;
 use crate::{lock, logbuf, SharedEngine};
+use freergb_client::startlog;
 use freergb_modules::setup::Status;
 use serde_json::{json, Value};
 use std::io::{Read, Seek, SeekFrom};
 
 const ISSUES: &str = "https://github.com/leotrax3d/freeRGB/issues/new";
+/// What the online service accepts; the oldest log lines are left out.
+pub const MAX_TEXT: usize = 60_000;
 /// Longer links are cut off or refused by browsers and GitHub.
 const MAX_URL: usize = 7000;
 const PROMPT: &str = "## What happened?\n\n\n## What did you expect?\n\n\n";
@@ -312,6 +315,48 @@ fn link(title: &str, facts: &str, log: &[String]) -> String {
     link
 }
 
+/// The last crash the user has not dealt with, without its text.
+pub fn crash() -> Value {
+    startlog::crash().map_or(
+        Value::Null,
+        |c| json!({"program": c.program, "version": c.version, "at": c.at}),
+    )
+}
+
+fn crash_section(crash: &startlog::Crash, r: &Redactor) -> String {
+    // The place is part of our source code, not a path of the user.
+    format!(
+        "\n## Crash\n- {} {}, {}\n- at {}\n- {}\n",
+        crash.program,
+        crash.version,
+        startlog::utc(crash.at),
+        crash.place,
+        r.line(&crash.text.replace(['\r', '\n'], " "))
+    )
+}
+
+/// The report with as many of the newest log lines as fit.
+fn full_text(facts: &str, log: &[String]) -> String {
+    let mut end = facts.len().min(MAX_TEXT / 2);
+    while !facts.is_char_boundary(end) {
+        end -= 1;
+    }
+    let mut left = MAX_TEXT - end - "\n## Log\n\n".len();
+    let fitting = log
+        .iter()
+        .rev()
+        .take_while(|line| match left.checked_sub(line.len() + 1) {
+            Some(rest) => {
+                left = rest;
+                true
+            }
+            None => false,
+        })
+        .count();
+    let lines = log[log.len() - fitting..].join("\n");
+    format!("{}\n## Log\n{lines}\n", &facts[..end])
+}
+
 pub fn create(engine: &SharedEngine) -> Value {
     let manager = lock(engine).modules.clone();
     let status = manager.map(|m| m.status());
@@ -327,6 +372,11 @@ pub fn create(engine: &SharedEngine) -> Value {
         "## System\n- freeRGB {version}\n- {}\n\n## Devices\n",
         r.line(&system())
     );
+    let crash = startlog::crash();
+    if let Some(crash) = &crash {
+        let at = facts.find("\n## Devices").unwrap_or(facts.len());
+        facts.insert_str(at, &crash_section(crash, &r));
+    }
     let devices = engine.devices();
     if devices.is_empty() {
         facts.push_str("- none\n");
@@ -369,8 +419,12 @@ pub fn create(engine: &SharedEngine) -> Value {
     let log: Vec<_> = logbuf::lines().iter().map(|l| r.line(l)).collect();
     let title = format!("Bug report (freeRGB {version}, {})", std::env::consts::OS);
     let url = link(&title, &facts, &log);
-    let text = format!("{facts}\n## Log\n{}\n", log.join("\n"));
-    json!({"title": title, "text": text, "url": url})
+    json!({
+        "title": title,
+        "text": full_text(&facts, &log),
+        "url": url,
+        "crash": crash.is_some(),
+    })
 }
 
 #[cfg(test)]
@@ -421,6 +475,34 @@ mod tests {
         let text = mainboard_files(&app, &protected);
         assert!(text.contains("another version") && text.contains("blocked"));
         std::fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn a_crash_comes_with_its_place_but_without_the_user() {
+        let mut r = Redactor::new(Vec::new());
+        r.hide("harriet", "<user>");
+        let crash = startlog::Crash {
+            program: "freergb-gui".into(),
+            version: "1.2.3".into(),
+            at: 0,
+            place: "crates/x/src/a.rs:7".into(),
+            text: "cannot open\n/home/harriet/file".into(),
+        };
+        let text = crash_section(&crash, &r);
+        assert!(text.contains("at crates/x/src/a.rs:7"), "{text}");
+        assert!(!text.contains("harriet"), "{text}");
+    }
+
+    #[test]
+    fn long_reports_lose_their_oldest_lines() {
+        let log: Vec<_> = (0..500)
+            .map(|i| format!("{i} {}", "ä".repeat(150)))
+            .collect();
+        let text = full_text("facts", &log);
+        assert!(text.len() <= MAX_TEXT && text.starts_with("facts"));
+        assert!(text.contains("\n499 ") && !text.contains("\n0 "));
+        assert!(full_text(&"ä".repeat(90_000), &log).len() <= MAX_TEXT);
+        assert_eq!(full_text("facts", &["a".into()]), "facts\n## Log\na\n");
     }
 
     #[test]

@@ -4,6 +4,7 @@ import { Icons } from "@freergb/icons.slint";
 import { Service, ServiceSection } from "service.slint";
 import { Onboarding } from "onboarding.slint";
 import { Backup } from "backup.slint";
+import { Usage } from "usage.slint";
 import { BugReport } from "bug_report.slint";
 import { Tour } from "tour.slint";
 import { Icon, Txt, Muted, Button, ButtonVariant, Card, Section, Select, SwitchRow, Tabs, PageHeader, Scroll, Badge, Tone, Separator, Info } from "@freergb/kit.slint";
@@ -130,6 +131,16 @@ export component SettingsPage inherits VerticalLayout {
                 spacing: 16px;
                 Muted { text: Onboarding.acknowledged ? Tr.t("settings.setup.accepted") : Tr.t("onboarding.fansNote"); wrap: word-wrap; horizontal-stretch: 1; }
                 if Onboarding.acknowledged: VerticalLayout { alignment: center; Button { text: Tr.t("settings.setup.withdraw"); clicked => { Onboarding.revoke(); } } }
+            }
+        }
+        if Usage.available: Section {
+            title: Tr.t("usage.privacy");
+            SwitchRow { title: Tr.t("usage.setting"); hint: Tr.t("usage.details.text"); checked <=> Usage.allowed; toggled(v) => { Usage.set(v); } }
+            HorizontalLayout {
+                alignment: start;
+                spacing: 8px;
+                Button { text: Tr.t("usage.privacy.open"); icon: Icons.external-link; clicked => { Platform.open-url(Usage.privacy-url); } }
+                if Usage.reports > 0: Button { text: Tr.t("usage.reports.delete"); enabled: !Usage.busy; clicked => { Usage.delete-reports(); } }
             }
         }
         if Settings.openrgb-available || Settings.server-available: Section {

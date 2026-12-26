@@ -214,6 +214,7 @@ pub struct Engine {
     /// Profile channels waiting for their previous job to return.
     profile_pending: Vec<(crate::cooling_sessions::StartRequest, Instant)>,
     pub onboarding: crate::onboarding::Onboarding,
+    pub usage: Arc<crate::usage::Usage>,
     pub startup: crate::startup_guard::StartupGuard,
     pub mainboard_rgb: crate::mainboard_rgb::MainboardRgb,
     recorded_test_job: Option<u64>,
@@ -482,6 +483,7 @@ impl Engine {
             profile_pending: Vec::new(),
             cooling_service: Default::default(),
             onboarding: Default::default(),
+            usage: Default::default(),
             startup: Default::default(),
             mainboard_rgb: Default::default(),
             openrgb: Default::default(),

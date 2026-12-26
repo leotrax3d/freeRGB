@@ -33,13 +33,28 @@ CLI client: `freergb ctl <method> [params-json]`.
 
 ## Bug report
 
-`diagnostics.bug_report` returns `{title, text, url}`: version, system, devices,
+`diagnostics.bug_report` returns `{title, text, url, crash}`: version, system, devices,
 installed modules, the result of setup, the state of motherboard service and
 driver, how far its setup got, the start guard, why no fans are listed, impossible
 sensor values that were ignored, and the last log lines of the service, with user and computer
 name, paths, serial numbers, network addresses and user-chosen names removed.
 `url` is a prefilled GitHub issue with as much of the log as a link can carry.
-Nothing is sent by the service.
+`crash` tells whether it is about a crash that has not been dealt with. This call
+sends nothing.
+
+`diagnostics.crash` returns that crash or `null`; `diagnostics.crash.dismiss` forgets
+it. `diagnostics.send_report` with `{reviewed: true, text, message}` sends the text the
+user has read (at most 60,000 bytes) to the [online service](ONLINE_SERVICES.md), and
+`diagnostics.delete_reports` deletes all reports sent from this computer. Both return
+at once; `usage.get` tells how it went.
+
+## Usage counts
+
+`usage.get` returns `{available, allowed, reports, sending, error}`. `allowed` is `null`
+until the user has answered, `reports` the number of sent reports that can be deleted,
+and `sending` is `idle`, `running`, `done` or `failed`. `usage.set` with `{allowed}`
+stores the answer; without `true` nothing is counted or sent. `usage.opened` counts an
+opened window.
 
 ## Settings backup
 

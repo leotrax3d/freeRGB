@@ -90,3 +90,13 @@ Recorded as an owner decision; not legal approval.
 - Owner statement: "ich habe das logo gemacht" (the owner made the logo). This answers
   the question of the designer in D6; the lettering font and the search for the name
   "freeRGB" stay open.
+
+## Updates (2026-12-25)
+
+- Owner decision: the online services move from Appwrite to Supabase, and installation,
+  starts and crash reports are sent there. This replaces the parts of D4 about Appwrite
+  and about not counting usage.
+- Engineering decision (can be reverted): nothing is sent without a yes, "Yes" and "No"
+  look the same, no identifier is stored, and the consent given for the former service
+  does not count. Reasons and open questions: [PRIVACY.md](../PRIVACY.md).
+- The Appwrite project and its data have not been deleted; earlier versions still use it.

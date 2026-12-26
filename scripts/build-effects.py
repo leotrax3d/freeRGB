@@ -7,7 +7,7 @@ effects/; --collection writes effects/development for the local directory transp
 Released versions are immutable, so an effect that the output catalog already lists
 in this version is kept as it is. Pass a new --version after changing its source;
 --rebuild replaces unreleased packages while developing them.
-No upload, publishing, network access or Appwrite calls are performed here.
+No upload, publishing, or network access is performed here.
 """
 import argparse
 import hashlib

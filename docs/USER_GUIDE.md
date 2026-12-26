@@ -40,12 +40,13 @@ the window closes. At Windows login only the daemon and tray start, not a window
   interface with virtual devices. It never touches real hardware and can run
   next to other RGB software.
 
-freeRGB needs no account, sends no analytics or crash reports, and exposes no
-network port; the local API uses a Windows named pipe ([LOCAL_API.md](LOCAL_API.md)).
-It does contact GitHub when you download effects, modules or updates. The
-optional online community features (ratings, reports) and download counting are
-off by default and are switched in the Marketplace page ("Online community and
-privacy"); see [PRIVACY.md](PRIVACY.md) (draft).
+freeRGB needs no account and exposes no network port; the local API uses a Windows named pipe ([LOCAL_API.md](LOCAL_API.md)).
+It does contact GitHub when you download effects, modules or updates. At
+the end of the setup it asks whether it may report its installation, starts and
+crashes; without a yes it does not, and Settings, "Privacy" changes the answer at any
+time. After a crash it offers a report, which is sent only when you press "Send
+report". Ratings and download counting are off by default and are switched in the
+Marketplace page ("Online community and privacy"). See [PRIVACY.md](PRIVACY.md) (draft).
 
 ## 3. Lighting
 

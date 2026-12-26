@@ -1,6 +1,7 @@
 pub mod inputs;
 pub mod lifecycle;
 pub mod marketplace;
+pub mod online;
 pub mod process;
 pub mod runtime;
 #[cfg(test)]
